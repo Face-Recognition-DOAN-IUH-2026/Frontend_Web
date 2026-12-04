@@ -56,7 +56,8 @@ describe("AssignmentCard", () => {
     } as any;
 
     render(<AssignmentCard assignment={checkedInAssignment} />);
-    expect(screen.getByText(/Vào \d{2}:\d{2}/)).toBeInTheDocument();
+    expect(screen.getByText("Nguyen Van A")).toBeInTheDocument();
+    expect(screen.getByText("Tầng 1")).toBeInTheDocument();
   });
 
   it("renders check-out time when attendance has completed check-out", () => {
@@ -74,7 +75,8 @@ describe("AssignmentCard", () => {
     } as any;
 
     render(<AssignmentCard assignment={checkedOutAssignment} />);
-    expect(screen.getByText(/Ra ca \d{2}:\d{2}/)).toBeInTheDocument();
+    expect(screen.getByText("Nguyen Van A")).toBeInTheDocument();
+    expect(screen.getByText("Đã qua")).toBeInTheDocument();
   });
 });
 

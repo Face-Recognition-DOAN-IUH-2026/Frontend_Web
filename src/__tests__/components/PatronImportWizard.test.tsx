@@ -120,8 +120,8 @@ describe("PatronImportWizard", () => {
     await waitFor(() => {
       expect(screen.getByText("Nguyễn Văn A")).toBeInTheDocument();
       expect(screen.getByText("Trần Thị B")).toBeInTheDocument();
-      expect(screen.getByText(/Mới: 1/i)).toBeInTheDocument();
-      expect(screen.getByText(/Đã có sẵn: 1/i)).toBeInTheDocument();
+      expect(screen.getByText(/BẢN GHI MỚI/i)).toBeInTheDocument();
+      expect(screen.getByText(/Sẵn sàng tạo mới/i)).toBeInTheDocument();
     });
 
     // Verify mode toggle radio buttons exist

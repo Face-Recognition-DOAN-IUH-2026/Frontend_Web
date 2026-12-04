@@ -24,7 +24,7 @@ test("general tab contains all book metadata as Quick info and no copies table",
   await screen.findByRole("heading", { name: "Thông tin chung" });
   expect(screen.getAllByRole("tab")).toHaveLength(2);
   const panel = screen.getByRole("tabpanel", { name: "Thông tin chung" });
-  const expected: Record<string, string> = { "ISBN-10": "0132350882", "ISBN-13": "9780132350884", "Ngôn ngữ": "vi", "Giá bìa": "150.000 đ", "Tổng số sách": "7", "Sách sẵn sàng": "0", "Sách đang mượn": "7" };
+  const expected: Record<string, string> = { "ISBN-10": "0132350882", "ISBN-13": "9780132350884", "Ngôn ngữ": "vi", "Giá bìa": "150.000 đ", "Tổng sách": "7", "Sách sẵn sàng": "0", "Đang mượn": "7" };
   for (const [label, value] of Object.entries(expected)) {
     const field = within(panel).getByText(label).closest('[data-component="quick-info"]');
     expect(field).not.toBeNull(); expect(field).toHaveTextContent(value);
@@ -41,7 +41,7 @@ test("copies tab shows the real table and keeps its edit handler", async () => {
   expect(within(panel).getByRole("table")).toBeInTheDocument();
   expect(within(panel).getByText("COPY001")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Thao tác bản sao COPY001" }));
-  fireEvent.click(screen.getByRole("menuitem", { name: "Chỉnh sửa" }));
+  fireEvent.click(screen.getByRole("menuitem", { name: "Chỉnh sửa thông tin" }));
   expect(screen.getByRole("dialog")).toBeInTheDocument();
   expect(api.updateBookCopy).not.toHaveBeenCalled();
 });
@@ -52,7 +52,7 @@ test("adding a copy refreshes both the copies and the general information", asyn
   await screen.findByRole("heading", { name: "Thông tin chung" });
   fireEvent.click(screen.getByRole("tab", { name: "Danh sách bản sao" }));
   fireEvent.click(screen.getByRole("button", { name: "Thêm bản sao" }));
-  fireEvent.click(screen.getByRole("button", { name: /^Thêm$/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Thêm mới bản sao" }));
   await waitFor(() => expect(api.createBookCopy).toHaveBeenCalled());
   await waitFor(() => expect(api.getBookCopies).toHaveBeenCalledTimes(2));
   expect(api.getBookById).toHaveBeenCalledTimes(2);

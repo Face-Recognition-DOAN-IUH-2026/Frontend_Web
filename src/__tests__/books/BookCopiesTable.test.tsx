@@ -99,7 +99,7 @@ describe('BookCopiesTable', () => {
 
     expect(screen.getByRole('heading', { name: /thêm bản sao mới/i })).toBeInTheDocument();
 
-    const submitBtn = screen.getByRole('button', { name: /^thêm$/i });
+    const submitBtn = screen.getByRole('button', { name: /thêm mới bản sao/i });
     fireEvent.click(submitBtn);
 
     await waitFor(() => {

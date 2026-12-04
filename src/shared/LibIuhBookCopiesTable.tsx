@@ -154,7 +154,7 @@ export function LibIuhBookCopiesTable({
 
   const cardAction = (
     <LibIuhButton variant="contained" color="primary" data-appearance="solid" size="small" startIcon={<AddIcon />} onClick={handleOpenAdd}
-    >Th?m m?i bản sao</LibIuhButton>
+    >Thêm bản sao</LibIuhButton>
   );
 
   return (
