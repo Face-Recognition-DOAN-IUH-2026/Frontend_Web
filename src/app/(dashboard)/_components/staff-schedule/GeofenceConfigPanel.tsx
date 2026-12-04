@@ -1,22 +1,28 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDrawer, LibIuhIconButton, LibIuhMenuItem, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhBoldText, LibIuhCenteredStack, LibIuhInlineRow } from "@/shared/primitives";
 import { useEffect, useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  CircularProgress,
-  Drawer,
-  IconButton,
-  MenuItem,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteIcon from "@mui/icons-material/Delete";
 import api from "@/lib/api-client";
 import type { LibraryZone } from "@/lib/types";
+
+const drawerZIndexSx = { zIndex: 1300 } as const;
+const boxWidthHeightSx = { width: { xs: "100%", sm: 440 }, height: "100%", display: "flex", flexDirection: "column" } as const;
+const boxLayoutSx = { display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, py: 1.5, borderBottom: 1, borderColor: "divider" } as const;
+const boxFlexOverflowYSx = { flex: 1, overflowY: "auto", p: 2, display: "flex", flexDirection: "column", gap: 2 } as const;
+const menuItemFontWeightColorSx = { fontWeight: 700, color: "primary.main" } as const;
+const buttonOutlinedTextTransformFontSizeSx = { textTransform: "none", fontSize: "0.78rem", py: 0.5, flex: 1 } as const;
+const textFieldFlexSx = { flex: 1 } as const;
+const buttonContainedWhiteSpacePxSx = { whiteSpace: "nowrap", px: 3, fontWeight: 700 } as const;
+const boxPtBorderTopSx = { pt: 2, borderTop: 1, borderColor: "divider" } as const;
+const typographyCaptionFontWeightTextTransformSx = { fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.5, display: "block", mb: 1 } as const;
+const typographyCaptionFontStyleSx = { fontStyle: "italic" } as const;
+const typographySubtitle2FontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.85rem" } as const;
+const typographyCaptionDisplayMtSx = { display: "block", mt: 0.3 } as const;
+const typographyCaptionFontStyleFontSizeSx = { fontStyle: "italic", fontSize: "0.72rem" } as const;
 
 interface Props {
   open: boolean;
@@ -129,22 +135,22 @@ export default function GeofenceConfigPanel({ open, onClose, zones, onUpdated }:
   };
 
   return (
-    <Drawer anchor="right" open={open} onClose={onClose} sx={{ zIndex: 1300 }}>
-      <Box sx={{ width: { xs: "100%", sm: 440 }, height: "100%", display: "flex", flexDirection: "column" }}>
-        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, py: 1.5, borderBottom: 1, borderColor: "divider" }}>
-          <Typography variant="subtitle2" color="primary" sx={{ fontWeight: 700 }}>
+    <LibIuhDrawer anchor="right" open={open} onClose={onClose} sx={drawerZIndexSx}>
+      <LibIuhBox sx={boxWidthHeightSx}>
+        <LibIuhBox sx={boxLayoutSx}>
+          <LibIuhBoldText variant="subtitle2" color="primary">
             Cấu hình Geofence (Vị trí điểm danh)
-          </Typography>
-          <IconButton onClick={onClose} size="small">
+          </LibIuhBoldText>
+          <LibIuhIconButton onClick={onClose} size="small">
             <CloseIcon fontSize="small" />
-          </IconButton>
-        </Box>
+          </LibIuhIconButton>
+        </LibIuhBox>
 
-        <Box sx={{ flex: 1, overflowY: "auto", p: 2, display: "flex", flexDirection: "column", gap: 2 }}>
-          {error && <Alert severity="error" onClose={() => setError(null)}>{error}</Alert>}
+        <LibIuhBox sx={boxFlexOverflowYSx}>
+          {error && <LibIuhAlert severity="error" onClose={() => setError(null)}>{error}</LibIuhAlert>}
 
-          <Stack spacing={1.5}>
-            <TextField
+          <LibIuhStack spacing={1.5}>
+            <LibIuhTextField
               select
               size="small"
               label="Phạm vi / Khu vực"
@@ -152,96 +158,96 @@ export default function GeofenceConfigPanel({ open, onClose, zones, onUpdated }:
               onChange={(e) => setZoneId(e.target.value)}
               fullWidth
             >
-              <MenuItem value="">-- Chọn phạm vi áp dụng --</MenuItem>
-              <MenuItem value="global" sx={{ fontWeight: 700, color: "primary.main" }}>
+              <LibIuhMenuItem value="">-- Chọn phạm vi áp dụng --</LibIuhMenuItem>
+              <LibIuhMenuItem value="global" sx={menuItemFontWeightColorSx}>
                 🌐 Toàn Thư viện IUH (Toạ độ chung mặc định cho tất cả khu vực)
-              </MenuItem>
+              </LibIuhMenuItem>
               {zones.filter((z) => z.isActive).map((z) => (
-                <MenuItem key={z.id} value={z.id}>📍 {z.zoneName} (Tầng {z.floor})</MenuItem>
+                <LibIuhMenuItem key={z.id} value={z.id}>📍 {z.zoneName} (Tầng {z.floor})</LibIuhMenuItem>
               ))}
-            </TextField>
+            </LibIuhTextField>
 
             {/* Quick Fill Actions */}
-            <Stack direction="row" spacing={1}>
-              <Button
+            <LibIuhStack direction="row" spacing={1}>
+              <LibIuhButton
                 size="small"
                 variant="outlined"
                 color="info"
                 onClick={handleFillIUH}
-                sx={{ textTransform: "none", fontSize: "0.78rem", py: 0.5, flex: 1 }}
+                sx={buttonOutlinedTextTransformFontSizeSx}
               >
                 🏫 ĐH Công nghiệp (IUH)
-              </Button>
-              <Button
+              </LibIuhButton>
+              <LibIuhButton
                 size="small"
                 variant="outlined"
                 color="primary"
                 onClick={handleGetGPS}
                 disabled={locating}
-                sx={{ textTransform: "none", fontSize: "0.78rem", py: 0.5, flex: 1 }}
+                sx={buttonOutlinedTextTransformFontSizeSx}
               >
                 {locating ? "Đang lấy GPS..." : "🎯 Lấy GPS hiện tại"}
-              </Button>
-            </Stack>
+              </LibIuhButton>
+            </LibIuhStack>
 
-            <Stack direction="row" spacing={1}>
-              <TextField
+            <LibIuhStack direction="row" spacing={1}>
+              <LibIuhTextField
                 size="small"
                 label="Vĩ độ (Latitude)"
                 value={lat}
                 onChange={(e) => setLat(e.target.value)}
-                sx={{ flex: 1 }}
+                sx={textFieldFlexSx}
                 placeholder="10.822158"
               />
-              <TextField
+              <LibIuhTextField
                 size="small"
                 label="Kinh độ (Longitude)"
                 value={lng}
                 onChange={(e) => setLng(e.target.value)}
-                sx={{ flex: 1 }}
+                sx={textFieldFlexSx}
                 placeholder="106.687498"
               />
-            </Stack>
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <TextField
+            </LibIuhStack>
+            <LibIuhCenteredStack direction="row" spacing={1}>
+              <LibIuhTextField
                 size="small"
                 type="number"
                 label="Bán kính cho phép (mét)"
                 value={radius}
                 onChange={(e) => setRadius(e.target.value)}
-                sx={{ flex: 1 }}
+                sx={textFieldFlexSx}
                 slotProps={{ htmlInput: { min: 10, max: 10000, step: 10 } }}
               />
-              <Button
+              <LibIuhButton
                 size="small"
                 variant="contained"
                 onClick={handleSet}
                 disabled={saving}
-                sx={{ whiteSpace: "nowrap", px: 3, fontWeight: 700 }}
+                sx={buttonContainedWhiteSpacePxSx}
               >
-                {saving ? <CircularProgress size={14} color="inherit" /> : "Lưu vị trí"}
-              </Button>
-            </Stack>
-          </Stack>
+                {saving ? <LibIuhCircularProgress size={14} color="inherit" /> : "Lưu vị trí"}
+              </LibIuhButton>
+            </LibIuhCenteredStack>
+          </LibIuhStack>
 
-          <Box sx={{ pt: 2, borderTop: 1, borderColor: "divider" }}>
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.5, display: "block", mb: 1 }}>
+          <LibIuhBox sx={boxPtBorderTopSx}>
+            <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightTextTransformSx}>
               Vị trí Geofence đã cấu hình ({configs.length})
-            </Typography>
+            </LibIuhTypography>
             {loading && (
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                <CircularProgress size={12} />
-                <Typography variant="caption" color="text.secondary">Đang tải...</Typography>
-              </Box>
+              <LibIuhInlineRow>
+                <LibIuhCircularProgress size={12} />
+                <LibIuhTypography variant="caption" color="text.secondary">Đang tải...</LibIuhTypography>
+              </LibIuhInlineRow>
             )}
             {!loading && configs.length === 0 && (
-              <Typography variant="caption" color="text.secondary" sx={{ fontStyle: "italic" }}>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontStyleSx}>
                 Chưa có geofence nào
-              </Typography>
+              </LibIuhTypography>
             )}
-            <Stack spacing={1}>
+            <LibIuhStack spacing={1}>
               {configs.map((cfg) => (
-                <Box
+                <LibIuhBox
                   key={cfg.id}
                   sx={{
                     display: "flex",
@@ -255,35 +261,35 @@ export default function GeofenceConfigPanel({ open, onClose, zones, onUpdated }:
                     borderColor: cfg.isGlobal ? "success.main" : "divider"
                   }}
                 >
-                  <Box>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: "0.85rem" }}>
+                  <LibIuhBox>
+                    <LibIuhCenteredStack direction="row" spacing={1}>
+                      <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightFontSizeSx}>
                         {cfg.isGlobal ? "🌐 Toàn Thư viện IUH (Toạ độ chung)" : (cfg.zone?.zoneName || "Khu vực")}
-                      </Typography>
-                    </Stack>
-                    <Typography variant="caption" sx={{ display: "block", mt: 0.3 }} color="text.secondary">
+                      </LibIuhTypography>
+                    </LibIuhCenteredStack>
+                    <LibIuhTypography variant="caption" sx={typographyCaptionDisplayMtSx} color="text.secondary">
                       📍 {cfg.latitude}, {cfg.longitude} · Bán kính: {cfg.radiusMeters}m
-                    </Typography>
+                    </LibIuhTypography>
                     {cfg.addressHint && (
-                      <Typography variant="caption" color="text.secondary" sx={{ fontStyle: "italic", fontSize: "0.72rem" }}>
+                      <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontStyleFontSizeSx}>
                         {cfg.addressHint}
-                      </Typography>
+                      </LibIuhTypography>
                     )}
-                  </Box>
-                  <IconButton
+                  </LibIuhBox>
+                  <LibIuhIconButton
                     size="small"
                     color="error"
                     onClick={() => handleDelete(cfg.zoneId, cfg.isGlobal)}
                     title="Xóa cấu hình vị trí này"
                   >
                     <DeleteIcon fontSize="small" />
-                  </IconButton>
-                </Box>
+                  </LibIuhIconButton>
+                </LibIuhBox>
               ))}
-            </Stack>
-          </Box>
-        </Box>
-      </Box>
-    </Drawer>
+            </LibIuhStack>
+          </LibIuhBox>
+        </LibIuhBox>
+      </LibIuhBox>
+    </LibIuhDrawer>
   );
 }

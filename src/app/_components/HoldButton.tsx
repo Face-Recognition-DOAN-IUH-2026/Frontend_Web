@@ -1,5 +1,9 @@
-import { Box, Button, CircularProgress, Typography } from "@mui/material";
+
+import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhTypography, LibIuhInlineRow } from "@/shared/primitives";
+
 import useHold from "@/lib/hooks/useHold";
+
+const boxPositionDisplaySx = { position: "relative", display: "inline-flex" } as const;
 
 interface HoldButtonProps {
   onHoldComplete: () => void;
@@ -13,8 +17,8 @@ export default function HoldButton({ onHoldComplete, duration = 1000, children, 
   const { holding, progress, onStart, onEnd } = useHold({ onHoldComplete, duration });
 
   return (
-    <Box sx={{ position: "relative", display: "inline-flex" }}>
-      <Button
+    <LibIuhBox sx={boxPositionDisplaySx}>
+      <LibIuhButton
         variant="contained"
         color={color}
         disabled={disabled}
@@ -31,12 +35,12 @@ export default function HoldButton({ onHoldComplete, duration = 1000, children, 
         }}
       >
         {holding ? (
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <CircularProgress size={18} color="inherit" variant="determinate" value={progress * 100} />
-            <Typography variant="button">Giữ để xác nhận</Typography>
-          </Box>
+          <LibIuhInlineRow>
+            <LibIuhCircularProgress size={18} color="inherit" variant="determinate" value={progress * 100} />
+            <LibIuhTypography variant="button">Giữ để xác nhận</LibIuhTypography>
+          </LibIuhInlineRow>
         ) : children}
-      </Button>
-    </Box>
+      </LibIuhButton>
+    </LibIuhBox>
   );
 }

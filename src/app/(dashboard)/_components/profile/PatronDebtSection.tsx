@@ -1,24 +1,10 @@
 "use client";
+import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
 
+
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhIconButton, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhMonospaceText, LibIuhBoldChip, LibIuhBoldTableCell } from "@/shared/primitives";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  IconButton,
-  Paper,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+
 import ReceiptLongIcon from "@mui/icons-material/ReceiptLongOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import QrCode2Icon from "@mui/icons-material/QrCode2";
@@ -26,8 +12,19 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import type { PatronFineItem, PaymentOrderResponse } from "@/lib/types";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import DynamicQrPaymentDialog from "@/app/(dashboard)/_components/return/DynamicQrPaymentDialog";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhDynamicQrPaymentDialog from "@/shared/LibIuhDynamicQrPaymentDialog";
+
+const stackAlignItemsPySx = { alignItems: "center", py: 4 } as const;
+const checkCircleIconFontSizeColorSx = { fontSize: 44, color: "success.main", mb: 1 } as const;
+const typographySubtitle1FontWeightColorSx = { fontWeight: 700, color: "success.main" } as const;
+const typographyBody2MtSx = { mt: 0.5 } as const;
+const alertBorderRadiusSx = { borderRadius: 2 } as const;
+const boxColorFontWeightSx = { color: "error.main", fontWeight: 700 } as const;
+const tableHeadBgcolorSx = { bgcolor: "action.hover" } as const;
+const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "primary.main" } as const;
+const stackJustifyContentAlignItemsSx = { justifyContent: "space-between", alignItems: "center", pt: 1 } as const;
+const buttonContainedBorderRadiusFontWeightSx = { borderRadius: 2, fontWeight: 700, textTransform: "none", px: 3 } as const;
 
 export interface PatronDebtSectionProps {
   patronName?: string;
@@ -92,155 +89,144 @@ export default function PatronDebtSection({
   };
 
   return (
-    <DashboardCard
+    <LibIuhDashboardCard
       title="Khoản Phí Phạt & Nợ Thư Viện"
       actions={
-        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-          <Chip
+        <LibIuhCenteredStack direction="row" spacing={1}>
+          <LibIuhBoldChip
             size="small"
             label={fines.length > 0 ? `Đang nợ: ${totalDebt.toLocaleString("vi-VN")} đ` : "Không có nợ"}
             color={fines.length > 0 ? "error" : "success"}
             variant="filled"
-            sx={{ fontWeight: 700 }}
           />
-          <Tooltip title="Làm mới">
+          <LibIuhTooltip title="Làm mới">
             <span>
-              <IconButton size="small" onClick={loadFines} disabled={loading}>
+              <LibIuhIconButton size="small" onClick={loadFines} disabled={loading}>
                 <RefreshIcon fontSize="small" />
-              </IconButton>
+              </LibIuhIconButton>
             </span>
-          </Tooltip>
-        </Stack>
+          </LibIuhTooltip>
+        </LibIuhCenteredStack>
       }
     >
       {loading ? (
-        <Stack sx={{ alignItems: "center", py: 4 }} spacing={1.5}>
-          <CircularProgress size={32} />
-          <Typography variant="body2" color="text.secondary">
+        <LibIuhStack sx={stackAlignItemsPySx} spacing={1.5}>
+          <LibIuhCircularProgress size={32} />
+          <LibIuhTypography variant="body2" color="text.secondary">
             Đang kiểm tra dữ liệu công nợ thư viện...
-          </Typography>
-        </Stack>
+          </LibIuhTypography>
+        </LibIuhStack>
       ) : fines.length === 0 ? (
-        <Paper
+        <LibIuhPaper
           elevation={0}
           variant="outlined"
           sx={{
             p: 3,
             textAlign: "center",
-            borderRadius: 2.5,
+            borderRadius: 1,
             bgcolor: (t) => (t.palette.mode === "dark" ? "rgba(46, 125, 50, 0.08)" : "rgba(46, 125, 50, 0.04)"),
             borderColor: "success.light",
           }}
         >
-          <CheckCircleIcon sx={{ fontSize: 44, color: "success.main", mb: 1 }} />
-          <Typography variant="subtitle1" sx={{ fontWeight: 700, color: "success.main" }}>
+          <CheckCircleIcon sx={checkCircleIconFontSizeColorSx} />
+          <LibIuhTypography variant="subtitle1" sx={typographySubtitle1FontWeightColorSx}>
             Tài khoản của bạn không có khoản nợ nào!
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+          </LibIuhTypography>
+          <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MtSx}>
             Bạn không có khoản phạt trễ hạn hay phí bồi hoàn nào chưa thanh toán. Thẻ thư viện đang ở trạng thái tốt.
-          </Typography>
-        </Paper>
+          </LibIuhTypography>
+        </LibIuhPaper>
       ) : (
-        <Stack spacing={2}>
-          <Alert severity="warning" icon={<WarningAmberIcon />} sx={{ borderRadius: 2 }}>
-            <Typography variant="body2" sx={{ fontWeight: 600 }}>
+        <LibIuhStack spacing={2}>
+          <LibIuhAlert severity="warning" icon={<WarningAmberIcon />} sx={alertBorderRadiusSx}>
+            <LibIuhSemiboldText variant="body2">
               Bạn đang có {fines.length} khoản phí chưa thanh toán với tổng số tiền{" "}
-              <Box component="span" sx={{ color: "error.main", fontWeight: 800 }}>
+              <LibIuhBox component="span" sx={boxColorFontWeightSx}>
                 {totalDebt.toLocaleString("vi-VN")} đ
-              </Box>
+              </LibIuhBox>
               . Vui lòng thanh toán trực tuyến qua SePay để thẻ thư viện không bị gián đoạn.
-            </Typography>
-          </Alert>
+            </LibIuhSemiboldText>
+          </LibIuhAlert>
 
-          <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2 }}>
-            <Table size="small">
-              <TableHead sx={{ bgcolor: "action.hover" }}>
-                <TableRow>
-                  <TableCell sx={{ fontWeight: 700 }}>Tài liệu / Sách</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Ngày trả</TableCell>
-                  <TableCell align="right" sx={{ fontWeight: 700 }}>Phạt trễ hạn</TableCell>
-                  <TableCell align="right" sx={{ fontWeight: 700 }}>Phí bồi hoàn</TableCell>
-                  <TableCell align="right" sx={{ fontWeight: 700 }}>Tổng tiền</TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700 }}>Thao tác</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
+          <LibIuhTableContainer component={LibIuhPaper} variant="outlined" sx={alertBorderRadiusSx}>
+            <LibIuhTable size="small">
+              <LibIuhTableHead sx={tableHeadBgcolorSx}>
+                <LibIuhTableRow>
+                  <LibIuhBoldTableCell>Tài liệu / Sách</LibIuhBoldTableCell>
+                  <LibIuhBoldTableCell>Ngày trả</LibIuhBoldTableCell>
+                  <LibIuhBoldTableCell align="right">Phạt trễ hạn</LibIuhBoldTableCell>
+                  <LibIuhBoldTableCell align="right">Phí bồi hoàn</LibIuhBoldTableCell>
+                  <LibIuhBoldTableCell align="right">Tổng tiền</LibIuhBoldTableCell>
+                  <LibIuhBoldTableCell align="center">Thao tác</LibIuhBoldTableCell>
+                </LibIuhTableRow>
+              </LibIuhTableHead>
+              <LibIuhTableBody>
                 {fines.map((item) => (
-                  <TableRow key={item.record_id} hover>
-                    <TableCell>
-                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  <LibIuhTableRow key={item.record_id} hover>
+                    <LibIuhTableCell>
+                      <LibIuhSemiboldText variant="body2">
                         {item.book?.title || "Sách thư viện"}
-                      </Typography>
+                      </LibIuhSemiboldText>
                       {item.barcode ? (
-                        <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+                        <LibIuhMonospaceText variant="caption" color="text.secondary">
                           Mã vạch: {item.barcode}
-                        </Typography>
+                        </LibIuhMonospaceText>
                       ) : null}
-                    </TableCell>
-                    <TableCell>
-                      <Typography variant="caption">
+                    </LibIuhTableCell>
+                    <LibIuhTableCell>
+                      <LibIuhTypography variant="caption">
                         {item.return_at ? new Date(item.return_at).toLocaleDateString("vi-VN") : "—"}
-                      </Typography>
-                    </TableCell>
-                    <TableCell align="right">
-                      <Typography variant="body2" color={item.overdue_fine > 0 ? "error.main" : "text.secondary"}>
+                      </LibIuhTypography>
+                    </LibIuhTableCell>
+                    <LibIuhTableCell align="right">
+                      <LibIuhTypography variant="body2" color={item.overdue_fine > 0 ? "error.main" : "text.secondary"}>
                         {Number(item.overdue_fine || 0).toLocaleString("vi-VN")} đ
-                      </Typography>
-                    </TableCell>
-                    <TableCell align="right">
-                      <Typography variant="body2" color={item.damage_fee > 0 ? "warning.main" : "text.secondary"}>
+                      </LibIuhTypography>
+                    </LibIuhTableCell>
+                    <LibIuhTableCell align="right">
+                      <LibIuhTypography variant="body2" color={item.damage_fee > 0 ? "warning.main" : "text.secondary"}>
                         {Number(item.damage_fee || 0).toLocaleString("vi-VN")} đ
-                      </Typography>
-                    </TableCell>
-                    <TableCell align="right">
-                      <Typography variant="body2" sx={{ fontWeight: 800, color: "primary.main" }}>
+                      </LibIuhTypography>
+                    </LibIuhTableCell>
+                    <LibIuhTableCell align="right">
+                      <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>
                         {Number(item.total || 0).toLocaleString("vi-VN")} đ
-                      </Typography>
-                    </TableCell>
-                    <TableCell align="center">
-                      <Button
-                        variant="outlined"
-                        size="small"
-                        color="primary"
-                        startIcon={<QrCode2Icon />}
-                        disabled={paying}
-                        onClick={() => handlePay([item.record_id])}
-                        sx={{ textTransform: "none", fontWeight: 700, borderRadius: 1.5, py: 0.5 }}
-                      >
-                        Quét SePay
-                      </Button>
-                    </TableCell>
-                  </TableRow>
+                      </LibIuhTypography>
+                    </LibIuhTableCell>
+                    <LibIuhTableCell align="center">
+                      <LibIuhMoreActions actions={[{ key: "pay", label: "Thanh toán qua SePay", icon: <QrCode2Icon />, disabled: paying, onClick: () => handlePay([item.record_id]) }]} />
+                    </LibIuhTableCell>
+                  </LibIuhTableRow>
                 ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+              </LibIuhTableBody>
+            </LibIuhTable>
+          </LibIuhTableContainer>
 
-          <Stack direction={{ xs: "column", sm: "row" }} sx={{ justifyContent: "space-between", alignItems: "center", pt: 1 }} spacing={1.5}>
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+          <LibIuhStack direction={{ xs: "column", sm: "row" }} sx={stackJustifyContentAlignItemsSx} spacing={1.5}>
+            <LibIuhCenteredStack direction="row" spacing={1}>
               <ReceiptLongIcon color="action" />
-              <Typography variant="body2" color="text.secondary">
+              <LibIuhTypography variant="body2" color="text.secondary">
                 Hệ thống tự động gạch nợ sau khi chuyển khoản thành công chuẩn Napas 247.
-              </Typography>
-            </Stack>
+              </LibIuhTypography>
+            </LibIuhCenteredStack>
 
             {fines.length > 1 && (
-              <Button
+              <LibIuhButton
                 variant="contained"
                 color="primary"
                 startIcon={<QrCode2Icon />}
                 disabled={paying}
                 onClick={() => handlePay(fines.map((f) => f.record_id))}
-                sx={{ borderRadius: 2, fontWeight: 800, textTransform: "none", px: 3 }}
+                sx={buttonContainedBorderRadiusFontWeightSx}
               >
                 Thanh toán tất cả ({totalDebt.toLocaleString("vi-VN")} đ)
-              </Button>
+              </LibIuhButton>
             )}
-          </Stack>
-        </Stack>
+          </LibIuhStack>
+        </LibIuhStack>
       )}
 
-      <DynamicQrPaymentDialog
+      <LibIuhDynamicQrPaymentDialog
         open={!!qrOrder}
         order={qrOrder}
         patronName={patronName}
@@ -248,6 +234,6 @@ export default function PatronDebtSection({
         onClose={() => setQrOrder(null)}
         onSuccess={handlePaymentSuccess}
       />
-    </DashboardCard>
+    </LibIuhDashboardCard>
   );
 }

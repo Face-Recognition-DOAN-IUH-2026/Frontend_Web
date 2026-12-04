@@ -1,27 +1,30 @@
 "use client";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  List,
-  Paper,
-  Stack,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-} from "@mui/material";
+
+
+import { LibIuhAlert, LibIuhButton, LibIuhChip, LibIuhList, LibIuhPaper, LibIuhStack, LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTypography, LibIuhCenteredStack, LibIuhFlexibleBox, LibIuhWrappingStack } from "@/shared/primitives";
 import AlertIcon from "@mui/icons-material/WarningAmberOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScannerOutlined";
 import UsersIcon from "@mui/icons-material/GroupsOutlined";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import AvatarUser from "@/app/(dashboard)/_components/ui/AvatarUser";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
-import LoadingOverlay from "@/app/(dashboard)/_components/ui/LoadingOverlay";
-import SearchField from "@/app/(dashboard)/_components/ui/SearchField";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
+import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
+import LibIuhSearchField from "@/shared/LibIuhSearchField";
 import type { StaffActiveBorrowerSummary } from "@/lib/types";
+
+const usersIconFontSizeOpacitySx = { fontSize: 48, opacity: 0.3 } as const;
+const listFlexMaxHeightSx = { flex: 1, maxHeight: 420, overflowY: "auto", display: "flex", flexDirection: "column", gap: 1 } as const;
+const typographyFontWeightFontSizeSx = { fontWeight: 700, fontSize: 13 } as const;
+const typographyCaptionFontFamilyDisplaySx = { fontFamily: "monospace", display: "block", color: "text.secondary" } as const;
+const stackAlignItemsMtSx = { alignItems: "center", mt: 0.3 } as const;
+const chipHeightFontSizeSx = { height: 18, fontSize: 10 } as const;
+const typographyCaptionTextAlignFlexShrinkSx = { textAlign: "right", flexShrink: 0 } as const;
+const alertPySx = { py: 0.5 } as const;
+const alertIconMrSx = { mr: 0.5 } as const;
+const buttonOutlinedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 600, borderRadius: 2 } as const;
 
 export type BorrowerFilter = "all" | "overdue" | "active";
 
@@ -62,59 +65,40 @@ export default function ReturnBorrowerList({
   onOpenOverdueGuide,
 }: ReturnBorrowerListProps) {
   return (
-    <Stack spacing={2}>
-      <DashboardCard>
-        <Stack spacing={2}>
-          <SearchField
+    <LibIuhStack spacing={2}>
+      <LibIuhDashboardCard>
+        <LibIuhStack spacing={2}>
+          <LibIuhFilterTabs value={filter} onChange={value => onFilterChange(value as BorrowerFilter)} options={[
+            { value: "all", label: "Tất cả" }, { value: "overdue", label: "Quá hạn", tone: "error" }, { value: "active", label: "Đúng hạn", tone: "success" },
+          ]} />
+          <LibIuhSearchField
             value={search}
             onChange={onSearchChange}
             placeholder="Tìm theo MSSV hoặc tên..."
           />
 
-          <ToggleButtonGroup
-            exclusive
-            fullWidth
-            size="small"
-            value={filter}
-            onChange={(_, value) => value && onFilterChange(value)}
-            sx={{
-              "& .MuiToggleButton-root": {
-                px: 2,
-                py: 0.6,
-                borderRadius: "20px!important",
-                textTransform: "none",
-                fontWeight: 600,
-                fontSize: "0.78rem",
-                border: "1px solid",
-                borderColor: "divider",
-              },
-            }}
-          >
-            <ToggleButton value="all">Tất cả</ToggleButton>
-            <ToggleButton value="overdue">Quá hạn</ToggleButton>
-            <ToggleButton value="active">Đúng hạn</ToggleButton>
-          </ToggleButtonGroup>
-        </Stack>
-      </DashboardCard>
+
+        </LibIuhStack>
+      </LibIuhDashboardCard>
 
       {loading ? (
-        <DashboardCard>
-          <LoadingOverlay loading message="Đang tải danh sách độc giả..." />
-        </DashboardCard>
+        <LibIuhDashboardCard>
+          <LibIuhLoadingOverlay loading message="Đang tải danh sách độc giả..." />
+        </LibIuhDashboardCard>
       ) : filteredBorrowers.length === 0 ? (
-        <DashboardCard>
-          <EmptyState
-            icon={<UsersIcon sx={{ fontSize: 48, opacity: 0.3 }} />}
+        <LibIuhDashboardCard>
+          <LibIuhEmptyState
+            icon={<UsersIcon sx={usersIconFontSizeOpacitySx} />}
             title="Không tìm thấy độc giả phù hợp"
           />
-        </DashboardCard>
+        </LibIuhDashboardCard>
       ) : (
-        <List disablePadding sx={{ flex: 1, maxHeight: 420, overflowY: "auto", display: "flex", flexDirection: "column", gap: 1 }}>
+        <LibIuhList disablePadding sx={listFlexMaxHeightSx}>
           {filteredBorrowers.map((borrower) => {
             const selected = borrower.patron.student_code === selectedStudentCode;
             const hasOverdue = borrower.overdue_count > 0;
             return (
-              <Paper
+              <LibIuhPaper
                 key={borrower.patron.id}
                 variant="outlined"
                 onClick={() => onSelectBorrower(borrower.patron.student_code)}
@@ -130,71 +114,71 @@ export default function ReturnBorrowerList({
                   "&:hover": { borderColor: "primary.light", transform: "translateY(-1px)", boxShadow: 1 },
                 }}
               >
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                  <AvatarUser
+                <LibIuhCenteredStack direction="row" spacing={1.5}>
+                  <LibIuhAvatarUser
                     user={borrower.patron}
                     name={borrowerName(borrower)}
                     role="patron"
                     size={36}
                   />
-                  <Box sx={{ minWidth: 0, flex: 1 }}>
-                    <Typography sx={{ fontWeight: 700, fontSize: 13 }} noWrap>
+                  <LibIuhFlexibleBox>
+                    <LibIuhTypography sx={typographyFontWeightFontSizeSx} noWrap>
                       {borrowerName(borrower)}
-                    </Typography>
-                    <Typography variant="caption" sx={{ fontFamily: "monospace", display: "block", color: "text.secondary" }}>
+                    </LibIuhTypography>
+                    <LibIuhTypography variant="caption" sx={typographyCaptionFontFamilyDisplaySx}>
                       {borrower.patron.student_code}
-                    </Typography>
-                    <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", mt: 0.3 }}>
-                      <Chip size="small" label={`${borrower.total_borrowed} sách`} sx={{ height: 18, fontSize: 10 }} />
+                    </LibIuhTypography>
+                    <LibIuhStack direction="row" spacing={0.5} sx={stackAlignItemsMtSx}>
+                      <LibIuhChip size="small" label={`${borrower.total_borrowed} sách`} sx={chipHeightFontSizeSx} />
                       {hasOverdue ? (
-                        <Chip size="small" color="error" label={`${borrower.overdue_count} quá hạn`} sx={{ height: 18, fontSize: 10 }} />
+                        <LibIuhChip size="small" color="error" label={`${borrower.overdue_count} quá hạn`} sx={chipHeightFontSizeSx} />
                       ) : (
-                        <Chip size="small" color="success" label="Tốt" sx={{ height: 18, fontSize: 10 }} />
+                        <LibIuhChip size="small" color="success" label="Tốt" sx={chipHeightFontSizeSx} />
                       )}
-                    </Stack>
-                  </Box>
-                  <Typography variant="caption" color="text.secondary" sx={{ textAlign: "right", flexShrink: 0 }}>
+                    </LibIuhStack>
+                  </LibIuhFlexibleBox>
+                  <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionTextAlignFlexShrinkSx}>
                     {formatDate(borrower.nearest_due_at)}
-                  </Typography>
-                </Stack>
-              </Paper>
+                  </LibIuhTypography>
+                </LibIuhCenteredStack>
+              </LibIuhPaper>
             );
           })}
-        </List>
+        </LibIuhList>
       )}
 
       {selectedBorrower ? (
-        <DashboardCard
+        <LibIuhDashboardCard
           title={borrowerName(selectedBorrower)}
           subtitle={selectedBorrower.patron.student_code}
-          actions={<Chip size="small" color="success" label="Đang mượn" icon={<CheckCircleIcon />} />}
+          actions={<LibIuhChip size="small" color="success" label="Đang mượn" icon={<CheckCircleIcon />} />}
         >
-          <Stack spacing={2}>
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-              <Chip size="small" color="primary" label={`${selectedBorrower.total_borrowed} sách`} />
+          <LibIuhStack spacing={2}>
+            <LibIuhWrappingStack direction="row" spacing={1}>
+              <LibIuhChip size="small" color="primary" label={`${selectedBorrower.total_borrowed} sách`} />
               {selectedBorrower.overdue_count > 0 ? (
-                <Chip size="small" color="error" label={`${selectedBorrower.overdue_count} quá hạn`} />
+                <LibIuhChip size="small" color="error" label={`${selectedBorrower.overdue_count} quá hạn`} />
               ) : null}
-            </Stack>
+            </LibIuhWrappingStack>
 
             {selectedBorrower.overdue_count > 0 ? (
               <>
-                <Alert severity="error" sx={{ py: 0.5 }}>
-                  <AlertIcon fontSize="small" sx={{ mr: 0.5 }} />
+                <LibIuhAlert severity="error" sx={alertPySx}>
+                  <AlertIcon fontSize="small" sx={alertIconMrSx} />
                   Có {selectedBorrower.overdue_count} cuốn sách quá hạn
-                </Alert>
-                <Button
+                </LibIuhAlert>
+                <LibIuhButton
                   variant="outlined"
                   size="small"
                   onClick={onOpenOverdueGuide}
-                  sx={{ textTransform: "none", fontWeight: 600, borderRadius: 2 }}
+                  sx={buttonOutlinedTextTransformFontWeightSx}
                 >
                   Xem hướng dẫn xử lý
-                </Button>
+                </LibIuhButton>
               </>
             ) : null}
 
-            <Button
+            <LibIuhButton
               variant="contained"
               size="large"
               fullWidth
@@ -202,10 +186,10 @@ export default function ReturnBorrowerList({
               onClick={onOpenScanner}
             >
               Quét mã vạch trả sách
-            </Button>
-          </Stack>
-        </DashboardCard>
+            </LibIuhButton>
+          </LibIuhStack>
+        </LibIuhDashboardCard>
       ) : null}
-    </Stack>
+    </LibIuhStack>
   );
 }

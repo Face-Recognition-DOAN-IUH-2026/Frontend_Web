@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,35 +7,35 @@
 @layer base {
   :root {
     /* ── IUH Brand Identity — Single Source of Truth ── */
-    --color-bg: 240 246 251;           /* #F0F6FB */
+    --color-bg: 244 247 255;           /* #F0F6FB */
     --color-surface: 255 255 255;       /* #FFFFFF */
     --color-surface-2: 232 238 245;     /* #E8EEF5 - Navy container */
     --color-surface-3: 222 226 230;     /* #DEE2E6 */
-    --color-primary: 139 0 0;           /* #8B0000 - IUH Red */
-    --color-primary-dark: 112 0 0;      /* #700000 */
-    --color-primary-dim: 0 100% 27%;    /* IUH Red dim */
+    --color-primary: 48 79 254;           /* #304FFE - IUH Red */
+    --color-primary-dark: 26 52 214;      /* #1A34D6 */
+    --color-primary-dim: 231 99% 59%;    /* IUH Red dim */
     --color-secondary: 212 175 55;      /* #D4AF37 - IUH Gold */
     --color-secondary-dark: 179 142 34; /* #B38E22 */
     --color-tertiary: 10 37 64;         /* #0A2540 - IUH Navy */
     --color-success: 25 135 84;         /* #198754 */
     --color-success-bg: 232 246 238;
-    --color-error: 139 0 0;             /* #8B0000 - same as primary */
+    --color-error: 139 0 0;             /* #304FFE - same as primary */
     --color-error-bg: 255 245 245;
     --color-warning: 217 119 6;         /* #D97706 */
     --color-warning-bg: 255 248 235;
     --color-info: 10 37 64;             /* #0A2540 - IUH Navy */
     --color-info-bg: 232 238 245;
-    --color-text: 10 37 64;             /* #0A2540 - IUH Navy */
-    --color-text-2: 75 85 99;           /* #4B5563 */
+    --color-text: 38 50 56;             /* #0A2540 - IUH Navy */
+    --color-text-2: 84 110 122;           /* #4B5563 */
     --color-text-3: 148 163 184;        /* #94A3B8 */
-    --color-border: 222 226 230;        /* #DEE2E6 */
+    --color-border: 236 239 241;        /* #DEE2E6 */
     --color-border-2: 203 213 225;      /* #CBD5E1 */
     /* Shadcn/Radix compat tokens — synced with IUH */
     --background: 0 0% 100%;
     --foreground: 210 73% 14%;          /* #0A2540 as HSL */
     --card: 0 0% 100%;
     --card-foreground: 210 73% 14%;
-    --primary: 0 100% 27%;              /* #8B0000 as HSL */
+    --primary: 231 99% 59%;              /* #304FFE as HSL */
     --primary-foreground: 0 0% 100%;
     --secondary: 43 71% 52%;            /* #D4AF37 as HSL */
     --secondary-foreground: 210 73% 14%;
@@ -45,7 +47,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 214 18% 86%;              /* #DEE2E6 */
     --input: 214 18% 86%;
-    --ring: 0 100% 27%;                 /* IUH Red focus ring */
+    --ring: 231 99% 59%;                 /* IUH Red focus ring */
     --radius: 0.25rem;                  /* 4px — industrial crisp */
   }
 
@@ -56,9 +58,9 @@
     --color-surface: 12 30 50;        /* #0C1E32 */
     --color-surface-2: 30 51 69;      /* #1E3347 */
     --color-surface-3: 51 65 81;      /* #334155 */
-    --color-primary: 139 0 0;         /* #8B0000 - IUH Red */
-    --color-primary-dark: 112 0 0;    /* #700000 */
-    --color-primary-dim: 0 100% 27%;
+    --color-primary: 48 79 254;         /* #304FFE - IUH Red */
+    --color-primary-dark: 26 52 214;    /* #1A34D6 */
+    --color-primary-dim: 231 99% 59%;
     --color-secondary: 212 175 55;    /* #D4AF37 - IUH Gold */
     --color-secondary-dark: 179 142 34;
     --color-tertiary: 148 163 184;    /* #94A3B8 */
@@ -79,7 +81,7 @@
     --foreground: 210 20% 97%;        /* #F8F9FA */
     --card: 207 62% 12%;              /* #0C1E32 */
     --card-foreground: 210 20% 97%;
-    --primary: 0 100% 27%;            /* #8B0000 - IUH Red */
+    --primary: 231 99% 59%;            /* #304FFE - IUH Red */
     --primary-foreground: 0 0% 100%;
     --secondary: 43 71% 52%;          /* #D4AF37 - IUH Gold */
     --secondary-foreground: 210 20% 97%;
@@ -91,7 +93,7 @@
     --destructive-foreground: 210 20% 97%;
     --border: 207 36% 19%;            /* #1E3347 */
     --input: 207 36% 19%;
-    --ring: 0 100% 27%;               /* IUH Red focus ring */
+    --ring: 231 99% 59%;               /* IUH Red focus ring */
     --radius: 0.25rem;
   }
 
@@ -107,7 +109,7 @@
 
   body {
     @apply bg-bg text-text antialiased;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
@@ -130,70 +132,70 @@
 
 @layer utilities {
   .text-display-4xl {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-size: 3.75rem;
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.1;
   }
   .text-display-3xl {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-size: 3rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.15;
   }
   .text-display-2xl {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-size: 2.25rem;
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.2;
   }
   .text-display-xl {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-size: 1.875rem;
     font-weight: 600;
     line-height: 1.25;
   }
   .text-heading-xl {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-size: 1.5rem;
     font-weight: 600;
     line-height: 1.3;
   }
   .text-heading-lg {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.35;
   }
   .text-heading-md {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.4;
   }
   .text-body-lg {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.6;
   }
   .text-body-md {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-size: 0.875rem;
     font-weight: 400;
     line-height: 1.5;
   }
   .text-body-sm {
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 0.8125rem;
+    font-family: 'Wix Madefor Display', sans-serif;
+    font-size: 0.875rem;
     font-weight: 400;
     line-height: 1.4;
   }
   .text-label {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.05em;
@@ -201,14 +203,14 @@
     color: #94A3B8;
   }
   .text-caption {
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 0.6875rem;
+    font-family: 'Wix Madefor Display', sans-serif;
+    font-size: 0.75rem;
     font-weight: 400;
     color: #94A3B8;
   }
   .text-mono {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   .dot-grid-bg {
@@ -234,14 +236,14 @@
   /* Button styles — IUH brand colors */
   .btn {
     @apply inline-flex items-center justify-center gap-2 font-medium text-sm rounded-md transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'Wix Madefor Display', sans-serif;
   }
   .btn-primary {
     @apply btn bg-primary px-4 py-2.5 active:scale-[0.98];
     color: #FFFFFF;
   }
   .btn-primary:hover {
-    background-color: #700000; /* IUH Red dark */
+    background-color: #1A34D6; /* IUH Red dark */
   }
   .btn-secondary {
     @apply btn bg-surface-2 text-text border px-4 py-2.5 active:scale-[0.98];
@@ -261,12 +263,12 @@
   }
   .btn-danger {
     @apply btn px-4 py-2.5 active:scale-[0.98];
-    background-color: rgba(139, 0, 0, 0.1);
-    color: #8B0000;
-    border: 1px solid rgba(139, 0, 0, 0.2);
+    background-color: rgba(48, 79, 254, 0.1);
+    color: #304FFE;
+    border: 1px solid rgba(48, 79, 254, 0.2);
   }
   .btn-danger:hover {
-    background-color: rgba(139, 0, 0, 0.2);
+    background-color: rgba(48, 79, 254, 0.2);
   }
 
   /* Input styles */
@@ -351,7 +353,7 @@
 
   /* Selection color — IUH Red accent */
   ::selection {
-    background: rgba(139, 0, 0, 0.2);
+    background: rgba(48, 79, 254, 0.2);
     color: #F8F9FA;
   }
 }
@@ -452,7 +454,7 @@
 
 .iuh-scanner-error {
   animation: iuh-shake 0.25s ease-in-out;
-  border-color: #8B0000 !important;
+  border-color: #304FFE !important;
 }
 
 .iuh-hard-shadow {
@@ -471,26 +473,26 @@
 }
 
 .iuh-hard-shadow-red {
-  box-shadow: 2px 2px 0px #8B0000;
+  box-shadow: 2px 2px 0px #304FFE;
   transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .iuh-hard-shadow-red:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0px #8B0000;
+  box-shadow: 3px 3px 0px #304FFE;
 }
 
 .iuh-hard-shadow-red:active {
   transform: translate(1px, 1px);
-  box-shadow: 0px 0px 0px #8B0000;
+  box-shadow: 0px 0px 0px #304FFE;
 }
 
 .font-heading {
-  font-family: 'Space Grotesk', sans-serif !important;
+  font-family: 'Wix Madefor Display', sans-serif !important;
 }
 
 .font-body {
-  font-family: 'Source Sans 3', sans-serif !important;
+  font-family: 'Wix Madefor Display', sans-serif !important;
 }
 
 .font-mono, .font-mono-code {

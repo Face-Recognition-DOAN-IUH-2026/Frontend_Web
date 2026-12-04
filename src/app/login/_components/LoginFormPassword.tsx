@@ -1,19 +1,33 @@
 "use client";
 
-import {
-  Box,
-  Button,
-  CircularProgress,
-  IconButton,
-  InputAdornment,
-  Stack,
-  TextField,
-} from "@mui/material";
+
+
+import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhIconButton, LibIuhInputAdornment, LibIuhStack, LibIuhTextField } from "@/shared/primitives";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import LoginOutlinedIcon from "@mui/icons-material/LoginOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+
+const emailOutlinedIconFontSizeColorSx = { fontSize: 20, color: "text.secondary" } as const;
+const visibilityOffIconFontSizeSx = { fontSize: 20 } as const;
+const boxTextAlignMtSx = { textAlign: "right", mt: -0.5 } as const;
+const boxBorderBgcolorSx = {
+  border: "none",
+  bgcolor: "transparent",
+  color: "primary.main",
+  cursor: "pointer",
+  fontWeight: 600,
+  fontSize: "0.85rem",
+  transition: "opacity 0.2s",
+  "&:hover": { opacity: 0.8, textDecoration: "underline" },
+} as const;
+const buttonContainedPyFontWeightSx = {
+  py: 1.35,
+  fontWeight: 700,
+  borderRadius: 1,
+  boxShadow: "0 4px 14px rgba(48, 79, 254, 0.25)",
+} as const;
 
 interface LoginFormPasswordProps {
   email: string;
@@ -39,9 +53,9 @@ export default function LoginFormPassword({
   isLoading,
 }: LoginFormPasswordProps) {
   return (
-    <Box component="form" onSubmit={onSubmit}>
-      <Stack spacing={2.5}>
-        <TextField
+    <LibIuhBox component="form" onSubmit={onSubmit}>
+      <LibIuhStack spacing={2.5}>
+        <LibIuhTextField
           label="Email"
           type="email"
           value={email}
@@ -53,16 +67,16 @@ export default function LoginFormPassword({
           slotProps={{
             input: {
               startAdornment: (
-                <InputAdornment position="start">
-                  <EmailOutlinedIcon sx={{ fontSize: 20, color: "text.secondary" }} />
-                </InputAdornment>
+                <LibIuhInputAdornment position="start">
+                  <EmailOutlinedIcon sx={emailOutlinedIconFontSizeColorSx} />
+                </LibIuhInputAdornment>
               ),
               sx: { borderRadius: 2.5 },
             },
           }}
         />
 
-        <TextField
+        <LibIuhTextField
           label="Mật khẩu"
           type={showPassword ? "text" : "password"}
           value={password}
@@ -74,21 +88,21 @@ export default function LoginFormPassword({
           slotProps={{
             input: {
               startAdornment: (
-                <InputAdornment position="start">
-                  <LockOutlinedIcon sx={{ fontSize: 20, color: "text.secondary" }} />
-                </InputAdornment>
+                <LibIuhInputAdornment position="start">
+                  <LockOutlinedIcon sx={emailOutlinedIconFontSizeColorSx} />
+                </LibIuhInputAdornment>
               ),
               endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton
+                <LibIuhInputAdornment position="end">
+                  <LibIuhIconButton
                     onClick={() => setShowPassword(!showPassword)}
                     edge="end"
                     size="small"
                     aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                   >
-                    {showPassword ? <VisibilityOffIcon sx={{ fontSize: 20 }} /> : <VisibilityIcon sx={{ fontSize: 20 }} />}
-                  </IconButton>
-                </InputAdornment>
+                    {showPassword ? <VisibilityOffIcon sx={visibilityOffIconFontSizeSx} /> : <VisibilityIcon sx={visibilityOffIconFontSizeSx} />}
+                  </LibIuhIconButton>
+                </LibIuhInputAdornment>
               ),
               sx: { borderRadius: 2.5 },
             },
@@ -96,43 +110,29 @@ export default function LoginFormPassword({
         />
 
         {/* Forgot password */}
-        <Box sx={{ textAlign: "right", mt: -0.5 }}>
-          <Box
+        <LibIuhBox sx={boxTextAlignMtSx}>
+          <LibIuhBox
             component="button"
             type="button"
             onClick={onForgotClick}
-            sx={{
-              border: "none",
-              bgcolor: "transparent",
-              color: "primary.main",
-              cursor: "pointer",
-              fontWeight: 600,
-              fontSize: "0.85rem",
-              transition: "opacity 0.2s",
-              "&:hover": { opacity: 0.8, textDecoration: "underline" },
-            }}
+            sx={boxBorderBgcolorSx}
           >
             Quên mật khẩu?
-          </Box>
-        </Box>
+          </LibIuhBox>
+        </LibIuhBox>
 
-        <Button
+        <LibIuhButton
           type="submit"
           variant="contained"
-          startIcon={isLoading ? <CircularProgress size={18} color="inherit" /> : <LoginOutlinedIcon />}
+          startIcon={isLoading ? <LibIuhCircularProgress size={18} color="inherit" /> : <LoginOutlinedIcon />}
           size="large"
           fullWidth
           disabled={isLoading}
-          sx={{
-            py: 1.35,
-            fontWeight: 700,
-            borderRadius: 2.5,
-            boxShadow: "0 4px 14px rgba(139, 0, 0, 0.25)",
-          }}
+          sx={buttonContainedPyFontWeightSx}
         >
           {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
-        </Button>
-      </Stack>
-    </Box>
+        </LibIuhButton>
+      </LibIuhStack>
+    </LibIuhBox>
   );
 }

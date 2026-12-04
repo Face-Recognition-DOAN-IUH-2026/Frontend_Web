@@ -1,34 +1,123 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCheckbox, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTextField, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhBoldChip, LibIuhWrappingStack, LibIuhSemiboldChip } from "@/shared/primitives";
 import React, { useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Checkbox,
-  Chip,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  IconButton,
-  Paper,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import CloseIcon from "@mui/icons-material/Close";
 import AlertIcon from "@mui/icons-material/WarningAmberOutlined";
 import CheckIcon from "@mui/icons-material/CheckCircleOutlined";
 import DeleteIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import type { BookImportPreviewRow } from "@/lib/types";
 import { BarcodeRangeList } from "./BarcodeRangeList";
+
+const dialogTitleLayoutSx = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  pb: 1.5,
+  borderBottom: 1,
+  borderColor: "divider",
+} as const;
+const iconButtonColorSx = { color: "text.secondary" } as const;
+const dialogContentPDisplaySx = { p: 2.5, display: "flex", flexDirection: "column", gap: 2 } as const;
+const stackAlignItemsJustifyContentSx = { alignItems: { sm: "center" }, justifyContent: "space-between" } as const;
+const buttonContainedBorderRadiusTextTransformSx = { borderRadius: "4px", textTransform: "none", fontWeight: 700 } as const;
+const tableContainerOutlinedMaxHeightBorderRadiusSx = {
+  maxHeight: "calc(75vh - 160px)",
+  borderRadius: 2,
+  overflowX: "auto",
+  bgcolor: "background.paper",
+} as const;
+const tableMinWidthSx = { minWidth: 1050 } as const;
+const tableCellFontWeightBorderBottomSx = {
+  fontWeight: 700,
+  borderBottom: "2px solid",
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  zIndex: 3,
+} as const;
+const tableCellFontWeightBorderBottomSx2 = {
+  fontWeight: 700,
+  borderBottom: "2px solid",
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  zIndex: 3,
+  minWidth: 140,
+  whiteSpace: "nowrap",
+} as const;
+const tableCellFontWeightBorderBottomSx3 = {
+  fontWeight: 700,
+  borderBottom: "2px solid",
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  zIndex: 3,
+  minWidth: 220,
+} as const;
+const tableCellFontWeightBorderBottomSx4 = {
+  fontWeight: 700,
+  borderBottom: "2px solid",
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  zIndex: 3,
+  minWidth: 150,
+  whiteSpace: "nowrap",
+} as const;
+const tableCellFontWeightBorderBottomSx5 = {
+  fontWeight: 700,
+  borderBottom: "2px solid",
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  zIndex: 3,
+  minWidth: 80,
+  whiteSpace: "nowrap",
+} as const;
+const tableCellFontWeightBorderBottomSx6 = {
+  fontWeight: 700,
+  borderBottom: "2px solid",
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  zIndex: 3,
+  minWidth: 200,
+  whiteSpace: "nowrap",
+} as const;
+const tableCellFontWeightBorderBottomSx7 = {
+  fontWeight: 700,
+  borderBottom: "2px solid",
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  zIndex: 3,
+  minWidth: 100,
+  whiteSpace: "nowrap",
+} as const;
+const tableCellFontWeightBorderBottomSx8 = {
+  fontWeight: 700,
+  borderBottom: "2px solid",
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  zIndex: 3,
+  width: 50,
+  whiteSpace: "nowrap",
+} as const;
+const tableCellPyColorSx = { py: 3, color: "text.secondary" } as const;
+const tableCellFontFamilyPySx = { fontFamily: "'JetBrains Mono', monospace", py: 0.75, whiteSpace: "nowrap" } as const;
+const tableCellPyFontWeightSx = { py: 0.75, fontWeight: 600 } as const;
+const tableCellPyColorSx2 = { py: 0.75, color: "text.secondary" } as const;
+const tableCellPyFontWeightSx2 = { py: 0.75, fontWeight: 700 } as const;
+const tableCellPyMinWidthSx = { py: 0.75, minWidth: 140 } as const;
+const textFieldStandardWidthSx = { width: 120 } as const;
+const typographyCaptionColorMlSx = { color: "text.secondary", ml: 0.5 } as const;
+const tableCellPySx = { py: 0.75 } as const;
+const iconButtonOpacityTransitionSx = { opacity: 0.6, "&:hover": { opacity: 1, color: "error.main" }, transition: "opacity 0.15s" } as const;
+const dialogActionsPxPySx = { px: 3, py: 2, borderTop: 1, borderColor: "divider" } as const;
+const dialogTitleLayoutSx2 = { display: "flex", alignItems: "center", gap: 1 } as const;
+const alertIconColorSx = { color: "warning.main" } as const;
+const stackMtSx = { mt: 1 } as const;
+const boxMaxHeightOverflowSx = { maxHeight: 200, overflow: "auto", p: 1, bgcolor: "grey.900", borderRadius: 1 } as const;
+const stackPyAlignItemsSx = { py: 0.5, alignItems: "center" } as const;
+const typographyBody2FontFamilyColorSx = { fontFamily: "'JetBrains Mono', monospace", color: "text.secondary", minWidth: 130 } as const;
+const typographyBody2FontWeightFlexSx = { fontWeight: 600, flex: 1 } as const;
+const typographyCaptionDisplayMtSx = { display: "block", mt: 1, textAlign: "center" } as const;
 
 export interface BookImportPreviewSectionProps {
   previewFile: File | null;
@@ -85,7 +174,7 @@ export function BookImportPreviewSection({
 
   return (
     <>
-      <Dialog
+      <LibIuhDialog
         open={Boolean(previewFile && previewData)}
         onClose={(_, reason) => {
           if (importing) return;
@@ -97,94 +186,75 @@ export function BookImportPreviewSection({
         slotProps={{
           paper: {
             sx: {
-              borderRadius: 3,
+              borderRadius: 1,
               bgcolor: "background.paper",
               maxHeight: "90vh",
             },
           },
         }}
       >
-        <DialogTitle
+        <LibIuhDialogTitle
           component="div"
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            pb: 1.5,
-            borderBottom: 1,
-            borderColor: "divider",
-          }}
+          sx={dialogTitleLayoutSx}
         >
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <Typography variant="h6" sx={{ fontWeight: 800 }}>
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
+            <LibIuhBoldText variant="h6">
               Xem trước dữ liệu nhập kho: {previewFile.name}
-            </Typography>
-            <Chip size="small" color="primary" label={`${previewData.length} dòng`} sx={{ fontWeight: 700 }} />
-          </Stack>
-          <IconButton size="small" onClick={onCancel} disabled={importing} sx={{ color: "text.secondary" }}>
+            </LibIuhBoldText>
+            <LibIuhBoldChip size="small" color="primary" label={`${previewData.length} dòng`} />
+          </LibIuhCenteredStack>
+          <LibIuhIconButton size="small" onClick={onCancel} disabled={importing} sx={iconButtonColorSx}>
             <CloseIcon fontSize="small" />
-          </IconButton>
-        </DialogTitle>
+          </LibIuhIconButton>
+        </LibIuhDialogTitle>
 
-        <DialogContent sx={{ p: 2.5, display: "flex", flexDirection: "column", gap: 2 }}>
+        <LibIuhDialogContent sx={dialogContentPDisplaySx}>
           {/* Quick Summary Badges & Action */}
-          <Stack
+          <LibIuhStack
             direction={{ xs: "column", sm: "row" }}
             spacing={1}
-            sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+            sx={stackAlignItemsJustifyContentSx}
           >
-            <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", alignItems: "center" }}>
-              <Chip size="small" variant="filled" color="success" label={`Mới: ${newCount}`} sx={{ fontWeight: 600 }} />
-              <Chip size="small" variant="outlined" label={`Đã có sẵn: ${existsCount}`} sx={{ fontWeight: 600 }} />
+            <LibIuhWrappingStack direction="row" spacing={1}>
+              <LibIuhSemiboldChip size="small" variant="filled" color="success" label={`Mới: ${newCount}`} />
+              <LibIuhSemiboldChip size="small" variant="outlined" label={`Đã có sẵn: ${existsCount}`} />
               {warningCount > 0 && (
-                <Chip
+                <LibIuhSemiboldChip
                   size="small"
                   variant="filled"
                   color="warning"
                   label={`Cần lưu ý / Lỗi: ${warningCount}`}
-                  sx={{ fontWeight: 600 }}
                 />
               )}
-            </Stack>
+            </LibIuhWrappingStack>
 
             {selectedPreviewIndices.size > 0 && (
-              <Button
+              <LibIuhButton
                 size="small"
                 color="error"
                 variant="contained"
                 startIcon={<DeleteIcon />}
                 onClick={() => setDeletePreviewOpen(true)}
-                sx={{ borderRadius: "4px", textTransform: "none", fontWeight: 700 }}
+                sx={buttonContainedBorderRadiusTextTransformSx}
               >
                 Xóa {selectedPreviewIndices.size} dòng đã chọn
-              </Button>
+              </LibIuhButton>
             )}
-          </Stack>
+          </LibIuhStack>
 
-          <TableContainer
-            component={Paper}
+          <LibIuhTableContainer
+            component={LibIuhPaper}
             variant="outlined"
-            sx={{
-              maxHeight: "calc(75vh - 160px)",
-              borderRadius: 2,
-              overflowX: "auto",
-              bgcolor: "background.paper",
-            }}
+            sx={tableContainerOutlinedMaxHeightBorderRadiusSx}
           >
-            <Table size="small" stickyHeader sx={{ minWidth: 1050 }}>
-              <TableHead>
-                <TableRow>
-                  <TableCell
+            <LibIuhTable size="small" stickyHeader sx={tableMinWidthSx}>
+              <LibIuhTableHead>
+                <LibIuhTableRow>
+                  <LibIuhTableCell
                     padding="checkbox"
-                    sx={{
-                      fontWeight: 700,
-                      borderBottom: "2px solid",
-                      borderColor: "divider",
-                      bgcolor: "background.paper",
-                      zIndex: 3,
-                    }}
+                    sx={tableCellFontWeightBorderBottomSx}
                   >
-                    <Checkbox
+                    <LibIuhCheckbox
                       size="small"
                       indeterminate={
                         selectedPreviewIndices.size > 0 &&
@@ -204,140 +274,69 @@ export function BookImportPreviewSection({
                         }
                       }}
                     />
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontWeight: 700,
-                      borderBottom: "2px solid",
-                      borderColor: "divider",
-                      bgcolor: "background.paper",
-                      zIndex: 3,
-                      minWidth: 140,
-                      whiteSpace: "nowrap",
-                    }}
+                  </LibIuhTableCell>
+                  <LibIuhTableCell
+                    sx={tableCellFontWeightBorderBottomSx2}
                   >
                     ISBN
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontWeight: 700,
-                      borderBottom: "2px solid",
-                      borderColor: "divider",
-                      bgcolor: "background.paper",
-                      zIndex: 3,
-                      minWidth: 220,
-                    }}
+                  </LibIuhTableCell>
+                  <LibIuhTableCell
+                    sx={tableCellFontWeightBorderBottomSx3}
                   >
                     Tên sách
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontWeight: 700,
-                      borderBottom: "2px solid",
-                      borderColor: "divider",
-                      bgcolor: "background.paper",
-                      zIndex: 3,
-                      minWidth: 150,
-                      whiteSpace: "nowrap",
-                    }}
+                  </LibIuhTableCell>
+                  <LibIuhTableCell
+                    sx={tableCellFontWeightBorderBottomSx4}
                   >
                     Tác giả
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontWeight: 700,
-                      borderBottom: "2px solid",
-                      borderColor: "divider",
-                      bgcolor: "background.paper",
-                      zIndex: 3,
-                      minWidth: 150,
-                      whiteSpace: "nowrap",
-                    }}
+                  </LibIuhTableCell>
+                  <LibIuhTableCell
+                    sx={tableCellFontWeightBorderBottomSx4}
                   >
                     NXB
-                  </TableCell>
-                  <TableCell
+                  </LibIuhTableCell>
+                  <LibIuhTableCell
                     align="center"
-                    sx={{
-                      fontWeight: 700,
-                      borderBottom: "2px solid",
-                      borderColor: "divider",
-                      bgcolor: "background.paper",
-                      zIndex: 3,
-                      minWidth: 80,
-                      whiteSpace: "nowrap",
-                    }}
+                    sx={tableCellFontWeightBorderBottomSx5}
                   >
                     Số lượng
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontWeight: 700,
-                      borderBottom: "2px solid",
-                      borderColor: "divider",
-                      bgcolor: "background.paper",
-                      zIndex: 3,
-                      minWidth: 140,
-                      whiteSpace: "nowrap",
-                    }}
+                  </LibIuhTableCell>
+                  <LibIuhTableCell
+                    sx={tableCellFontWeightBorderBottomSx2}
                   >
                     Đơn giá (VNĐ)
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontWeight: 700,
-                      borderBottom: "2px solid",
-                      borderColor: "divider",
-                      bgcolor: "background.paper",
-                      zIndex: 3,
-                      minWidth: 200,
-                      whiteSpace: "nowrap",
-                    }}
+                  </LibIuhTableCell>
+                  <LibIuhTableCell
+                    sx={tableCellFontWeightBorderBottomSx6}
                   >
                     Mã vạch mẫu
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontWeight: 700,
-                      borderBottom: "2px solid",
-                      borderColor: "divider",
-                      bgcolor: "background.paper",
-                      zIndex: 3,
-                      minWidth: 100,
-                      whiteSpace: "nowrap",
-                    }}
+                  </LibIuhTableCell>
+                  <LibIuhTableCell
+                    sx={tableCellFontWeightBorderBottomSx7}
                   >
                     Trạng thái
-                  </TableCell>
-                  <TableCell
+                  </LibIuhTableCell>
+                  <LibIuhTableCell
                     align="center"
-                    sx={{
-                      fontWeight: 700,
-                      borderBottom: "2px solid",
-                      borderColor: "divider",
-                      bgcolor: "background.paper",
-                      zIndex: 3,
-                      width: 50,
-                      whiteSpace: "nowrap",
-                    }}
+                    sx={tableCellFontWeightBorderBottomSx8}
                   >
                     Xóa
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
+                  </LibIuhTableCell>
+                </LibIuhTableRow>
+              </LibIuhTableHead>
+              <LibIuhTableBody>
                 {previewData.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={10} align="center" sx={{ py: 3, color: "text.secondary" }}>
+                  <LibIuhTableRow>
+                    <LibIuhTableCell colSpan={10} align="center" sx={tableCellPyColorSx}>
                       Không có dòng nào
-                    </TableCell>
-                  </TableRow>
+                    </LibIuhTableCell>
+                  </LibIuhTableRow>
                 ) : (
                   previewData.slice(0, 50).map((row, index) => {
                     const isSelected = selectedPreviewIndices.has(index);
                     const isInvalid = row.status === "invalid";
                     return (
-                      <TableRow
+                      <LibIuhTableRow
                         key={`${row.isbn}-${index}`}
                         selected={isInvalid || isSelected}
                         sx={{
@@ -346,8 +345,8 @@ export function BookImportPreviewSection({
                           cursor: isInvalid ? "default" : "pointer",
                         }}
                       >
-                        <TableCell padding="checkbox">
-                          <Checkbox
+                        <LibIuhTableCell padding="checkbox">
+                          <LibIuhCheckbox
                             size="small"
                             checked={isSelected}
                             disabled={isInvalid}
@@ -359,18 +358,18 @@ export function BookImportPreviewSection({
                             }}
                             onClick={(e) => e.stopPropagation()}
                           />
-                        </TableCell>
-                        <TableCell sx={{ fontFamily: "'JetBrains Mono', monospace", py: 0.75, whiteSpace: "nowrap" }}>
+                        </LibIuhTableCell>
+                        <LibIuhTableCell sx={tableCellFontFamilyPySx}>
                           {row.isbn || "-"}
-                        </TableCell>
-                        <TableCell sx={{ py: 0.75, fontWeight: 600 }}>{row.title || "-"}</TableCell>
-                        <TableCell sx={{ py: 0.75, color: "text.secondary" }}>{row.author || "-"}</TableCell>
-                        <TableCell sx={{ py: 0.75, color: "text.secondary" }}>{row.publisher || "-"}</TableCell>
-                        <TableCell align="center" sx={{ py: 0.75, fontWeight: 700 }}>
+                        </LibIuhTableCell>
+                        <LibIuhTableCell sx={tableCellPyFontWeightSx}>{row.title || "-"}</LibIuhTableCell>
+                        <LibIuhTableCell sx={tableCellPyColorSx2}>{row.author || "-"}</LibIuhTableCell>
+                        <LibIuhTableCell sx={tableCellPyColorSx2}>{row.publisher || "-"}</LibIuhTableCell>
+                        <LibIuhTableCell align="center" sx={tableCellPyFontWeightSx2}>
                           {row.quantity}
-                        </TableCell>
-                        <TableCell sx={{ py: 0.75, minWidth: 140 }}>
-                          <TextField
+                        </LibIuhTableCell>
+                        <LibIuhTableCell sx={tableCellPyMinWidthSx}>
+                          <LibIuhTextField
                             size="small"
                             variant="standard"
                             value={row.price != null ? row.price : ""}
@@ -389,27 +388,27 @@ export function BookImportPreviewSection({
                             slotProps={{
                               input: {
                                 endAdornment: (
-                                  <Typography variant="caption" sx={{ color: "text.secondary", ml: 0.5 }}>
+                                  <LibIuhTypography variant="caption" sx={typographyCaptionColorMlSx}>
                                     đ
-                                  </Typography>
+                                  </LibIuhTypography>
                                 ),
                                 sx: { fontSize: "0.85rem", fontWeight: 600 },
                               },
                             }}
-                            sx={{ width: 120 }}
+                            sx={textFieldStandardWidthSx}
                           />
-                        </TableCell>
-                        <TableCell sx={{ py: 0.75 }}>
+                        </LibIuhTableCell>
+                        <LibIuhTableCell sx={tableCellPySx}>
                           <BarcodeRangeList barcodes={row.barcodes} />
-                        </TableCell>
-                        <TableCell sx={{ py: 0.75 }}>
-                          <Chip size="small" color={statusColor(row.status)} label={statusLabel(row.status)} />
-                        </TableCell>
-                        <TableCell align="center" sx={{ py: 0.75 }}>
-                          <IconButton
+                        </LibIuhTableCell>
+                        <LibIuhTableCell sx={tableCellPySx}>
+                          <LibIuhChip size="small" color={statusColor(row.status)} label={statusLabel(row.status)} />
+                        </LibIuhTableCell>
+                        <LibIuhTableCell align="center" sx={tableCellPySx}>
+                          <LibIuhIconButton
                             className="preview-delete-btn"
                             size="small"
-                            sx={{ opacity: 0.6, "&:hover": { opacity: 1, color: "error.main" }, transition: "opacity 0.15s" }}
+                            sx={iconButtonOpacityTransitionSx}
                             onClick={(e) => {
                               e.stopPropagation();
                               setPreviewData(previewData.filter((_, i) => i !== index));
@@ -425,68 +424,67 @@ export function BookImportPreviewSection({
                             }}
                           >
                             <DeleteIcon fontSize="small" color="error" />
-                          </IconButton>
-                        </TableCell>
-                      </TableRow>
+                          </LibIuhIconButton>
+                        </LibIuhTableCell>
+                      </LibIuhTableRow>
                     );
                   })
                 )}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </DialogContent>
+              </LibIuhTableBody>
+            </LibIuhTable>
+          </LibIuhTableContainer>
+        </LibIuhDialogContent>
 
-        <DialogActions sx={{ px: 3, py: 2, borderTop: 1, borderColor: "divider" }}>
-          <Button variant="outlined" onClick={onCancel} disabled={importing} sx={{ textTransform: "none" }}>
+        <LibIuhDialogActions sx={dialogActionsPxPySx}>
+          <LibIuhButton variant="outlined" onClick={onCancel} disabled={importing}>
             Hủy
-          </Button>
-          <Button
+          </LibIuhButton>
+          <LibIuhButton
             variant="contained"
             startIcon={<CheckIcon />}
             onClick={onImport}
             disabled={importing}
-            sx={{ textTransform: "none", fontWeight: 700 }}
           >
             {importing ? "Đang nhập..." : "Xác nhận nhập kho"}
-          </Button>
-        </DialogActions>
-      </Dialog>
+          </LibIuhButton>
+        </LibIuhDialogActions>
+      </LibIuhDialog>
 
-      <Dialog open={deletePreviewOpen} onClose={() => setDeletePreviewOpen(false)} maxWidth="sm" fullWidth>
-        <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <AlertIcon sx={{ color: "warning.main" }} />
+      <LibIuhDialog open={deletePreviewOpen} onClose={() => setDeletePreviewOpen(false)} maxWidth="sm" fullWidth>
+        <LibIuhDialogTitle sx={dialogTitleLayoutSx2}>
+          <AlertIcon sx={alertIconColorSx} />
           Xóa {selectedPreviewIndices.size} dòng khỏi danh sách?
-        </DialogTitle>
-        <DialogContent>
-          <Stack spacing={2} sx={{ mt: 1 }}>
-            <Typography variant="body2" color="text.secondary">
+        </LibIuhDialogTitle>
+        <LibIuhDialogContent>
+          <LibIuhStack spacing={2} sx={stackMtSx}>
+            <LibIuhTypography variant="body2" color="text.secondary">
               Các dòng sau sẽ bị xóa khỏi danh sách trước khi nhập:
-            </Typography>
-            <Box sx={{ maxHeight: 200, overflow: "auto", p: 1, bgcolor: "grey.900", borderRadius: 1 }}>
+            </LibIuhTypography>
+            <LibIuhBox sx={boxMaxHeightOverflowSx}>
               {previewData?.filter((_, i) => selectedPreviewIndices.has(i)).slice(0, 10).map((row, idx) => (
-                <Stack key={idx} direction="row" spacing={1} sx={{ py: 0.5, alignItems: "center" }}>
-                  <Typography variant="body2" sx={{ fontFamily: "'JetBrains Mono', monospace", color: "text.secondary", minWidth: 130 }}>
+                <LibIuhStack key={idx} direction="row" spacing={1} sx={stackPyAlignItemsSx}>
+                  <LibIuhTypography variant="body2" sx={typographyBody2FontFamilyColorSx}>
                     {row.isbn}
-                  </Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600, flex: 1 }} noWrap>
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFlexSx} noWrap>
                     {row.title || "Không có tên"}
-                  </Typography>
-                  <Typography variant="caption" color="text.secondary">
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="caption" color="text.secondary">
                     SL: {row.quantity}
-                  </Typography>
-                </Stack>
+                  </LibIuhTypography>
+                </LibIuhStack>
               ))}
               {selectedPreviewIndices.size > 10 ? (
-                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1, textAlign: "center" }}>
+                <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMtSx}>
                   ... và {selectedPreviewIndices.size - 10} dòng khác
-                </Typography>
+                </LibIuhTypography>
               ) : null}
-            </Box>
-          </Stack>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setDeletePreviewOpen(false)}>Hủy</Button>
-          <Button
+            </LibIuhBox>
+          </LibIuhStack>
+        </LibIuhDialogContent>
+        <LibIuhDialogActions>
+          <LibIuhButton onClick={() => setDeletePreviewOpen(false)}>Hủy</LibIuhButton>
+          <LibIuhButton
             variant="contained"
             color="error"
             startIcon={<DeleteIcon />}
@@ -498,9 +496,9 @@ export function BookImportPreviewSection({
             }}
           >
             Xóa {selectedPreviewIndices.size} dòng
-          </Button>
-        </DialogActions>
-      </Dialog>
+          </LibIuhButton>
+        </LibIuhDialogActions>
+      </LibIuhDialog>
     </>
   );
 }

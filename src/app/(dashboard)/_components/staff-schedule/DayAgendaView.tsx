@@ -25,6 +25,77 @@ import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import CalendarTodayRoundedIcon from "@mui/icons-material/CalendarTodayRounded";
 import type { StaffScheduleAssignment, StaffShift } from "@/lib/types";
 
+const stackOverflowXPySx = {
+  overflowX: "auto",
+  py: 0.5,
+  pb: 1,
+  "&::-webkit-scrollbar": { height: 4 },
+  "&::-webkit-scrollbar-thumb": { bgcolor: "divider", borderRadius: 2 },
+} as const;
+const buttonBorderRadiusTextTransformSx = {
+  borderRadius: 99,
+  textTransform: "none",
+  fontWeight: 700,
+  fontSize: "0.78rem",
+  px: 2,
+  whiteSpace: "nowrap",
+  flexShrink: 0,
+} as const;
+const stackAlignItemsSx = { alignItems: "center" } as const;
+const chipHeightFontSizeSx = { height: 20, fontSize: "0.65rem", fontWeight: 800 } as const;
+const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: "text.secondary" } as const;
+const boxPSx = { p: 2 } as const;
+const typographyBody2PyTextAlignSx = { py: 2, textAlign: "center" } as const;
+const stackAlignItemsJustifyContentSx = {
+  alignItems: { xs: "flex-start", sm: "center" },
+  justifyContent: "space-between",
+  mb: 1.25,
+} as const;
+const typographyCaptionColorFontWeightSx = { color: "text.secondary", fontWeight: 600 } as const;
+const chipHeightFontSizeSx2 = { height: 20, fontSize: "0.65rem", fontWeight: 700 } as const;
+const warningAmberRoundedIconFontSizeSx = { fontSize: 13 } as const;
+const addIconFontSizeSx = { fontSize: 15 } as const;
+const boxPyPxSx = {
+  py: 1.5,
+  px: 2,
+  borderRadius: 1.5,
+  border: "1px dashed",
+  borderColor: "divider",
+  textAlign: "center",
+  color: "text.disabled",
+} as const;
+const boxLayoutSx = {
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr", sm: "repeat(auto-fill, minmax(240px, 1fr))" },
+  gap: 1.25,
+} as const;
+const paperOutlinedLayoutSx = {
+  p: 1.25,
+  borderRadius: 2,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  bgcolor: "background.paper",
+  position: "relative",
+  "&:hover": { borderColor: "primary.main" },
+} as const;
+const stackAlignItemsMinWidthSx = { alignItems: "center", minWidth: 0 } as const;
+const boxMinWidthSx = { minWidth: 0 } as const;
+const typographyBody2FontWeightFontSizeSx = {
+  fontWeight: 700,
+  fontSize: "0.82rem",
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+} as const;
+const boxLayoutSx2 = { display: "flex", alignItems: "center", gap: 0.25, color: "text.secondary" } as const;
+const typographyCaptionFontSizeSx = { fontSize: "0.7rem" } as const;
+const iconButtonColorSx = {
+  color: "text.disabled",
+  "&:hover": { color: "error.main", bgcolor: "rgba(239,68,68,0.1)" },
+} as const;
+const deleteOutlineRoundedIconFontSizeSx = { fontSize: 16 } as const;
+
 interface DayAgendaViewProps {
   days: Date[];
   shifts: StaffShift[];
@@ -103,27 +174,13 @@ export default function DayAgendaView({
       <Stack
         direction="row"
         spacing={1}
-        sx={{
-          overflowX: "auto",
-          py: 0.5,
-          pb: 1,
-          "&::-webkit-scrollbar": { height: 4 },
-          "&::-webkit-scrollbar-thumb": { bgcolor: "divider", borderRadius: 2 },
-        }}
+        sx={stackOverflowXPySx}
       >
         <Button
           size="small"
           variant={selectedDayIndex === null ? "contained" : "outlined"}
           onClick={() => setSelectedDayIndex(null)}
-          sx={{
-            borderRadius: 99,
-            textTransform: "none",
-            fontWeight: 700,
-            fontSize: "0.78rem",
-            px: 2,
-            whiteSpace: "nowrap",
-            flexShrink: 0,
-          }}
+          sx={buttonBorderRadiusTextTransformSx}
         >
           Cả tuần ({assignments.filter((a) => a.status !== "cancelled").length})
         </Button>
@@ -224,7 +281,7 @@ export default function DayAgendaView({
                   borderBottom: `1px solid ${theme.palette.divider}`,
                 }}
               >
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                <Stack direction="row" spacing={1.5} sx={stackAlignItemsSx}>
                   <CalendarTodayRoundedIcon
                     sx={{
                       fontSize: 18,
@@ -247,21 +304,21 @@ export default function DayAgendaView({
                         label="HÔM NAY"
                         size="small"
                         color="primary"
-                        sx={{ height: 20, fontSize: "0.65rem", fontWeight: 800 }}
+                        sx={chipHeightFontSizeSx}
                       />
                     )}
                   </Typography>
                 </Stack>
 
-                <Typography variant="caption" sx={{ fontWeight: 700, color: "text.secondary" }}>
+                <Typography variant="caption" sx={typographyCaptionFontWeightColorSx}>
                   {dayAssignments.length} nhân sự trực
                 </Typography>
               </Box>
 
               {/* Shifts inside Day */}
-              <Box sx={{ p: 2 }}>
+              <Box sx={boxPSx}>
                 {shifts.length === 0 ? (
-                  <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>
+                  <Typography variant="body2" color="text.secondary" sx={typographyBody2PyTextAlignSx}>
                     Chưa có cấu hình ca trực nào.
                   </Typography>
                 ) : (
@@ -287,13 +344,9 @@ export default function DayAgendaView({
                           <Stack
                             direction={{ xs: "column", sm: "row" }}
                             spacing={1}
-                            sx={{
-                              alignItems: { xs: "flex-start", sm: "center" },
-                              justifyContent: "space-between",
-                              mb: 1.25,
-                            }}
+                            sx={stackAlignItemsJustifyContentSx}
                           >
-                            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                            <Stack direction="row" spacing={1} sx={stackAlignItemsSx}>
                               <Box
                                 sx={{
                                   px: 1,
@@ -307,7 +360,7 @@ export default function DayAgendaView({
                               >
                                 {shift.name}
                               </Box>
-                              <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 600 }}>
+                              <Typography variant="caption" sx={typographyCaptionColorFontWeightSx}>
                                 {shift.startTime?.slice(0, 5)} — {shift.endTime?.slice(0, 5)}
                               </Typography>
                               {shift.minStaff ? (
@@ -317,14 +370,14 @@ export default function DayAgendaView({
                               ) : null}
                             </Stack>
 
-                            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                            <Stack direction="row" spacing={1} sx={stackAlignItemsSx}>
                               {isUnderstaffed && (
                                 <Chip
-                                  icon={<WarningAmberRoundedIcon sx={{ fontSize: 13 }} />}
+                                  icon={<WarningAmberRoundedIcon sx={warningAmberRoundedIconFontSizeSx} />}
                                   label={`Thiếu người (${shiftAssignments.length}/${shift.minStaff})`}
                                   size="small"
                                   color="warning"
-                                  sx={{ height: 20, fontSize: "0.65rem", fontWeight: 700 }}
+                                  sx={chipHeightFontSizeSx2}
                                 />
                               )}
                               {isAdmin && onCellClick && (
@@ -341,7 +394,7 @@ export default function DayAgendaView({
                                       "&:hover": { bgcolor: alpha(theme.palette.primary.main, 0.1) },
                                     }}
                                   >
-                                    <AddIcon sx={{ fontSize: 15 }} />
+                                    <AddIcon sx={addIconFontSizeSx} />
                                   </IconButton>
                                 </Tooltip>
                               )}
@@ -351,15 +404,7 @@ export default function DayAgendaView({
                           {/* Staff Cards inside Shift */}
                           {shiftAssignments.length === 0 ? (
                             <Box
-                              sx={{
-                                py: 1.5,
-                                px: 2,
-                                borderRadius: 1.5,
-                                border: "1px dashed",
-                                borderColor: "divider",
-                                textAlign: "center",
-                                color: "text.disabled",
-                              }}
+                              sx={boxPyPxSx}
                             >
                               <Typography variant="caption">
                                 Chưa có phân công nhân viên cho ca này.
@@ -367,11 +412,7 @@ export default function DayAgendaView({
                             </Box>
                           ) : (
                             <Box
-                              sx={{
-                                display: "grid",
-                                gridTemplateColumns: { xs: "1fr", sm: "repeat(auto-fill, minmax(240px, 1fr))" },
-                                gap: 1.25,
-                              }}
+                              sx={boxLayoutSx}
                             >
                               {shiftAssignments.map((a) => {
                                 const staffName = a.staff?.fullName || a.staff?.email || "Nhân viên";
@@ -383,18 +424,9 @@ export default function DayAgendaView({
                                   <Paper
                                     key={a.id}
                                     variant="outlined"
-                                    sx={{
-                                      p: 1.25,
-                                      borderRadius: 2,
-                                      display: "flex",
-                                      alignItems: "center",
-                                      justifyContent: "space-between",
-                                      bgcolor: "background.paper",
-                                      position: "relative",
-                                      "&:hover": { borderColor: "primary.main" },
-                                    }}
+                                    sx={paperOutlinedLayoutSx}
                                   >
-                                    <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", minWidth: 0 }}>
+                                    <Stack direction="row" spacing={1.25} sx={stackAlignItemsMinWidthSx}>
                                       <Avatar
                                         sx={{
                                           width: 34,
@@ -410,24 +442,18 @@ export default function DayAgendaView({
                                         {staffName.charAt(0).toUpperCase()}
                                       </Avatar>
 
-                                      <Box sx={{ minWidth: 0 }}>
+                                      <Box sx={boxMinWidthSx}>
                                         <Typography
                                           variant="body2"
-                                          sx={{
-                                            fontWeight: 700,
-                                            fontSize: "0.82rem",
-                                            overflow: "hidden",
-                                            textOverflow: "ellipsis",
-                                            whiteSpace: "nowrap",
-                                          }}
+                                          sx={typographyBody2FontWeightFontSizeSx}
                                         >
                                           {staffName}
                                         </Typography>
 
-                                        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                                          <Box sx={{ display: "flex", alignItems: "center", gap: 0.25, color: "text.secondary" }}>
-                                            <PlaceOutlinedIcon sx={{ fontSize: 13 }} />
-                                            <Typography variant="caption" sx={{ fontSize: "0.7rem" }}>
+                                        <Stack direction="row" spacing={0.75} sx={stackAlignItemsSx}>
+                                          <Box sx={boxLayoutSx2}>
+                                            <PlaceOutlinedIcon sx={warningAmberRoundedIconFontSizeSx} />
+                                            <Typography variant="caption" sx={typographyCaptionFontSizeSx}>
                                               {zoneName}
                                             </Typography>
                                           </Box>
@@ -454,12 +480,9 @@ export default function DayAgendaView({
                                         <IconButton
                                           size="small"
                                           onClick={() => onDeleteAssignment(a.id)}
-                                          sx={{
-                                            color: "text.disabled",
-                                            "&:hover": { color: "error.main", bgcolor: "rgba(239,68,68,0.1)" },
-                                          }}
+                                          sx={iconButtonColorSx}
                                         >
-                                          <DeleteOutlineRoundedIcon sx={{ fontSize: 16 }} />
+                                          <DeleteOutlineRoundedIcon sx={deleteOutlineRoundedIconFontSizeSx} />
                                         </IconButton>
                                       </Tooltip>
                                     )}

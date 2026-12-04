@@ -1,26 +1,23 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhButton, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhSemiboldText, LibIuhBoldChip, LibIuhBoldTableCell } from "@/shared/primitives";
 import { useState } from "react";
-import {
-  Box,
-  Button,
-  Chip,
-  Paper,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+
 import PendingActionsIcon from "@mui/icons-material/PendingActions";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import ConfirmDialog from "@/app/(dashboard)/_components/ui/ConfirmDialog";
+import LibIuhConfirmDialog from "@/shared/LibIuhConfirmDialog";
 import { getPermissionDeniedReason } from "@/lib/permission-context";
 import type { PendingPaymentOrder } from "@/lib/types/borrow";
+
+const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: "space-between", mb: 2 } as const;
+const typographyBody2MbSx = { mb: 2 } as const;
+const boxFontFamilyFontWeightSx = { fontFamily: "monospace", fontWeight: 700 } as const;
+const boxPyTextAlignSx = { py: 3, textAlign: "center" } as const;
+const typographyBody2FontFamilyFontWeightSx = { fontFamily: "monospace", fontWeight: 600 } as const;
+const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "primary.main" } as const;
 
 interface PendingPaymentOrdersProps {
   items: PendingPaymentOrder[];
@@ -42,126 +39,122 @@ export default function PendingPaymentOrders({
   const [pendingConfirm, setPendingConfirm] = useState<PendingPaymentOrder | null>(null);
 
   return (
-    <Paper
+    <LibIuhPaper
       elevation={0}
       variant="outlined"
       sx={{
         p: 2.5,
         borderRadius: 2,
-        bgcolor: (t) => (t.palette.mode === "dark" ? "background.paper" : "#ffffff"),
+        bgcolor: (t) => (t.palette.mode === "dark" ? "background.paper" : LIB_IUH_COLORS.white),
       }}
     >
-      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+      <LibIuhStack direction="row" sx={stackAlignItemsJustifyContentSx}>
+        <LibIuhCenteredStack direction="row" spacing={1.5}>
           <PendingActionsIcon color="info" />
-          <Typography variant="h6" sx={{ fontWeight: 800 }}>
+          <LibIuhBoldText variant="h6">
             Đơn SePay chờ đối soát
-          </Typography>
-          <Chip
+          </LibIuhBoldText>
+          <LibIuhBoldChip
             label={`${items.length} đơn`}
             size="small"
             color={items.length > 0 ? "info" : "default"}
-            sx={{ fontWeight: 700 }}
           />
-        </Stack>
-        <Button
+        </LibIuhCenteredStack>
+        <LibIuhButton
           size="small"
           variant="text"
           onClick={onRefresh}
           disabled={loading}
-          sx={{ textTransform: "none" }}
         >
           Làm mới
-        </Button>
-      </Stack>
+        </LibIuhButton>
+      </LibIuhStack>
 
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+      <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MbSx}>
         Độc giả đã chuyển khoản nhưng webhook ngân hàng chưa báo về? Đối chiếu sao kê TK MB{" "}
-        <Box component="span" sx={{ fontFamily: "monospace", fontWeight: 700 }}>
+        <LibIuhBox component="span" sx={boxFontFamilyFontWeightSx}>
           0395324779
-        </Box>{" "}
+        </LibIuhBox>{" "}
         theo mã GD rồi bấm xác nhận để gạch nợ.
-      </Typography>
+      </LibIuhTypography>
 
       {items.length === 0 ? (
-        <Box sx={{ py: 3, textAlign: "center" }}>
-          <Typography variant="body2" color="text.secondary">
+        <LibIuhBox sx={boxPyTextAlignSx}>
+          <LibIuhTypography variant="body2" color="text.secondary">
             Không có đơn SePay nào đang chờ đối soát.
-          </Typography>
-        </Box>
+          </LibIuhTypography>
+        </LibIuhBox>
       ) : (
-        <TableContainer>
-          <Table size="small">
-            <TableHead>
-              <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Mã GD</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Độc giả</TableCell>
-                <TableCell align="right" sx={{ fontWeight: 700 }}>Số tiền</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Trạng thái</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Tạo lúc</TableCell>
-                <TableCell align="center" sx={{ fontWeight: 700 }}>Hành động</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
+        <LibIuhTableContainer>
+          <LibIuhTable size="small">
+            <LibIuhTableHead>
+              <LibIuhTableRow>
+                <LibIuhBoldTableCell>Mã GD</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell>Độc giả</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell align="right">Số tiền</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell>Trạng thái</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell>Tạo lúc</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell align="center">Hành động</LibIuhBoldTableCell>
+              </LibIuhTableRow>
+            </LibIuhTableHead>
+            <LibIuhTableBody>
               {items.map((item) => (
-                <TableRow key={item.orderCode} hover>
-                  <TableCell>
-                    <Typography variant="body2" sx={{ fontFamily: "monospace", fontWeight: 600 }}>
+                <LibIuhTableRow key={item.orderCode} hover>
+                  <LibIuhTableCell>
+                    <LibIuhTypography variant="body2" sx={typographyBody2FontFamilyFontWeightSx}>
                       {item.orderCode}
-                    </Typography>
-                  </TableCell>
-                  <TableCell>
-                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    </LibIuhTypography>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell>
+                    <LibIuhSemiboldText variant="body2">
                       {item.patron?.full_name || "—"}
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    </LibIuhSemiboldText>
+                    <LibIuhTypography variant="caption" color="text.secondary">
                       {item.patron?.student_code || item.patron?.id}
-                    </Typography>
-                  </TableCell>
-                  <TableCell align="right">
-                    <Typography variant="body2" sx={{ fontWeight: 800, color: "primary.main" }}>
+                    </LibIuhTypography>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="right">
+                    <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>
                       {Number(item.amount || 0).toLocaleString("vi-VN")} đ
-                    </Typography>
-                  </TableCell>
-                  <TableCell>
-                    <Chip
+                    </LibIuhTypography>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell>
+                    <LibIuhBoldChip
                       size="small"
                       label={item.status === "pending" ? "Chờ CK" : "Hết hạn QR"}
                       color={item.status === "pending" ? "warning" : "default"}
                       variant="outlined"
-                      sx={{ fontWeight: 700 }}
                     />
-                  </TableCell>
-                  <TableCell>
-                    <Typography variant="caption">
+                  </LibIuhTableCell>
+                  <LibIuhTableCell>
+                    <LibIuhTypography variant="caption">
                       {item.createdAt ? new Date(item.createdAt).toLocaleString("vi-VN") : "—"}
-                    </Typography>
-                  </TableCell>
-                  <TableCell align="center">
-                    <Tooltip title={!canUpdateBorrow ? getPermissionDeniedReason("borrows", "update") : "Chỉ bấm sau khi đã thấy tiền trên sao kê"}>
+                    </LibIuhTypography>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="center">
+                    <LibIuhTooltip title={!canUpdateBorrow ? getPermissionDeniedReason("borrows", "update") : "Chỉ bấm sau khi đã thấy tiền trên sao kê"}>
                       <span>
-                        <Button
+                        <LibIuhButton
                           variant="contained"
                           color="success"
                           size="small"
                           startIcon={<CheckCircleIcon fontSize="small" />}
                           disabled={!canUpdateBorrow || confirmingCode === item.orderCode}
                           onClick={() => setPendingConfirm(item)}
-                          sx={{ textTransform: "none", fontWeight: 700, borderRadius: 1.5 }}
                         >
                           {confirmingCode === item.orderCode ? "Đang xử lý..." : "Đã nhận tiền"}
-                        </Button>
+                        </LibIuhButton>
                       </span>
-                    </Tooltip>
-                  </TableCell>
-                </TableRow>
+                    </LibIuhTooltip>
+                  </LibIuhTableCell>
+                </LibIuhTableRow>
               ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+            </LibIuhTableBody>
+          </LibIuhTable>
+        </LibIuhTableContainer>
       )}
 
-      <ConfirmDialog
+      <LibIuhConfirmDialog
         open={Boolean(pendingConfirm)}
         title="Xác nhận đã nhận chuyển khoản"
         message={
@@ -179,6 +172,6 @@ export default function PendingPaymentOrders({
         loading={pendingConfirm !== null && confirmingCode === pendingConfirm.orderCode}
         severity="info"
       />
-    </Paper>
+    </LibIuhPaper>
   );
 }

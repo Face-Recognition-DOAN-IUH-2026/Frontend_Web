@@ -1,8 +1,18 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhPaper, LibIuhSkeleton, LibIuhTypography } from "@/shared/primitives";
 import React from "react";
-import { Box, Paper, Skeleton, Typography, useTheme } from "@mui/material";
+import { useTheme } from "@mui/material";
 import { ALL_RESOURCES } from "@/lib/types";
+
+const typographyCaptionColorFontWeightSx = { color: LIB_IUH_LEGACY_COLORS["#059669"], fontWeight: 700 } as const;
+const typographyCaptionColorFontWeightSx2 = { color: LIB_IUH_LEGACY_COLORS["#D97706"], fontWeight: 700 } as const;
+
+const boxLayoutSx = { display: "flex", alignItems: "baseline", gap: 1, mt: 0.5 } as const;
+const boxPSx = { p: 2 } as const;
 
 export interface CompactMetricBarProps {
   loading: boolean;
@@ -25,32 +35,32 @@ export function CompactMetricBar({
   const isDark = theme.palette.mode === "dark";
 
   return (
-    <Paper
+    <LibIuhPaper
       elevation={0}
       sx={{
         my: 2.5,
         borderRadius: "4px",
         border: "1px solid",
-        borderColor: isDark ? "divider" : "#E2E8F0",
-        bgcolor: isDark ? "background.paper" : "#FFFFFF",
+        borderColor: isDark ? "divider" : LIB_IUH_LEGACY_COLORS["#E2E8F0"],
+        bgcolor: isDark ? "background.paper" : LIB_IUH_COLORS.white,
         display: "grid",
         gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)" },
       }}
     >
       {/* Metric 1 */}
-      <Box
+      <LibIuhBox
         sx={{
           p: 2,
           borderRight: { sm: "1px solid", xs: "none" },
           borderBottom: { xs: "1px solid", md: "none" },
-          borderColor: isDark ? "divider" : "#E2E8F0",
+          borderColor: isDark ? "divider" : LIB_IUH_LEGACY_COLORS["#E2E8F0"],
         }}
       >
-        <Typography
+        <LibIuhTypography
           variant="caption"
           sx={{
-            fontFamily: "'Source Sans 3', sans-serif",
-            color: isDark ? "#94A3B8" : "#64748B",
+            fontFamily: "'Wix Madefor Display', sans-serif",
+            color: isDark ? LIB_IUH_LEGACY_COLORS["#94A3B8"] : LIB_IUH_LEGACY_COLORS["#64748B"],
             fontWeight: 600,
             textTransform: "uppercase",
             letterSpacing: "0.05em",
@@ -58,42 +68,42 @@ export function CompactMetricBar({
           }}
         >
           Nhóm chức vụ thư viện
-        </Typography>
-        <Box sx={{ display: "flex", alignItems: "baseline", gap: 1, mt: 0.5 }}>
-          <Typography
+        </LibIuhTypography>
+        <LibIuhBox sx={boxLayoutSx}>
+          <LibIuhTypography
             sx={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontWeight: 800,
+              fontFamily: "'Wix Madefor Display', sans-serif",
+              fontWeight: 700,
               fontSize: "1.75rem",
-              color: isDark ? "#F8FAFC" : "#0F172A",
+              color: isDark ? LIB_IUH_LEGACY_COLORS["#F8FAFC"] : LIB_IUH_LEGACY_COLORS["#0F172A"],
               lineHeight: 1,
             }}
           >
-            {loading ? <Skeleton width={40} /> : metrics.totalRoles}
-          </Typography>
-          <Typography
+            {loading ? <LibIuhSkeleton width={40} /> : metrics.totalRoles}
+          </LibIuhTypography>
+          <LibIuhTypography
             variant="caption"
             sx={{ color: theme.palette.primary.main, fontWeight: 700 }}
           >
             nhóm
-          </Typography>
-        </Box>
-      </Box>
+          </LibIuhTypography>
+        </LibIuhBox>
+      </LibIuhBox>
 
       {/* Metric 2 */}
-      <Box
+      <LibIuhBox
         sx={{
           p: 2,
           borderRight: { md: "1px solid", xs: "none" },
           borderBottom: { xs: "1px solid", md: "none" },
-          borderColor: isDark ? "divider" : "#E2E8F0",
+          borderColor: isDark ? "divider" : LIB_IUH_LEGACY_COLORS["#E2E8F0"],
         }}
       >
-        <Typography
+        <LibIuhTypography
           variant="caption"
           sx={{
-            fontFamily: "'Source Sans 3', sans-serif",
-            color: isDark ? "#94A3B8" : "#64748B",
+            fontFamily: "'Wix Madefor Display', sans-serif",
+            color: isDark ? LIB_IUH_LEGACY_COLORS["#94A3B8"] : LIB_IUH_LEGACY_COLORS["#64748B"],
             fontWeight: 600,
             textTransform: "uppercase",
             letterSpacing: "0.05em",
@@ -101,43 +111,43 @@ export function CompactMetricBar({
           }}
         >
           Màn hình mở cho [{selectedRole}]
-        </Typography>
-        <Box sx={{ display: "flex", alignItems: "baseline", gap: 1, mt: 0.5 }}>
-          <Typography
+        </LibIuhTypography>
+        <LibIuhBox sx={boxLayoutSx}>
+          <LibIuhTypography
             sx={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontWeight: 800,
+              fontFamily: "'Wix Madefor Display', sans-serif",
+              fontWeight: 700,
               fontSize: "1.75rem",
-              color: isDark ? "#F8FAFC" : "#0F172A",
+              color: isDark ? LIB_IUH_LEGACY_COLORS["#F8FAFC"] : LIB_IUH_LEGACY_COLORS["#0F172A"],
               lineHeight: 1,
             }}
           >
             {loading ? (
-              <Skeleton width={50} />
+              <LibIuhSkeleton width={50} />
             ) : (
               `${metrics.allowedPagesCount}/${metrics.totalRoutes}`
             )}
-          </Typography>
-          <Typography variant="caption" sx={{ color: "#059669", fontWeight: 700 }}>
+          </LibIuhTypography>
+          <LibIuhTypography variant="caption" sx={typographyCaptionColorFontWeightSx}>
             màn hình
-          </Typography>
-        </Box>
-      </Box>
+          </LibIuhTypography>
+        </LibIuhBox>
+      </LibIuhBox>
 
       {/* Metric 3 */}
-      <Box
+      <LibIuhBox
         sx={{
           p: 2,
           borderRight: { sm: "1px solid", xs: "none" },
           borderBottom: { xs: "1px solid", sm: "none" },
-          borderColor: isDark ? "divider" : "#E2E8F0",
+          borderColor: isDark ? "divider" : LIB_IUH_LEGACY_COLORS["#E2E8F0"],
         }}
       >
-        <Typography
+        <LibIuhTypography
           variant="caption"
           sx={{
-            fontFamily: "'Source Sans 3', sans-serif",
-            color: isDark ? "#94A3B8" : "#64748B",
+            fontFamily: "'Wix Madefor Display', sans-serif",
+            color: isDark ? LIB_IUH_LEGACY_COLORS["#94A3B8"] : LIB_IUH_LEGACY_COLORS["#64748B"],
             fontWeight: 600,
             textTransform: "uppercase",
             letterSpacing: "0.05em",
@@ -145,36 +155,36 @@ export function CompactMetricBar({
           }}
         >
           Quyền thao tác nghiệp vụ
-        </Typography>
-        <Box sx={{ display: "flex", alignItems: "baseline", gap: 1, mt: 0.5 }}>
-          <Typography
+        </LibIuhTypography>
+        <LibIuhBox sx={boxLayoutSx}>
+          <LibIuhTypography
             sx={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontWeight: 800,
+              fontFamily: "'Wix Madefor Display', sans-serif",
+              fontWeight: 700,
               fontSize: "1.75rem",
-              color: isDark ? "#F8FAFC" : "#0F172A",
+              color: isDark ? LIB_IUH_LEGACY_COLORS["#F8FAFC"] : LIB_IUH_LEGACY_COLORS["#0F172A"],
               lineHeight: 1,
             }}
           >
             {loading ? (
-              <Skeleton width={50} />
+              <LibIuhSkeleton width={50} />
             ) : (
               `${metrics.activeCrudActionsCount}/${ALL_RESOURCES.length * 4}`
             )}
-          </Typography>
-          <Typography variant="caption" sx={{ color: "#D97706", fontWeight: 700 }}>
+          </LibIuhTypography>
+          <LibIuhTypography variant="caption" sx={typographyCaptionColorFontWeightSx2}>
             thao tác
-          </Typography>
-        </Box>
-      </Box>
+          </LibIuhTypography>
+        </LibIuhBox>
+      </LibIuhBox>
 
       {/* Metric 4 */}
-      <Box sx={{ p: 2 }}>
-        <Typography
+      <LibIuhBox sx={boxPSx}>
+        <LibIuhTypography
           variant="caption"
           sx={{
-            fontFamily: "'Source Sans 3', sans-serif",
-            color: isDark ? "#94A3B8" : "#64748B",
+            fontFamily: "'Wix Madefor Display', sans-serif",
+            color: isDark ? LIB_IUH_LEGACY_COLORS["#94A3B8"] : LIB_IUH_LEGACY_COLORS["#64748B"],
             fontWeight: 600,
             textTransform: "uppercase",
             letterSpacing: "0.05em",
@@ -182,24 +192,24 @@ export function CompactMetricBar({
           }}
         >
           Nhân sự thư viện
-        </Typography>
-        <Box sx={{ display: "flex", alignItems: "baseline", gap: 1, mt: 0.5 }}>
-          <Typography
+        </LibIuhTypography>
+        <LibIuhBox sx={boxLayoutSx}>
+          <LibIuhTypography
             sx={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontWeight: 800,
+              fontFamily: "'Wix Madefor Display', sans-serif",
+              fontWeight: 700,
               fontSize: "1.75rem",
-              color: isDark ? "#F8FAFC" : "#0F172A",
+              color: isDark ? LIB_IUH_LEGACY_COLORS["#F8FAFC"] : LIB_IUH_LEGACY_COLORS["#0F172A"],
               lineHeight: 1,
             }}
           >
-            {loading ? <Skeleton width={40} /> : metrics.totalStaff}
-          </Typography>
-          <Typography variant="caption" sx={{ color: isDark ? "#94A3B8" : "#64748B" }}>
+            {loading ? <LibIuhSkeleton width={40} /> : metrics.totalStaff}
+          </LibIuhTypography>
+          <LibIuhTypography variant="caption" sx={{ color: isDark ? LIB_IUH_LEGACY_COLORS["#94A3B8"] : LIB_IUH_LEGACY_COLORS["#64748B"] }}>
             nhân viên
-          </Typography>
-        </Box>
-      </Box>
-    </Paper>
+          </LibIuhTypography>
+        </LibIuhBox>
+      </LibIuhBox>
+    </LibIuhPaper>
   );
 }

@@ -1,19 +1,39 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhStack, LibIuhTypography, LibIuhBoldText, LibIuhFlexibleBox, LibIuhJustifiedStack, LibIuhBlockText } from "@/shared/primitives";
 import React from "react";
-import {
-  Box,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  Stack,
-  Typography,
-} from "@mui/material";
+
 import PrintIcon from "@mui/icons-material/PrintOutlined";
 import LocalLibraryIcon from "@mui/icons-material/LocalLibraryOutlined";
+
+const dialogAppearanceSx = {
+  "@media print": {
+    "& .MuiBackdrop-root": { display: "none" },
+    "& .MuiDialog-container": { height: "auto" },
+    "& .MuiPaper-root": {
+      boxShadow: "none",
+      m: 0,
+      p: 0,
+      maxWidth: "100%",
+      width: "100%",
+    },
+  },
+} as const;
+const dialogTitleTextAlignPbSx = { textAlign: "center", pb: 0 } as const;
+const typographyCaptionTextTransformFontWeightSx = { textTransform: "uppercase", fontWeight: 700, color: "text.secondary" } as const;
+const typographySubtitle1FontWeightColorSx = { fontWeight: 700, color: "primary.main", mt: 0.25 } as const;
+const typographyBody2FontWeightMtSx = { fontWeight: 700, mt: 0.5, color: "text.primary" } as const;
+const dialogContentPtPbSx = { pt: 2, pb: 1 } as const;
+const stackMbSx = { mb: 1 } as const;
+const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "error.main" } as const;
+const dividerMyBorderStyleSx = { my: 1.5, borderStyle: "dashed" } as const;
+const typographySubtitle2FontWeightMbSx = { fontWeight: 700, mb: 1 } as const;
+const boxLayoutSx = { display: "flex", gap: 1.5, alignItems: "flex-start" } as const;
+const typographyBody2FontWeightColorSx2 = { fontWeight: 700, color: "text.secondary", width: 24 } as const;
+const typographyCaptionFontFamilyColorSx = { fontFamily: "'JetBrains Mono', monospace", color: "primary.main" } as const;
+const typographyCaptionDisplayFontStyleSx = { display: "block", fontStyle: "italic", mt: 1 } as const;
+const dialogActionsJustifyContentPxSx = { justifyContent: "space-between", px: 3, pb: 2.5 } as const;
 
 export interface SlipReceiptItem {
   title: string;
@@ -43,104 +63,91 @@ export default function BorrowSlipReceipt({
   if (!open) return null;
 
   return (
-    <Dialog
+    <LibIuhDialog
       open={open}
       onClose={onClose}
       maxWidth="xs"
       fullWidth
-      sx={{
-        "@media print": {
-          "& .MuiBackdrop-root": { display: "none" },
-          "& .MuiDialog-container": { height: "auto" },
-          "& .MuiPaper-root": {
-            boxShadow: "none",
-            m: 0,
-            p: 0,
-            maxWidth: "100%",
-            width: "100%",
-          },
-        },
-      }}
+      sx={dialogAppearanceSx}
     >
-      <DialogTitle component="div" sx={{ textAlign: "center", pb: 0 }}>
-        <Typography component="div" variant="caption" sx={{ textTransform: "uppercase", fontWeight: 700, color: "text.secondary" }}>
+      <LibIuhDialogTitle component="div" sx={dialogTitleTextAlignPbSx}>
+        <LibIuhTypography component="div" variant="caption" sx={typographyCaptionTextTransformFontWeightSx}>
           Trường Đại học Công nghiệp TP.HCM
-        </Typography>
-        <Typography component="div" variant="subtitle1" sx={{ fontWeight: 800, color: "primary.main", mt: 0.25 }}>
+        </LibIuhTypography>
+        <LibIuhTypography component="div" variant="subtitle1" sx={typographySubtitle1FontWeightColorSx}>
           THƯ VIỆN THÔNG MINH IUH
-        </Typography>
-        <Typography component="div" variant="body2" sx={{ fontWeight: 700, mt: 0.5, color: "text.primary" }}>
+        </LibIuhTypography>
+        <LibIuhTypography component="div" variant="body2" sx={typographyBody2FontWeightMtSx}>
           PHIẾU MƯỢN SÁCH
-        </Typography>
-      </DialogTitle>
+        </LibIuhTypography>
+      </LibIuhDialogTitle>
 
-      <DialogContent sx={{ pt: 2, pb: 1 }}>
-        <Stack spacing={0.5} sx={{ mb: 1 }}>
-          <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-            <Typography variant="caption" color="text.secondary">Độc giả:</Typography>
-            <Typography variant="body2" sx={{ fontWeight: 700 }}>
+      <LibIuhDialogContent sx={dialogContentPtPbSx}>
+        <LibIuhStack spacing={0.5} sx={stackMbSx}>
+          <LibIuhJustifiedStack direction="row">
+            <LibIuhTypography variant="caption" color="text.secondary">Độc giả:</LibIuhTypography>
+            <LibIuhBoldText variant="body2">
               {patronName} ({patronCode})
-            </Typography>
-          </Stack>
-          <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-            <Typography variant="caption" color="text.secondary">Ngày mượn:</Typography>
-            <Typography variant="body2" sx={{ fontWeight: 700 }}>{borrowDateStr}</Typography>
-          </Stack>
-          <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-            <Typography variant="caption" color="text.secondary">Hạn trả:</Typography>
-            <Typography variant="body2" sx={{ fontWeight: 800, color: "error.main" }}>{dueDateStr}</Typography>
-          </Stack>
-        </Stack>
+            </LibIuhBoldText>
+          </LibIuhJustifiedStack>
+          <LibIuhJustifiedStack direction="row">
+            <LibIuhTypography variant="caption" color="text.secondary">Ngày mượn:</LibIuhTypography>
+            <LibIuhBoldText variant="body2">{borrowDateStr}</LibIuhBoldText>
+          </LibIuhJustifiedStack>
+          <LibIuhJustifiedStack direction="row">
+            <LibIuhTypography variant="caption" color="text.secondary">Hạn trả:</LibIuhTypography>
+            <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>{dueDateStr}</LibIuhTypography>
+          </LibIuhJustifiedStack>
+        </LibIuhStack>
 
-        <Divider sx={{ my: 1.5, borderStyle: "dashed" }} />
+        <LibIuhDivider sx={dividerMyBorderStyleSx} />
 
-        <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 1 }}>
+        <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightMbSx}>
           Danh sách {items.length} cuốn:
-        </Typography>
-        <Stack spacing={1}>
+        </LibIuhTypography>
+        <LibIuhStack spacing={1}>
           {items.map((item, idx) => (
-            <Box key={item.barcode || idx} sx={{ display: "flex", gap: 1.5, alignItems: "flex-start" }}>
-              <Typography variant="body2" sx={{ fontWeight: 800, color: "text.secondary", width: 24 }}>
+            <LibIuhBox key={item.barcode || idx} sx={boxLayoutSx}>
+              <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx2}>
                 #{idx + 1}
-              </Typography>
-              <Box sx={{ flex: 1, minWidth: 0 }}>
-                <Typography variant="body2" sx={{ fontWeight: 700 }}>
+              </LibIuhTypography>
+              <LibIuhFlexibleBox>
+                <LibIuhBoldText variant="body2">
                   {item.title}
-                </Typography>
+                </LibIuhBoldText>
                 {item.author ? (
-                  <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                  <LibIuhBlockText variant="caption" color="text.secondary">
                     {item.author}
-                  </Typography>
+                  </LibIuhBlockText>
                 ) : null}
-                <Typography variant="caption" sx={{ fontFamily: "'JetBrains Mono', monospace", color: "primary.main" }}>
+                <LibIuhTypography variant="caption" sx={typographyCaptionFontFamilyColorSx}>
                   {item.barcode}
-                </Typography>
-              </Box>
-            </Box>
+                </LibIuhTypography>
+              </LibIuhFlexibleBox>
+            </LibIuhBox>
           ))}
-        </Stack>
+        </LibIuhStack>
 
-        <Divider sx={{ my: 1.5, borderStyle: "dashed" }} />
+        <LibIuhDivider sx={dividerMyBorderStyleSx} />
 
-        <Typography variant="caption" color="text.secondary" align="center" sx={{ display: "block", fontStyle: "italic", mt: 1 }}>
+        <LibIuhTypography variant="caption" color="text.secondary" align="center" sx={typographyCaptionDisplayFontStyleSx}>
           Vui lòng giữ phiếu và trả sách đúng hạn. Chúc bạn đọc sách vui vẻ!
-        </Typography>
-      </DialogContent>
+        </LibIuhTypography>
+      </LibIuhDialogContent>
 
-      <DialogActions className="no-print" sx={{ justifyContent: "space-between", px: 3, pb: 2.5 }}>
-        <Button onClick={onClose} variant="outlined" sx={{ borderRadius: 2 }}>
+      <LibIuhDialogActions className="no-print" sx={dialogActionsJustifyContentPxSx}>
+        <LibIuhButton onClick={onClose} variant="outlined">
           Đóng
-        </Button>
-        <Button
+        </LibIuhButton>
+        <LibIuhButton
           onClick={() => window.print()}
           variant="contained"
           startIcon={<PrintIcon />}
-          sx={{ borderRadius: 2, fontWeight: 700 }}
         >
           In phiếu
-        </Button>
-      </DialogActions>
-    </Dialog>
+        </LibIuhButton>
+      </LibIuhDialogActions>
+    </LibIuhDialog>
   );
 }
 

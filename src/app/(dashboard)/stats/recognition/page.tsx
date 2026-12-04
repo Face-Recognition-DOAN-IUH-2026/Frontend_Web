@@ -1,17 +1,14 @@
 "use client";
+import { LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableHead, LibIuhTableRow } from "@/shared/primitives";
+import { LibIuhChartLegendLabel } from "@/shared/LibIuhChart";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Stack,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { useTheme } from "@mui/material";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUserOutlined";
 import GppGoodIcon from "@mui/icons-material/GppGoodOutlined";
 import GppBadIcon from "@mui/icons-material/GppBadOutlined";
@@ -19,7 +16,16 @@ import PersonSearchIcon from "@mui/icons-material/PersonSearchOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import type { RecognitionStatItem } from "@/lib/types";
-import { StatCard, ChartCard, SectionLayout, TabNavigation, KpiGrid, type KpiCardProps } from "../_components";
+import LibIuhReportStatCard from "@/shared/LibIuhReportStatCard";
+import LibIuhChartCard from "@/shared/LibIuhChartCard";
+import LibIuhSectionLayout from "@/shared/LibIuhSectionLayout";
+import LibIuhTabNavigation from "@/shared/LibIuhTabNavigation";
+import LibIuhKpiGrid from "@/shared/LibIuhKpiGrid";
+import type { KpiCardProps } from "@/shared/LibIuhKpiGrid";
+
+const boxMtSx = { mt: 3 } as const;
+const typographyH6FontWeightMbSx = { fontWeight: 700, mb: 2 } as const;
+const boxOverflowXSx = { overflowX: "auto" } as const;
 
 const BarChart = dynamic(() => import("recharts").then((m) => m.BarChart), { ssr: false });
 const Bar = dynamic(() => import("recharts").then((m) => m.Bar), { ssr: false });
@@ -74,7 +80,7 @@ export default function RecognitionPage() {
       label: "Độ chính xác AI",
       value: `${overallAccuracy.toFixed(1)}%`,
       icon: <VerifiedUserIcon />,
-      gradient: "linear-gradient(135deg, #059669 0%, #047857 100%)",
+      gradient: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`,
       delta: `Trên ${totalEvaluated.toLocaleString()} lượt quét`,
       deltaColor: "success" as const,
     },
@@ -82,7 +88,7 @@ export default function RecognitionPage() {
       label: "Lượt hợp lệ",
       value: totalGranted.toLocaleString(),
       icon: <GppGoodIcon />,
-      gradient: "linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)",
+      gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`,
       delta: "Xác thực danh tính thành công",
       deltaColor: "default" as const,
     },
@@ -90,7 +96,7 @@ export default function RecognitionPage() {
       label: "Phát hiện giả mạo",
       value: totalSpoof.toLocaleString(),
       icon: <GppBadIcon />,
-      gradient: "linear-gradient(135deg, #DC2626 0%, #B91C1C 100%)",
+      gradient: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#DC2626"]} 0%, ${LIB_IUH_LEGACY_COLORS["#B91C1C"]} 100%)`,
       delta: "Anti-spoofing ngăn chặn",
       deltaColor: totalSpoof > 0 ? "error" : "success",
     },
@@ -98,52 +104,53 @@ export default function RecognitionPage() {
       label: "Không khớp khuôn mặt",
       value: totalNoMatch.toLocaleString(),
       icon: <PersonSearchIcon />,
-      gradient: "linear-gradient(135deg, #D4AF37 0%, #B89628 100%)",
+      gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.warning} 0%, ${LIB_IUH_COLORS.warning} 100%)`,
       delta: "Chưa đăng ký khuôn mặt",
       deltaColor: "default" as const,
     },
   ];
 
   return (
-    <Stack spacing={3} >
-      <TabNavigation tabs={tabs} />
+    <LibIuhStack spacing={3} >
 
-      <SectionLayout
+
+      <LibIuhSectionLayout
+        navigation={<LibIuhTabNavigation tabs={tabs} />}
         title="Thống kê nhận diện khuôn mặt & Cổng"
         subtitle="Số liệu 30 ngày qua: tỷ lệ chấp thuận, phát hiện giả mạo qua liveness và độ chính xác"
         icon={<VerifiedUserIcon />}
         actions={
-          <Button size="small" startIcon={<RefreshIcon />} onClick={fetchData} disabled={loading}>
-            {loading ? <CircularProgress size={20} /> : "Làm mới"}
-          </Button>
+          <LibIuhButton size="small" startIcon={<RefreshIcon />} onClick={fetchData} disabled={loading}>
+            {loading ? <LibIuhCircularProgress size={20} /> : "Làm mới"}
+          </LibIuhButton>
         }
-        kpiCards={<KpiGrid cards={kpiCards} />}
+        kpiCards={<LibIuhKpiGrid cards={kpiCards} />}
       >
         {loading && (
-          <Chip variant="outlined" label="Đang tải dữ liệu..." icon={<CircularProgress size={16} />} color="info" />
+          <LibIuhChip variant="outlined" label="Đang tải dữ liệu..." icon={<LibIuhCircularProgress size={16} />} color="info" />
         )}
 
         {error && (
-          <Alert
+          <LibIuhAlert
             severity="error"
             action={
-              <Button color="inherit" size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
+              <LibIuhButton color="inherit" size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
                 Thử lại
-              </Button>
+              </LibIuhButton>
             }
           >
             {error}
-          </Alert>
+          </LibIuhAlert>
         )}
 
         {isEmpty && (
-          <Alert severity="info">
+          <LibIuhAlert severity="info">
             Chưa có dữ liệu nhận diện. Hiện chưa có sự kiện nhận diện khuôn mặt nào được ghi nhận tại cổng hoặc kiosk.
-          </Alert>
+          </LibIuhAlert>
         )}
 
         {data && data.length > 0 && (
-          <ChartCard title="Xu hướng nhận diện khuôn mặt 30 ngày qua" subtitle="Hợp lệ, Không khớp, Giả mạo theo từng ngày" height={380}>
+          <LibIuhChartCard title="Xu hướng nhận diện khuôn mặt 30 ngày qua" subtitle="Hợp lệ, Không khớp, Giả mạo theo từng ngày" height={380}>
             <ResponsiveContainer width="100%" height={380}>
               <BarChart data={data} margin={{ top: 10, right: 10, left: 10, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={theme.palette.divider} vertical={false} />
@@ -162,54 +169,54 @@ export default function RecognitionPage() {
                 />
                 <Legend
                   wrapperStyle={{ color: theme.palette.text.secondary, fontSize: 12 }}
-                  formatter={(value) => <span style={{ color: theme.palette.text.primary, fontWeight: 600 }}>{value}</span>}
+                  formatter={(value) => <LibIuhChartLegendLabel>{value}</LibIuhChartLegendLabel>}
                 />
-                <Bar dataKey="granted" name="Hợp lệ" fill={theme.palette.mode === "dark" ? "#34D399" : "#059669"} radius={[4, 4, 0, 0]} />
-                <Bar dataKey="no_match" name="Không khớp" fill={theme.palette.mode === "dark" ? "#FBBF24" : "#D4AF37"} radius={[4, 4, 0, 0]} />
-                <Bar dataKey="spoof" name="Giả mạo" fill={theme.palette.mode === "dark" ? "#F87171" : "#8B0000"} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="granted" name="Hợp lệ" fill={theme.palette.mode === "dark" ? LIB_IUH_LEGACY_COLORS["#34D399"] : LIB_IUH_LEGACY_COLORS["#059669"]} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="no_match" name="Không khớp" fill={theme.palette.mode === "dark" ? LIB_IUH_LEGACY_COLORS["#FBBF24"] : LIB_IUH_COLORS.warning} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="spoof" name="Giả mạo" fill={theme.palette.mode === "dark" ? LIB_IUH_LEGACY_COLORS["#F87171"] : LIB_IUH_COLORS.primary} radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
-          </ChartCard>
+          </LibIuhChartCard>
         )}
 
         {data && data.length > 0 && (
-          <Box sx={{ mt: 3 }}>
-            <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
+          <LibIuhBox sx={boxMtSx}>
+            <LibIuhTypography variant="h6" sx={typographyH6FontWeightMbSx}>
               Chi tiết từng ngày
-            </Typography>
-            <Box sx={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse" }}>
-                <thead>
-                  <tr style={{ background: "action.hover" }}>
-                    <th style={{ padding: "12px 16px", textAlign: "left" }}>Ngày</th>
-                    <th style={{ padding: "12px 16px", textAlign: "right" }}>Hợp lệ</th>
-                    <th style={{ padding: "12px 16px", textAlign: "right" }}>Không khớp</th>
-                    <th style={{ padding: "12px 16px", textAlign: "right" }}>Giả mạo</th>
-                    <th style={{ padding: "12px 16px", textAlign: "right" }}>Tổng</th>
-                    <th style={{ padding: "12px 16px", textAlign: "right" }}>Độ chính xác</th>
-                  </tr>
-                </thead>
-                <tbody>
+            </LibIuhTypography>
+            <LibIuhBox sx={boxOverflowXSx}>
+              <LibIuhTable>
+                <LibIuhTableHead>
+                  <LibIuhTableRow>
+                    <LibIuhTableCell>Ngày</LibIuhTableCell>
+                    <LibIuhTableCell align="right">Hợp lệ</LibIuhTableCell>
+                    <LibIuhTableCell align="right">Không khớp</LibIuhTableCell>
+                    <LibIuhTableCell align="right">Giả mạo</LibIuhTableCell>
+                    <LibIuhTableCell align="right">Tổng</LibIuhTableCell>
+                    <LibIuhTableCell align="right">Độ chính xác</LibIuhTableCell>
+                  </LibIuhTableRow>
+                </LibIuhTableHead>
+                <LibIuhTableBody>
                   {data.map((d) => {
                     const total = (d.granted || 0) + (d.no_match || 0) + (d.spoof || 0);
                     const accuracy = total > 0 ? ((d.granted || 0) / total * 100).toFixed(1) : 0;
                     return (
-                      <tr key={d.date} style={{ borderBottom: "1px solid", borderColor: "divider" }}>
-                        <td style={{ padding: "12px 16px" }}>{d.date}</td>
-                        <td style={{ padding: "12px 16px", textAlign: "right", color: "success.main" }}>{d.granted || 0}</td>
-                        <td style={{ padding: "12px 16px", textAlign: "right", color: "warning.main" }}>{d.no_match || 0}</td>
-                        <td style={{ padding: "12px 16px", textAlign: "right", color: "error.main" }}>{d.spoof || 0}</td>
-                        <td style={{ padding: "12px 16px", textAlign: "right", fontWeight: 700 }}>{total}</td>
-                        <td style={{ padding: "12px 16px", textAlign: "right", fontWeight: 700 }}>{accuracy}%</td>
-                      </tr>
+                      <LibIuhTableRow key={d.date}>
+                        <LibIuhTableCell>{d.date}</LibIuhTableCell>
+                        <LibIuhTableCell align="right"><LibIuhTypography component="span" color="success.main">{d.granted || 0}</LibIuhTypography></LibIuhTableCell>
+                        <LibIuhTableCell align="right"><LibIuhTypography component="span" color="warning.main">{d.no_match || 0}</LibIuhTypography></LibIuhTableCell>
+                        <LibIuhTableCell align="right"><LibIuhTypography component="span" color="error.main">{d.spoof || 0}</LibIuhTypography></LibIuhTableCell>
+                        <LibIuhTableCell align="right" className="font-bold">{total}</LibIuhTableCell>
+                        <LibIuhTableCell align="right" className="font-bold">{accuracy}%</LibIuhTableCell>
+                      </LibIuhTableRow>
                     );
                   })}
-                </tbody>
-              </table>
-            </Box>
-          </Box>
+                </LibIuhTableBody>
+              </LibIuhTable>
+            </LibIuhBox>
+          </LibIuhBox>
         )}
-      </SectionLayout>
-    </Stack>
+      </LibIuhSectionLayout>
+    </LibIuhStack>
   );
 }

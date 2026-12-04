@@ -1,31 +1,41 @@
 'use client';
 
+
+
+import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhCircularProgress, LibIuhTypography, LibIuhBoldText } from "@/shared/primitives";
 import React from 'react';
 import dynamic from 'next/dynamic';
-import { Box, CircularProgress, Typography } from '@mui/material';
 
-const VRViewer = dynamic(() => import('@/app/library/vr-tour/_components/VRViewer'), {
+const boxLayoutSx = {
+  width: "100vw",
+  height: "100vh",
+  bgcolor: LIB_IUH_LEGACY_COLORS["#020617"],
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+} as const;
+
+const circularProgressColorMbSx = { color: "primary.light", mb: 2 } as const;
+const typographyBody2ColorMtSx = { color: "grey.500", mt: 0.5 } as const;
+const boxWidthHeightSx = { width: "100vw", height: "100vh", overflow: "hidden", bgcolor: "common.black" } as const;
+
+
+const LibIuhVRViewer = dynamic(() => import('@/shared/LibIuhVRViewer'), {
   ssr: false,
   loading: () => (
-    <Box
-      sx={{
-        width: "100vw",
-        height: "100vh",
-        bgcolor: "#020617",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
+    <LibIuhBox
+      sx={boxLayoutSx}
     >
-      <CircularProgress size={48} sx={{ color: "primary.light", mb: 2 }} />
-      <Typography variant="h6" color="common.white" sx={{ fontWeight: 700 }}>
+      <LibIuhCircularProgress size={48} sx={circularProgressColorMbSx} />
+      <LibIuhBoldText variant="h6" color="common.white">
         Đang tải không gian tham quan 3D...
-      </Typography>
-      <Typography variant="body2" sx={{ color: "grey.500", mt: 0.5 }}>
+      </LibIuhBoldText>
+      <LibIuhTypography variant="body2" sx={typographyBody2ColorMtSx}>
         Vui lòng chờ trong giây lát
-      </Typography>
-    </Box>
+      </LibIuhTypography>
+    </LibIuhBox>
   ),
 });
 
@@ -38,31 +48,23 @@ export default function VRTourPage() {
 
   if (!mounted) {
     return (
-      <Box
-        sx={{
-          width: "100vw",
-          height: "100vh",
-          bgcolor: "#020617",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
+      <LibIuhBox
+        sx={boxLayoutSx}
       >
-        <CircularProgress size={48} sx={{ color: "primary.light", mb: 2 }} />
-        <Typography variant="h6" color="common.white" sx={{ fontWeight: 700 }}>
+        <LibIuhCircularProgress size={48} sx={circularProgressColorMbSx} />
+        <LibIuhBoldText variant="h6" color="common.white">
           Đang tải không gian tham quan 3D...
-        </Typography>
-        <Typography variant="body2" sx={{ color: "grey.500", mt: 0.5 }}>
+        </LibIuhBoldText>
+        <LibIuhTypography variant="body2" sx={typographyBody2ColorMtSx}>
           Vui lòng chờ trong giây lát
-        </Typography>
-      </Box>
+        </LibIuhTypography>
+      </LibIuhBox>
     );
   }
 
   return (
-    <Box component="main" sx={{ width: "100vw", height: "100vh", overflow: "hidden", bgcolor: "common.black" }}>
-      <VRViewer />
-    </Box>
+    <LibIuhBox component="main" sx={boxWidthHeightSx}>
+      <LibIuhVRViewer />
+    </LibIuhBox>
   );
 }

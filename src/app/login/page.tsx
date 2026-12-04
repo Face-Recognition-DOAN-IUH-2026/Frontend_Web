@@ -1,15 +1,10 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhBox, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Alert,
-  Box,
-  CircularProgress,
-  Stack,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { useTheme } from "@mui/material";
 import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import FaceRetouchingNaturalOutlinedIcon from "@mui/icons-material/FaceRetouchingNaturalOutlined";
@@ -23,6 +18,41 @@ import {
   ForgotPasswordDialog,
   ForcePasswordChangeDialog,
 } from "./_components";
+
+const boxLayoutSx = {
+  minHeight: "100vh",
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr", md: "1fr 1fr", lg: "55% 45%" },
+} as const;
+const boxLayoutSx2 = {
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+  alignItems: "center",
+  p: { xs: 3, sm: 4, md: 5 },
+  bgcolor: "background.default",
+  minHeight: "100vh",
+} as const;
+const boxLayoutSx3 = { display: { xs: "flex", md: "none" }, alignItems: "center", justifyContent: "center", mb: 4 } as const;
+const boxHeightWidthSx = { height: 44, width: "auto", objectFit: "contain" } as const;
+const boxWidthMaxWidthSx = { width: "100%", maxWidth: 420 } as const;
+const boxMbSx = { mb: 3.5 } as const;
+const typographyH4FontWeightMbSx = { fontWeight: 700, mb: 0.5, fontFamily: "Wix Madefor Display, sans-serif" } as const;
+const typographyFontSizeSx = { fontSize: "0.95rem" } as const;
+const boxDisplayBgcolorSx = {
+  display: "flex",
+  bgcolor: "action.hover",
+  borderRadius: 1,
+  p: 0.5,
+  mb: 3,
+  border: "1px solid",
+  borderColor: "divider",
+} as const;
+const lockOutlinedIconFontSizeSx = { fontSize: 17 } as const;
+const alertMbBorderRadiusSx = { mb: 2.5, borderRadius: 2 } as const;
+const boxMtPtSx = { mt: 3.5, pt: 2.5, borderTop: "1px solid", borderColor: "divider", textAlign: "center" } as const;
+const typographyCaptionDisplayMtSx = { display: "block", mt: 0.5 } as const;
+const typographyCaptionDisplayTextAlignSx = { display: "block", textAlign: "center", mt: 3 } as const;
 
 type LoginMode = "password" | "face";
 
@@ -102,63 +132,43 @@ export default function LoginPage() {
 
   return (
     <>
-      <Box
-        sx={{
-          minHeight: "100vh",
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "1fr 1fr", lg: "55% 45%" },
-        }}
+      <LibIuhBox
+        sx={boxLayoutSx}
       >
         {/* Left Hero Panel */}
         <LoginBrandHero />
 
         {/* Right Form Panel */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            p: { xs: 3, sm: 4, md: 5 },
-            bgcolor: "background.default",
-            minHeight: "100vh",
-          }}
+        <LibIuhBox
+          sx={boxLayoutSx2}
         >
           {/* Mobile-only logo */}
-          <Box sx={{ display: { xs: "flex", md: "none" }, alignItems: "center", justifyContent: "center", mb: 4 }}>
-            <Box
+          <LibIuhBox sx={boxLayoutSx3}>
+            <LibIuhBox
               component="img"
               src={theme.palette.mode === "dark" ? "/logo-white.png" : "/logo.png"}
               alt="IUH Logo"
-              sx={{ height: 44, width: "auto", objectFit: "contain" }}
+              sx={boxHeightWidthSx}
             />
-          </Box>
+          </LibIuhBox>
 
-          <Box sx={{ width: "100%", maxWidth: 420 }}>
+          <LibIuhBox sx={boxWidthMaxWidthSx}>
             {/* Header */}
-            <Box sx={{ mb: 3.5 }}>
-              <Typography variant="h4" sx={{ fontWeight: 800, mb: 0.5, fontFamily: "Space Grotesk, sans-serif" }}>
+            <LibIuhBox sx={boxMbSx}>
+              <LibIuhTypography variant="h4" sx={typographyH4FontWeightMbSx}>
                 Đăng nhập
-              </Typography>
-              <Typography color="text.secondary" sx={{ fontSize: "0.95rem" }}>
+              </LibIuhTypography>
+              <LibIuhTypography color="text.secondary" sx={typographyFontSizeSx}>
                 Chào mừng trở lại! Vui lòng đăng nhập để tiếp tục.
-              </Typography>
-            </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
 
             {/* Mode Tabs */}
-            <Box
-              sx={{
-                display: "flex",
-                bgcolor: "action.hover",
-                borderRadius: 2.5,
-                p: 0.5,
-                mb: 3,
-                border: "1px solid",
-                borderColor: "divider",
-              }}
+            <LibIuhBox
+              sx={boxDisplayBgcolorSx}
             >
               {(["password", "face"] as LoginMode[]).map((m) => (
-                <Box
+                <LibIuhBox
                   key={m}
                   onClick={() => switchMode(m)}
                   sx={{
@@ -178,7 +188,7 @@ export default function LoginPage() {
                       ? {
                           bgcolor: "background.paper",
                           color: "primary.main",
-                          boxShadow: "0 2px 8px rgba(139, 0, 0, 0.12)",
+                          boxShadow: "0 2px 8px rgba(48, 79, 254, 0.12)",
                         }
                       : {
                           color: "text.secondary",
@@ -188,27 +198,27 @@ export default function LoginPage() {
                 >
                   {m === "password" ? (
                     <>
-                      <LockOutlinedIcon sx={{ fontSize: 17 }} />
+                      <LockOutlinedIcon sx={lockOutlinedIconFontSizeSx} />
                       Mật khẩu
                     </>
                   ) : (
                     <>
-                      <FaceRetouchingNaturalOutlinedIcon sx={{ fontSize: 17 }} />
+                      <FaceRetouchingNaturalOutlinedIcon sx={lockOutlinedIconFontSizeSx} />
                       Khuôn mặt AI
                     </>
                   )}
-                </Box>
+                </LibIuhBox>
               ))}
-            </Box>
+            </LibIuhBox>
 
             {/* Error Alert */}
-            {error && <Alert severity="error" sx={{ mb: 2.5, borderRadius: 2 }}>{error}</Alert>}
+            {error && <LibIuhAlert severity="error" sx={alertMbBorderRadiusSx}>{error}</LibIuhAlert>}
 
             {/* Success */}
             {success && (
-              <Alert icon={<CheckCircleOutlineOutlinedIcon />} severity="success" sx={{ mb: 2.5, borderRadius: 2 }}>
+              <LibIuhAlert icon={<CheckCircleOutlineOutlinedIcon />} severity="success" sx={alertMbBorderRadiusSx}>
                 Đăng nhập thành công. Đang chuyển hướng...
-              </Alert>
+              </LibIuhAlert>
             )}
 
             {/* Render Forms */}
@@ -237,22 +247,22 @@ export default function LoginPage() {
             )}
 
             {/* Patron Notice */}
-            <Box sx={{ mt: 3.5, pt: 2.5, borderTop: "1px solid", borderColor: "divider", textAlign: "center" }}>
-              <Typography variant="body2" color="text.secondary">
+            <LibIuhBox sx={boxMtPtSx}>
+              <LibIuhTypography variant="body2" color="text.secondary">
                 Tài khoản độc giả do Thư viện cấp theo mã sinh viên.
-              </Typography>
-              <Typography variant="caption" color="text.disabled" sx={{ display: "block", mt: 0.5 }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="caption" color="text.disabled" sx={typographyCaptionDisplayMtSx}>
                 Độc giả mới vui lòng liên hệ quầy dịch vụ thư viện để kích hoạt thẻ.
-              </Typography>
-            </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
 
             {/* Footer */}
-            <Typography variant="caption" color="text.disabled" sx={{ display: "block", textAlign: "center", mt: 3 }}>
+            <LibIuhTypography variant="caption" color="text.disabled" sx={typographyCaptionDisplayTextAlignSx}>
               © {new Date().getFullYear()} Thư Viện IUH — Hệ thống Quản lý Thư viện Thông minh
-            </Typography>
-          </Box>
-        </Box>
-      </Box>
+            </LibIuhTypography>
+          </LibIuhBox>
+        </LibIuhBox>
+      </LibIuhBox>
 
       {/* Forgot Password Dialog */}
       <ForgotPasswordDialog

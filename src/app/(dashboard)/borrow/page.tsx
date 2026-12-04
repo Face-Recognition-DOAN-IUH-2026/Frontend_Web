@@ -1,33 +1,24 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
+
+import { LibIuhAlert, LibIuhAlertTitle, LibIuhBox, LibIuhButton, LibIuhPaper, LibIuhStack } from "@/shared/primitives";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  Alert,
-  AlertTitle,
-  Box,
-  Button,
-  Paper,
-  Slide,
-  Stack,
-  Step,
-  StepButton,
-  StepLabel,
-  Stepper,
-  useTheme,
-} from "@mui/material";
+import { useTheme } from "@mui/material";
+import { LibIuhSlide as Slide, LibIuhStep as Step, LibIuhStepButton as StepButton, LibIuhStepLabel as StepLabel, LibIuhStepper as Stepper } from "@/shared/primitives";
 import BorrowIcon from "@mui/icons-material/AssignmentIndOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 
 import BorrowScannerDialog from "@/app/(dashboard)/_components/BorrowScannerDialog";
 import BorrowIPCameraDialog from "@/app/(dashboard)/_components/BorrowIPCameraDialog";
-import OverdueGuideModal from "@/app/(dashboard)/_components/OverdueGuideModal";
+import LibIuhOverdueGuideModal from "@/shared/LibIuhOverdueGuideModal";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useTaskSSE } from "@/lib/hooks/useTaskSSE";
 import { useToast } from "@/lib/toast-context";
 import { slideInRight } from "@/lib/animations";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import { getAlertSeverity, getAlertTitle } from "@/lib/alert-utils";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 
 import {
   BorrowStepPatron,
@@ -38,6 +29,25 @@ import {
   type BorrowCartItem,
   type SlipReceiptItem,
 } from "@/app/(dashboard)/_components/borrow";
+
+const stackHeightSx = { height: "calc(100vh - 120px)" } as const;
+const buttonOutlinedBorderRadiusBorderColorSx = {
+  borderRadius: "4px",
+  borderColor: "divider",
+  textTransform: "none",
+} as const;
+const boxPxSx = { px: 1 } as const;
+const paperOutlinedPBorderRadiusSx = {
+  p: 2.5,
+  borderRadius: 1,
+  bgcolor: "background.paper",
+} as const;
+const stepperAppearanceSx = {
+  "& .MuiStepIcon-root.Mui-active": { color: "primary.main" },
+  "& .MuiStepIcon-root.Mui-completed": { color: "secondary.main" },
+  "& .MuiStepLabel-label.Mui-active": { fontWeight: 700, color: "primary.main" },
+} as const;
+const buttonOutlinedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 700, ml: 1, whiteSpace: "nowrap", borderRadius: "4px" } as const;
 
 export default function BorrowPage() {
   const theme = useTheme();
@@ -411,9 +421,9 @@ export default function BorrowPage() {
   }, [borrowConfig.max_borrow_days]);
 
   return (
-    <Stack spacing={3} sx={{ height: "calc(100vh - 120px)" }}>
-      <Box sx={staggerSx(0)}>
-        <PageHeader
+    <LibIuhStack spacing={3} sx={stackHeightSx}>
+      <LibIuhBox sx={staggerSx(0)}>
+        <LibIuhPageHeader
           title="Mượn sách"
           subtitle={
             patronId
@@ -423,42 +433,31 @@ export default function BorrowPage() {
           icon={BorrowIcon}
           actions={
             patronId ? (
-              <Button
+              <LibIuhButton
                 variant="outlined"
                 size="small"
                 startIcon={<RefreshIcon />}
                 onClick={handleClearSession}
-                sx={{
-                  borderRadius: "4px",
-                  borderColor: "divider",
-                  textTransform: "none",
-                }}
+                sx={buttonOutlinedBorderRadiusBorderColorSx}
               >
                 Làm mới phiên
-              </Button>
+              </LibIuhButton>
             ) : null
           }
         />
-      </Box>
+      </LibIuhBox>
+<LibIuhPageBody>
 
       {/* 3-Step Wizard Navigation */}
-      <Box sx={{ px: 1 }}>
-        <Paper
+      <LibIuhBox sx={boxPxSx}>
+        <LibIuhPaper
           variant="outlined"
-          sx={{
-            p: 2.5,
-            borderRadius: 2.5,
-            bgcolor: "background.paper",
-          }}
+          sx={paperOutlinedPBorderRadiusSx}
         >
           <Stepper
             activeStep={slipSuccess ? 3 : currentStep}
             alternativeLabel
-            sx={{
-              "& .MuiStepIcon-root.Mui-active": { color: "primary.main" },
-              "& .MuiStepIcon-root.Mui-completed": { color: "secondary.main" },
-              "& .MuiStepLabel-label.Mui-active": { fontWeight: 700, color: "primary.main" },
-            }}
+            sx={stepperAppearanceSx}
           >
             {[
               { label: "Xác minh độc giả", disabled: false, reason: "" },
@@ -495,34 +494,34 @@ export default function BorrowPage() {
               </Step>
             ))}
           </Stepper>
-        </Paper>
-      </Box>
+        </LibIuhPaper>
+      </LibIuhBox>
 
       {/* Global Notice / Error Alert */}
       {error ? (
         <Slide direction="down" in={!!error} timeout={250}>
-          <Alert
+          <LibIuhAlert
             severity={getAlertSeverity(error)}
             onClose={() => setError("")}
             action={
               error.includes("chưa vào thư viện") ? (
-                <Button
+                <LibIuhButton
                   color="inherit"
                   size="small"
                   variant="outlined"
                   disabled={checkingIn}
                   onClick={handleManualPresenceCheckIn}
-                  sx={{ textTransform: "none", fontWeight: 700, ml: 1, whiteSpace: "nowrap", borderRadius: "4px" }}
+                  sx={buttonOutlinedTextTransformFontWeightSx}
                 >
                   {checkingIn ? "Đang xác nhận..." : "Xác nhận có mặt tại quầy"}
-                </Button>
+                </LibIuhButton>
               ) : undefined
             }
             sx={{ animation: `${slideInRight} 0.25s ease-out`, borderRadius: "4px", alignItems: "center" }}
           >
-            <AlertTitle>{getAlertTitle(error)}</AlertTitle>
+            <LibIuhAlertTitle>{getAlertTitle(error)}</LibIuhAlertTitle>
             {error}
-          </Alert>
+          </LibIuhAlert>
         </Slide>
       ) : null}
 
@@ -658,10 +657,11 @@ export default function BorrowPage() {
         />
       )}
 
-      <OverdueGuideModal
+      <LibIuhOverdueGuideModal
         open={overdueGuideOpen}
         onClose={() => setOverdueGuideOpen(false)}
       />
-    </Stack>
+    </LibIuhPageBody>
+</LibIuhStack>
   );
 }

@@ -1,30 +1,11 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
 import React, { useState } from "react";
-import {
-  Box,
-  Button,
-  Chip,
-  Collapse,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Paper,
-  Select,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  ToggleButton,
-  ToggleButtonGroup,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { Collapse, alpha, useTheme } from "@mui/material";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import Check from "@mui/icons-material/Check";
 import CodeOutlinedIcon from "@mui/icons-material/CodeOutlined";
@@ -47,6 +28,96 @@ import {
   type ScheduleStaff,
 } from "@/lib/types";
 import { roleLabel } from "@/lib/utils";
+import { styled } from "@mui/material/styles";
+
+const typographyH5FontWeightColorSx = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#059669"] } as const;
+const typographyH5FontWeightColorSx2 = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#0284C7"] } as const;
+const checkCircleOutlineOutlinedIconFontSizeColorSx = { fontSize: 18, color: LIB_IUH_LEGACY_COLORS["#059669"] } as const;
+const typographyFontFamilyFontSizeSx = { fontFamily: "JetBrains Mono, monospace", fontSize: "0.8rem", fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#94A3B8"] } as const;
+const boxPMSx = {
+  p: 2,
+  m: 0,
+  maxHeight: 280,
+  overflow: "auto",
+  fontFamily: "JetBrains Mono, monospace",
+  fontSize: "0.78rem",
+  lineHeight: 1.6,
+  color: LIB_IUH_LEGACY_COLORS["#38BDF8"],
+} as const;
+
+const paperOutlinedLayoutSx = {
+  p: 2.5,
+  borderRadius: 2,
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  display: "flex",
+  flexDirection: { xs: "column", sm: "row" },
+  justifyContent: "space-between",
+  alignItems: { xs: "flex-start", sm: "center" },
+  gap: 2,
+} as const;
+const verifiedUserOutlinedIconFontSizeSx = { fontSize: 24 } as const;
+const typographyBody2FontSizeSx = { fontSize: "0.84rem" } as const;
+const chipFontWeightBorderRadiusSx = { fontWeight: 700, borderRadius: 1, py: 0.5 } as const;
+const boxLayoutSx = {
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
+  gap: 2,
+} as const;
+const paperOutlinedPBorderRadiusSx = {
+  p: 2,
+  borderRadius: 2,
+  borderColor: "divider",
+  bgcolor: "background.paper",
+} as const;
+const LibIuhPaperOutlinedPBorderRadius = styled(LibIuhPaper)(({ theme }) => theme.unstable_sx(paperOutlinedPBorderRadiusSx)) as typeof LibIuhPaper;
+const typographyCaptionFontWeightTextTransformSx = { fontWeight: 700, textTransform: "uppercase" } as const;
+const stackAlignItemsMtSx = { alignItems: "baseline", mt: 0.5 } as const;
+const stackAlignItemsMtSx2 = { alignItems: "center", mt: 1 } as const;
+const chipFontWeightBorderRadiusSx2 = { fontWeight: 700, borderRadius: 1 } as const;
+const boxLayoutSx2 = {
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr", lg: "1fr 1.15fr" },
+  gap: 2.5,
+} as const;
+const paperOutlinedPBorderRadiusSx2 = {
+  p: 2.5,
+  borderRadius: 2,
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  display: "flex",
+  flexDirection: "column",
+} as const;
+const boxMbSx = { mb: 2 } as const;
+const typographySubtitle2FontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.92rem" } as const;
+const stackMaxHeightOverflowYSx = { maxHeight: 420, overflowY: "auto", pr: 0.5 } as const;
+const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: "primary.main", textTransform: "uppercase", letterSpacing: 0.5, display: "block", mb: 0.75 } as const;
+const boxDisplayFlexWrapSx = { display: "flex", flexWrap: "wrap", gap: 0.75 } as const;
+const checkCircleOutlineOutlinedIconFontSizeSx = { fontSize: "14px !important" } as const;
+const typographyBody2FontStylePySx = { fontStyle: "italic", py: 2, textAlign: "center" } as const;
+const paperOutlinedBorderRadiusBorderColorSx = {
+  borderRadius: 2,
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  overflow: "hidden",
+} as const;
+const tableContainerMaxHeightSx = { maxHeight: 420 } as const;
+const tableCellFontWeightWidthSx = { fontWeight: 700, width: "25%" } as const;
+const tableCellPySx = { py: 1.1 } as const;
+const typographyBody2FontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.82rem" } as const;
+const tableCellPySx2 = { py: 1 } as const;
+const boxPtSx = { pt: 1 } as const;
+const buttonTextTextTransformColorSx = { textTransform: "none", color: "text.secondary", fontSize: "0.82rem", fontWeight: 600 } as const;
+const boxLayoutSx3 = {
+  p: 1.5,
+  px: 2,
+  borderBottom: "1px solid rgba(255,255,255,0.08)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+} as const;
+const codeOutlinedIconFontSizeColorSx = { fontSize: 18, color: "primary.light" } as const;
+const checkFontSizeSx = { fontSize: 16 } as const;
 
 export interface EffectiveInspectorTabProps {
   effectivePermissionsPreview: EffectivePermissions;
@@ -127,99 +198,14 @@ export function EffectiveInspectorTab({
   }, [effectivePermissionsPreview.crud]);
 
   return (
-    <Stack spacing={2.5}>
-      {/* ── TOP TARGET SELECTOR: Kiểm tra theo Nhân viên hoặc Chức vụ ──── */}
-      {setInspectorMode && (
-        <Paper
-          variant="outlined"
-          sx={{
-            p: 2,
-            borderRadius: 2,
-            borderColor: "divider",
-            bgcolor: "background.paper",
-            display: "flex",
-            flexDirection: { xs: "column", md: "row" },
-            alignItems: { xs: "stretch", md: "center" },
-            justifyContent: "space-between",
-            gap: 2,
-          }}
-        >
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-            <Typography variant="body2" sx={{ fontWeight: 700, color: "text.secondary" }}>
-              Đối tượng kiểm tra:
-            </Typography>
-            <ToggleButtonGroup
-              size="small"
-              exclusive
-              value={inspectorMode}
-              onChange={(_, v) => v && setInspectorMode(v)}
-            >
-              <ToggleButton value="user" sx={{ textTransform: "none", fontWeight: 700, px: 2 }}>
-                Theo Nhân viên
-              </ToggleButton>
-              <ToggleButton value="role" sx={{ textTransform: "none", fontWeight: 700, px: 2 }}>
-                Theo Chức vụ
-              </ToggleButton>
-            </ToggleButtonGroup>
-          </Stack>
-
-          <Box sx={{ minWidth: { xs: "100%", md: 340 } }}>
-            {inspectorMode === "user" && staffList && setSelectedUserId ? (
-              <FormControl fullWidth size="small">
-                <InputLabel id="inspector-staff-label">Chọn nhân viên để kiểm tra</InputLabel>
-                <Select
-                  labelId="inspector-staff-label"
-                  label="Chọn nhân viên để kiểm tra"
-                  value={selectedUserId || ""}
-                  onChange={(e) => setSelectedUserId(e.target.value)}
-                  sx={{ borderRadius: 1.5 }}
-                >
-                  {staffList.map((st) => (
-                    <MenuItem key={st.id} value={st.id}>
-                      {st.fullName || st.email} ({roles?.[st.role]?.label || roleLabel(st.role)})
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            ) : roles && setSelectedRole ? (
-              <FormControl fullWidth size="small">
-                <InputLabel id="inspector-role-label">Chọn chức vụ để kiểm tra</InputLabel>
-                <Select
-                  labelId="inspector-role-label"
-                  label="Chọn chức vụ để kiểm tra"
-                  value={selectedRole || "staff"}
-                  onChange={(e) => setSelectedRole(e.target.value)}
-                  sx={{ borderRadius: 1.5 }}
-                >
-                  {Object.keys(roles).map((rKey) => (
-                    <MenuItem key={rKey} value={rKey}>
-                      {roles[rKey]?.label || roleLabel(rKey)} ({rKey})
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            ) : null}
-          </Box>
-        </Paper>
-      )}
-
+    <LibIuhStack spacing={2.5}>
       {/* ── TOP BANNER: Nhân viên đang kiểm tra & Trạng thái ─────────────────── */}
-      <Paper
+      <LibIuhPaper
         variant="outlined"
-        sx={{
-          p: 2.5,
-          borderRadius: 2,
-          borderColor: "divider",
-          bgcolor: "background.paper",
-          display: "flex",
-          flexDirection: { xs: "column", sm: "row" },
-          justifyContent: "space-between",
-          alignItems: { xs: "flex-start", sm: "center" },
-          gap: 2,
-        }}
+        sx={paperOutlinedLayoutSx}
       >
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-          <Box
+        <LibIuhCenteredStack direction="row" spacing={1.5}>
+          <LibIuhBox
             sx={{
               width: 42,
               height: 42,
@@ -231,19 +217,19 @@ export function EffectiveInspectorTab({
               flexShrink: 0,
             }}
           >
-            <VerifiedUserOutlinedIcon sx={{ fontSize: 24 }} />
-          </Box>
-          <Box>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
+            <VerifiedUserOutlinedIcon sx={verifiedUserOutlinedIconFontSizeSx} />
+          </LibIuhBox>
+          <LibIuhBox>
+            <LibIuhBoldText variant="subtitle1">
               Bản Tóm Tắt Quyền Hạn Đang Áp Dụng
-            </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ fontSize: "0.84rem" }}>
+            </LibIuhBoldText>
+            <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2FontSizeSx}>
               Tổng hợp quyền thực tế nhân viên có thể sử dụng khi đăng nhập vào hệ thống
-            </Typography>
-          </Box>
-        </Stack>
+            </LibIuhTypography>
+          </LibIuhBox>
+        </LibIuhCenteredStack>
 
-        <Chip
+        <LibIuhChip
           icon={effectivePermissionsPreview.isCustom ? <CheckCircleOutlineOutlinedIcon /> : undefined}
           label={
             effectivePermissionsPreview.isCustom
@@ -251,76 +237,54 @@ export function EffectiveInspectorTab({
               : "Đang dùng bộ quyền chuẩn theo chức vụ"
           }
           color={effectivePermissionsPreview.isCustom ? "primary" : "default"}
-          sx={{ fontWeight: 700, borderRadius: 1, py: 0.5 }}
+          sx={chipFontWeightBorderRadiusSx}
         />
-      </Paper>
+      </LibIuhPaper>
 
       {/* ── KPI METRICS SUMMARY CARDS ───────────────────────────────────────── */}
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
-          gap: 2,
-        }}
+      <LibIuhBox
+        sx={boxLayoutSx}
       >
-        <Paper
+        <LibIuhPaperOutlinedPBorderRadius
           variant="outlined"
-          sx={{
-            p: 2,
-            borderRadius: 2,
-            borderColor: "divider",
-            bgcolor: "background.paper",
-          }}
         >
-          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: "uppercase" }}>
+          <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightTextTransformSx}>
             Màn hình được phép mở
-          </Typography>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "baseline", mt: 0.5 }}>
-            <Typography variant="h5" sx={{ fontWeight: 800, color: "#059669" }}>
+          </LibIuhTypography>
+          <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsMtSx}>
+            <LibIuhTypography variant="h5" sx={typographyH5FontWeightColorSx}>
               {effectivePermissionsPreview.allowedPages.length}
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
+            </LibIuhTypography>
+            <LibIuhTypography variant="body2" color="text.secondary">
               / {ALL_ROUTES.length} màn hình
-            </Typography>
-          </Stack>
-        </Paper>
+            </LibIuhTypography>
+          </LibIuhStack>
+        </LibIuhPaperOutlinedPBorderRadius>
 
-        <Paper
+        <LibIuhPaperOutlinedPBorderRadius
           variant="outlined"
-          sx={{
-            p: 2,
-            borderRadius: 2,
-            borderColor: "divider",
-            bgcolor: "background.paper",
-          }}
         >
-          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: "uppercase" }}>
+          <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightTextTransformSx}>
             Thao tác nghiệp vụ được cấp
-          </Typography>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "baseline", mt: 0.5 }}>
-            <Typography variant="h5" sx={{ fontWeight: 800, color: "#0284C7" }}>
+          </LibIuhTypography>
+          <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsMtSx}>
+            <LibIuhTypography variant="h5" sx={typographyH5FontWeightColorSx2}>
               {crudStats.granted}
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
+            </LibIuhTypography>
+            <LibIuhTypography variant="body2" color="text.secondary">
               / {crudStats.total} tác vụ (6 thao tác x 7 phân hệ)
-            </Typography>
-          </Stack>
-        </Paper>
+            </LibIuhTypography>
+          </LibIuhStack>
+        </LibIuhPaperOutlinedPBorderRadius>
 
-        <Paper
+        <LibIuhPaperOutlinedPBorderRadius
           variant="outlined"
-          sx={{
-            p: 2,
-            borderRadius: 2,
-            borderColor: "divider",
-            bgcolor: "background.paper",
-          }}
         >
-          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: "uppercase" }}>
+          <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightTextTransformSx}>
             Phương thức cấp quyền
-          </Typography>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center", mt: 1 }}>
-            <Chip
+          </LibIuhTypography>
+          <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsMtSx2}>
+            <LibIuhChip
               size="small"
               icon={effectivePermissionsPreview.isCustom ? <CheckCircleOutlineOutlinedIcon /> : undefined}
               label={
@@ -329,116 +293,100 @@ export function EffectiveInspectorTab({
                   : "Bộ quyền chuẩn theo chức vụ"
               }
               color={effectivePermissionsPreview.isCustom ? "primary" : "default"}
-              sx={{ fontWeight: 700, borderRadius: 1 }}
+              sx={chipFontWeightBorderRadiusSx2}
             />
-          </Stack>
-        </Paper>
-      </Box>
+          </LibIuhStack>
+        </LibIuhPaperOutlinedPBorderRadius>
+      </LibIuhBox>
 
       {/* ── 2 COLUMN SUMMARY: Quyền mở màn hình & Quyền thao tác dữ liệu ─────── */}
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "1fr", lg: "1fr 1.15fr" },
-          gap: 2.5,
-        }}
+      <LibIuhBox
+        sx={boxLayoutSx2}
       >
         {/* Left: Danh sách màn hình được phép mở */}
-        <Paper
+        <LibIuhPaper
           variant="outlined"
-          sx={{
-            p: 2.5,
-            borderRadius: 2,
-            borderColor: "divider",
-            bgcolor: "background.paper",
-            display: "flex",
-            flexDirection: "column",
-          }}
+          sx={paperOutlinedPBorderRadiusSx2}
         >
-          <Box sx={{ mb: 2 }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 800, fontSize: "0.92rem" }}>
+          <LibIuhBox sx={boxMbSx}>
+            <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightFontSizeSx}>
               Màn hình chức năng được phép mở ({effectivePermissionsPreview.allowedPages.length} mục)
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
+            </LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.secondary">
               Các tính năng xuất hiện trên thanh điều hướng menu của nhân viên
-            </Typography>
-          </Box>
+            </LibIuhTypography>
+          </LibIuhBox>
 
-          <Stack spacing={2} sx={{ maxHeight: 420, overflowY: "auto", pr: 0.5 }}>
+          <LibIuhStack spacing={2} sx={stackMaxHeightOverflowYSx}>
             {(Object.keys(allowedRoutesByCategory) as RouteCategory[]).map((cat) => {
               const paths = allowedRoutesByCategory[cat] || [];
               if (paths.length === 0) return null;
 
               return (
-                <Box key={cat}>
-                  <Typography variant="caption" sx={{ fontWeight: 800, color: "primary.main", textTransform: "uppercase", letterSpacing: 0.5, display: "block", mb: 0.75 }}>
+                <LibIuhBox key={cat}>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
                     {CATEGORY_LABELS[cat]} ({paths.length})
-                  </Typography>
-                  <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
+                  </LibIuhTypography>
+                  <LibIuhBox sx={boxDisplayFlexWrapSx}>
                     {paths.map((path) => (
-                      <Chip
+                      <LibIuhChip
                         key={path}
                         label={getRouteLabel(path)}
                         size="small"
-                        icon={<CheckCircleOutlineOutlinedIcon sx={{ fontSize: "14px !important" }} />}
+                        icon={<CheckCircleOutlineOutlinedIcon sx={checkCircleOutlineOutlinedIconFontSizeSx} />}
                         sx={{
                           fontWeight: 600,
                           fontSize: "0.78rem",
                           borderRadius: 1,
-                          bgcolor: alpha("#059669", 0.08),
-                          color: "#059669",
+                          bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.08),
+                          color: LIB_IUH_LEGACY_COLORS["#059669"],
                           border: "1px solid",
-                          borderColor: alpha("#059669", 0.2),
+                          borderColor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.2),
                         }}
                       />
                     ))}
-                  </Box>
-                </Box>
+                  </LibIuhBox>
+                </LibIuhBox>
               );
             })}
 
             {effectivePermissionsPreview.allowedPages.length === 0 && (
-              <Typography variant="body2" color="text.secondary" sx={{ fontStyle: "italic", py: 2, textAlign: "center" }}>
+              <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2FontStylePySx}>
                 Nhân viên hiện không được mở màn hình nào.
-              </Typography>
+              </LibIuhTypography>
             )}
-          </Stack>
-        </Paper>
+          </LibIuhStack>
+        </LibIuhPaper>
 
         {/* Right: Bảng thao tác nghiệp vụ (6 Actions) */}
-        <Paper
+        <LibIuhPaper
           variant="outlined"
-          sx={{
-            borderRadius: 2,
-            borderColor: "divider",
-            bgcolor: "background.paper",
-            overflow: "hidden",
-          }}
+          sx={paperOutlinedBorderRadiusBorderColorSx}
         >
-          <Box
+          <LibIuhBox
             sx={{
               px: 2.5,
               py: 1.75,
               borderBottom: 1,
               borderColor: "divider",
-              bgcolor: isDark ? "background.default" : "#F8FAFC",
+              bgcolor: isDark ? "background.default" : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
             }}
           >
-            <Typography variant="subtitle2" sx={{ fontWeight: 800, fontSize: "0.92rem" }}>
+            <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightFontSizeSx}>
               Quyền thao tác nghiệp vụ thư viện (Chi tiết 6 hành động)
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
+            </LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.secondary">
               Chi tiết các tác vụ được phép thực hiện trên từng phân hệ sách & bạn đọc
-            </Typography>
-          </Box>
+            </LibIuhTypography>
+          </LibIuhBox>
 
-          <TableContainer sx={{ maxHeight: 420 }}>
-            <Table size="small" stickyHeader>
-              <TableHead>
-                <TableRow sx={{ bgcolor: isDark ? alpha("#FFFFFF", 0.02) : "#F1F5F9" }}>
-                  <TableCell sx={{ fontWeight: 700, width: "25%" }}>Phân hệ</TableCell>
+          <LibIuhTableContainer sx={tableContainerMaxHeightSx}>
+            <LibIuhTable size="small" stickyHeader>
+              <LibIuhTableHead>
+                <LibIuhTableRow sx={{ bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.02) : LIB_IUH_LEGACY_COLORS["#F1F5F9"] }}>
+                  <LibIuhTableCell sx={tableCellFontWeightWidthSx}>Phân hệ</LibIuhTableCell>
                   {ALL_ACTIONS.map((act) => (
-                    <TableCell
+                    <LibIuhTableCell
                       key={act}
                       align="center"
                       sx={{
@@ -446,26 +394,26 @@ export function EffectiveInspectorTab({
                         width: "12.5%",
                         color:
                           act === "approve"
-                            ? "#7C3AED"
+                            ? LIB_IUH_LEGACY_COLORS["#7C3AED"]
                             : act === "print"
-                            ? "#0284C7"
+                            ? LIB_IUH_LEGACY_COLORS["#0284C7"]
                             : act === "create"
-                            ? "#16A34A"
+                            ? LIB_IUH_LEGACY_COLORS["#16A34A"]
                             : act === "update"
-                            ? "#D97706"
+                            ? LIB_IUH_LEGACY_COLORS["#D97706"]
                             : act === "delete"
-                            ? "#DC2626"
+                            ? LIB_IUH_LEGACY_COLORS["#DC2626"]
                             : "text.primary",
                       }}
                     >
                       {ACTION_LABELS[act] || act}
                       {act === "approve" && " ✦"}
                       {act === "print" && " 🖨️"}
-                    </TableCell>
+                    </LibIuhTableCell>
                   ))}
-                </TableRow>
-              </TableHead>
-              <TableBody>
+                </LibIuhTableRow>
+              </LibIuhTableHead>
+              <LibIuhTableBody>
                 {ALL_RESOURCES.map((res) => {
                   const perms = effectivePermissionsPreview.crud?.[res] || {
                     read: false,
@@ -477,79 +425,72 @@ export function EffectiveInspectorTab({
                   };
 
                   return (
-                    <TableRow key={res} hover>
-                      <TableCell sx={{ py: 1.1 }}>
-                        <Typography variant="body2" sx={{ fontWeight: 700, fontSize: "0.82rem" }}>
+                    <LibIuhTableRow key={res} hover>
+                      <LibIuhTableCell sx={tableCellPySx}>
+                        <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx}>
                           {RESOURCE_LABELS[res] || res}
-                        </Typography>
-                      </TableCell>
+                        </LibIuhTypography>
+                      </LibIuhTableCell>
                       {ALL_ACTIONS.map((act) => {
                         const isGranted = Boolean(perms[act]);
                         return (
-                          <TableCell key={act} align="center" sx={{ py: 1 }}>
+                          <LibIuhTableCell key={act} align="center" sx={tableCellPySx2}>
                             {isGranted ? (
-                              <CheckCircleOutlineOutlinedIcon sx={{ fontSize: 18, color: "#059669" }} />
+                              <CheckCircleOutlineOutlinedIcon sx={checkCircleOutlineOutlinedIconFontSizeColorSx} />
                             ) : (
-                              <CancelOutlinedIcon sx={{ fontSize: 18, color: isDark ? "#475569" : "#CBD5E1" }} />
+                              <CancelOutlinedIcon sx={{ fontSize: 18, color: isDark ? LIB_IUH_LEGACY_COLORS["#475569"] : LIB_IUH_LEGACY_COLORS["#CBD5E1"] }} />
                             )}
-                          </TableCell>
+                          </LibIuhTableCell>
                         );
                       })}
-                    </TableRow>
+                    </LibIuhTableRow>
                   );
                 })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </Paper>
-      </Box>
+              </LibIuhTableBody>
+            </LibIuhTable>
+          </LibIuhTableContainer>
+        </LibIuhPaper>
+      </LibIuhBox>
 
       {/* ── BOTTOM: Tùy chọn xem dữ liệu kỹ thuật (Ẩn mặc định cho thủ thư) ──── */}
-      <Box sx={{ pt: 1 }}>
-        <Button
+      <LibIuhBox sx={boxPtSx}>
+        <LibIuhButton
           size="small"
           variant="text"
           startIcon={showJson ? <ExpandLessIcon /> : <ExpandMoreIcon />}
           onClick={() => setShowJson(!showJson)}
-          sx={{ textTransform: "none", color: "text.secondary", fontSize: "0.82rem", fontWeight: 600 }}
+          sx={buttonTextTextTransformColorSx}
         >
           {showJson ? "Ẩn cấu hình kỹ thuật (JSON)" : "Xem chi tiết cấu hình kỹ thuật (Dành cho Quản trị viên IT)"}
-        </Button>
+        </LibIuhButton>
 
         <Collapse in={showJson}>
-          <Paper
+          <LibIuhPaper
             variant="outlined"
             sx={{
               mt: 1.5,
               borderRadius: 2,
               borderColor: "divider",
-              bgcolor: isDark ? "#0A0D14" : "#1E293B",
-              color: "#E2E8F0",
+              bgcolor: isDark ? LIB_IUH_LEGACY_COLORS["#0A0D14"] : LIB_IUH_LEGACY_COLORS["#1E293B"],
+              color: LIB_IUH_LEGACY_COLORS["#E2E8F0"],
               overflow: "hidden",
             }}
           >
-            <Box
-              sx={{
-                p: 1.5,
-                px: 2,
-                borderBottom: "1px solid rgba(255,255,255,0.08)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
+            <LibIuhBox
+              sx={boxLayoutSx3}
             >
-              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                <CodeOutlinedIcon sx={{ fontSize: 18, color: "primary.light" }} />
-                <Typography sx={{ fontFamily: "JetBrains Mono, monospace", fontSize: "0.8rem", fontWeight: 700, color: "#94A3B8" }}>
+              <LibIuhCenteredStack direction="row" spacing={1}>
+                <CodeOutlinedIcon sx={codeOutlinedIconFontSizeColorSx} />
+                <LibIuhTypography sx={typographyFontFamilyFontSizeSx}>
                   runtime_payload.json
-                </Typography>
-              </Stack>
-              <Button
+                </LibIuhTypography>
+              </LibIuhCenteredStack>
+              <LibIuhButton
                 size="small"
-                startIcon={copied ? <Check sx={{ fontSize: 16 }} /> : <ContentCopyIcon sx={{ fontSize: 16 }} />}
+                startIcon={copied ? <Check sx={checkFontSizeSx} /> : <ContentCopyIcon sx={checkFontSizeSx} />}
                 onClick={handleCopy}
                 sx={{
-                  color: copied ? "#10B981" : "#E2E8F0",
+                  color: copied ? LIB_IUH_LEGACY_COLORS["#10B981"] : LIB_IUH_LEGACY_COLORS["#E2E8F0"],
                   textTransform: "none",
                   fontSize: "0.75rem",
                   fontWeight: 600,
@@ -558,28 +499,19 @@ export function EffectiveInspectorTab({
                 }}
               >
                 {copied ? "Đã chép" : "Sao chép cấu hình"}
-              </Button>
-            </Box>
+              </LibIuhButton>
+            </LibIuhBox>
 
-            <Box
+            <LibIuhBox
               component="pre"
-              sx={{
-                p: 2,
-                m: 0,
-                maxHeight: 280,
-                overflow: "auto",
-                fontFamily: "JetBrains Mono, monospace",
-                fontSize: "0.78rem",
-                lineHeight: 1.6,
-                color: "#38BDF8",
-              }}
+              sx={boxPMSx}
             >
               {jsonString}
-            </Box>
-          </Paper>
+            </LibIuhBox>
+          </LibIuhPaper>
         </Collapse>
-      </Box>
-    </Stack>
+      </LibIuhBox>
+    </LibIuhStack>
   );
 }
 export default EffectiveInspectorTab;

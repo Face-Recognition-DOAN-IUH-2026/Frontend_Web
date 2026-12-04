@@ -1,110 +1,135 @@
 "use client";
 
-import { Box, Typography } from "@mui/material";
+
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhTypography } from "@/shared/primitives";
 import AutoStoriesOutlinedIcon from "@mui/icons-material/AutoStoriesOutlined";
 import FaceRetouchingNaturalOutlinedIcon from "@mui/icons-material/FaceRetouchingNaturalOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 
+const boxDisplayFlexDirectionSx = {
+  display: { xs: "none", md: "flex" },
+  flexDirection: "column",
+  justifyContent: "space-between",
+  p: { md: 5, lg: 6 },
+  background: LIB_IUH_COLORS.primary,
+  position: "relative",
+  overflow: "hidden",
+} as const;
+const boxColorSx = { color: LIB_IUH_LEGACY_COLORS["#FCD34D"] } as const;
+const boxWidthHeightSx = {
+  width: 32,
+  height: 32,
+  borderRadius: 1.5,
+  bgcolor: "rgba(255,255,255,0.12)",
+  display: "grid",
+  placeItems: "center",
+  color: LIB_IUH_LEGACY_COLORS["#FCD34D"],
+  flexShrink: 0,
+} as const;
+
+const faceRetouchingNaturalOutlinedIconFontSizeSx = { fontSize: 18 } as const;
+const boxPositionInsetSx = { position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" } as const;
+const boxPositionTopSx = { position: "absolute", top: -80, right: -80, width: 320, height: 320, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.08)" } as const;
+const boxPositionTopSx2 = { position: "absolute", top: 60, right: 60, width: 180, height: 180, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.06)" } as const;
+const boxPositionBottomSx = { position: "absolute", bottom: 80, left: -60, width: 280, height: 280, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.06)" } as const;
+const boxPositionBottomSx2 = { position: "absolute", bottom: -30, right: 100, width: 200, height: 200, borderRadius: "50%", bgcolor: "rgba(217,119,6,0.12)" } as const;
+const boxPositionTopSx3 = {
+  position: "absolute",
+  top: "40%",
+  right: -40,
+  width: 200,
+  height: 200,
+  background: "radial-gradient(circle, rgba(41,128,185,0.4) 0%, transparent 70%)",
+} as const;
+const boxPositionZIndexSx = { position: "relative", zIndex: 1 } as const;
+const boxHeightWidthSx = { height: 42, width: "auto", objectFit: "contain" } as const;
+const typographyH2ColorFontWeightSx = {
+  color: "white",
+  fontWeight: 700,
+  lineHeight: 1.15,
+  mb: 2.5,
+  fontSize: { md: "2.4rem", lg: "2.8rem" },
+  fontFamily: "Wix Madefor Display, sans-serif",
+} as const;
+const typographyColorFontSizeSx = { color: "rgba(255,255,255,0.8)", fontSize: "1.05rem", lineHeight: 1.7, mb: 4 } as const;
+const boxLayoutSx = { display: "flex", alignItems: "center", gap: 1.5, mb: 1.5 } as const;
+const typographyColorFontSizeSx2 = { color: "rgba(255,255,255,0.9)", fontSize: "0.9rem" } as const;
+const boxBorderLeftPlSx = { borderLeft: "2px solid rgba(252,211,77,0.6)", pl: 2 } as const;
+const typographyColorFontSizeSx3 = { color: "rgba(255,255,255,0.6)", fontSize: "0.82rem", fontStyle: "italic" } as const;
+const typographyColorFontSizeSx4 = { color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", mt: 0.5 } as const;
+
 export default function LoginBrandHero() {
   const features = [
-    { icon: <FaceRetouchingNaturalOutlinedIcon sx={{ fontSize: 18 }} />, text: "Đăng nhập bằng khuôn mặt không cần thẻ" },
-    { icon: <AutoStoriesOutlinedIcon sx={{ fontSize: 18 }} />, text: "Theo dõi mượn trả sách thời gian thực" },
-    { icon: <ShieldOutlinedIcon sx={{ fontSize: 18 }} />, text: "Kiểm soát ra vào tự động, bảo mật cao" },
+    { icon: <FaceRetouchingNaturalOutlinedIcon sx={faceRetouchingNaturalOutlinedIconFontSizeSx} />, text: "Đăng nhập bằng khuôn mặt không cần thẻ" },
+    { icon: <AutoStoriesOutlinedIcon sx={faceRetouchingNaturalOutlinedIconFontSizeSx} />, text: "Theo dõi mượn trả sách thời gian thực" },
+    { icon: <ShieldOutlinedIcon sx={faceRetouchingNaturalOutlinedIconFontSizeSx} />, text: "Kiểm soát ra vào tự động, bảo mật cao" },
   ];
 
   return (
-    <Box
-      sx={{
-        display: { xs: "none", md: "flex" },
-        flexDirection: "column",
-        justifyContent: "space-between",
-        p: { md: 5, lg: 6 },
-        background: "linear-gradient(145deg, #0F3C5C 0%, #1E6091 50%, #2980B9 100%)",
-        position: "relative",
-        overflow: "hidden",
-      }}
+    <LibIuhBox
+      sx={boxDisplayFlexDirectionSx}
     >
       {/* Decorative geometric shapes */}
-      <Box sx={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
-        <Box sx={{ position: "absolute", top: -80, right: -80, width: 320, height: 320, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.08)" }} />
-        <Box sx={{ position: "absolute", top: 60, right: 60, width: 180, height: 180, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.06)" }} />
-        <Box sx={{ position: "absolute", bottom: 80, left: -60, width: 280, height: 280, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.06)" }} />
-        <Box sx={{ position: "absolute", bottom: -30, right: 100, width: 200, height: 200, borderRadius: "50%", bgcolor: "rgba(217,119,6,0.12)" }} />
-        <Box
-          sx={{
-            position: "absolute",
-            top: "40%",
-            right: -40,
-            width: 200,
-            height: 200,
-            background: "radial-gradient(circle, rgba(41,128,185,0.4) 0%, transparent 70%)",
-          }}
+      <LibIuhBox sx={boxPositionInsetSx}>
+        <LibIuhBox sx={boxPositionTopSx} />
+        <LibIuhBox sx={boxPositionTopSx2} />
+        <LibIuhBox sx={boxPositionBottomSx} />
+        <LibIuhBox sx={boxPositionBottomSx2} />
+        <LibIuhBox
+          sx={boxPositionTopSx3}
         />
-      </Box>
+      </LibIuhBox>
 
       {/* Logo + Brand */}
-      <Box sx={{ position: "relative", zIndex: 1 }}>
-        <Box
+      <LibIuhBox sx={boxPositionZIndexSx}>
+        <LibIuhBox
           component="img"
           src="/logo-white.png"
           alt="IUH Logo"
-          sx={{ height: 42, width: "auto", objectFit: "contain" }}
+          sx={boxHeightWidthSx}
         />
-      </Box>
+      </LibIuhBox>
 
       {/* Main hero content */}
-      <Box sx={{ position: "relative", zIndex: 1 }}>
-        <Typography
+      <LibIuhBox sx={boxPositionZIndexSx}>
+        <LibIuhTypography
           variant="h2"
-          sx={{
-            color: "white",
-            fontWeight: 800,
-            lineHeight: 1.15,
-            mb: 2.5,
-            fontSize: { md: "2.4rem", lg: "2.8rem" },
-            fontFamily: "Space Grotesk, sans-serif",
-          }}
+          sx={typographyH2ColorFontWeightSx}
         >
           Hệ thống Quản lý<br />
-          <Box component="span" sx={{ color: "#FCD34D" }}>Thư viện Thông minh</Box>
-        </Typography>
-        <Typography sx={{ color: "rgba(255,255,255,0.8)", fontSize: "1.05rem", lineHeight: 1.7, mb: 4 }}>
+          <LibIuhBox component="span" sx={boxColorSx}>Thư viện Thông minh</LibIuhBox>
+        </LibIuhTypography>
+        <LibIuhTypography sx={typographyColorFontSizeSx}>
           Quản lý độc giả, mượn trả sách và kiểm soát ra vào tự động bằng công nghệ nhận diện khuôn mặt AI.
-        </Typography>
+        </LibIuhTypography>
 
         {/* Feature highlights */}
         {features.map((f, i) => (
-          <Box key={i} sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 1.5 }}>
-            <Box
-              sx={{
-                width: 32,
-                height: 32,
-                borderRadius: 1.5,
-                bgcolor: "rgba(255,255,255,0.12)",
-                display: "grid",
-                placeItems: "center",
-                color: "#FCD34D",
-                flexShrink: 0,
-              }}
+          <LibIuhBox key={i} sx={boxLayoutSx}>
+            <LibIuhBox
+              sx={boxWidthHeightSx}
             >
               {f.icon}
-            </Box>
-            <Typography sx={{ color: "rgba(255,255,255,0.9)", fontSize: "0.9rem" }}>{f.text}</Typography>
-          </Box>
+            </LibIuhBox>
+            <LibIuhTypography sx={typographyColorFontSizeSx2}>{f.text}</LibIuhTypography>
+          </LibIuhBox>
         ))}
-      </Box>
+      </LibIuhBox>
 
       {/* Bottom quote */}
-      <Box sx={{ position: "relative", zIndex: 1 }}>
-        <Box sx={{ borderLeft: "2px solid rgba(252,211,77,0.6)", pl: 2 }}>
-          <Typography sx={{ color: "rgba(255,255,255,0.6)", fontSize: "0.82rem", fontStyle: "italic" }}>
+      <LibIuhBox sx={boxPositionZIndexSx}>
+        <LibIuhBox sx={boxBorderLeftPlSx}>
+          <LibIuhTypography sx={typographyColorFontSizeSx3}>
             &ldquo;Tri thức là nền tảng của sự phát triển&rdquo;
-          </Typography>
-          <Typography sx={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", mt: 0.5 }}>
+          </LibIuhTypography>
+          <LibIuhTypography sx={typographyColorFontSizeSx4}>
             — Trường Đại học Công nghiệp TP.HCM
-          </Typography>
-        </Box>
-      </Box>
-    </Box>
+          </LibIuhTypography>
+        </LibIuhBox>
+      </LibIuhBox>
+    </LibIuhBox>
   );
 }

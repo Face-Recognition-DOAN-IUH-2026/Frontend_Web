@@ -1,7 +1,9 @@
 "use client";
 
+import { LibIuhBox, LibIuhCircularProgress, LibIuhIconButton, LibIuhStack, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
+import { LibIuhShiftPanel as ShiftPanel } from "@/shared/LibIuhShiftPanel";
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Box, Button, Chip, CircularProgress, Collapse, IconButton, Paper, Stack, Tooltip, Typography } from "@mui/material";
+import { Collapse } from "@mui/material";
 import LoginIcon from "@mui/icons-material/LoginOutlined";
 import LogoutIcon from "@mui/icons-material/LogoutOutlined";
 import MyLocationIcon from "@mui/icons-material/MyLocationOutlined";
@@ -10,7 +12,6 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import api, { getErrorMessage } from "@/lib/api-client";
 import type { StaffScheduleAssignment } from "@/lib/types";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
 import { useToast } from "@/lib/toast-context";
 
 /** BE mở cửa sổ check-in trước giờ bắt đầu ca 45 phút (ScheduleService.checkIn). */
@@ -135,120 +136,77 @@ export default function MyShiftPanel({ onChanged, onOpenMap }: MyShiftPanelProps
   const currentMinutes = nowMinutes();
 
   return (
-    <Paper
+    <ShiftPanel.Surface
       variant="outlined"
-      sx={{
-        borderRadius: 2.5,
-        p: 2,
-        bgcolor: "background.paper",
-        borderColor: "divider",
-        height: "auto",
-        flex: "none",
-        boxShadow: (t) =>
-          t.palette.mode === "dark"
-            ? "0 4px 20px rgba(0, 0, 0, 0.25)"
-            : "0 2px 10px rgba(0, 0, 0, 0.03)",
-      }}
     >
-      <Stack
+      <ShiftPanel.Header
         direction={{ xs: "column", sm: "row" }}
         spacing={1.5}
-        sx={{
-          alignItems: { xs: "flex-start", sm: "center" },
-          justifyContent: "space-between",
-          mb: collapsed ? 0 : 1.5,
-        }}
+        data-collapsed={collapsed}
       >
-        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-          <Box
-            sx={{
-              width: 36,
-              height: 36,
-              borderRadius: 2,
-              bgcolor: "rgba(139, 0, 0, 0.08)",
-              color: "#8B0000",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-            }}
+        <ShiftPanel.HeaderGroup direction="row" spacing={1.25}>
+          <ShiftPanel.IconBox
           >
-            <LoginIcon sx={{ fontSize: 20 }} />
-          </Box>
-          <Box>
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800, lineHeight: 1.2 }}>
+            <ShiftPanel.TitleIcon />
+          </ShiftPanel.IconBox>
+          <LibIuhBox>
+            <ShiftPanel.HeaderGroup direction="row" spacing={1}>
+              <ShiftPanel.Title variant="subtitle1">
                 Ca trực hôm nay của tôi
-              </Typography>
-              <Chip
+              </ShiftPanel.Title>
+              <ShiftPanel.Count
                 size="small"
                 label={
                   items.length > 0
                     ? `${items.length} ca trực`
                     : "Không có ca trực"
                 }
-                sx={{
-                  height: 20,
-                  fontSize: "0.68rem",
-                  fontWeight: 700,
-                  bgcolor: items.length > 0 ? "rgba(139, 0, 0, 0.1)" : "action.hover",
-                  color: items.length > 0 ? "#8B0000" : "text.secondary",
-                  border: "1px solid",
-                  borderColor: items.length > 0 ? "rgba(139, 0, 0, 0.2)" : "transparent",
-                }}
+                data-has-shifts={items.length > 0}
               />
-            </Stack>
-            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.25 }}>
+            </ShiftPanel.HeaderGroup>
+            <ShiftPanel.Subtitle variant="caption" color="text.secondary">
               Điểm danh GPS và đối chiếu geofence khu vực phân công
-            </Typography>
-          </Box>
-        </Stack>
+            </ShiftPanel.Subtitle>
+          </LibIuhBox>
+        </ShiftPanel.HeaderGroup>
 
-        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", alignSelf: { xs: "flex-end", sm: "center" } }}>
-          <Tooltip title={collapsed ? "Mở rộng ca trực" : "Thu gọn"}>
-            <IconButton size="small" onClick={() => setCollapsed(!collapsed)}>
+        <ShiftPanel.HeaderActions direction="row" spacing={0.5}>
+          <LibIuhTooltip title={collapsed ? "Mở rộng ca trực" : "Thu gọn"}>
+            <LibIuhIconButton size="small" onClick={() => setCollapsed(!collapsed)}>
               {collapsed ? <KeyboardArrowDownIcon fontSize="small" /> : <KeyboardArrowUpIcon fontSize="small" />}
-            </IconButton>
-          </Tooltip>
-          <Tooltip title="Tải lại ca trực">
-            <IconButton size="small" onClick={load} disabled={loading}>
+            </LibIuhIconButton>
+          </LibIuhTooltip>
+          <LibIuhTooltip title="Tải lại ca trực">
+            <LibIuhIconButton size="small" onClick={load} disabled={loading}>
               <RefreshIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
-        </Stack>
-      </Stack>
+            </LibIuhIconButton>
+          </LibIuhTooltip>
+        </ShiftPanel.HeaderActions>
+      </ShiftPanel.Header>
 
       <Collapse in={!collapsed}>
         {error ? (
-          <Alert severity="error" onClose={() => setError(null)} sx={{ borderRadius: 2, mb: 1.5 }}>
+          <ShiftPanel.ErrorAlert severity="error" onClose={() => setError(null)}>
             {error}
-          </Alert>
+          </ShiftPanel.ErrorAlert>
         ) : null}
 
         {loading ? (
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center", py: 1.5 }}>
-            <CircularProgress size={16} />
-            <Typography variant="body2" color="text.secondary">
+          <ShiftPanel.Loading direction="row" spacing={1}>
+            <LibIuhCircularProgress size={16} />
+            <LibIuhTypography variant="body2" color="text.secondary">
               Đang tải ca trực...
-            </Typography>
-          </Stack>
+            </LibIuhTypography>
+          </ShiftPanel.Loading>
         ) : items.length === 0 ? (
-          <Box
-            sx={{
-              p: 1.5,
-              borderRadius: 2,
-              bgcolor: (t) => (t.palette.mode === "dark" ? "rgba(255,255,255,0.02)" : "rgba(0,0,0,0.02)"),
-              border: "1px dashed",
-              borderColor: "divider",
-              textAlign: "center",
-            }}
+          <ShiftPanel.Empty
           >
-            <Typography variant="body2" color="text.secondary">
+            <LibIuhTypography variant="body2" color="text.secondary">
               Hôm nay bạn không có ca trực nào được phân công.
-            </Typography>
-          </Box>
+            </LibIuhTypography>
+          </ShiftPanel.Empty>
         ) : (
-          <Stack spacing={1.25} sx={{ pt: 0.5 }}>
+          <ShiftPanel.List spacing={1.25}>
             {items.map((item) => {
             const startMin = toMinutes(item.shift?.startTime);
             const checkInOpenAt = startMin === null ? null : startMin - CHECK_IN_OPEN_MINUTES_BEFORE_SHIFT;
@@ -278,88 +236,74 @@ export default function MyShiftPanel({ onChanged, onOpenMap }: MyShiftPanelProps
               : { label: "Chưa đến giờ", color: "default" as const };
 
             return (
-              <Box
+              <ShiftPanel.Shift
                 key={item.id}
-                sx={{
-                  p: 2,
-                  borderRadius: 2.5,
-                  border: 1,
-                  borderColor: "divider",
-                  bgcolor: "background.paper",
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: 2,
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
               >
-                <Box sx={{ minWidth: 200 }}>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                <ShiftPanel.ShiftDetails>
+                  <ShiftPanel.ShiftHeader direction="row" spacing={1}>
+                    <ShiftPanel.ShiftTitle variant="subtitle2">
                       {item.shift?.name ?? "Ca trực"}
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    </ShiftPanel.ShiftTitle>
+                    <LibIuhTypography variant="caption" color="text.secondary">
                       {item.shift ? `${item.shift.startTime.slice(0, 5)} – ${item.shift.endTime.slice(0, 5)}` : ""}
-                    </Typography>
-                    <Chip size="small" label={statusChip.label} color={statusChip.color} sx={{ height: 20, fontSize: "0.65rem", fontWeight: 700 }} />
-                  </Stack>
+                    </LibIuhTypography>
+                    <ShiftPanel.Status size="small" label={statusChip.label} color={statusChip.color} />
+                  </ShiftPanel.ShiftHeader>
 
-                  <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                  <ShiftPanel.Attendance variant="caption" color="text.secondary">
                     {item.zone?.zoneName ?? "Chưa gán khu vực"}
                     {" · "}Vào: {checkInTime ?? "--:--"} · Ra: {checkOutTime ?? "--:--"}
-                  </Typography>
+                  </ShiftPanel.Attendance>
 
                   {!checkInOpened && !hasCheckedIn && !isCancelled ? (
-                    <Typography variant="caption" sx={{ display: "block", mt: 0.5, color: "warning.main" }}>
+                    <ShiftPanel.Warning variant="caption">
                       Check-in mở từ {CHECK_IN_OPEN_MINUTES_BEFORE_SHIFT} phút trước giờ bắt đầu ca.
-                    </Typography>
+                    </ShiftPanel.Warning>
                   ) : null}
-                </Box>
+                </ShiftPanel.ShiftDetails>
 
-                <Stack direction="row" spacing={1}>
+                <LibIuhStack direction="row" spacing={1}>
                   {canCheckIn ? (
-                    <Button
+                    <ShiftPanel.ActionButton
                       size="small"
                       variant="contained"
-                      startIcon={<MyLocationIcon sx={{ fontSize: 16 }} />}
+                      startIcon={<MyLocationIcon />}
                       disabled={actionId === `${item.id}:check-in`}
                       onClick={() => (onOpenMap ? onOpenMap(item) : handleCheckIn(item))}
-                      sx={{ borderRadius: 2, fontWeight: 700 }}
                     >
                       {actionId === `${item.id}:check-in` ? "Đang định vị..." : onOpenMap ? "Check-in bản đồ" : "Check-in"}
-                    </Button>
+                    </ShiftPanel.ActionButton>
                   ) : null}
 
                   {canCheckOut ? (
-                    <Button
+                    <ShiftPanel.ActionButton
                       size="small"
                       variant="outlined"
                       color="error"
-                      startIcon={<LogoutIcon sx={{ fontSize: 16 }} />}
+                      startIcon={<LogoutIcon />}
                       disabled={actionId === `${item.id}:check-out`}
                       onClick={() => handleCheckOut(item)}
-                      sx={{ borderRadius: 2, fontWeight: 700 }}
                     >
                       Check-out
-                    </Button>
+                    </ShiftPanel.ActionButton>
                   ) : null}
 
                   {!canCheckIn && !canCheckOut && !hasCheckedIn ? (
-                    <Tooltip title={isPendingManual ? "Đang chờ duyệt check-in thủ công" : "Chưa thể check-in"}>
+                    <LibIuhTooltip title={isPendingManual ? "Đang chờ duyệt check-in thủ công" : "Chưa thể check-in"}>
                       <span>
-                        <Button size="small" variant="outlined" disabled startIcon={<LoginIcon sx={{ fontSize: 16 }} />} sx={{ borderRadius: 2 }}>
+                        <ShiftPanel.UnavailableButton size="small" variant="outlined" disabled startIcon={<LoginIcon />}>
                           Check-in
-                        </Button>
+                        </ShiftPanel.UnavailableButton>
                       </span>
-                    </Tooltip>
+                    </LibIuhTooltip>
                   ) : null}
-                </Stack>
-              </Box>
+                </LibIuhStack>
+              </ShiftPanel.Shift>
             );
           })}
-        </Stack>
+        </ShiftPanel.List>
       )}
       </Collapse>
-    </Paper>
+    </ShiftPanel.Surface>
   );
 }

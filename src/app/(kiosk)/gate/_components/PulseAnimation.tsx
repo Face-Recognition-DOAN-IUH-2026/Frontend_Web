@@ -1,7 +1,9 @@
 'use client';
 
-import { Box } from '@mui/material';
-import { keyframes } from '@mui/system';
+
+
+import { LibIuhBox } from "@/shared/primitives";
+import { keyframes, styled } from "@mui/material/styles";
 
 const pulseAnimation = keyframes`
   0% { transform: scale(1); opacity: 0; }
@@ -14,50 +16,38 @@ interface PulseAnimationProps {
   size?: number;
 }
 
-const colorMap = {
-  blue: { border: 'primary.main', ring: 'primary.dark' },
-  emerald: { border: 'success.main', ring: 'success.dark' },
-  red: { border: 'error.main', ring: 'error.dark' },
-};
+const LibIuhPulseFrame = styled(LibIuhBox, { shouldForwardProp: (prop) => prop !== "diameter" })<{ diameter: number }>(({ diameter }) => ({
+  position: "relative",
+  width: diameter,
+  height: diameter,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+}));
 
-export default function PulseAnimation({ color = 'blue', size = 120 }: PulseAnimationProps) {
-  const colors = colorMap[color];
+const LibIuhPulseRing = styled(LibIuhBox)({
+  position: "absolute",
+  borderRadius: "50%",
+  border: "1px solid currentColor",
+});
 
+const LibIuhPulseOuterRing = styled(LibIuhPulseRing)({
+  inset: 0,
+  borderWidth: 2,
+  animation: pulseAnimation + " 2s ease-out infinite",
+});
+
+const LibIuhPulseMiddleRing = styled(LibIuhPulseRing)({ inset: 8, opacity: 0.4 });
+const LibIuhPulseInnerRing = styled(LibIuhPulseRing)({ inset: 16, opacity: 0.6 });
+
+const colors = { blue: "primary.main", emerald: "success.main", red: "error.main" } as const;
+
+export default function PulseAnimation({ color = "blue", size = 120 }: PulseAnimationProps) {
   return (
-    <Box sx={{ position: 'relative', width: size, height: size, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      {/* Outer pulse ring */}
-      <Box
-        sx={{
-          position: 'absolute',
-          inset: 0,
-          borderRadius: '50%',
-          border: 2,
-          borderColor: colors.border,
-          animation: `${pulseAnimation} 2s ease-out infinite`,
-        }}
-      />
-      {/* Middle ring */}
-      <Box
-        sx={{
-          position: 'absolute',
-          inset: '8px',
-          borderRadius: '50%',
-          border: 1,
-          borderColor: colors.border,
-          opacity: 0.4,
-        }}
-      />
-      {/* Inner ring */}
-      <Box
-        sx={{
-          position: 'absolute',
-          inset: '16px',
-          borderRadius: '50%',
-          border: 1,
-          borderColor: colors.border,
-          opacity: 0.6,
-        }}
-      />
-    </Box>
+    <LibIuhPulseFrame diameter={size} color={colors[color]}>
+      <LibIuhPulseOuterRing />
+      <LibIuhPulseMiddleRing />
+      <LibIuhPulseInnerRing />
+    </LibIuhPulseFrame>
   );
 }

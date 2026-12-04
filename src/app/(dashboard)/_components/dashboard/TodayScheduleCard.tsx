@@ -1,12 +1,27 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhStack, LibIuhTypography, LibIuhBoldText } from "@/shared/primitives";
 import Link from "next/link";
-import { Box, Button, Chip, Stack, Typography } from "@mui/material";
+
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CalendarIcon from "@mui/icons-material/CalendarMonthOutlined";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import type { StaffScheduleAssignment } from "@/lib/types";
+
+const calendarIconFontSizeColorSx = { fontSize: 40, color: "text.disabled" } as const;
+const stackPSx = { p: 2.5 } as const;
+const stackAlignItemsJustifyContentSx = {
+  alignItems: "center",
+  justifyContent: "space-between",
+  p: 1.5,
+  borderRadius: 2,
+  border: "1px solid",
+  borderColor: "divider",
+} as const;
+const stackAlignItemsMinWidthSx = { alignItems: "center", minWidth: 0 } as const;
+const chipFontWeightFontSizeSx = { fontWeight: 600, fontSize: "0.72rem" } as const;
 
 interface TodayScheduleCardProps {
   assignments: StaffScheduleAssignment[];
@@ -50,52 +65,45 @@ function statusLabel(status: string) {
 
 export default function TodayScheduleCard({ assignments, loading }: TodayScheduleCardProps) {
   return (
-    <DashboardCard
+    <LibIuhDashboardCard
       title="Lịch trực hôm nay"
       subtitle={`${assignments.length} ca trực`}
       actions={
-        <Button component={Link} href="/staff-schedules" endIcon={<ArrowForwardIcon />} size="small">
+        <LibIuhButton component={Link} href="/staff-schedules" endIcon={<ArrowForwardIcon />} size="small">
           Xem lịch
-        </Button>
+        </LibIuhButton>
       }
       noPadding
     >
       {assignments.length === 0 ? (
-        <EmptyState
-          icon={<CalendarIcon sx={{ fontSize: 40, color: "text.disabled" }} />}
+        <LibIuhEmptyState
+          icon={<CalendarIcon sx={calendarIconFontSizeColorSx} />}
           title="Hôm nay không có ca trực"
         />
       ) : (
-        <Stack spacing={1} sx={{ p: 2.5 }}>
+        <LibIuhStack spacing={1} sx={stackPSx}>
           {assignments.slice(0, 6).map((a) => (
-            <Stack
+            <LibIuhStack
               key={a.id}
               direction="row"
               spacing={1.5}
-              sx={{
-                alignItems: "center",
-                justifyContent: "space-between",
-                p: 1.5,
-                borderRadius: 2,
-                border: "1px solid",
-                borderColor: "divider",
-              }}
+              sx={stackAlignItemsJustifyContentSx}
             >
-              <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", minWidth: 0 }}>
-                <Box sx={{ minWidth: 0 }}>
-                  <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>
+              <LibIuhStack direction="row" spacing={1.5} sx={stackAlignItemsMinWidthSx}>
+                <LibIuhBox>
+                  <LibIuhBoldText variant="body2" noWrap>
                     {a.shift?.name || "Ca trực"} · {formatShiftTime(a.shift?.startTime, a.shift?.endTime)}
-                  </Typography>
-                  <Typography variant="caption" color="text.secondary" noWrap>
+                  </LibIuhBoldText>
+                  <LibIuhTypography variant="caption" color="text.secondary" noWrap>
                     {a.staff?.fullName || a.staffId} · {a.zone?.zoneName || a.zoneId}
-                  </Typography>
-                </Box>
-              </Stack>
-              <Chip size="small" label={statusLabel(a.status)} color={statusColor(a.status)} sx={{ fontWeight: 600, fontSize: "0.72rem" }} />
-            </Stack>
+                  </LibIuhTypography>
+                </LibIuhBox>
+              </LibIuhStack>
+              <LibIuhChip size="small" label={statusLabel(a.status)} color={statusColor(a.status)} sx={chipFontWeightFontSizeSx} />
+            </LibIuhStack>
           ))}
-        </Stack>
+        </LibIuhStack>
       )}
-    </DashboardCard>
+    </LibIuhDashboardCard>
   );
 }

@@ -1,20 +1,10 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
+
+import { LibIuhBox, LibIuhAlert, LibIuhAutocomplete, LibIuhAvatar, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDivider, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhFlexibleBox, LibIuhSemiboldText, LibIuhSpacedStack, LibIuhSemiboldChip } from "@/shared/primitives";
 import { useEffect, useState, useCallback, useRef } from "react";
-import {
-  Box,
-  Alert,
-  Autocomplete,
-  Avatar,
-  Button,
-  Chip,
-  CircularProgress,
-  Divider,
-  Paper,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import FaceOutlinedIcon from "@mui/icons-material/FaceOutlined";
 import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import ErrorOutlineOutlinedIcon from "@mui/icons-material/ErrorOutlineOutlined";
@@ -26,13 +16,30 @@ import FaceRetouchingNaturalOutlinedIcon from "@mui/icons-material/FaceRetouchin
 import ClearIcon from "@mui/icons-material/Clear";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useTaskSSE } from "@/lib/hooks/useTaskSSE";
-import MultiAngleCapture, { type CaptureAngle } from "@/app/(dashboard)/_components/MultiAngleCapture";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import LoadingOverlay from "@/app/(dashboard)/_components/ui/LoadingOverlay";
+import LibIuhMultiAngleCapture, { type CaptureAngle } from "@/shared/LibIuhMultiAngleCapture";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import { useToast } from "@/lib/toast-context";
 import type { PatronPublic } from "@/lib/types";
+
+const stackMaxWidthMxSx = { maxWidth: 960, mx: "auto" } as const;
+const stackAlignItemsWidthSx = { alignItems: "center", width: "100%", py: 0.5 } as const;
+const avatarWidthHeightSx = { width: 34, height: 34, bgcolor: "primary.light", fontSize: 14 } as const;
+const faceRetouchingNaturalOutlinedIconFontSizeSx = { fontSize: "14px !important" } as const;
+const paperOutlinedPBgcolorSx = {
+  p: 2,
+  bgcolor: "action.hover",
+  borderColor: "primary.main",
+  borderRadius: 2,
+} as const;
+const avatarWidthHeightSx2 = { width: 48, height: 48, bgcolor: "primary.main", fontSize: 18, fontWeight: 700 } as const;
+const alertPySx = { py: 0.5 } as const;
+const checkCircleOutlineOutlinedIconFontSizeSx = { fontSize: 44 } as const;
+const typographyH5FontWeightSx = { fontWeight: 850 } as const;
+const buttonContainedAlignSelfSx = { alignSelf: "flex-start" } as const;
+const alertMtSx = { mt: 2 } as const;
 
 export default function EnrollPage() {
   const { toast } = useToast();
@@ -156,27 +163,28 @@ export default function EnrollPage() {
   const success = result && result.status !== "error";
 
   return (
-    <Stack spacing={3} sx={{ maxWidth: 960, mx: "auto" }}>
-      <Box sx={staggerSx(0)}>
-        <PageHeader
+    <LibIuhStack spacing={3} sx={stackMaxWidthMxSx}>
+      <LibIuhBox sx={staggerSx(0)}>
+        <LibIuhPageHeader
           title="Đăng ký khuôn mặt"
           subtitle="Chụp 4 góc khuôn mặt (nhìn thẳng, quay phải, quay trái, cúi nhẹ) để nhận diện tại Cổng Kiosk và Quầy mượn trả."
           icon={FaceOutlinedIcon}
         />
-      </Box>
+      </LibIuhBox>
+<LibIuhPageBody>
 
       {/* Patron Selector for Counter Staff */}
-      <Box sx={staggerSx(1)}>
-        <DashboardCard>
-          <Stack spacing={2}>
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+      <LibIuhBox sx={staggerSx(1)}>
+        <LibIuhDashboardCard>
+          <LibIuhStack spacing={2}>
+            <LibIuhCenteredStack direction="row" spacing={1.5}>
               <PersonSearchOutlinedIcon color="primary" />
-              <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+              <LibIuhBoldText variant="subtitle1">
                 Đối tượng đăng ký tại quầy
-              </Typography>
-            </Stack>
+              </LibIuhBoldText>
+            </LibIuhCenteredStack>
 
-            <Autocomplete
+            <LibIuhAutocomplete
               options={patronOptions}
               getOptionLabel={(option) => `${option.full_name} (${option.student_code || "Không có MSSV"})`}
               value={selectedPatron}
@@ -192,31 +200,31 @@ export default function EnrollPage() {
                 const { key, ...otherProps } = props;
                 return (
                   <li key={option.id} {...otherProps}>
-                    <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", width: "100%", py: 0.5 }}>
-                      <Avatar sx={{ width: 34, height: 34, bgcolor: "primary.light", fontSize: 14 }}>
+                    <LibIuhStack direction="row" spacing={1.5} sx={stackAlignItemsWidthSx}>
+                      <LibIuhAvatar sx={avatarWidthHeightSx}>
                         {option.full_name?.charAt(0) || "P"}
-                      </Avatar>
-                      <Box sx={{ flex: 1, minWidth: 0 }}>
-                        <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      </LibIuhAvatar>
+                      <LibIuhFlexibleBox>
+                        <LibIuhSemiboldText variant="body2">
                           {option.full_name}
-                        </Typography>
-                        <Typography variant="caption" color="text.secondary">
+                        </LibIuhSemiboldText>
+                        <LibIuhTypography variant="caption" color="text.secondary">
                           MSSV: {option.student_code} · {option.class_name || "Lớp: N/A"}
-                        </Typography>
-                      </Box>
-                      <Chip
+                        </LibIuhTypography>
+                      </LibIuhFlexibleBox>
+                      <LibIuhChip
                         size="small"
-                        icon={<FaceRetouchingNaturalOutlinedIcon sx={{ fontSize: "14px !important" }} />}
+                        icon={<FaceRetouchingNaturalOutlinedIcon sx={faceRetouchingNaturalOutlinedIconFontSizeSx} />}
                         label={option.has_face ? "Đã có mặt" : "Chưa có"}
                         color={option.has_face ? "success" : "default"}
                         variant={option.has_face ? "filled" : "outlined"}
                       />
-                    </Stack>
+                    </LibIuhStack>
                   </li>
                 );
               }}
               renderInput={(params) => (
-                <TextField
+                <LibIuhTextField
                   {...params}
                   placeholder="Nhập tên hoặc MSSV của sinh viên / bạn đọc cần đăng ký khuôn mặt..."
                   label="Tìm kiếm độc giả (Để trống nếu đăng ký cho tài khoản của bạn)"
@@ -226,7 +234,7 @@ export default function EnrollPage() {
                       ...params.slotProps?.input,
                       endAdornment: (
                         <>
-                          {searchingPatrons ? <CircularProgress color="inherit" size={20} /> : null}
+                          {searchingPatrons ? <LibIuhCircularProgress color="inherit" size={20} /> : null}
                           {params.slotProps?.input?.endAdornment}
                         </>
                       ),
@@ -237,38 +245,32 @@ export default function EnrollPage() {
             />
 
             {selectedPatron ? (
-              <Paper
+              <LibIuhPaper
                 variant="outlined"
-                sx={{
-                  p: 2,
-                  bgcolor: "action.hover",
-                  borderColor: "primary.main",
-                  borderRadius: 2,
-                }}
+                sx={paperOutlinedPBgcolorSx}
               >
-                <Stack direction="row" spacing={2} sx={{ alignItems: "center", justifyContent: "space-between" }}>
-                  <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-                    <Avatar sx={{ width: 48, height: 48, bgcolor: "primary.main", fontSize: 18, fontWeight: 700 }}>
+                <LibIuhSpacedStack direction="row" spacing={2}>
+                  <LibIuhCenteredStack direction="row" spacing={2}>
+                    <LibIuhAvatar sx={avatarWidthHeightSx2}>
                       {selectedPatron.full_name?.charAt(0) || "S"}
-                    </Avatar>
-                    <Box>
-                      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                        <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
+                    </LibIuhAvatar>
+                    <LibIuhBox>
+                      <LibIuhCenteredStack direction="row" spacing={1}>
+                        <LibIuhBoldText variant="subtitle1">
                           {selectedPatron.full_name}
-                        </Typography>
-                        <Chip
+                        </LibIuhBoldText>
+                        <LibIuhSemiboldChip
                           size="small"
                           color={selectedPatron.has_face ? "warning" : "success"}
                           label={selectedPatron.has_face ? "Cập nhật lại khuôn mặt" : "Đăng ký khuôn mặt mới"}
-                          sx={{ fontWeight: 600 }}
                         />
-                      </Stack>
-                      <Typography variant="body2" color="text.secondary">
+                      </LibIuhCenteredStack>
+                      <LibIuhTypography variant="body2" color="text.secondary">
                         MSSV: <strong>{selectedPatron.student_code}</strong> · Lớp: {selectedPatron.class_name || "-"} · Email: {selectedPatron.email || "-"}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                  <Button
+                      </LibIuhTypography>
+                    </LibIuhBox>
+                  </LibIuhCenteredStack>
+                  <LibIuhButton
                     size="small"
                     color="inherit"
                     startIcon={<ClearIcon />}
@@ -278,47 +280,47 @@ export default function EnrollPage() {
                     }}
                   >
                     Bỏ chọn
-                  </Button>
-                </Stack>
-              </Paper>
+                  </LibIuhButton>
+                </LibIuhSpacedStack>
+              </LibIuhPaper>
             ) : (
-              <Alert severity="info" sx={{ py: 0.5 }}>
+              <LibIuhAlert severity="info" sx={alertPySx}>
                 Đang ở chế độ: <strong>Đăng ký cho chính tài khoản đang đăng nhập</strong>. Nếu muốn chụp mặt cho bạn đọc đứng trước quầy, hãy gõ tìm kiếm sinh viên ở trên.
-              </Alert>
+              </LibIuhAlert>
             )}
-          </Stack>
-        </DashboardCard>
-      </Box>
+          </LibIuhStack>
+        </LibIuhDashboardCard>
+      </LibIuhBox>
 
       {error ? (
-        <Box sx={staggerSx(2)}>
-          <Alert icon={<ErrorOutlineOutlinedIcon />} severity="error">{error}</Alert>
-        </Box>
+        <LibIuhBox sx={staggerSx(2)}>
+          <LibIuhAlert icon={<ErrorOutlineOutlinedIcon />} severity="error">{error}</LibIuhAlert>
+        </LibIuhBox>
       ) : null}
 
       {result ? (
-        <Box sx={staggerSx(2)}>
-          <DashboardCard>
-            <Stack spacing={2.5}>
-              <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                {success ? <CheckCircleOutlineOutlinedIcon color="success" sx={{ fontSize: 44 }} /> : <ErrorOutlineOutlinedIcon color="error" sx={{ fontSize: 44 }} />}
-                <Box>
-                  <Typography variant="h5" sx={{ fontWeight: 850 }}>
+        <LibIuhBox sx={staggerSx(2)}>
+          <LibIuhDashboardCard>
+            <LibIuhStack spacing={2.5}>
+              <LibIuhCenteredStack direction="row" spacing={1.5}>
+                {success ? <CheckCircleOutlineOutlinedIcon color="success" sx={checkCircleOutlineOutlinedIconFontSizeSx} /> : <ErrorOutlineOutlinedIcon color="error" sx={checkCircleOutlineOutlinedIconFontSizeSx} />}
+                <LibIuhBox>
+                  <LibIuhTypography variant="h5" sx={typographyH5FontWeightSx}>
                     {success ? "Đăng ký khuôn mặt thành công!" : "Đăng ký thất bại một phần"}
-                  </Typography>
-                  <Typography color="text.secondary">
+                  </LibIuhTypography>
+                  <LibIuhTypography color="text.secondary">
                     {success
                       ? `Hệ thống đã mã hóa và lưu trữ 4 vector đặc trưng của ${selectedPatron ? selectedPatron.full_name : "bạn đọc"}.`
                       : `${failedCount} góc ảnh chưa đạt yêu cầu. Toàn bộ đã được rollback an toàn.`}
-                  </Typography>
-                </Box>
-              </Stack>
+                  </LibIuhTypography>
+                </LibIuhBox>
+              </LibIuhCenteredStack>
 
               {result.results ? (
                 <>
-                  <Divider />
-                  <Stack spacing={1}>
-                    <Typography variant="overline" color="text.secondary">Kết quả từng góc</Typography>
+                  <LibIuhDivider />
+                  <LibIuhStack spacing={1}>
+                    <LibIuhTypography variant="overline" color="text.secondary">Kết quả từng góc</LibIuhTypography>
                     {result.results.map((item: any, index: number) => {
                       const angleLabels: Record<string, string> = {
                         frontal: "Nhìn thẳng (Chính diện)",
@@ -327,40 +329,41 @@ export default function EnrollPage() {
                         down: "Cúi nhẹ cằm (~15°)",
                       };
                       return (
-                        <Stack key={`${item.angle}-${index}`} direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
-                          <Typography sx={{ fontWeight: 600 }}>{angleLabels[item.angle] || item.angle}</Typography>
-                          <Chip
+                        <LibIuhSpacedStack key={`${item.angle}-${index}`} direction="row">
+                          <LibIuhSemiboldText>{angleLabels[item.angle] || item.angle}</LibIuhSemiboldText>
+                          <LibIuhChip
                             size="small"
                             color={item.status === "success" ? "success" : "error"}
                             label={item.status === "success" ? "Đạt chuẩn" : `Lỗi: ${item.error || "Không hợp lệ"}`}
                           />
-                        </Stack>
+                        </LibIuhSpacedStack>
                       );
                     })}
-                  </Stack>
+                  </LibIuhStack>
                 </>
               ) : null}
 
-              <Button variant="contained" startIcon={<RestartAltOutlinedIcon />} onClick={handleReset} sx={{ alignSelf: "flex-start" }}>
+              <LibIuhButton variant="contained" startIcon={<RestartAltOutlinedIcon />} onClick={handleReset} sx={buttonContainedAlignSelfSx}>
                 {success ? "Chụp tiếp bạn đọc khác" : "Thử chụp lại"}
-              </Button>
-            </Stack>
-          </DashboardCard>
-        </Box>
+              </LibIuhButton>
+            </LibIuhStack>
+          </LibIuhDashboardCard>
+        </LibIuhBox>
       ) : (isLoading && jobId) ? (
-        <Box sx={staggerSx(2)}>
-          <DashboardCard>
-            <LoadingOverlay loading message={`Đang phân tích khuôn mặt trên AI Engine... (Mã tác vụ: ${jobId})`} />
-          </DashboardCard>
-        </Box>
+        <LibIuhBox sx={staggerSx(2)}>
+          <LibIuhDashboardCard>
+            <LibIuhLoadingOverlay loading message={`Đang phân tích khuôn mặt trên AI Engine... (Mã tác vụ: ${jobId})`} />
+          </LibIuhDashboardCard>
+        </LibIuhBox>
       ) : (
-        <Box sx={staggerSx(2)}>
-          <DashboardCard>
-            <MultiAngleCapture consent={consent} setConsent={setConsent} onFilesReady={handleFilesReady} />
-            {isLoading ? <Alert severity="info" sx={{ mt: 2 }}>Đang gửi dữ liệu đăng ký lên máy chủ AI...</Alert> : null}
-          </DashboardCard>
-        </Box>
+        <LibIuhBox sx={staggerSx(2)}>
+          <LibIuhDashboardCard>
+            <LibIuhMultiAngleCapture consent={consent} setConsent={setConsent} onFilesReady={handleFilesReady} />
+            {isLoading ? <LibIuhAlert severity="info" sx={alertMtSx}>Đang gửi dữ liệu đăng ký lên máy chủ AI...</LibIuhAlert> : null}
+          </LibIuhDashboardCard>
+        </LibIuhBox>
       )}
-    </Stack>
+    </LibIuhPageBody>
+</LibIuhStack>
   );
 }

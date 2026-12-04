@@ -2,35 +2,20 @@
 
 import { useState, useEffect, useCallback, useMemo } from "react";
 import {
-  Alert,
-  Box,
-  Button,
-  Checkbox,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  FormControlLabel,
-  IconButton,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
-  Paper,
-  Stack,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+  LibIuhBox,
+  LibIuhCheckbox,
+  LibIuhCircularProgress,
+  LibIuhDivider,
+  LibIuhFormControlLabel,
+  LibIuhIconButton,
+  LibIuhList,
+  LibIuhStack,
+  LibIuhTooltip,
+  LibIuhTypography,
+} from "@/shared/primitives";
+import { LibIuhScheduleDialog as ScheduleDialog } from "@/shared/LibIuhScheduleDialog";
 import CloseIcon from "@mui/icons-material/Close";
-import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import EventRepeatRoundedIcon from "@mui/icons-material/EventRepeatRounded";
-import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
-import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useToast } from "@/lib/toast-context";
 import type { StaffScheduleAssignment } from "@/lib/types";
@@ -67,8 +52,6 @@ export default function CopyWeekDialog({
   currentWeekTo,
   onCopied,
 }: CopyWeekDialogProps) {
-  const theme = useTheme();
-  const isDark = theme.palette.mode === "dark";
   const { toast } = useToast();
 
   const [loading, setLoading] = useState(false);
@@ -197,9 +180,9 @@ export default function CopyWeekDialog({
       setSubmitting(false);
     }
 
-    if (successCount > 0) {
+    if (successCount> 0) {
       toast.success(
-        `Đã sao chép thành công ${successCount} ca trực sang tuần ${formatDateViet(currentWeekFrom)} - ${formatDateViet(currentWeekTo)}${failCount > 0 ? ` (${failCount} ca bỏ qua do xung đột)` : ""}`
+        `Đã sao chép thành công ${successCount} ca trực sang tuần ${formatDateViet(currentWeekFrom)} - ${formatDateViet(currentWeekTo)}${failCount> 0 ? ` (${failCount} ca bỏ qua do xung đột)` : ""}`
       );
       onCopied();
       onClose();
@@ -209,253 +192,206 @@ export default function CopyWeekDialog({
   };
 
   return (
-    <Dialog
+    <ScheduleDialog.Root
       open={open}
       onClose={submitting ? undefined : onClose}
       maxWidth="md"
       fullWidth
-      slotProps={{
-        paper: {
-          sx: {
-            borderRadius: 3,
-            bgcolor: "background.paper",
-            backgroundImage: "none",
-          },
-        },
-      }}
     >
-      <DialogTitle sx={{ m: 0, p: 2.5, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-          <Box
-            sx={{
-              width: 38,
-              height: 38,
-              borderRadius: 2,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              bgcolor: alpha(theme.palette.primary.main, 0.1),
-              color: "primary.main",
-            }}
-          >
+      <ScheduleDialog.Header>
+        <ScheduleDialog.HeaderGroup direction="row" spacing={1.5}>
+          <ScheduleDialog.HeaderIcon>
             <EventRepeatRoundedIcon />
-          </Box>
-          <Box>
-            <Typography variant="h6" sx={{ fontWeight: 800, fontSize: "1.1rem" }}>
+          </ScheduleDialog.HeaderIcon>
+          <LibIuhBox>
+            <ScheduleDialog.Heading variant="h6">
               Sao chép lịch trực tuần trước
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
+            </ScheduleDialog.Heading>
+            <LibIuhTypography variant="caption" color="text.secondary">
               Tái sử dụng phân công lịch tuần trước sang tuần hiện tại nhanh chóng
-            </Typography>
-          </Box>
-        </Stack>
-        <IconButton size="small" onClick={onClose} disabled={submitting}>
+            </LibIuhTypography>
+          </LibIuhBox>
+        </ScheduleDialog.HeaderGroup>
+        <LibIuhIconButton size="small" onClick={onClose} disabled={submitting}>
           <CloseIcon fontSize="small" />
-        </IconButton>
-      </DialogTitle>
+        </LibIuhIconButton>
+      </ScheduleDialog.Header>
 
-      <Divider />
+      <LibIuhDivider />
 
-      <DialogContent sx={{ p: 2.5 }}>
-        <Stack spacing={2.5}>
+      <ScheduleDialog.Content>
+        <LibIuhStack spacing={2.5}>
           {/* Week Comparison Header */}
-          <Paper
+          <ScheduleDialog.SummaryPanel
             variant="outlined"
-            sx={{
-              p: 2,
-              borderRadius: 2.5,
-              bgcolor: isDark ? alpha(theme.palette.background.default, 0.6) : alpha(theme.palette.action.hover, 0.3),
-            }}
           >
-            <Stack
+            <ScheduleDialog.Comparison
               direction={{ xs: "column", sm: "row" }}
               spacing={2}
-              sx={{ alignItems: "center", justifyContent: "space-around" }}
             >
               {/* Source Week */}
-              <Box sx={{ textAlign: "center" }}>
-                <Typography variant="caption" sx={{ fontWeight: 700, color: "text.secondary", textTransform: "uppercase" }}>
+              <ScheduleDialog.Summary>
+                <ScheduleDialog.SummaryCaption variant="caption">
                   Tuần nguồn (Tuần trước)
-                </Typography>
-                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "primary.main" }}>
+                </ScheduleDialog.SummaryCaption>
+                <ScheduleDialog.SourceDate variant="subtitle1">
                   {formatDateViet(sourceFrom)} — {formatDateViet(sourceTo)}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
+                </ScheduleDialog.SourceDate>
+                <LibIuhTypography variant="caption" color="text.secondary">
                   {loading ? "Đang tải..." : `${sourceAssignments.length} ca trực được tìm thấy`}
-                </Typography>
-              </Box>
+                </LibIuhTypography>
+              </ScheduleDialog.Summary>
 
-              <ArrowForwardRoundedIcon sx={{ color: "text.secondary", transform: { xs: "rotate(90deg)", sm: "none" } }} />
+              <ScheduleDialog.ComparisonArrow />
 
               {/* Target Week */}
-              <Box sx={{ textAlign: "center" }}>
-                <Typography variant="caption" sx={{ fontWeight: 700, color: "text.secondary", textTransform: "uppercase" }}>
+              <ScheduleDialog.Summary>
+                <ScheduleDialog.SummaryCaption variant="caption">
                   Tuần đích (Tuần đang xem)
-                </Typography>
-                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "secondary.main" }}>
+                </ScheduleDialog.SummaryCaption>
+                <ScheduleDialog.TargetDate variant="subtitle1">
                   {formatDateViet(currentWeekFrom)} — {formatDateViet(currentWeekTo)}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
+                </ScheduleDialog.TargetDate>
+                <LibIuhTypography variant="caption" color="text.secondary">
                   {targetExisting.length} ca hiện có trong tuần đích
-                </Typography>
-              </Box>
-            </Stack>
-          </Paper>
+                </LibIuhTypography>
+              </ScheduleDialog.Summary>
+            </ScheduleDialog.Comparison>
+          </ScheduleDialog.SummaryPanel>
 
           {error && (
-            <Alert severity="error" onClose={() => setError(null)} sx={{ borderRadius: 2 }}>
+            <ScheduleDialog.Feedback severity="error" onClose={() => setError(null)}>
               {error}
-            </Alert>
+            </ScheduleDialog.Feedback>
           )}
 
           {/* Settings Options */}
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ justifyContent: "space-between", alignItems: { sm: "center" } }}>
-            <FormControlLabel
+          <ScheduleDialog.SelectionBar direction={{ xs: "column", sm: "row" }} spacing={2}>
+            <LibIuhFormControlLabel
               control={
-                <Checkbox
+                <LibIuhCheckbox
                   size="small"
                   checked={skipDuplicates}
                   onChange={(e) => setSkipDuplicates(e.target.checked)}
                   color="primary"
-                />
+ />
               }
               label={
-                <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.85rem" }}>
+                <ScheduleDialog.OptionLabel variant="body2">
                   Tự động bỏ qua các ca đã có sẵn ở tuần đích
-                </Typography>
+                </ScheduleDialog.OptionLabel>
               }
-            />
+ />
 
-            {!loading && sourceAssignments.length > 0 && (
-              <Button size="small" onClick={toggleSelectAll} sx={{ textTransform: "none", fontWeight: 600 }}>
+            {!loading && sourceAssignments.length> 0 && (
+              <ScheduleDialog.SelectionButton size="small" onClick={toggleSelectAll}>
                 {selectedIds.size === sourceAssignments.length ? "Bỏ chọn tất cả" : "Chọn tất cả"}
-              </Button>
+              </ScheduleDialog.SelectionButton>
             )}
-          </Stack>
+          </ScheduleDialog.SelectionBar>
 
           {/* Assignments Preview List */}
           {loading ? (
-            <Box sx={{ py: 6, display: "flex", flexDirection: "column", alignItems: "center", gap: 1.5 }}>
-              <CircularProgress size={32} />
-              <Typography variant="body2" color="text.secondary">
+            <ScheduleDialog.Loading>
+              <LibIuhCircularProgress size={32} />
+              <LibIuhTypography variant="body2" color="text.secondary">
                 Đang nạp phân công ca trực từ tuần trước...
-              </Typography>
-            </Box>
+              </LibIuhTypography>
+            </ScheduleDialog.Loading>
           ) : sourceAssignments.length === 0 ? (
-            <Paper variant="outlined" sx={{ p: 4, textAlign: "center", borderRadius: 2 }}>
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "text.secondary" }}>
+            <ScheduleDialog.EmptyPanel variant="outlined">
+              <ScheduleDialog.EmptyHeading variant="subtitle2">
                 Tuần trước không có ca trực nào được phân công.
-              </Typography>
-              <Typography variant="caption" color="text.disabled">
+              </ScheduleDialog.EmptyHeading>
+              <LibIuhTypography variant="caption" color="text.disabled">
                 Hãy chọn tuần nguồn khác hoặc sử dụng tính năng "Gợi ý lịch tự động" trên thanh công cụ.
-              </Typography>
-            </Paper>
+              </LibIuhTypography>
+            </ScheduleDialog.EmptyPanel>
           ) : (
-            <Paper
+            <ScheduleDialog.ScrollPanel
               variant="outlined"
-              sx={{
-                maxHeight: 340,
-                overflowY: "auto",
-                borderRadius: 2,
-                borderColor: "divider",
-              }}
             >
-              <List disablePadding>
+              <LibIuhList disablePadding>
                 {mappedItems.map(({ item, targetWorkDate, isAlreadyAssigned, dayName }, idx) => {
                   const isChecked = selectedIds.has(item.id);
                   const isSkippedDueToDuplicate = skipDuplicates && isAlreadyAssigned;
 
                   return (
-                    <ListItem
+                    <ScheduleDialog.SelectionRow
                       key={item.id}
                       divider={idx < mappedItems.length - 1}
-                      sx={{
-                        py: 1,
-                        px: 1.5,
-                        opacity: isSkippedDueToDuplicate ? 0.5 : 1,
-                        bgcolor: isSkippedDueToDuplicate
-                          ? alpha(theme.palette.action.disabledBackground, 0.1)
-                          : isChecked
-                          ? alpha(theme.palette.primary.main, 0.03)
-                          : "transparent",
-                      }}
+                      data-state={isSkippedDueToDuplicate ? "skipped" : isChecked ? "selected" : undefined}
                     >
-                      <ListItemIcon sx={{ minWidth: 36 }}>
-                        <Checkbox
+                      <ScheduleDialog.SelectionIcon>
+                        <LibIuhCheckbox
                           size="small"
                           checked={isChecked}
                           disabled={isSkippedDueToDuplicate}
                           onChange={() => toggleSelect(item.id)}
-                        />
-                      </ListItemIcon>
-                      <Box sx={{ flex: 1, minWidth: 0 }}>
-                        <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                          <Typography variant="body2" sx={{ fontWeight: 700 }}>
+ />
+                      </ScheduleDialog.SelectionIcon>
+                      <ScheduleDialog.RowContent>
+                        <ScheduleDialog.RowHeading direction="row" spacing={1}>
+                          <ScheduleDialog.RowTitle variant="body2">
                             {item.staff?.fullName || item.staff?.email || "Nhân viên"}
-                          </Typography>
-                          <Typography variant="caption" sx={{ px: 0.8, py: 0.2, borderRadius: 1, bgcolor: "action.hover", fontWeight: 600 }}>
+                          </ScheduleDialog.RowTitle>
+                          <ScheduleDialog.Tag variant="caption">
                             {item.shift?.name || "Ca trực"} ({item.shift?.startTime?.slice(0, 5)} - {item.shift?.endTime?.slice(0, 5)})
-                          </Typography>
-                          <Typography variant="caption" color="text.secondary">
+                          </ScheduleDialog.Tag>
+                          <LibIuhTypography variant="caption" color="text.secondary">
                             {item.zone?.zoneName || "Khu vực"}
-                          </Typography>
-                        </Stack>
-                        <Stack direction="row" spacing={1} sx={{ alignItems: "center", mt: 0.25 }}>
-                          <Typography variant="caption" color="text.secondary">
+                          </LibIuhTypography>
+                        </ScheduleDialog.RowHeading>
+                        <ScheduleDialog.RowDetails direction="row" spacing={1}>
+                          <LibIuhTypography variant="caption" color="text.secondary">
                             {dayName}: {formatDateViet(item.workDate)} $\rightarrow$ <strong>{formatDateViet(targetWorkDate)}</strong>
-                          </Typography>
+                          </LibIuhTypography>
                           {isAlreadyAssigned && (
-                            <Tooltip title="Ca trực này đã tồn tại ở tuần đích">
-                              <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: "warning.main" }}>
-                                <WarningAmberRoundedIcon sx={{ fontSize: 13 }} />
-                                <Typography variant="caption" sx={{ fontWeight: 700, fontSize: "0.68rem" }}>
+                            <LibIuhTooltip title="Ca trực này đã tồn tại ở tuần đích">
+                              <ScheduleDialog.Warning>
+                                <ScheduleDialog.WarningIcon />
+                                <ScheduleDialog.WarningLabel variant="caption">
                                   Đã có ca trùng
-                                </Typography>
-                              </Box>
-                            </Tooltip>
+                                </ScheduleDialog.WarningLabel>
+                              </ScheduleDialog.Warning>
+                            </LibIuhTooltip>
                           )}
-                        </Stack>
-                      </Box>
-                    </ListItem>
+                        </ScheduleDialog.RowDetails>
+                      </ScheduleDialog.RowContent>
+                    </ScheduleDialog.SelectionRow>
                   );
                 })}
-              </List>
-            </Paper>
+              </LibIuhList>
+            </ScheduleDialog.ScrollPanel>
           )}
-        </Stack>
-      </DialogContent>
+        </LibIuhStack>
+      </ScheduleDialog.Content>
 
-      <Divider />
+      <LibIuhDivider />
 
-      <DialogActions sx={{ p: 2, px: 2.5, justifyContent: "space-between" }}>
-        <Typography variant="caption" color="text.secondary">
-          {!loading && sourceAssignments.length > 0 && (
+      <ScheduleDialog.Footer>
+        <LibIuhTypography variant="caption" color="text.secondary">
+          {!loading && sourceAssignments.length> 0 && (
             <>
               Sẽ sao chép: <strong>{mappedItems.filter(m => selectedIds.has(m.item.id) && (!skipDuplicates || !m.isAlreadyAssigned)).length}</strong> ca trực
             </>
           )}
-        </Typography>
+        </LibIuhTypography>
 
-        <Stack direction="row" spacing={1.5}>
-          <Button variant="outlined" onClick={onClose} disabled={submitting} sx={{ borderRadius: 2 }}>
+        <LibIuhStack direction="row" spacing={1.5}>
+          <ScheduleDialog.CancelButton variant="outlined" onClick={onClose} disabled={submitting}>
             Hủy
-          </Button>
-          <Button
+          </ScheduleDialog.CancelButton>
+          <ScheduleDialog.ConfirmButton
             variant="contained"
             onClick={handleConfirmCopy}
             disabled={submitting || loading || sourceAssignments.length === 0}
-            startIcon={submitting ? <CircularProgress size={16} color="inherit" /> : <ContentCopyRoundedIcon sx={{ fontSize: 18 }} />}
-            sx={{
-              borderRadius: 2,
-              fontWeight: 700,
-              bgcolor: "primary.main",
-              "&:hover": { bgcolor: "primary.dark" },
-            }}
+            startIcon={submitting ? <LibIuhCircularProgress size={16} color="inherit" /> : <ScheduleDialog.ConfirmIcon />}
           >
             {submitting ? "Đang sao chép..." : "Xác nhận sao chép"}
-          </Button>
-        </Stack>
-      </DialogActions>
-    </Dialog>
+          </ScheduleDialog.ConfirmButton>
+        </LibIuhStack>
+      </ScheduleDialog.Footer>
+    </ScheduleDialog.Root>
   );
 }

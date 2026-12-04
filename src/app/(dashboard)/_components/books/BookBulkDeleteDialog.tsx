@@ -1,23 +1,23 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhStack, LibIuhTextField, LibIuhTypography } from "@/shared/primitives";
 import React from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import AlertIcon from "@mui/icons-material/WarningAmberOutlined";
 import LockIcon from "@mui/icons-material/LockOutlined";
 import DeleteIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import type { BookWithStats } from "@/lib/types";
+
+const dialogTitleLayoutSx = { display: "flex", alignItems: "center", gap: 1, fontFamily: "'Wix Madefor Display', sans-serif" } as const;
+const alertIconColorSx = { color: "warning.main" } as const;
+const stackMtSx = { mt: 1 } as const;
+const boxMaxHeightOverflowSx = { maxHeight: 200, overflow: "auto", p: 1, bgcolor: "grey.900", borderRadius: 1 } as const;
+const stackPyAlignItemsSx = { py: 0.5, alignItems: "center" } as const;
+const lockIconColorSx = { color: "error.main" } as const;
+const typographyBody2FontFamilyColorSx = { fontFamily: "'JetBrains Mono', monospace", color: "text.secondary", minWidth: 120 } as const;
+const typographyBody2FontWeightFlexSx = { fontWeight: 600, flex: 1 } as const;
+const dialogActionsPSx = { p: 2 } as const;
 
 export interface BookBulkDeleteDialogProps {
   open: boolean;
@@ -46,40 +46,40 @@ export function BookBulkDeleteDialog({
   const hasBorrowed = selectedBooks.some((b) => b.total_copies - b.available_copies > 0);
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1, fontFamily: "'Space Grotesk', sans-serif" }}>
-        <AlertIcon sx={{ color: "warning.main" }} />
+    <LibIuhDialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+      <LibIuhDialogTitle sx={dialogTitleLayoutSx}>
+        <AlertIcon sx={alertIconColorSx} />
         Xóa {selectedIds.size} cuốn sách?
-      </DialogTitle>
-      <DialogContent>
-        <Stack spacing={2} sx={{ mt: 1 }}>
-          <Typography variant="body2" color="text.secondary">
+      </LibIuhDialogTitle>
+      <LibIuhDialogContent>
+        <LibIuhStack spacing={2} sx={stackMtSx}>
+          <LibIuhTypography variant="body2" color="text.secondary">
             Sách sẽ bị xóa vĩnh viễn cùng tất cả bản sao:
-          </Typography>
-          <Box sx={{ maxHeight: 200, overflow: "auto", p: 1, bgcolor: "grey.900", borderRadius: 1 }}>
+          </LibIuhTypography>
+          <LibIuhBox sx={boxMaxHeightOverflowSx}>
             {selectedBooks.map((book) => (
-              <Stack key={book.id} direction="row" spacing={1} sx={{ py: 0.5, alignItems: "center" }}>
+              <LibIuhStack key={book.id} direction="row" spacing={1} sx={stackPyAlignItemsSx}>
                 {book.total_copies - book.available_copies > 0 ? (
-                  <LockIcon fontSize="small" sx={{ color: "error.main" }} />
+                  <LockIcon fontSize="small" sx={lockIconColorSx} />
                 ) : null}
-                <Typography variant="body2" sx={{ fontFamily: "'JetBrains Mono', monospace", color: "text.secondary", minWidth: 120 }}>
+                <LibIuhTypography variant="body2" sx={typographyBody2FontFamilyColorSx}>
                   {book.isbn}
-                </Typography>
-                <Typography variant="body2" sx={{ fontWeight: 600, flex: 1 }} noWrap>
+                </LibIuhTypography>
+                <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFlexSx} noWrap>
                   {book.title}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
+                </LibIuhTypography>
+                <LibIuhTypography variant="caption" color="text.secondary">
                   {book.total_copies} bản
-                </Typography>
-              </Stack>
+                </LibIuhTypography>
+              </LibIuhStack>
             ))}
-          </Box>
+          </LibIuhBox>
           {hasBorrowed ? (
-            <Alert severity="error">
+            <LibIuhAlert severity="error">
               Một số sách đang được mượn và sẽ không thể xóa. Hệ thống sẽ bỏ qua chúng.
-            </Alert>
+            </LibIuhAlert>
           ) : null}
-          <TextField
+          <LibIuhTextField
             label='Nhập "XÓA" để xác nhận'
             value={deleteInput}
             onChange={(e) => setDeleteInput(e.target.value)}
@@ -87,23 +87,22 @@ export function BookBulkDeleteDialog({
             size="small"
             autoFocus
           />
-        </Stack>
-      </DialogContent>
-      <DialogActions sx={{ p: 2 }}>
-        <Button onClick={onClose} sx={{ textTransform: "none" }}>
+        </LibIuhStack>
+      </LibIuhDialogContent>
+      <LibIuhDialogActions sx={dialogActionsPSx}>
+        <LibIuhButton onClick={onClose}>
           Hủy
-        </Button>
-        <Button
+        </LibIuhButton>
+        <LibIuhButton
           variant="contained"
           color="error"
           disabled={!deleteConfirmed || deleting}
           onClick={onDelete}
-          startIcon={deleting ? <CircularProgress size={16} /> : <DeleteIcon />}
-          sx={{ textTransform: "none", fontWeight: 700 }}
+          startIcon={deleting ? <LibIuhCircularProgress size={16} /> : <DeleteIcon />}
         >
           {deleting ? "Đang xóa..." : "Xóa vĩnh viễn"}
-        </Button>
-      </DialogActions>
-    </Dialog>
+        </LibIuhButton>
+      </LibIuhDialogActions>
+    </LibIuhDialog>
   );
 }

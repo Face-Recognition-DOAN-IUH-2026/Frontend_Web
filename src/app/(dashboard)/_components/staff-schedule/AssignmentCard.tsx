@@ -1,12 +1,27 @@
 "use client";
 
+
+
+import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhChip, LibIuhIconButton, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import { useState } from "react";
-import { Box, Chip, IconButton, Stack, Tooltip, Typography } from "@mui/material";
+
 import CloseIcon from "@mui/icons-material/Close";
 import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import CancelIcon from "@mui/icons-material/CancelOutlined";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import type { StaffScheduleAssignment } from "@/lib/types";
+
+const typographyCaptionFontSizeFontWeightSx = { fontSize: "0.625rem", fontWeight: 500, color: "text.secondary", lineHeight: 1.2, display: "block", mb: 0.25 } as const;
+const chipMtHeightSx = {
+  mt: 0.5,
+  height: 18,
+  fontSize: "0.6rem",
+  fontWeight: 700,
+  "& .MuiChip-label": { px: 0.75 },
+} as const;
+const warningAmberIconFontSizeSx = { fontSize: 12 } as const;
+const closeIconFontSizeSx = { fontSize: 10 } as const;
 
 interface AssignmentCardProps {
   assignment: StaffScheduleAssignment;
@@ -18,9 +33,9 @@ type StatusKey = "past" | "active" | "future" | "today" | "understaffed" | "canc
 
 const STATUS_META: Record<StatusKey, { label: string; chipColor: "default" | "success" | "primary" | "warning" | "error"; accentBorder?: string }> = {
   past:         { label: "Đã qua",     chipColor: "default" },
-  active:       { label: "Đang trực",  chipColor: "success", accentBorder: "#10b981" },
+  active:       { label: "Đang trực",  chipColor: "success", accentBorder: LIB_IUH_LEGACY_COLORS["#10B981"] },
   future:       { label: "Sắp tới",    chipColor: "primary" },
-  today:        { label: "Hôm nay",    chipColor: "warning", accentBorder: "#f59e0b" },
+  today:        { label: "Hôm nay",    chipColor: "warning", accentBorder: LIB_IUH_LEGACY_COLORS["#F59E0B"] },
   understaffed: { label: "Thiếu người", chipColor: "warning" },
   cancelled:    { label: "Đã hủy",     chipColor: "error" },
   completed:    { label: "Hoàn thành", chipColor: "default" },
@@ -61,7 +76,7 @@ export default function AssignmentCard({ assignment, onDelete, understaffed }: A
   const isCancelled = status === "cancelled";
 
   return (
-    <Box
+    <LibIuhBox
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       sx={{
@@ -94,14 +109,14 @@ export default function AssignmentCard({ assignment, onDelete, understaffed }: A
       }}
     >
       {zoneName ? (
-        <Typography
+        <LibIuhTypography
           variant="caption"
-          sx={{ fontSize: "0.625rem", fontWeight: 500, color: "text.secondary", lineHeight: 1.2, display: "block", mb: 0.25 }}
+          sx={typographyCaptionFontSizeFontWeightSx}
         >
           {zoneName}
-        </Typography>
+        </LibIuhTypography>
       ) : null}
-      <Typography
+      <LibIuhTypography
         variant="caption"
         sx={{
           fontWeight: 600,
@@ -113,94 +128,20 @@ export default function AssignmentCard({ assignment, onDelete, understaffed }: A
         }}
       >
         {displayName}
-      </Typography>
+      </LibIuhTypography>
 
-      <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", flexWrap: "wrap", mt: 0.5, gap: 0.5 }}>
-        <Chip
-          icon={isUnderstaffed ? <WarningAmberIcon sx={{ fontSize: 12 }} /> : isCancelled ? <CancelIcon sx={{ fontSize: 12 }} /> : undefined}
-          label={meta.label}
-          size="small"
-          color={meta.chipColor}
-          variant={isGround ? "outlined" : "filled"}
-          sx={{
-            height: 18,
-            fontSize: "0.6rem",
-            fontWeight: 700,
-            "& .MuiChip-label": { px: 0.75 },
-          }}
-        />
-
-        {assignment.attendance?.checkInAt ? (
-          <Tooltip
-            title={`Đã điểm danh qua ${assignment.attendance.method?.toUpperCase() || "HỆ THỐNG"} lúc ${formatAttendanceTime(assignment.attendance.checkInAt)}${assignment.attendance.checkOutAt ? ` · Ra ca lúc ${formatAttendanceTime(assignment.attendance.checkOutAt)}` : ""}`}
-          >
-            <Box
-              sx={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 0.4,
-                px: 0.6,
-                py: 0.2,
-                borderRadius: "4px",
-                bgcolor: assignment.attendance.checkOutAt ? "action.hover" : "rgba(16, 185, 129, 0.12)",
-                color: assignment.attendance.checkOutAt ? "text.secondary" : "#059669",
-              }}
-            >
-              <Box
-                sx={{
-                  width: 5,
-                  height: 5,
-                  borderRadius: "50%",
-                  bgcolor: assignment.attendance.checkOutAt ? "text.disabled" : "#10b981",
-                  boxShadow: assignment.attendance.checkOutAt ? "none" : "0 0 4px #10b981",
-                }}
-              />
-              <Typography variant="caption" sx={{ fontSize: "0.58rem", fontWeight: 700, lineHeight: 1 }}>
-                {assignment.attendance.checkOutAt
-                  ? `Ra ca ${formatAttendanceTime(assignment.attendance.checkOutAt)}`
-                  : `Vào ${formatAttendanceTime(assignment.attendance.checkInAt)}`}
-              </Typography>
-            </Box>
-          </Tooltip>
-        ) : baseStatus === "active" ? (
-          <Tooltip title="Đang trong ca trực nhưng chưa điểm danh GPS/Face">
-            <Box
-              sx={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 0.4,
-                px: 0.6,
-                py: 0.2,
-                borderRadius: "4px",
-                bgcolor: "rgba(245, 158, 11, 0.15)",
-                color: "#d97706",
-              }}
-            >
-              <Box
-                sx={{
-                  width: 5,
-                  height: 5,
-                  borderRadius: "50%",
-                  bgcolor: "#f59e0b",
-                  animation: "pulse 1.5s infinite",
-                  "@keyframes pulse": {
-                    "0%": { opacity: 1, transform: "scale(1)" },
-                    "50%": { opacity: 0.4, transform: "scale(1.3)" },
-                    "100%": { opacity: 1, transform: "scale(1)" },
-                  },
-                }}
-              />
-              <Typography variant="caption" sx={{ fontSize: "0.58rem", fontWeight: 700, lineHeight: 1 }}>
-                Chưa vào ca
-              </Typography>
-            </Box>
-          </Tooltip>
-        ) : null}
-      </Stack>
+      <LibIuhChip
+        icon={isUnderstaffed ? <WarningAmberIcon sx={warningAmberIconFontSizeSx} /> : isCancelled ? <CancelIcon sx={warningAmberIconFontSizeSx} /> : undefined}
+        label={meta.label}
+        size="small"
+        color={meta.chipColor}
+        variant={isGround ? "outlined" : "filled"}
+        sx={chipMtHeightSx}
+      />
 
       {onDelete ? (
-        <Tooltip title="Xóa ca trực">
-          <IconButton
+        <LibIuhTooltip title="Xóa ca trực">
+          <LibIuhIconButton
             size="small"
             onClick={(e) => { e.stopPropagation(); onDelete(assignment.id); }}
             sx={{
@@ -211,17 +152,17 @@ export default function AssignmentCard({ assignment, onDelete, understaffed }: A
               height: 18,
               bgcolor: "background.paper",
               border: "1px solid rgba(239,68,68,0.3)",
-              color: "#ef4444",
+              color: LIB_IUH_LEGACY_COLORS["#EF4444"],
               opacity: { xs: 1, md: hover ? 1 : 0 },
               transition: "opacity 0.15s",
               "&:hover": { bgcolor: "rgba(239,68,68,0.1)" },
               "& .MuiIconButton-root": { p: 0 },
             }}
           >
-            <CloseIcon sx={{ fontSize: 10 }} />
-          </IconButton>
-        </Tooltip>
+            <CloseIcon sx={closeIconFontSizeSx} />
+          </LibIuhIconButton>
+        </LibIuhTooltip>
       ) : null}
-    </Box>
+    </LibIuhBox>
   );
 }

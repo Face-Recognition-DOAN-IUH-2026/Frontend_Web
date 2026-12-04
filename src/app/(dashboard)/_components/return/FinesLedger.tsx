@@ -1,27 +1,20 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhButton, LibIuhMenu, LibIuhMenuItem, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhSemiboldText, LibIuhBoldChip, LibIuhBoldTableCell } from "@/shared/primitives";
 import { useState } from "react";
-import {
-  Box,
-  Button,
-  Chip,
-  Menu,
-  MenuItem,
-  Paper,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+
 import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
 import QrCode2Icon from "@mui/icons-material/QrCode2";
-import ConfirmDialog from "@/app/(dashboard)/_components/ui/ConfirmDialog";
+import LibIuhConfirmDialog from "@/shared/LibIuhConfirmDialog";
 import { getPermissionDeniedReason } from "@/lib/permission-context";
+
+const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: "space-between", mb: 2 } as const;
+const boxPyTextAlignSx = { py: 3, textAlign: "center" } as const;
+const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "error.main" } as const;
+const qrCode2IconMrSx = { mr: 1 } as const;
 
 interface FinesLedgerProps {
   items: any[];
@@ -44,121 +37,118 @@ export default function FinesLedger({
   const [pendingPay, setPendingPay] = useState<any | null>(null);
 
   return (
-    <Paper
+    <LibIuhPaper
       elevation={0}
       variant="outlined"
       sx={{
         p: 2.5,
         borderRadius: 2,
-        bgcolor: (t) => (t.palette.mode === "dark" ? "background.paper" : "#ffffff"),
+        bgcolor: (t) => (t.palette.mode === "dark" ? "background.paper" : LIB_IUH_COLORS.white),
       }}
     >
-      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+      <LibIuhStack direction="row" sx={stackAlignItemsJustifyContentSx}>
+        <LibIuhCenteredStack direction="row" spacing={1.5}>
           <ReceiptLongIcon color="warning" />
-          <Typography variant="h6" sx={{ fontWeight: 800 }}>
+          <LibIuhBoldText variant="h6">
             Khoản phí chưa thu (Sổ nợ)
-          </Typography>
-          <Chip
+          </LibIuhBoldText>
+          <LibIuhBoldChip
             label={`${items.length} khoản`}
             size="small"
             color={items.length > 0 ? "warning" : "default"}
-            sx={{ fontWeight: 700 }}
           />
-        </Stack>
-        <Button
+        </LibIuhCenteredStack>
+        <LibIuhButton
           size="small"
           variant="text"
           onClick={onRefresh}
-          sx={{ textTransform: "none" }}
         >
           Làm mới
-        </Button>
-      </Stack>
+        </LibIuhButton>
+      </LibIuhStack>
 
       {items.length === 0 ? (
-        <Box sx={{ py: 3, textAlign: "center" }}>
-          <Typography variant="body2" color="text.secondary">
+        <LibIuhBox sx={boxPyTextAlignSx}>
+          <LibIuhTypography variant="body2" color="text.secondary">
             Hiện không có khoản phí phạt hay hư hỏng nào chưa thu.
-          </Typography>
-        </Box>
+          </LibIuhTypography>
+        </LibIuhBox>
       ) : (
-        <TableContainer>
-          <Table size="small">
-            <TableHead>
-              <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Độc giả</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Sách & Mã vạch</TableCell>
-                <TableCell align="right" sx={{ fontWeight: 700 }}>Phí trễ hạn</TableCell>
-                <TableCell align="right" sx={{ fontWeight: 700 }}>Phí hư hỏng</TableCell>
-                <TableCell align="right" sx={{ fontWeight: 700 }}>Tổng nợ</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Ngày trả</TableCell>
-                <TableCell align="center" sx={{ fontWeight: 700 }}>Hành động</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
+        <LibIuhTableContainer>
+          <LibIuhTable size="small">
+            <LibIuhTableHead>
+              <LibIuhTableRow>
+                <LibIuhBoldTableCell>Độc giả</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell>Sách & Mã vạch</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell align="right">Phí trễ hạn</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell align="right">Phí hư hỏng</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell align="right">Tổng nợ</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell>Ngày trả</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell align="center">Hành động</LibIuhBoldTableCell>
+              </LibIuhTableRow>
+            </LibIuhTableHead>
+            <LibIuhTableBody>
               {items.map((item) => (
-                <TableRow key={item.record_id} hover>
-                  <TableCell>
-                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                <LibIuhTableRow key={item.record_id} hover>
+                  <LibIuhTableCell>
+                    <LibIuhSemiboldText variant="body2">
                       {item.patron?.full_name || "—"}
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    </LibIuhSemiboldText>
+                    <LibIuhTypography variant="caption" color="text.secondary">
                       {item.patron?.student_code || item.patron?.id}
-                    </Typography>
-                  </TableCell>
-                  <TableCell>
-                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    </LibIuhTypography>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell>
+                    <LibIuhSemiboldText variant="body2">
                       {item.book?.title || "—"}
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    </LibIuhSemiboldText>
+                    <LibIuhTypography variant="caption" color="text.secondary">
                       {item.barcode || item.book?.isbn || "—"}
-                    </Typography>
-                  </TableCell>
-                  <TableCell align="right">
+                    </LibIuhTypography>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="right">
                     {Number(item.overdue_fine || 0).toLocaleString("vi-VN")} đ
-                  </TableCell>
-                  <TableCell align="right">
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="right">
                     {Number(item.damage_fee || 0).toLocaleString("vi-VN")} đ
-                  </TableCell>
-                  <TableCell align="right">
-                    <Typography variant="body2" sx={{ fontWeight: 800, color: "error.main" }}>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="right">
+                    <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>
                       {Number(item.total || 0).toLocaleString("vi-VN")} đ
-                    </Typography>
-                  </TableCell>
-                  <TableCell>
-                    <Typography variant="caption">
+                    </LibIuhTypography>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell>
+                    <LibIuhTypography variant="caption">
                       {item.return_at ? new Date(item.return_at).toLocaleDateString("vi-VN") : "—"}
-                    </Typography>
-                  </TableCell>
-                  <TableCell align="center">
-                    <Tooltip title={!canUpdateBorrow ? getPermissionDeniedReason("borrows", "update") : ""}>
+                    </LibIuhTypography>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="center">
+                    <LibIuhTooltip title={!canUpdateBorrow ? getPermissionDeniedReason("borrows", "update") : ""}>
                       <span>
-                        <Button
+                        <LibIuhButton
                           variant="contained"
                           color="success"
                           size="small"
                           disabled={!canUpdateBorrow || payingFineId === item.record_id}
                           onClick={(e) => setFineMenu({ anchor: e.currentTarget, item })}
-                          sx={{ textTransform: "none", fontWeight: 700, borderRadius: 1.5 }}
                         >
                           {payingFineId === item.record_id ? "Đang thu..." : "Thu phí"}
-                        </Button>
+                        </LibIuhButton>
                       </span>
-                    </Tooltip>
-                  </TableCell>
-                </TableRow>
+                    </LibIuhTooltip>
+                  </LibIuhTableCell>
+                </LibIuhTableRow>
               ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+            </LibIuhTableBody>
+          </LibIuhTable>
+        </LibIuhTableContainer>
       )}
-      <Menu
+      <LibIuhMenu
         anchorEl={fineMenu?.anchor ?? null}
         open={Boolean(fineMenu)}
         onClose={() => setFineMenu(null)}
       >
-        <MenuItem
+        <LibIuhMenuItem
           onClick={() => {
             const target = fineMenu?.item;
             setFineMenu(null);
@@ -166,19 +156,19 @@ export default function FinesLedger({
           }}
         >
           Tiền mặt
-        </MenuItem>
-        <MenuItem
+        </LibIuhMenuItem>
+        <LibIuhMenuItem
           onClick={() => {
             const target = fineMenu?.item;
             setFineMenu(null);
             if (target) onOpenQr(target);
           }}
         >
-          <QrCode2Icon fontSize="small" sx={{ mr: 1 }} /> Quét mã SePay
-        </MenuItem>
-      </Menu>
+          <QrCode2Icon fontSize="small" sx={qrCode2IconMrSx} /> Quét mã SePay
+        </LibIuhMenuItem>
+      </LibIuhMenu>
 
-      <ConfirmDialog
+      <LibIuhConfirmDialog
         open={Boolean(pendingPay)}
         title="Xác nhận thu phí"
         message={
@@ -196,6 +186,6 @@ export default function FinesLedger({
         loading={Boolean(pendingPay) && payingFineId === pendingPay.record_id}
         severity="info"
       />
-    </Paper>
+    </LibIuhPaper>
   );
 }

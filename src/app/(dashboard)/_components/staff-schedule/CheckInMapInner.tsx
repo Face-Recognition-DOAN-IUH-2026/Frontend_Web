@@ -1,9 +1,14 @@
 "use client";
 
+
+import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { useEffect } from "react";
 import L from "leaflet";
+import { styled } from "@mui/material/styles";
 import { Circle, MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+
+const LibIuhCheckInMap = styled(MapContainer)({ height: "100%", width: "100%" });
 
 export interface LatLng {
   lat: number;
@@ -53,9 +58,9 @@ function pinIcon(background: string, glyph: string): L.DivIcon {
   });
 }
 
-const CENTER_ICON = pinIcon("#6366f1", "🏫");
-const USER_INSIDE_ICON = pinIcon("#10b981", "📍");
-const USER_OUTSIDE_ICON = pinIcon("#ef4444", "📍");
+const CENTER_ICON = pinIcon(LIB_IUH_LEGACY_COLORS["#6366F1"], "🏫");
+const USER_INSIDE_ICON = pinIcon(LIB_IUH_LEGACY_COLORS["#10B981"], "📍");
+const USER_OUTSIDE_ICON = pinIcon(LIB_IUH_LEGACY_COLORS["#EF4444"], "📍");
 
 /* Vòng tròn nhấp nháy xung quanh ghim GPS nhân viên (vẽ bằng HTML/CSS nên chạy được hoạt ảnh). */
 const pulseRingIcon = (color: string): L.DivIcon =>
@@ -88,19 +93,19 @@ function FitToMarkers({ center, user }: { center: LatLng; user: LatLng | null })
 
 export default function CheckInMapInner({ center, radiusMeters, user, allowed, style }: CheckInMapInnerProps) {
   return (
-    <MapContainer center={[center.lat, center.lng]} zoom={17} scrollWheelZoom style={{ height: "100%", width: "100%", ...style }}>
+    <LibIuhCheckInMap center={[center.lat, center.lng]} zoom={17} scrollWheelZoom style={style}>
       <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
       {radiusMeters != null ? (
-        <Circle center={[center.lat, center.lng]} radius={radiusMeters} pathOptions={{ color: "#6366f1", weight: 2, fillColor: "#6366f1", fillOpacity: 0.12 }} />
+        <Circle center={[center.lat, center.lng]} radius={radiusMeters} pathOptions={{ color: LIB_IUH_LEGACY_COLORS["#6366F1"], weight: 2, fillColor: LIB_IUH_LEGACY_COLORS["#6366F1"], fillOpacity: 0.12 }} />
       ) : null}
       <Marker position={[center.lat, center.lng]} icon={CENTER_ICON} />
       {user ? (
         <>
-          <Marker position={[user.lat, user.lng]} icon={pulseRingIcon(allowed ? "#10b981" : "#ef4444")} />
+          <Marker position={[user.lat, user.lng]} icon={pulseRingIcon(allowed ? LIB_IUH_LEGACY_COLORS["#10B981"] : LIB_IUH_LEGACY_COLORS["#EF4444"])} />
           <Marker position={[user.lat, user.lng]} icon={allowed ? USER_INSIDE_ICON : USER_OUTSIDE_ICON} />
         </>
       ) : null}
       <FitToMarkers center={center} user={user} />
-    </MapContainer>
+    </LibIuhCheckInMap>
   );
 }

@@ -1,8 +1,21 @@
 'use client';
 
+
+import { LibIuhBox, LibIuhButton, LibIuhTypography, LibIuhBoldText } from "@/shared/primitives";
 import { useEffect } from 'react';
-import { Box, Button, Typography } from '@mui/material';
+
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineOutlined';
+
+const boxLayoutSx = {
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  p: { xs: 3, sm: 8 },
+  textAlign: 'center',
+} as const;
+const errorOutlineIconFontSizeColorSx = { fontSize: 64, color: 'error.main', mb: 2 } as const;
+const typographyMbMaxWidthSx = { mb: 3, maxWidth: 400 } as const;
 
 export default function DashboardError({
   error,
@@ -16,26 +29,19 @@ export default function DashboardError({
   }, [error]);
 
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        p: { xs: 3, sm: 8 },
-        textAlign: 'center',
-      }}
+    <LibIuhBox
+      sx={boxLayoutSx}
     >
-      <ErrorOutlineIcon sx={{ fontSize: 64, color: 'error.main', mb: 2 }} />
-      <Typography variant="h5" gutterBottom sx={{ fontWeight: 700 }}>
+      <ErrorOutlineIcon sx={errorOutlineIconFontSizeColorSx} />
+      <LibIuhBoldText variant="h5" gutterBottom>
         Lỗi hệ thống
-      </Typography>
-      <Typography color="text.secondary" sx={{ mb: 3, maxWidth: 400 }}>
+      </LibIuhBoldText>
+      <LibIuhTypography color="text.secondary" sx={typographyMbMaxWidthSx}>
         {error.message || 'Đã xảy ra lỗi không mong muốn. Vui lòng thử lại.'}
-      </Typography>
-      <Button variant="contained" onClick={reset}>
+      </LibIuhTypography>
+      <LibIuhButton variant="contained" onClick={reset}>
         Thử lại
-      </Button>
-    </Box>
+      </LibIuhButton>
+    </LibIuhBox>
   );
 }

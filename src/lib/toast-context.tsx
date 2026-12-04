@@ -1,7 +1,11 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhSnackbar } from "@/shared/primitives";
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
-import { Alert, Snackbar } from "@mui/material";
+
+const alertFilledWidthMinWidthSx = { width: "100%", minWidth: 280, borderRadius: 2, boxShadow: 4 } as const;
+
 
 export type ToastSeverity = "success" | "error" | "warning" | "info";
 
@@ -79,7 +83,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <Snackbar
+      <LibIuhSnackbar
         key={current?.id ?? 0}
         open={open}
         autoHideDuration={current?.severity === "error" ? 6000 : 4000}
@@ -90,15 +94,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           zIndex: (theme) => theme.zIndex.modal + 200,
         }}
       >
-        <Alert
+        <LibIuhAlert
           onClose={handleClose}
           severity={current?.severity ?? "info"}
           variant="filled"
-          sx={{ width: "100%", minWidth: 280, borderRadius: 2, boxShadow: 4 }}
+          sx={alertFilledWidthMinWidthSx}
         >
           {current?.message ?? ""}
-        </Alert>
-      </Snackbar>
+        </LibIuhAlert>
+      </LibIuhSnackbar>
     </ToastContext.Provider>
   );
 }

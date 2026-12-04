@@ -1,15 +1,55 @@
 "use client";
 
+
+
+import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhPaper, LibIuhStack, LibIuhTypography, LibIuhCenteredStack, LibIuhStartAlignedStack, LibIuhFlexibleBox, LibIuhSpacedStack } from "@/shared/primitives";
 import Link from "next/link";
-import { Avatar, Box, Button, Chip, Paper, Stack, Typography, useTheme } from "@mui/material";
+import { useTheme } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlined";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlineOutlined";
 import CameraIcon from "@mui/icons-material/PhotoCameraOutlined";
 import VideocamIcon from "@mui/icons-material/VideocamOutlined";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import type { CameraStatus } from "@/lib/types";
+
+const videocamIconFontSizeColorSx = { fontSize: 22, color: LIB_IUH_LEGACY_COLORS["#FFF"] } as const;
+const boxPositionBottomSx = {
+  position: "absolute",
+  bottom: -2,
+  right: -2,
+  width: 12,
+  height: 12,
+  borderRadius: "50%",
+  bgcolor: LIB_IUH_LEGACY_COLORS["#10B981"],
+  border: "2px solid",
+  borderColor: "background.paper",
+  "&::after": {
+    content: '""',
+    position: "absolute",
+    top: -2,
+    left: -2,
+    width: "100%",
+    height: "100%",
+    borderRadius: "50%",
+    animation: "pulseRing 2s infinite ease-out",
+    border: "2px solid #10b981",
+  },
+  "@keyframes pulseRing": {
+    "0%": { transform: "scale(0.8)", opacity: 1 },
+    "100%": { transform: "scale(2.4)", opacity: 0 },
+  },
+} as const;
+
+const chipFontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.75rem" } as const;
+const cameraIconFontSizeColorSx = { fontSize: 40, color: "text.disabled" } as const;
+const stackPtSx = { pt: 0.5 } as const;
+const boxPositionSx = { position: "relative" } as const;
+const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "text.primary" } as const;
+const checkCircleIconFontSizeSx = { fontSize: "12px !important" } as const;
+const typographyCaptionDisplayMtSx = { display: "block", mt: 0.5, fontSize: "0.72rem" } as const;
 
 interface CameraStatusGridProps {
   cameras: CameraStatus[];
@@ -35,39 +75,39 @@ export default function CameraStatusGrid({ cameras, loading }: CameraStatusGridP
   const onlineCount = cameras.filter((c) => c.connected && c.running).length;
 
   return (
-    <DashboardCard
+    <LibIuhDashboardCard
       title="Hệ thống Camera"
       subtitle={`${onlineCount}/${cameras.length} thiết bị đang hoạt động`}
       actions={
-        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-          <Chip
+        <LibIuhCenteredStack direction="row" spacing={1}>
+          <LibIuhChip
             label={`${onlineCount}/${cameras.length} Online`}
             size="small"
             color={onlineCount === cameras.length && cameras.length > 0 ? "success" : "warning"}
-            sx={{ fontWeight: 700, fontSize: "0.75rem" }}
+            sx={chipFontWeightFontSizeSx}
           />
-          <Button component={Link} href="/gate" endIcon={<ArrowForwardIcon />} size="small" sx={{ fontWeight: 700 }}>
+          <LibIuhButton component={Link} href="/gate" endIcon={<ArrowForwardIcon />} size="small">
             Cổng Kiosk
-          </Button>
-        </Stack>
+          </LibIuhButton>
+        </LibIuhCenteredStack>
       }
     >
       {cameras.length === 0 ? (
-        <EmptyState
-          icon={<CameraIcon sx={{ fontSize: 40, color: "text.disabled" }} />}
+        <LibIuhEmptyState
+          icon={<CameraIcon sx={cameraIconFontSizeColorSx} />}
           title="Không tìm thấy camera nào"
         />
       ) : (
-        <Stack spacing={1.5} sx={{ pt: 0.5 }}>
+        <LibIuhStack spacing={1.5} sx={stackPtSx}>
           {cameras.map((cam) => {
             const isOnline = cam.connected && cam.running;
             return (
-              <Paper
+              <LibIuhPaper
                 key={cam.camera_id}
                 variant="outlined"
                 sx={{
                   p: 2,
-                  borderRadius: 2.5,
+                  borderRadius: 1,
                   position: "relative",
                   overflow: "hidden",
                   transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
@@ -85,13 +125,13 @@ export default function CameraStatusGrid({ cameras, loading }: CameraStatusGridP
                   },
                 }}
               >
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
-                  <Box sx={{ position: "relative" }}>
-                    <Avatar
+                <LibIuhStartAlignedStack direction="row" spacing={1.5}>
+                  <LibIuhBox sx={boxPositionSx}>
+                    <LibIuhAvatar
                       sx={{
                         background: isOnline
-                          ? "linear-gradient(135deg, #10b981 0%, #047857 100%)"
-                          : "linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)",
+                          ? `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#10B981"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`
+                          : `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#EF4444"]} 0%, ${LIB_IUH_LEGACY_COLORS["#B91C1C"]} 100%)`,
                         width: 42,
                         height: 42,
                         borderRadius: 2,
@@ -100,71 +140,46 @@ export default function CameraStatusGrid({ cameras, loading }: CameraStatusGridP
                           : "0 4px 12px rgba(239, 68, 68, 0.35)",
                       }}
                     >
-                      <VideocamIcon sx={{ fontSize: 22, color: "#fff" }} />
-                    </Avatar>
+                      <VideocamIcon sx={videocamIconFontSizeColorSx} />
+                    </LibIuhAvatar>
                     {isOnline && (
-                      <Box
-                        sx={{
-                          position: "absolute",
-                          bottom: -2,
-                          right: -2,
-                          width: 12,
-                          height: 12,
-                          borderRadius: "50%",
-                          bgcolor: "#10b981",
-                          border: "2px solid",
-                          borderColor: "background.paper",
-                          "&::after": {
-                            content: '""',
-                            position: "absolute",
-                            top: -2,
-                            left: -2,
-                            width: "100%",
-                            height: "100%",
-                            borderRadius: "50%",
-                            animation: "pulseRing 2s infinite ease-out",
-                            border: "2px solid #10b981",
-                          },
-                          "@keyframes pulseRing": {
-                            "0%": { transform: "scale(0.8)", opacity: 1 },
-                            "100%": { transform: "scale(2.4)", opacity: 0 },
-                          },
-                        }}
+                      <LibIuhBox
+                        sx={boxPositionBottomSx}
                       />
                     )}
-                  </Box>
+                  </LibIuhBox>
 
-                  <Box sx={{ minWidth: 0, flex: 1 }}>
-                    <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-                      <Typography variant="body2" sx={{ fontWeight: 700, color: "text.primary" }} noWrap>
+                  <LibIuhFlexibleBox>
+                    <LibIuhSpacedStack direction="row">
+                      <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx} noWrap>
                         {cameraLabel(cam.camera_id)}
-                      </Typography>
-                      <Chip
+                      </LibIuhTypography>
+                      <LibIuhChip
                         size="small"
-                        icon={isOnline ? <CheckCircleIcon sx={{ fontSize: "12px !important" }} /> : <ErrorOutlineIcon sx={{ fontSize: "12px !important" }} />}
+                        icon={isOnline ? <CheckCircleIcon sx={checkCircleIconFontSizeSx} /> : <ErrorOutlineIcon sx={checkCircleIconFontSizeSx} />}
                         label={isOnline ? "Trực tiếp" : "Mất kết nối"}
                         sx={{
                           height: 20,
                           fontSize: "0.68rem",
                           fontWeight: 700,
                           bgcolor: isOnline ? "rgba(16, 185, 129, 0.12)" : "rgba(239, 68, 68, 0.12)",
-                          color: isOnline ? "#059669" : "#dc2626",
+                          color: isOnline ? LIB_IUH_LEGACY_COLORS["#059669"] : LIB_IUH_LEGACY_COLORS["#DC2626"],
                           border: "1px solid",
                           borderColor: isOnline ? "rgba(16, 185, 129, 0.25)" : "rgba(239, 68, 68, 0.25)",
                         }}
                       />
-                    </Stack>
-                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5, fontSize: "0.72rem" }}>
+                    </LibIuhSpacedStack>
+                    <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMtSx}>
                       {cameraRoleDescription(cam.camera_id)}
-                    </Typography>
-                  </Box>
-                </Stack>
-              </Paper>
+                    </LibIuhTypography>
+                  </LibIuhFlexibleBox>
+                </LibIuhStartAlignedStack>
+              </LibIuhPaper>
             );
           })}
-        </Stack>
+        </LibIuhStack>
       )}
-    </DashboardCard>
+    </LibIuhDashboardCard>
   );
 }
 

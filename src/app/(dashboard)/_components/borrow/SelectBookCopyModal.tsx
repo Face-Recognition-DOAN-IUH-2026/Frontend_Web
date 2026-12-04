@@ -1,24 +1,9 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhIconButton, LibIuhInputAdornment, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSpacedStack, LibIuhCenteredStack, LibIuhStartAlignedStack, LibIuhBoldText, LibIuhCompactChip } from "@/shared/primitives";
 import React, { useState, useEffect, useRef, useMemo } from "react";
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  IconButton,
-  InputAdornment,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import BookmarkIcon from "@mui/icons-material/BookmarkBorderOutlined";
@@ -26,6 +11,47 @@ import BookIcon from "@mui/icons-material/MenuBookOutlined";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlineOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import type { BookWithStats, BookCopyData } from "@/lib/types";
+
+const dialogTitlePbSx = { pb: 1 } as const;
+const typographyH6FontWeightFontSizeSx = { fontWeight: 700, fontSize: "1.1rem" } as const;
+const dialogContentPSx = { p: 2.5 } as const;
+const stackAlignItemsPySx = { alignItems: "center", py: 5 } as const;
+const boxWidthHeightSx = {
+  width: 64,
+  height: 90,
+  objectFit: "cover",
+  borderRadius: 1,
+  border: 1,
+  borderColor: "divider",
+  flexShrink: 0,
+} as const;
+const avatarRoundedWidthHeightSx = { width: 64, height: 90, bgcolor: "primary.50", color: "primary.main", flexShrink: 0 } as const;
+const bookIconFontSizeSx = { fontSize: 32 } as const;
+const stackMinWidthFlexSx = { minWidth: 0, flex: 1 } as const;
+const typographySubtitle1FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.3 } as const;
+const typographyCaptionFontFamilyColorSx = { fontFamily: "monospace", color: "primary.main" } as const;
+const stackMtSx = { mt: 0.5 } as const;
+const chipHeightFontSizeSx = { height: 20, fontSize: 11, fontWeight: 700 } as const;
+const alertPyFontSizeSx = { py: 0.5, fontSize: "0.85rem" } as const;
+const typographySubtitle2FontWeightMbSx = { fontWeight: 700, mb: 1 } as const;
+const textFieldAppearanceSx = { "& .MuiOutlinedInput-root": { borderRadius: 2 } } as const;
+const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: "text.secondary" } as const;
+const buttonContainedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 700, px: 2.5, borderRadius: 2, flexShrink: 0 } as const;
+const typographyCaptionFontWeightColorSx2 = { fontWeight: 700, color: "text.secondary", mb: 1, display: "block" } as const;
+const boxDisplayFlexWrapSx = { display: "flex", flexWrap: "wrap", gap: 1 } as const;
+const chipOutlinedPyPxSx = {
+  py: 1.5,
+  px: 0.5,
+  borderRadius: 2,
+  "&:hover": { bgcolor: "success.light", color: "white" },
+} as const;
+const checkCircleIconFontSizeSx = { fontSize: "16px !important" } as const;
+const boxMtSx = { mt: 1.5 } as const;
+const typographyCaptionDisplayMbSx = { display: "block", mb: 0.5 } as const;
+const boxDisplayFlexWrapSx2 = { display: "flex", flexWrap: "wrap", gap: 0.8 } as const;
+const chipFontSizeHeightSx = { fontSize: "0.75rem", height: 22 } as const;
+const dialogActionsPxPySx = { px: 2.5, py: 1.5 } as const;
+const buttonTextTransformFontWeightSx = { textTransform: "none", fontWeight: 600 } as const;
 
 export interface SelectBookCopyModalProps {
   open: boolean;
@@ -205,99 +231,90 @@ export default function SelectBookCopyModal({
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle sx={{ pb: 1 }}>
-        <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+    <LibIuhDialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+      <LibIuhDialogTitle sx={dialogTitlePbSx}>
+        <LibIuhSpacedStack direction="row">
+          <LibIuhCenteredStack direction="row" spacing={1}>
             <BookmarkIcon color="primary" />
-            <Typography variant="h6" sx={{ fontWeight: 800, fontSize: "1.1rem" }}>
+            <LibIuhTypography variant="h6" sx={typographyH6FontWeightFontSizeSx}>
               Xác định bản sao sách
-            </Typography>
-          </Stack>
-          <IconButton size="small" onClick={onClose} disabled={loading}>
+            </LibIuhTypography>
+          </LibIuhCenteredStack>
+          <LibIuhIconButton size="small" onClick={onClose} disabled={loading}>
             <CloseIcon fontSize="small" />
-          </IconButton>
-        </Stack>
-      </DialogTitle>
+          </LibIuhIconButton>
+        </LibIuhSpacedStack>
+      </LibIuhDialogTitle>
 
-      <DialogContent dividers sx={{ p: 2.5 }}>
+      <LibIuhDialogContent dividers sx={dialogContentPSx}>
         {loading ? (
-          <Stack sx={{ alignItems: "center", py: 5 }} spacing={2}>
-            <CircularProgress size={36} />
-            <Typography variant="body2" color="text.secondary">
+          <LibIuhStack sx={stackAlignItemsPySx} spacing={2}>
+            <LibIuhCircularProgress size={36} />
+            <LibIuhTypography variant="body2" color="text.secondary">
               Đang tra cứu thông tin sách & bản sao...
-            </Typography>
-          </Stack>
+            </LibIuhTypography>
+          </LibIuhStack>
         ) : book ? (
-          <Stack spacing={2.5}>
+          <LibIuhStack spacing={2.5}>
             {/* Thông tin đầu sách */}
-            <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start" }}>
+            <LibIuhStartAlignedStack direction="row" spacing={2}>
               {book.cover_url ? (
-                <Box
+                <LibIuhBox
                   component="img"
                   src={book.cover_url}
                   alt={book.title}
-                  sx={{
-                    width: 64,
-                    height: 90,
-                    objectFit: "cover",
-                    borderRadius: 1,
-                    border: 1,
-                    borderColor: "divider",
-                    flexShrink: 0,
-                  }}
+                  sx={boxWidthHeightSx}
                 />
               ) : (
-                <Avatar
+                <LibIuhAvatar
                   variant="rounded"
-                  sx={{ width: 64, height: 90, bgcolor: "primary.50", color: "primary.main", flexShrink: 0 }}
+                  sx={avatarRoundedWidthHeightSx}
                 >
-                  <BookIcon sx={{ fontSize: 32 }} />
-                </Avatar>
+                  <BookIcon sx={bookIconFontSizeSx} />
+                </LibIuhAvatar>
               )}
 
-              <Stack spacing={0.5} sx={{ minWidth: 0, flex: 1 }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 800, lineHeight: 1.3 }}>
+              <LibIuhStack spacing={0.5} sx={stackMinWidthFlexSx}>
+                <LibIuhTypography variant="subtitle1" sx={typographySubtitle1FontWeightLineHeightSx}>
                   {book.title}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
+                </LibIuhTypography>
+                <LibIuhTypography variant="body2" color="text.secondary">
                   Tác giả: <b>{book.author || "Chưa rõ"}</b>
-                </Typography>
-                <Typography variant="caption" sx={{ fontFamily: "monospace", color: "primary.main" }}>
+                </LibIuhTypography>
+                <LibIuhTypography variant="caption" sx={typographyCaptionFontFamilyColorSx}>
                   ISBN: {book.isbn}
-                </Typography>
-                <Stack direction="row" spacing={1} sx={{ mt: 0.5 }}>
-                  <Chip
+                </LibIuhTypography>
+                <LibIuhStack direction="row" spacing={1} sx={stackMtSx}>
+                  <LibIuhCompactChip
                     size="small"
                     label={`Kho: ${book.total_copies}`}
                     variant="outlined"
-                    sx={{ height: 20, fontSize: 11 }}
                   />
-                  <Chip
+                  <LibIuhChip
                     size="small"
                     color={book.available_copies > 0 ? "success" : "default"}
                     label={`Sẵn sàng: ${book.available_copies}`}
-                    sx={{ height: 20, fontSize: 11, fontWeight: 700 }}
+                    sx={chipHeightFontSizeSx}
                   />
-                </Stack>
-              </Stack>
-            </Stack>
+                </LibIuhStack>
+              </LibIuhStack>
+            </LibIuhStartAlignedStack>
 
-            <Divider />
+            <LibIuhDivider />
 
             {errorMsg && (
-              <Alert severity="error" sx={{ py: 0.5, fontSize: "0.85rem" }}>
+              <LibIuhAlert severity="error" sx={alertPyFontSizeSx}>
                 {errorMsg}
-              </Alert>
+              </LibIuhAlert>
             )}
 
             {/* Ô nhập hậu tố bản sao */}
-            <Box component="form" onSubmit={handleSubmit}>
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
+            <LibIuhBox component="form" onSubmit={handleSubmit}>
+              <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightMbSx}>
                 Nhập số thứ tự / hậu tố bản sao (trên tem dán):
-              </Typography>
-              <Stack direction="row" spacing={1}>
-                <TextField
+              </LibIuhTypography>
+              <LibIuhStack direction="row" spacing={1}>
+                <LibIuhTextField
                   inputRef={inputRef}
                   size="small"
                   fullWidth
@@ -310,103 +327,98 @@ export default function SelectBookCopyModal({
                   slotProps={{
                     input: {
                       startAdornment: (
-                        <InputAdornment position="start">
-                          <Typography variant="caption" sx={{ fontWeight: 700, color: "text.secondary" }}>
+                        <LibIuhInputAdornment position="start">
+                          <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
                             {copyPrefix}
-                          </Typography>
-                        </InputAdornment>
+                          </LibIuhTypography>
+                        </LibIuhInputAdornment>
                       ),
                     },
                   }}
-                  sx={{ "& .MuiOutlinedInput-root": { borderRadius: 2 } }}
+                  sx={textFieldAppearanceSx}
                 />
-                <Button
+                <LibIuhButton
                   variant="contained"
                   type="submit"
                   disabled={!suffixInput.trim()}
-                  sx={{ textTransform: "none", fontWeight: 700, px: 2.5, borderRadius: 2, flexShrink: 0 }}
+                  sx={buttonContainedTextTransformFontWeightSx}
                 >
                   Chọn
-                </Button>
-              </Stack>
-            </Box>
+                </LibIuhButton>
+              </LibIuhStack>
+            </LibIuhBox>
 
             {/* Danh sách bản sao có sẵn để chọn nhanh 1-chạm */}
-            <Box>
-              <Typography variant="caption" sx={{ fontWeight: 700, color: "text.secondary", mb: 1, display: "block" }}>
+            <LibIuhBox>
+              <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx2}>
                 Hoặc chọn nhanh bản sao đang có sẵn trên kệ:
-              </Typography>
+              </LibIuhTypography>
 
               {availableCopies.length > 0 ? (
-                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+                <LibIuhBox sx={boxDisplayFlexWrapSx}>
                   {availableCopies.map((c) => {
                     const suffix = getCopySuffix(c.barcode);
                     return (
-                      <Chip
+                      <LibIuhChip
                         key={c.id}
                         clickable
                         onClick={() => {
                           onSelectCopy(c.barcode);
                           onClose();
                         }}
-                        icon={<CheckCircleIcon sx={{ fontSize: "16px !important" }} />}
+                        icon={<CheckCircleIcon sx={checkCircleIconFontSizeSx} />}
                         color="success"
                         variant="outlined"
                         label={
-                          <Typography component="span" variant="caption" sx={{ fontWeight: 700 }}>
+                          <LibIuhBoldText component="span" variant="caption">
                             Bản {suffix} {c.shelf_location ? `(Kệ ${c.shelf_location})` : ""}
-                          </Typography>
+                          </LibIuhBoldText>
                         }
-                        sx={{
-                          py: 1.5,
-                          px: 0.5,
-                          borderRadius: 2,
-                          "&:hover": { bgcolor: "success.light", color: "white" },
-                        }}
+                        sx={chipOutlinedPyPxSx}
                       />
                     );
                   })}
-                </Box>
+                </LibIuhBox>
               ) : (
-                <Alert severity="warning" icon={<ErrorOutlineIcon fontSize="small" />} sx={{ py: 0.5, fontSize: "0.85rem" }}>
+                <LibIuhAlert severity="warning" icon={<ErrorOutlineIcon fontSize="small" />} sx={alertPyFontSizeSx}>
                   Tất cả các bản sao của cuốn sách này hiện đã được mượn hoặc không khả dụng.
-                </Alert>
+                </LibIuhAlert>
               )}
 
               {/* Bản sao không khả dụng (để thông tin) */}
               {unavailableCopies.length > 0 && (
-                <Box sx={{ mt: 1.5 }}>
-                  <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 0.5 }}>
+                <LibIuhBox sx={boxMtSx}>
+                  <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMbSx}>
                     Bản sao không khả dụng:
-                  </Typography>
-                  <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8 }}>
+                  </LibIuhTypography>
+                  <LibIuhBox sx={boxDisplayFlexWrapSx2}>
                     {unavailableCopies.map((c) => (
-                      <Chip
+                      <LibIuhChip
                         key={c.id}
                         size="small"
                         disabled
                         label={`Bản ${getCopySuffix(c.barcode)} (${c.status === "borrowed" ? "Đã mượn" : "Không khả dụng"})`}
-                        sx={{ fontSize: "0.75rem", height: 22 }}
+                        sx={chipFontSizeHeightSx}
                       />
                     ))}
-                  </Box>
-                </Box>
+                  </LibIuhBox>
+                </LibIuhBox>
               )}
-            </Box>
-          </Stack>
+            </LibIuhBox>
+          </LibIuhStack>
         ) : (
-          <Alert severity="error">
+          <LibIuhAlert severity="error">
             {errorMsg || `Không tìm thấy sách với ISBN: ${isbn}`}
-          </Alert>
+          </LibIuhAlert>
         )}
-      </DialogContent>
+      </LibIuhDialogContent>
 
-      <DialogActions sx={{ px: 2.5, py: 1.5 }}>
-        <Button onClick={onClose} color="inherit" sx={{ textTransform: "none", fontWeight: 600 }}>
+      <LibIuhDialogActions sx={dialogActionsPxPySx}>
+        <LibIuhButton onClick={onClose} color="inherit" sx={buttonTextTransformFontWeightSx}>
           Hủy
-        </Button>
-      </DialogActions>
-    </Dialog>
+        </LibIuhButton>
+      </LibIuhDialogActions>
+    </LibIuhDialog>
   );
 }
 

@@ -1,23 +1,9 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhCard, LibIuhCardContent, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhIconButton, LibIuhStack, LibIuhTypography, LibIuhInlineRow } from "@/shared/primitives";
 import React, { useRef } from "react";
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Chip,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  IconButton,
-  Stack,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import CloudDownloadRoundedIcon from "@mui/icons-material/CloudDownloadRounded";
 import FileUploadRoundedIcon from "@mui/icons-material/FileUploadRounded";
@@ -25,6 +11,27 @@ import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import StorageRoundedIcon from "@mui/icons-material/StorageRounded";
 import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
 import api from "@/lib/api-client";
+
+const inputDisplayStyle = { display: "none" } as const;
+const dialogTitleLayoutSx = {
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  pb: 1,
+} as const;
+const typographyH6FontWeightFontFamilySx = { fontWeight: 700, fontFamily: "'Wix Madefor Display', sans-serif" } as const;
+const dialogContentPtPbSx = { pt: 2, pb: 2 } as const;
+const stackMtSx = { mt: 1 } as const;
+const cardContentFlexDisplaySx = { flex: 1, display: "flex", flexDirection: "column" } as const;
+const boxLayoutSx = { display: "flex", alignItems: "center", gap: 1.5, mb: 1.5 } as const;
+const typographySubtitle1FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.3 } as const;
+const chipOutlinedHeightFontSizeSx = { height: 20, fontSize: "0.7rem", fontWeight: 600, mt: 0.5 } as const;
+const typographyBody2MbMinHeightSx = { mb: 2, minHeight: 40 } as const;
+const stackMbFlexSx = { mb: 2.5, flex: 1 } as const;
+const checkCircleOutlineRoundedIconFontSizeColorSx = { fontSize: 16, color: "success.main" } as const;
+const dividerMySx = { my: 1.5 } as const;
+const buttonOutlinedFlexTextTransformSx = { flex: 1, textTransform: "none", fontWeight: 600 } as const;
+const dialogActionsPxPbSx = { px: 3, pb: 2 } as const;
 
 export interface BookImportChoiceDialogProps {
   open: boolean;
@@ -59,7 +66,7 @@ export function BookImportChoiceDialog({
   };
 
   return (
-    <Dialog
+    <LibIuhDialog
       open={open}
       onClose={onClose}
       fullWidth
@@ -67,7 +74,7 @@ export function BookImportChoiceDialog({
       slotProps={{
         paper: {
           sx: {
-            borderRadius: 3,
+            borderRadius: 1,
             p: 1,
           },
         },
@@ -78,53 +85,48 @@ export function BookImportChoiceDialog({
         ref={isbnInputRef}
         type="file"
         accept=".xlsx, .xls"
-        style={{ display: "none" }}
+        style={inputDisplayStyle}
         onChange={(e) => handleFileChange(e, "isbn")}
       />
       <input
         ref={internalInputRef}
         type="file"
         accept=".xlsx, .xls"
-        style={{ display: "none" }}
+        style={inputDisplayStyle}
         onChange={(e) => handleFileChange(e, "internal")}
       />
 
-      <DialogTitle
+      <LibIuhDialogTitle
         component="div"
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          pb: 1,
-        }}
+        sx={dialogTitleLayoutSx}
       >
-        <Box>
-          <Typography variant="h6" sx={{ fontWeight: 700, fontFamily: "'Space Grotesk', sans-serif" }}>
+        <LibIuhBox>
+          <LibIuhTypography variant="h6" sx={typographyH6FontWeightFontFamilySx}>
             Chọn phương thức nhập dữ liệu Excel
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
+          </LibIuhTypography>
+          <LibIuhTypography variant="body2" color="text.secondary">
             Hệ thống hỗ trợ 2 cơ chế nhập sách phù hợp với từng nhu cầu quản lý thư viện
-          </Typography>
-        </Box>
-        <IconButton onClick={onClose} size="small" aria-label="Đóng">
+          </LibIuhTypography>
+        </LibIuhBox>
+        <LibIuhIconButton onClick={onClose} size="small" aria-label="Đóng">
           <CloseRoundedIcon />
-        </IconButton>
-      </DialogTitle>
+        </LibIuhIconButton>
+      </LibIuhDialogTitle>
 
-      <DialogContent sx={{ pt: 2, pb: 2 }}>
-        <Stack
+      <LibIuhDialogContent sx={dialogContentPtPbSx}>
+        <LibIuhStack
           direction={{ xs: "column", md: "row" }}
           spacing={2.5}
-          sx={{ mt: 1 }}
+          sx={stackMtSx}
         >
           {/* Option 1: Nhập nhanh theo ISBN (Google Books) */}
-          <Card
+          <LibIuhCard
             variant="outlined"
             sx={{
               flex: 1,
               display: "flex",
               flexDirection: "column",
-              borderRadius: 2.5,
+              borderRadius: 1,
               borderColor: alpha(theme.palette.primary.main, 0.25),
               background: alpha(theme.palette.primary.main, 0.02),
               transition: "all 0.2s ease-in-out",
@@ -134,9 +136,9 @@ export function BookImportChoiceDialog({
               },
             }}
           >
-            <CardContent sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 1.5 }}>
-                <Box
+            <LibIuhCardContent sx={cardContentFlexDisplaySx}>
+              <LibIuhBox sx={boxLayoutSx}>
+                <LibIuhBox
                   sx={{
                     width: 44,
                     height: 44,
@@ -149,79 +151,79 @@ export function BookImportChoiceDialog({
                   }}
                 >
                   <AutoAwesomeRoundedIcon />
-                </Box>
-                <Box>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.3 }}>
+                </LibIuhBox>
+                <LibIuhBox>
+                  <LibIuhTypography variant="subtitle1" sx={typographySubtitle1FontWeightLineHeightSx}>
                     Nhập nhanh theo ISBN
-                  </Typography>
-                  <Chip
+                  </LibIuhTypography>
+                  <LibIuhChip
                     label="Tự động tra cứu Google Books"
                     size="small"
                     color="primary"
                     variant="outlined"
-                    sx={{ height: 20, fontSize: "0.7rem", fontWeight: 600, mt: 0.5 }}
+                    sx={chipOutlinedHeightFontSizeSx}
                   />
-                </Box>
-              </Box>
+                </LibIuhBox>
+              </LibIuhBox>
 
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2, minHeight: 40 }}>
+              <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MbMinHeightSx}>
                 Chỉ cần điền mã <b>ISBN</b>, số lượng và đơn giá. Hệ thống sẽ tự động tìm kiếm tiêu đề, tác giả, ảnh bìa từ Google Books.
-              </Typography>
+              </LibIuhTypography>
 
-              <Stack spacing={0.8} sx={{ mb: 2.5, flex: 1 }}>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <CheckCircleOutlineRoundedIcon sx={{ fontSize: 16, color: "success.main" }} />
-                  <Typography variant="caption" color="text.secondary">
+              <LibIuhStack spacing={0.8} sx={stackMbFlexSx}>
+                <LibIuhInlineRow>
+                  <CheckCircleOutlineRoundedIcon sx={checkCircleOutlineRoundedIconFontSizeColorSx} />
+                  <LibIuhTypography variant="caption" color="text.secondary">
                     3 cột cơ bản: ISBN, Số lượng, Đơn giá
-                  </Typography>
-                </Box>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <CheckCircleOutlineRoundedIcon sx={{ fontSize: 16, color: "success.main" }} />
-                  <Typography variant="caption" color="text.secondary">
+                  </LibIuhTypography>
+                </LibIuhInlineRow>
+                <LibIuhInlineRow>
+                  <CheckCircleOutlineRoundedIcon sx={checkCircleOutlineRoundedIconFontSizeColorSx} />
+                  <LibIuhTypography variant="caption" color="text.secondary">
                     Tối ưu cho sách có mã ISBN quốc tế chuẩn
-                  </Typography>
-                </Box>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <CheckCircleOutlineRoundedIcon sx={{ fontSize: 16, color: "success.main" }} />
-                  <Typography variant="caption" color="text.secondary">
+                  </LibIuhTypography>
+                </LibIuhInlineRow>
+                <LibIuhInlineRow>
+                  <CheckCircleOutlineRoundedIcon sx={checkCircleOutlineRoundedIconFontSizeColorSx} />
+                  <LibIuhTypography variant="caption" color="text.secondary">
                     Tương thích mẫu Excel cũ
-                  </Typography>
-                </Box>
-              </Stack>
+                  </LibIuhTypography>
+                </LibIuhInlineRow>
+              </LibIuhStack>
 
-              <Divider sx={{ my: 1.5 }} />
+              <LibIuhDivider sx={dividerMySx} />
 
-              <Stack direction="row" spacing={1.5}>
-                <Button
+              <LibIuhStack direction="row" spacing={1.5}>
+                <LibIuhButton
                   variant="outlined"
                   size="small"
                   startIcon={<CloudDownloadRoundedIcon />}
                   onClick={() => handleDownloadTemplate("basic")}
-                  sx={{ flex: 1, textTransform: "none", fontWeight: 600 }}
+                  sx={buttonOutlinedFlexTextTransformSx}
                 >
                   Tải mẫu ISBN
-                </Button>
-                <Button
+                </LibIuhButton>
+                <LibIuhButton
                   variant="contained"
                   size="small"
                   startIcon={<FileUploadRoundedIcon />}
                   onClick={() => isbnInputRef.current?.click()}
-                  sx={{ flex: 1, textTransform: "none", fontWeight: 600 }}
+                  sx={buttonOutlinedFlexTextTransformSx}
                 >
                   Chọn file tải lên
-                </Button>
-              </Stack>
-            </CardContent>
-          </Card>
+                </LibIuhButton>
+              </LibIuhStack>
+            </LibIuhCardContent>
+          </LibIuhCard>
 
           {/* Option 2: Nhập đầy đủ thông tin nội bộ (Không cần Google Books) */}
-          <Card
+          <LibIuhCard
             variant="outlined"
             sx={{
               flex: 1,
               display: "flex",
               flexDirection: "column",
-              borderRadius: 2.5,
+              borderRadius: 1,
               borderColor: alpha(theme.palette.secondary.main, 0.3),
               background: alpha(theme.palette.secondary.main, 0.02),
               transition: "all 0.2s ease-in-out",
@@ -231,9 +233,9 @@ export function BookImportChoiceDialog({
               },
             }}
           >
-            <CardContent sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 1.5 }}>
-                <Box
+            <LibIuhCardContent sx={cardContentFlexDisplaySx}>
+              <LibIuhBox sx={boxLayoutSx}>
+                <LibIuhBox
                   sx={{
                     width: 44,
                     height: 44,
@@ -246,80 +248,80 @@ export function BookImportChoiceDialog({
                   }}
                 >
                   <StorageRoundedIcon />
-                </Box>
-                <Box>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.3 }}>
+                </LibIuhBox>
+                <LibIuhBox>
+                  <LibIuhTypography variant="subtitle1" sx={typographySubtitle1FontWeightLineHeightSx}>
                     Nhập đầy đủ thông tin nội bộ
-                  </Typography>
-                  <Chip
+                  </LibIuhTypography>
+                  <LibIuhChip
                     label="Không cần Google Books API"
                     size="small"
                     color="secondary"
                     variant="outlined"
-                    sx={{ height: 20, fontSize: "0.7rem", fontWeight: 600, mt: 0.5 }}
+                    sx={chipOutlinedHeightFontSizeSx}
                   />
-                </Box>
-              </Box>
+                </LibIuhBox>
+              </LibIuhBox>
 
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2, minHeight: 40 }}>
+              <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MbMinHeightSx}>
                 Nhập đầy đủ thông tin sách: Tên sách, tác giả, nhà xuất bản, năm XB, thể loại, vị trí kệ, số trang, mô tả. <b>Xử lý tức thì, không bị timeout.</b>
-              </Typography>
+              </LibIuhTypography>
 
-              <Stack spacing={0.8} sx={{ mb: 2.5, flex: 1 }}>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <CheckCircleOutlineRoundedIcon sx={{ fontSize: 16, color: "success.main" }} />
-                  <Typography variant="caption" color="text.secondary">
+              <LibIuhStack spacing={0.8} sx={stackMbFlexSx}>
+                <LibIuhInlineRow>
+                  <CheckCircleOutlineRoundedIcon sx={checkCircleOutlineRoundedIconFontSizeColorSx} />
+                  <LibIuhTypography variant="caption" color="text.secondary">
                     11 cột đầy đủ thông tin sách & kho
-                  </Typography>
-                </Box>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <CheckCircleOutlineRoundedIcon sx={{ fontSize: 16, color: "success.main" }} />
-                  <Typography variant="caption" color="text.secondary">
+                  </LibIuhTypography>
+                </LibIuhInlineRow>
+                <LibIuhInlineRow>
+                  <CheckCircleOutlineRoundedIcon sx={checkCircleOutlineRoundedIconFontSizeColorSx} />
+                  <LibIuhTypography variant="caption" color="text.secondary">
                     Thích hợp giáo trình IUH, sách Việt Nam, luận văn
-                  </Typography>
-                </Box>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <CheckCircleOutlineRoundedIcon sx={{ fontSize: 16, color: "success.main" }} />
-                  <Typography variant="caption" color="text.secondary">
+                  </LibIuhTypography>
+                </LibIuhInlineRow>
+                <LibIuhInlineRow>
+                  <CheckCircleOutlineRoundedIcon sx={checkCircleOutlineRoundedIconFontSizeColorSx} />
+                  <LibIuhTypography variant="caption" color="text.secondary">
                     Không phụ thuộc mạng ngoài / Không lo timeout
-                  </Typography>
-                </Box>
-              </Stack>
+                  </LibIuhTypography>
+                </LibIuhInlineRow>
+              </LibIuhStack>
 
-              <Divider sx={{ my: 1.5 }} />
+              <LibIuhDivider sx={dividerMySx} />
 
-              <Stack direction="row" spacing={1.5}>
-                <Button
+              <LibIuhStack direction="row" spacing={1.5}>
+                <LibIuhButton
                   variant="outlined"
                   color="secondary"
                   size="small"
                   startIcon={<CloudDownloadRoundedIcon />}
                   onClick={() => handleDownloadTemplate("full")}
-                  sx={{ flex: 1, textTransform: "none", fontWeight: 600 }}
+                  sx={buttonOutlinedFlexTextTransformSx}
                 >
                   Tải mẫu Đầy đủ
-                </Button>
-                <Button
+                </LibIuhButton>
+                <LibIuhButton
                   variant="contained"
                   color="secondary"
                   size="small"
                   startIcon={<FileUploadRoundedIcon />}
                   onClick={() => internalInputRef.current?.click()}
-                  sx={{ flex: 1, textTransform: "none", fontWeight: 600 }}
+                  sx={buttonOutlinedFlexTextTransformSx}
                 >
                   Chọn file tải lên
-                </Button>
-              </Stack>
-            </CardContent>
-          </Card>
-        </Stack>
-      </DialogContent>
+                </LibIuhButton>
+              </LibIuhStack>
+            </LibIuhCardContent>
+          </LibIuhCard>
+        </LibIuhStack>
+      </LibIuhDialogContent>
 
-      <DialogActions sx={{ px: 3, pb: 2 }}>
-        <Button onClick={onClose} color="inherit" sx={{ textTransform: "none" }}>
+      <LibIuhDialogActions sx={dialogActionsPxPbSx}>
+        <LibIuhButton onClick={onClose} color="inherit">
           Đóng
-        </Button>
-      </DialogActions>
-    </Dialog>
+        </LibIuhButton>
+      </LibIuhDialogActions>
+    </LibIuhDialog>
   );
 }

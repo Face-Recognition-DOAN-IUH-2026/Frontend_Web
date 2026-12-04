@@ -1,33 +1,13 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhGrid, LibIuhIconButton, LibIuhInputAdornment, LibIuhLinearProgress, LibIuhMenuItem, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhBoldText, LibIuhFlexibleBox, LibIuhMonospaceText, LibIuhBlockText } from "@/shared/primitives";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  Grid,
-  IconButton,
-  InputAdornment,
-  LinearProgress,
-  MenuItem,
-  Paper,
-  Stack,
-  TextField,
-  ToggleButton,
-  ToggleButtonGroup,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import { useToast } from "@/lib/toast-context";
 import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
 import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
@@ -49,23 +29,129 @@ import FilterListIcon from "@mui/icons-material/FilterList";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import { fadeInUp } from "@/lib/animations";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import MuiStatCard from "@/app/(dashboard)/_components/ui/MuiStatCard";
-import LoadingOverlay from "@/app/(dashboard)/_components/ui/LoadingOverlay";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
-import AvatarUser from "@/app/(dashboard)/_components/ui/AvatarUser";
-import DataTable, { type DataTableColumn } from "@/app/(dashboard)/_components/ui/DataTable";
-import ViewToggle from "@/app/(dashboard)/_components/ui/ViewToggle";
-import SearchField from "@/app/(dashboard)/_components/ui/SearchField";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhStatCard from "@/shared/LibIuhStatCard";
+import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
+import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
+import LibIuhDataTable, { type DataTableColumn } from "@/shared/LibIuhDataTable";
+import LibIuhViewToggle from "@/shared/LibIuhViewToggle";
+import LibIuhSearchField from "@/shared/LibIuhSearchField";
 import type { ActivePatron, CameraEvent } from "@/lib/types";
+
+const typographyBody2FontWeightColorSx = {
+  fontWeight: 700,
+  color: "text.primary",
+  textDecoration: "none",
+  "&:hover": { color: LIB_IUH_COLORS.primary, textDecoration: "underline" },
+} as const;
+const iconButtonColorSx = { color: "text.secondary", "&:hover": { color: LIB_IUH_COLORS.primary } } as const;
+const iconButtonBorderBorderColorSx = {
+  border: "1px solid",
+  borderColor: "divider",
+  "&:hover": { borderColor: LIB_IUH_COLORS.primary, color: LIB_IUH_COLORS.primary },
+} as const;
+const buttonContainedBgcolorColorSx = {
+  bgcolor: LIB_IUH_COLORS.white,
+  color: LIB_IUH_LEGACY_COLORS["#B45309"],
+  fontWeight: 700,
+  textTransform: "none",
+  "&:hover": { bgcolor: LIB_IUH_COLORS.grey },
+} as const;
+const typographyFontWeightFontSizeSx = {
+  fontWeight: 700,
+  fontSize: "0.95rem",
+  color: "text.primary",
+  textDecoration: "none",
+  display: "block",
+  "&:hover": { color: LIB_IUH_COLORS.primary, textDecoration: "underline" },
+} as const;
+const iconButtonColorBorderSx = {
+  color: "text.secondary",
+  border: "1px solid",
+  borderColor: "divider",
+  "&:hover": { color: LIB_IUH_COLORS.primary, borderColor: LIB_IUH_COLORS.primary },
+} as const;
+
+const typographyCaptionFontFamilyDisplaySx = { fontFamily: "monospace", display: "block" } as const;
+const gateIconFontSizeSx = { fontSize: 16 } as const;
+const typographyBody2FontSizeSx = { fontSize: "0.82rem" } as const;
+const chipOutlinedHeightFontSizeSx = { height: 22, fontSize: "0.7rem", fontWeight: 700 } as const;
+const stackJustifyContentSx = { justifyContent: "flex-end" } as const;
+const buttonOutlinedTextTransformFontWeightSx = {
+  textTransform: "none",
+  fontWeight: 700,
+  fontSize: "0.72rem",
+  borderRadius: 1.5,
+} as const;
+const logoutIconFontSizeSx = { fontSize: 15 } as const;
+const stackAlignItemsJustifyContentSx = { alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between" } as const;
+const chipHeightFontSizeSx = { height: 20, fontSize: "0.68rem", fontWeight: 700 } as const;
+const typographyCaptionFontWeightColorSx = { fontWeight: 600, color: "text.secondary" } as const;
+const alertFilledBorderRadiusAlignItemsSx = {
+  borderRadius: 1,
+  alignItems: "center",
+  boxShadow: "0 4px 12px rgba(245, 158, 11, 0.25)",
+  "& .MuiAlert-message": { flex: 1 },
+} as const;
+const typographyCaptionOpacityDisplaySx = { opacity: 0.9, display: "block" } as const;
+const paperOutlinedPBorderRadiusSx = {
+  p: 2,
+  borderRadius: 1,
+  bgcolor: "background.paper",
+  display: "flex",
+  flexDirection: "column",
+  gap: 1.75,
+  boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
+} as const;
+const stackAlignItemsJustifyContentSx2 = { alignItems: { xs: "stretch", md: "center" }, justifyContent: "space-between" } as const;
+const boxFlexWidthSx = { flex: 1, width: "100%", minWidth: 0 } as const;
+const stackAlignItemsFlexWrapSx = { alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" } as const;
+const textFieldMinWidthSx = {
+  minWidth: 160,
+  "& .MuiOutlinedInput-root": { borderRadius: 2, fontSize: "0.85rem" },
+} as const;
+const dividerMySx = { my: 0.25 } as const;
+const stackAlignItemsFlexWrapSx2 = { alignItems: "center", flexWrap: "wrap", gap: 0.75 } as const;
+const typographyCaptionFontWeightColorSx2 = { fontWeight: 700, color: "text.secondary", mr: 0.5 } as const;
+const buttonTextTransformFontSizeSx = { textTransform: "none", fontSize: "0.75rem", color: "text.secondary" } as const;
+const boxLayoutSx = { width: 64, height: 64, borderRadius: 1, display: "flex", alignItems: "center", justifyContent: "center", bgcolor: "rgba(0,0,0,0.04)", color: "text.disabled", mb: 1 } as const;
+const menuBookOutlinedIconFontSizeSx = { fontSize: 32 } as const;
+const searchOutlinedIconFontSizeColorSx = { fontSize: 36, color: "text.disabled" } as const;
+const buttonOutlinedTextTransformBorderRadiusSx = { textTransform: "none", borderRadius: 2 } as const;
+const stackAlignItemsJustifyContentSx3 = { alignItems: "flex-start", justifyContent: "space-between" } as const;
+const stackAlignItemsMinWidthSx = { alignItems: "center", minWidth: 0, flex: 1 } as const;
+const typographyCaptionFontFamilyFontSizeSx = { fontFamily: "monospace", fontSize: "0.78rem" } as const;
+const dividerMyBorderColorSx = { my: 0.5, borderColor: "divider" } as const;
+const stackAlignItemsJustifyContentSx4 = { alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", rowGap: 0.5 } as const;
+const accessTimeOutlinedIconFontSizeColorSx = { fontSize: 15, color: "text.secondary" } as const;
+const stackAlignItemsJustifyContentSx5 = { alignItems: "center", justifyContent: "space-between", pt: 0.5 } as const;
+const chipOutlinedHeightFontSizeSx2 = { height: 22, fontSize: "0.68rem", fontWeight: 700 } as const;
+const buttonOutlinedTextTransformFontWeightSx2 = {
+  textTransform: "none",
+  fontWeight: 700,
+  fontSize: "0.72rem",
+  borderRadius: 1.5,
+  py: 0.4,
+  px: 1,
+} as const;
+const logoutIconFontSizeSx2 = { fontSize: 14 } as const;
+const dialogTitleMPSx = { m: 0, p: 2.5, fontWeight: 700 } as const;
+const dialogContentPSx = { p: 2.5 } as const;
+const stackAlignItemsTextAlignSx = { alignItems: "center", textAlign: "center" } as const;
+const paperOutlinedPWidthSx = { p: 1.5, width: "100%", borderRadius: 2, bgcolor: "action.hover" } as const;
+const typographyCaptionDisplayMtSx = { display: "block", mt: 0.5 } as const;
+const dialogActionsPxPySx = { px: 2.5, py: 2 } as const;
+const buttonOutlinedBorderRadiusTextTransformSx = { borderRadius: 2, textTransform: "none" } as const;
+const buttonContainedBorderRadiusFontWeightSx = { borderRadius: 2, fontWeight: 700, textTransform: "none" } as const;
 
 const ACTIVE_CAMERA_IDS = new Set(["entry_gate", "exit_gate", "kiosk"]);
 
 const CAMERA_CONFIG: Record<string, { label: string; icon: any; color: string }> = {
-  entry_gate: { label: "Cổng vào chính", icon: DoorFrontOutlinedIcon, color: "#10B981" },
-  exit_gate: { label: "Cổng ra", icon: ExitToAppOutlinedIcon, color: "#EF4444" },
-  kiosk: { label: "Kiosk tự phục vụ", icon: TerminalOutlinedIcon, color: "#3B82F6" },
+  entry_gate: { label: "Cổng vào chính", icon: DoorFrontOutlinedIcon, color: LIB_IUH_LEGACY_COLORS["#10B981"] },
+  exit_gate: { label: "Cổng ra", icon: ExitToAppOutlinedIcon, color: LIB_IUH_LEGACY_COLORS["#EF4444"] },
+  kiosk: { label: "Kiosk tự phục vụ", icon: TerminalOutlinedIcon, color: LIB_IUH_LEGACY_COLORS["#3B82F6"] },
 };
 
 function formatTime(value: string) {
@@ -90,11 +176,11 @@ function formatRelativeDuration(value: string): { text: string; minutes: number;
 }
 
 const DURATION_CONFIG = {
-  0: { color: "#10B981", bg: "rgba(16, 185, 129, 0.12)", label: "Vừa vào" },
-  1: { color: "#10B981", bg: "rgba(16, 185, 129, 0.12)", label: "< 1 giờ" },
-  2: { color: "#3B82F6", bg: "rgba(59, 130, 246, 0.12)", label: "1 - 4 giờ" },
-  3: { color: "#F59E0B", bg: "rgba(245, 158, 11, 0.12)", label: "4 - 8 giờ" },
-  4: { color: "#EF4444", bg: "rgba(239, 68, 68, 0.15)", label: "> 8 giờ (Cảnh báo)" },
+  0: { color: LIB_IUH_LEGACY_COLORS["#10B981"], bg: "rgba(16, 185, 129, 0.12)", label: "Vừa vào" },
+  1: { color: LIB_IUH_LEGACY_COLORS["#10B981"], bg: "rgba(16, 185, 129, 0.12)", label: "< 1 giờ" },
+  2: { color: LIB_IUH_LEGACY_COLORS["#3B82F6"], bg: "rgba(59, 130, 246, 0.12)", label: "1 - 4 giờ" },
+  3: { color: LIB_IUH_LEGACY_COLORS["#F59E0B"], bg: "rgba(245, 158, 11, 0.12)", label: "4 - 8 giờ" },
+  4: { color: LIB_IUH_LEGACY_COLORS["#EF4444"], bg: "rgba(239, 68, 68, 0.15)", label: "> 8 giờ (Cảnh báo)" },
 };
 
 type DurationFilter = "all" | "under_1h" | "1_to_4h" | "4_to_8h" | "over_8h";
@@ -316,27 +402,22 @@ export default function ActivePage() {
       label: "Độc giả",
       sortable: true,
       render: (_, row) => (
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-          <AvatarUser user={row} role="patron" size={38} />
-          <Box sx={{ minWidth: 0 }}>
-            <Typography
+        <LibIuhCenteredStack direction="row" spacing={1.5}>
+          <LibIuhAvatarUser user={row} role="patron" size={38} />
+          <LibIuhBox>
+            <LibIuhTypography
               component={Link}
               href={`/patrons/${row.id}`}
               variant="body2"
-              sx={{
-                fontWeight: 700,
-                color: "text.primary",
-                textDecoration: "none",
-                "&:hover": { color: "#8B0000", textDecoration: "underline" },
-              }}
+              sx={typographyBody2FontWeightColorSx}
             >
               {row.full_name || "Chưa có tên"}
-            </Typography>
-            <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace", display: "block" }}>
+            </LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontFamilyDisplaySx}>
               {row.student_code}
-            </Typography>
-          </Box>
-        </Stack>
+            </LibIuhTypography>
+          </LibIuhBox>
+        </LibIuhCenteredStack>
       ),
     },
     {
@@ -344,14 +425,14 @@ export default function ActivePage() {
       label: "Giờ vào",
       sortable: true,
       render: (_, row) => (
-        <Box>
-          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+        <LibIuhBox>
+          <LibIuhSemiboldText variant="body2">
             {formatTime(row.entered_at)}
-          </Typography>
-          <Typography variant="caption" color="text.secondary">
+          </LibIuhSemiboldText>
+          <LibIuhTypography variant="caption" color="text.secondary">
             {new Date(row.entered_at).toLocaleDateString("vi-VN")}
-          </Typography>
-        </Box>
+          </LibIuhTypography>
+        </LibIuhBox>
       ),
     },
     {
@@ -361,7 +442,7 @@ export default function ActivePage() {
         const dur = formatRelativeDuration(row.entered_at);
         const cfg = DURATION_CONFIG[dur.level];
         return (
-          <Chip
+          <LibIuhChip
             size="small"
             label={dur.text}
             sx={{
@@ -388,8 +469,8 @@ export default function ActivePage() {
         };
         const GateIcon = cfg.icon;
         return (
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-            <Box
+          <LibIuhCenteredStack direction="row" spacing={1}>
+            <LibIuhBox
               sx={{
                 width: 26,
                 height: 26,
@@ -401,12 +482,12 @@ export default function ActivePage() {
                 justifyContent: "center",
               }}
             >
-              <GateIcon sx={{ fontSize: 16 }} />
-            </Box>
-            <Typography variant="body2" sx={{ fontSize: "0.82rem" }}>
+              <GateIcon sx={gateIconFontSizeSx} />
+            </LibIuhBox>
+            <LibIuhTypography variant="body2" sx={typographyBody2FontSizeSx}>
               {cfg.label}
-            </Typography>
-          </Stack>
+            </LibIuhTypography>
+          </LibIuhCenteredStack>
         );
       },
     },
@@ -415,15 +496,15 @@ export default function ActivePage() {
       label: "Khớp AI",
       render: (_, row) => {
         const percent = row.confidence == null ? null : Math.round(row.confidence * 100);
-        if (percent == null) return <Typography variant="caption" color="text.secondary">—</Typography>;
+        if (percent == null) return <LibIuhTypography variant="caption" color="text.secondary">—</LibIuhTypography>;
         const color = percent >= 85 ? "success" : percent >= 70 ? "warning" : "error";
         return (
-          <Chip
+          <LibIuhChip
             size="small"
             color={color}
             variant="outlined"
             label={`${percent}%`}
-            sx={{ height: 22, fontSize: "0.7rem", fontWeight: 700 }}
+            sx={chipOutlinedHeightFontSizeSx}
           />
         );
       },
@@ -433,56 +514,51 @@ export default function ActivePage() {
       label: "Thao tác",
       align: "right",
       render: (_, row) => (
-        <Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end" }} onClick={(e) => e.stopPropagation()}>
-          <Tooltip title="Xem hồ sơ độc giả">
-            <IconButton
+        <LibIuhStack direction="row" spacing={0.5} sx={stackJustifyContentSx} onClick={(e) => e.stopPropagation()}>
+          <LibIuhTooltip title="Xem hồ sơ độc giả">
+            <LibIuhIconButton
               component={Link}
               href={`/patrons/${row.id}`}
               size="small"
-              sx={{ color: "text.secondary", "&:hover": { color: "#8B0000" } }}
+              sx={iconButtonColorSx}
             >
               <OpenInNewIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
-          <Tooltip title={!canUpdate ? getPermissionDeniedReason("borrows", "update") : "Đánh dấu độc giả đã ra khỏi thư viện"}>
+            </LibIuhIconButton>
+          </LibIuhTooltip>
+          <LibIuhTooltip title={!canUpdate ? getPermissionDeniedReason("borrows", "update") : "Đánh dấu độc giả đã ra khỏi thư viện"}>
             <span>
-              <Button
+              <LibIuhButton
                 size="small"
                 variant="outlined"
                 color="warning"
-                startIcon={<LogoutIcon sx={{ fontSize: 15 }} />}
+                startIcon={<LogoutIcon sx={logoutIconFontSizeSx} />}
                 disabled={!canUpdate}
                 onClick={() => {
                   if (!canUpdate) return;
                   setExitPatron(row);
                 }}
-                sx={{
-                  textTransform: "none",
-                  fontWeight: 700,
-                  fontSize: "0.72rem",
-                  borderRadius: 1.5,
-                }}
+                sx={buttonOutlinedTextTransformFontWeightSx}
               >
                 Đánh dấu ra
-              </Button>
+              </LibIuhButton>
             </span>
-          </Tooltip>
-        </Stack>
+          </LibIuhTooltip>
+        </LibIuhStack>
       ),
     },
   ], [canUpdate]);
 
   return (
-    <Stack spacing={3}>
-      <PageHeader
+    <LibIuhStack spacing={3}>
+      <LibIuhPageHeader
         title="Độc giả đang có mặt"
         subtitle="Giám sát lưu lượng phòng đọc thời gian thực qua hệ thống Camera AI & Cổng kiểm soát"
         icon={PeopleIcon}
         statBadges={`${patrons.length} độc giả đang ở trong thư viện · Cập nhật: ${lastUpdate.toLocaleTimeString("vi-VN")}`}
         onRefresh={load}
         actions={
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <Box
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
+            <LibIuhBox
               sx={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -495,117 +571,114 @@ export default function ActivePage() {
                 bgcolor: sseConnected ? "rgba(16, 185, 129, 0.08)" : "rgba(245, 158, 11, 0.08)",
               }}
             >
-              <Box
+              <LibIuhBox
                 sx={{
                   width: 8,
                   height: 8,
                   borderRadius: "50%",
-                  bgcolor: sseConnected ? "#10B981" : "#F59E0B",
+                  bgcolor: sseConnected ? LIB_IUH_LEGACY_COLORS["#10B981"] : LIB_IUH_LEGACY_COLORS["#F59E0B"],
                   boxShadow: sseConnected ? "0 0 0 3px rgba(16, 185, 129, 0.25)" : "none",
                   animation: sseConnected ? "pulse 2s ease-in-out infinite" : undefined,
                 }}
               />
-              <Typography
+              <LibIuhTypography
                 variant="caption"
                 sx={{
-                  fontWeight: 800,
+                  fontWeight: 700,
                   fontSize: "0.75rem",
-                  color: sseConnected ? "#059669" : "#D97706",
+                  color: sseConnected ? LIB_IUH_LEGACY_COLORS["#059669"] : LIB_IUH_LEGACY_COLORS["#D97706"],
                   letterSpacing: 0.5,
                 }}
               >
                 {sseConnected ? "LIVE REAL-TIME" : "POLLING AUTO"}
-              </Typography>
-            </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
 
-            <Tooltip title="Tải lại ngay">
-              <IconButton
+            <LibIuhTooltip title="Tải lại ngay">
+              <LibIuhIconButton
                 size="small"
                 onClick={load}
                 disabled={loading}
-                sx={{
-                  border: "1px solid",
-                  borderColor: "divider",
-                  "&:hover": { borderColor: "#8B0000", color: "#8B0000" },
-                }}
+                sx={iconButtonBorderBorderColorSx}
               >
                 <RefreshIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-          </Stack>
+              </LibIuhIconButton>
+            </LibIuhTooltip>
+          </LibIuhCenteredStack>
         }
       />
+<LibIuhPageBody>
 
       {/* Dãy KPI chỉ số nhanh */}
-      <Grid container spacing={2}>
-        <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-          <MuiStatCard
+      <LibIuhGrid container spacing={2}>
+        <LibIuhGrid size={{ xs: 12, sm: 6, lg: 3 }}>
+          <LibIuhStatCard
             label="Đang trong phòng đọc"
             value={activeCount}
             icon={UserCheckIcon}
-            gradient="linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`}
             pct={occupancyPct}
             delta={`${occupancyPct}% sức chứa (${activeCount}/${LIBRARY_CAPACITY} chỗ)`}
             deltaColor={occupancyPct >= 90 ? "error" : occupancyPct >= 75 ? "warning" : "success"}
             index={0}
           />
-        </Grid>
+        </LibIuhGrid>
 
-        <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-          <MuiStatCard
+        <LibIuhGrid size={{ xs: 12, sm: 6, lg: 3 }}>
+          <LibIuhStatCard
             label="Lưu lại quá 8 giờ"
             value={stalePatrons.length}
             icon={WarningAmberOutlinedIcon}
-            gradient={stalePatrons.length > 0 ? "linear-gradient(135deg, #8B0000 0%, #700000 100%)" : "linear-gradient(135deg, #475569 0%, #334155 100%)"}
+            gradient={stalePatrons.length > 0 ? `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)` : `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#475569"]} 0%, ${LIB_IUH_LEGACY_COLORS["#334155"]} 100%)`}
             pct={activeCount > 0 ? Math.round((stalePatrons.length / activeCount) * 100) : 0}
             delta={stalePatrons.length > 0 ? "⚠ Có thể quên check-out, cần xử lý" : "✓ 0 độc giả quá thời gian"}
             deltaColor={stalePatrons.length > 0 ? "error" : "success"}
             index={1}
           />
-        </Grid>
+        </LibIuhGrid>
 
-        <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-          <MuiStatCard
+        <LibIuhGrid size={{ xs: 12, sm: 6, lg: 3 }}>
+          <LibIuhStatCard
             label="Thời gian lưu lại TB"
             value={avgDurationText}
             icon={AccessTimeOutlinedIcon}
-            gradient="linear-gradient(135deg, #D4AF37 0%, #B89628 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.warning} 0%, ${LIB_IUH_COLORS.warning} 100%)`}
             delta={activeCount > 0 ? `Tính trên ${activeCount} độc giả hiện diện` : "Chưa có lượt vào"}
             deltaColor="default"
             index={2}
           />
-        </Grid>
+        </LibIuhGrid>
 
-        <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-          <MuiStatCard
+        <LibIuhGrid size={{ xs: 12, sm: 6, lg: 3 }}>
+          <LibIuhStatCard
             label="Chỗ ngồi còn trống"
             value={remainingSeats}
             icon={MeetingRoomOutlinedIcon}
-            gradient="linear-gradient(135deg, #059669 0%, #047857 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`}
             pct={Math.round((remainingSeats / LIBRARY_CAPACITY) * 100)}
             delta={`Sức chứa tối đa: ${LIBRARY_CAPACITY} chỗ`}
             deltaColor={remainingSeats <= 20 ? "error" : "success"}
             index={3}
           />
-        </Grid>
-      </Grid>
+        </LibIuhGrid>
+      </LibIuhGrid>
 
       {/* Thanh sức chứa phòng đọc trực quan */}
-      <Paper
+      <LibIuhPaper
         variant="outlined"
         sx={{
           p: 2,
-          borderRadius: 2.5,
+          borderRadius: 1,
           bgcolor: isDark ? alpha(theme.palette.background.paper, 0.8) : "background.paper",
         }}
       >
-        <Stack spacing={1.25}>
-          <Stack direction={{ xs: "column", sm: "row" }} sx={{ alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between" }}>
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+        <LibIuhStack spacing={1.25}>
+          <LibIuhStack direction={{ xs: "column", sm: "row" }} sx={stackAlignItemsJustifyContentSx}>
+            <LibIuhCenteredStack direction="row" spacing={1}>
+              <LibIuhBoldText variant="subtitle2">
                 Mức độ lấp đầy phòng đọc:
-              </Typography>
-              <Chip
+              </LibIuhBoldText>
+              <LibIuhChip
                 size="small"
                 label={
                   occupancyPct >= 90
@@ -615,147 +688,122 @@ export default function ActivePage() {
                     : "Thông thoáng"
                 }
                 color={occupancyPct >= 90 ? "error" : occupancyPct >= 70 ? "warning" : "success"}
-                sx={{ height: 20, fontSize: "0.68rem", fontWeight: 700 }}
+                sx={chipHeightFontSizeSx}
               />
-            </Stack>
+            </LibIuhCenteredStack>
 
-            <Typography variant="caption" sx={{ fontWeight: 600, color: "text.secondary" }}>
+            <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
               Đã dùng: <strong>{activeCount}</strong> / {LIBRARY_CAPACITY} chỗ ({occupancyPct}%) · Còn trống <strong>{remainingSeats}</strong> chỗ
-            </Typography>
-          </Stack>
+            </LibIuhTypography>
+          </LibIuhStack>
 
-          <LinearProgress
+          <LibIuhLinearProgress
             variant="determinate"
             value={occupancyPct}
             sx={{
               height: 8,
-              borderRadius: 4,
+              borderRadius: 1,
               bgcolor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)",
               "& .MuiLinearProgress-bar": {
-                borderRadius: 4,
+                borderRadius: 1,
                 bgcolor:
                   occupancyPct >= 90
-                    ? "#EF4444"
+                    ? LIB_IUH_LEGACY_COLORS["#EF4444"]
                     : occupancyPct >= 70
-                    ? "#F59E0B"
-                    : "#10B981",
+                    ? LIB_IUH_LEGACY_COLORS["#F59E0B"]
+                    : LIB_IUH_LEGACY_COLORS["#10B981"],
               },
             }}
           />
-        </Stack>
-      </Paper>
+        </LibIuhStack>
+      </LibIuhPaper>
 
       {/* Cảnh báo khi có độc giả ở lại quá 8 tiếng */}
       {stalePatrons.length > 0 && (
-        <Alert
+        <LibIuhAlert
           severity="warning"
           variant="filled"
           icon={<WarningAmberOutlinedIcon />}
-          sx={{
-            borderRadius: 2.5,
-            alignItems: "center",
-            boxShadow: "0 4px 12px rgba(245, 158, 11, 0.25)",
-            "& .MuiAlert-message": { flex: 1 },
-          }}
+          sx={alertFilledBorderRadiusAlignItemsSx}
           action={
-            <Button
+            <LibIuhButton
               size="small"
               variant="contained"
               onClick={() => setDurationFilter("over_8h")}
-              sx={{
-                bgcolor: "#ffffff",
-                color: "#B45309",
-                fontWeight: 800,
-                textTransform: "none",
-                "&:hover": { bgcolor: "#f5f5f5" },
-              }}
+              sx={buttonContainedBgcolorColorSx}
             >
               Lọc {stalePatrons.length} độc giả này
-            </Button>
+            </LibIuhButton>
           }
         >
-          <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+          <LibIuhBoldText variant="subtitle2">
             Phát hiện {stalePatrons.length} độc giả có mặt trong thư viện quá 8 giờ liên tục
-          </Typography>
-          <Typography variant="caption" sx={{ opacity: 0.9, display: "block" }}>
+          </LibIuhBoldText>
+          <LibIuhTypography variant="caption" sx={typographyCaptionOpacityDisplaySx}>
             Hệ thống nhận diện cổng ra có thể bị gián đoạn hoặc độc giả quên quẹt thẻ lúc về. Vui lòng đối chiếu và dùng nút &ldquo;Đánh dấu ra&rdquo; để cập nhật sức chứa thực tế.
-          </Typography>
-        </Alert>
+          </LibIuhTypography>
+        </LibIuhAlert>
       )}
 
       {/* Thanh công cụ Tìm kiếm & Bộ lọc nâng cao */}
-      <Paper
+      <LibIuhPaper
         variant="outlined"
-        sx={{
-          p: 2,
-          borderRadius: 2.5,
-          bgcolor: "background.paper",
-          display: "flex",
-          flexDirection: "column",
-          gap: 1.75,
-          boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
-        }}
+        sx={paperOutlinedPBorderRadiusSx}
       >
-        <Stack
+        <LibIuhStack
           direction={{ xs: "column", md: "row" }}
           spacing={1.5}
-          sx={{ alignItems: { xs: "stretch", md: "center" }, justifyContent: "space-between" }}
+          sx={stackAlignItemsJustifyContentSx2}
         >
           {/* Ô tìm kiếm */}
-          <Box sx={{ flex: 1, minWidth: { xs: "100%", md: 320 } }}>
-            <SearchField
+          <LibIuhBox sx={boxFlexWidthSx}>
+            <LibIuhSearchField
               value={search}
               onChange={setSearch}
               placeholder="Tìm theo tên độc giả, MSSV..."
             />
-          </Box>
+          </LibIuhBox>
 
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
+          <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsFlexWrapSx}>
             {/* Lọc theo Cổng */}
-            <TextField
+            <LibIuhTextField
               select
               size="small"
               value={cameraFilter}
               onChange={(e) => setCameraFilter(e.target.value)}
-              sx={{
-                minWidth: 160,
-                "& .MuiOutlinedInput-root": { borderRadius: 2, fontSize: "0.85rem" },
-              }}
+              sx={textFieldMinWidthSx}
             >
-              <MenuItem value="all">Tất cả cổng</MenuItem>
-              <MenuItem value="entry_gate">Cổng vào chính</MenuItem>
-              <MenuItem value="exit_gate">Cổng ra</MenuItem>
-              <MenuItem value="kiosk">Kiosk tự phục vụ</MenuItem>
-            </TextField>
+              <LibIuhMenuItem value="all">Tất cả cổng</LibIuhMenuItem>
+              <LibIuhMenuItem value="entry_gate">Cổng vào chính</LibIuhMenuItem>
+              <LibIuhMenuItem value="exit_gate">Cổng ra</LibIuhMenuItem>
+              <LibIuhMenuItem value="kiosk">Kiosk tự phục vụ</LibIuhMenuItem>
+            </LibIuhTextField>
 
             {/* Sắp xếp */}
-            <TextField
+            <LibIuhTextField
               select
               size="small"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              sx={{
-                minWidth: 160,
-                "& .MuiOutlinedInput-root": { borderRadius: 2, fontSize: "0.85rem" },
-              }}
+              sx={textFieldMinWidthSx}
             >
-              <MenuItem value="newest">Vào gần nhất</MenuItem>
-              <MenuItem value="oldest">Ở lâu nhất</MenuItem>
-              <MenuItem value="name_asc">Tên (A → Z)</MenuItem>
-            </TextField>
+              <LibIuhMenuItem value="newest">Vào gần nhất</LibIuhMenuItem>
+              <LibIuhMenuItem value="oldest">Ở lâu nhất</LibIuhMenuItem>
+              <LibIuhMenuItem value="name_asc">Tên (A → Z)</LibIuhMenuItem>
+            </LibIuhTextField>
 
             {/* Chuyển đổi hiển thị Lưới / Bảng */}
-            <ViewToggle value={viewMode} onChange={setViewMode} />
-          </Stack>
-        </Stack>
+            <LibIuhViewToggle value={viewMode} onChange={setViewMode} />
+          </LibIuhStack>
+        </LibIuhStack>
 
-        <Divider sx={{ my: 0.25 }} />
+        <LibIuhDivider sx={dividerMySx} />
 
         {/* Bộ lọc Pills theo Thời gian lưu lại */}
-        <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap", gap: 0.75 }}>
-          <Typography variant="caption" sx={{ fontWeight: 700, color: "text.secondary", mr: 0.5 }}>
+        <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsFlexWrapSx2}>
+          <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx2}>
             Thời gian:
-          </Typography>
+          </LibIuhTypography>
 
           {[
             { key: "all", label: "Tất cả", count: patrons.length },
@@ -766,7 +814,7 @@ export default function ActivePage() {
           ].map((pill) => {
             const isSelected = durationFilter === pill.key;
             return (
-              <Chip
+              <LibIuhChip
                 key={pill.key}
                 clickable
                 onClick={() => setDurationFilter(pill.key as DurationFilter)}
@@ -779,8 +827,8 @@ export default function ActivePage() {
                   height: 28,
                   borderRadius: "20px",
                   ...(isSelected && {
-                    bgcolor: "#8B0000",
-                    "&:hover": { bgcolor: "#700000" },
+                    bgcolor: LIB_IUH_COLORS.primary,
+                    "&:hover": { bgcolor: LIB_IUH_COLORS.primaryDark },
                   }),
                 }}
               />
@@ -788,7 +836,7 @@ export default function ActivePage() {
           })}
 
           {(search || durationFilter !== "all" || cameraFilter !== "all" || sortBy !== "newest") && (
-            <Button
+            <LibIuhButton
               size="small"
               onClick={() => {
                 setSearch("");
@@ -796,29 +844,29 @@ export default function ActivePage() {
                 setCameraFilter("all");
                 setSortBy("newest");
               }}
-              sx={{ textTransform: "none", fontSize: "0.75rem", color: "text.secondary" }}
+              sx={buttonTextTransformFontSizeSx}
             >
               Đặt lại
-            </Button>
+            </LibIuhButton>
           )}
-        </Stack>
-      </Paper>
+        </LibIuhStack>
+      </LibIuhPaper>
 
       {/* Danh sách hiển thị theo ViewMode */}
-      <LoadingOverlay loading={loading && patrons.length === 0} message="Đang tải danh sách độc giả...">
+      <LibIuhLoadingOverlay loading={loading && patrons.length === 0} message="Đang tải danh sách độc giả...">
         {patrons.length === 0 && !loading ? (
-          <EmptyState
-            icon={<Box sx={{ width: 64, height: 64, borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center", bgcolor: "rgba(0,0,0,0.04)", color: "text.disabled", mb: 1 }}><MenuBookOutlinedIcon sx={{ fontSize: 32 }} /></Box>}
+          <LibIuhEmptyState
+            icon={<LibIuhBox sx={boxLayoutSx}><MenuBookOutlinedIcon sx={menuBookOutlinedIconFontSizeSx} /></LibIuhBox>}
             title="Thư viện đang yên tĩnh"
             description="Hiện chưa có độc giả nào trong phòng đọc. Danh sách sẽ tự động cập nhật ngay khi có lượt vào từ cổng kiểm soát."
           />
         ) : filteredAndSortedPatrons.length === 0 ? (
-          <EmptyState
-            icon={<SearchOutlinedIcon sx={{ fontSize: 36, color: "text.disabled" }} />}
+          <LibIuhEmptyState
+            icon={<SearchOutlinedIcon sx={searchOutlinedIconFontSizeColorSx} />}
             title="Không tìm thấy độc giả phù hợp"
             description="Hãy thử đổi từ khóa tìm kiếm hoặc làm mới bộ lọc thời gian/cổng kiểm soát."
             action={
-              <Button
+              <LibIuhButton
                 size="small"
                 variant="outlined"
                 onClick={() => {
@@ -826,16 +874,20 @@ export default function ActivePage() {
                   setDurationFilter("all");
                   setCameraFilter("all");
                 }}
-                sx={{ textTransform: "none", borderRadius: 2 }}
+                sx={buttonOutlinedTextTransformBorderRadiusSx}
               >
                 Xóa bộ lọc
-              </Button>
+              </LibIuhButton>
             }
           />
         ) : viewMode === "list" ? (
           /* VIEW 1: DẠNG BẢNG CHI TIẾT (Table View) */
-          <DataTable<ActivePatron>
+          <LibIuhDataTable<ActivePatron>
             columns={tableColumns}
+            rowActions={row => [
+              { key: "view", label: "Xem chi tiết", onClick: () => window.location.assign("/patrons/" + row.id) },
+              { key: "exit", label: "Đánh dấu ra", disabled: !canUpdate, onClick: () => setExitPatron(row) },
+            ]}
             rows={filteredAndSortedPatrons}
             getRowId={(row) => row.id}
             page={page}
@@ -849,7 +901,7 @@ export default function ActivePage() {
           />
         ) : (
           /* VIEW 2: DẠNG LƯỚI THẺ TRỰC QUAN (Grid Cards View) */
-          <Grid container spacing={2}>
+          <LibIuhGrid container spacing={2}>
             {filteredAndSortedPatrons.map((patron, idx) => {
               const dur = formatRelativeDuration(patron.entered_at);
               const cfg = DURATION_CONFIG[dur.level];
@@ -862,11 +914,11 @@ export default function ActivePage() {
               const GateIcon = gateConfig.icon;
 
               return (
-                <Grid key={patron.id} size={{ xs: 12, sm: 6, lg: 4 }}>
-                  <Paper
+                <LibIuhGrid key={patron.id} size={{ xs: 12, sm: 6, lg: 4 }}>
+                  <LibIuhPaper
                     variant="outlined"
                     sx={{
-                      borderRadius: 2.5,
+                      borderRadius: 1,
                       position: "relative",
                       overflow: "hidden",
                       p: 2,
@@ -885,44 +937,37 @@ export default function ActivePage() {
                       },
                     }}
                   >
-                    <Stack spacing={1.5}>
+                    <LibIuhStack spacing={1.5}>
                       {/* Hàng 1: Avatar + Tên + Badge Thời gian */}
-                      <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
-                        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", minWidth: 0, flex: 1 }}>
-                          <AvatarUser user={patron} role="patron" size={42} />
-                          <Box sx={{ minWidth: 0, flex: 1 }}>
-                            <Typography
+                      <LibIuhStack direction="row" spacing={1.5} sx={stackAlignItemsJustifyContentSx3}>
+                        <LibIuhStack direction="row" spacing={1.25} sx={stackAlignItemsMinWidthSx}>
+                          <LibIuhAvatarUser user={patron} role="patron" size={42} />
+                          <LibIuhFlexibleBox>
+                            <LibIuhTypography
                               component={Link}
                               href={`/patrons/${patron.id}`}
                               noWrap
-                              sx={{
-                                fontWeight: 800,
-                                fontSize: "0.95rem",
-                                color: "text.primary",
-                                textDecoration: "none",
-                                display: "block",
-                                "&:hover": { color: "#8B0000", textDecoration: "underline" },
-                              }}
+                              sx={typographyFontWeightFontSizeSx}
                             >
                               {patron.full_name || "Chưa có tên"}
-                            </Typography>
-                            <Typography
+                            </LibIuhTypography>
+                            <LibIuhTypography
                               variant="caption"
                               color="text.secondary"
-                              sx={{ fontFamily: "monospace", fontSize: "0.78rem" }}
+                              sx={typographyCaptionFontFamilyFontSizeSx}
                             >
                               {patron.student_code}
-                            </Typography>
-                          </Box>
-                        </Stack>
+                            </LibIuhTypography>
+                          </LibIuhFlexibleBox>
+                        </LibIuhStack>
 
                         {/* Chip thời lượng có mặt */}
-                        <Chip
+                        <LibIuhChip
                           size="small"
                           label={dur.text}
                           sx={{
                             height: 24,
-                            fontWeight: 800,
+                            fontWeight: 700,
                             fontSize: "0.7rem",
                             bgcolor: cfg.bg,
                             color: cfg.color,
@@ -931,147 +976,136 @@ export default function ActivePage() {
                             flexShrink: 0,
                           }}
                         />
-                      </Stack>
+                      </LibIuhStack>
 
-                      <Divider sx={{ my: 0.5, borderColor: "divider" }} />
+                      <LibIuhDivider sx={dividerMyBorderColorSx} />
 
                       {/* Hàng 2: Thông tin giờ vào & Cổng kiểm soát */}
-                      <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", rowGap: 0.5 }}>
-                        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                          <AccessTimeOutlinedIcon sx={{ fontSize: 15, color: "text.secondary" }} />
-                          <Typography variant="caption" sx={{ fontWeight: 600, color: "text.secondary" }}>
+                      <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsJustifyContentSx4}>
+                        <LibIuhCenteredStack direction="row" spacing={0.75}>
+                          <AccessTimeOutlinedIcon sx={accessTimeOutlinedIconFontSizeColorSx} />
+                          <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
                             Vào lúc: <strong>{formatTime(patron.entered_at)}</strong>
-                          </Typography>
-                        </Stack>
+                          </LibIuhTypography>
+                        </LibIuhCenteredStack>
 
-                        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                        <LibIuhCenteredStack direction="row" spacing={0.5}>
                           <GateIcon sx={{ fontSize: 15, color: gateConfig.color }} />
-                          <Typography variant="caption" sx={{ fontWeight: 600, color: "text.secondary" }}>
+                          <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
                             {gateConfig.label}
-                          </Typography>
-                        </Stack>
-                      </Stack>
+                          </LibIuhTypography>
+                        </LibIuhCenteredStack>
+                      </LibIuhStack>
 
                       {/* Hàng 3: Độ khớp AI & Nút thao tác */}
-                      <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", pt: 0.5 }}>
+                      <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsJustifyContentSx5}>
                         {percent != null ? (
-                          <Chip
+                          <LibIuhChip
                             size="small"
                             variant="outlined"
                             label={`${percent}% Khớp AI`}
                             color={percent >= 85 ? "success" : percent >= 70 ? "warning" : "error"}
-                            sx={{ height: 22, fontSize: "0.68rem", fontWeight: 700 }}
+                            sx={chipOutlinedHeightFontSizeSx2}
                           />
                         ) : (
-                          <Box />
+                          <LibIuhBox />
                         )}
 
-                        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
-                          <Tooltip title="Xem hồ sơ">
-                            <IconButton
+                        <LibIuhCenteredStack direction="row" spacing={0.5}>
+                          <LibIuhTooltip title="Xem hồ sơ">
+                            <LibIuhIconButton
                               component={Link}
                               href={`/patrons/${patron.id}`}
                               size="small"
-                              sx={{
-                                color: "text.secondary",
-                                border: "1px solid",
-                                borderColor: "divider",
-                                "&:hover": { color: "#8B0000", borderColor: "#8B0000" },
-                              }}
+                              sx={iconButtonColorBorderSx}
                             >
-                              <OpenInNewIcon sx={{ fontSize: 15 }} />
-                            </IconButton>
-                          </Tooltip>
+                              <OpenInNewIcon sx={logoutIconFontSizeSx} />
+                            </LibIuhIconButton>
+                          </LibIuhTooltip>
 
-                          <Tooltip title={!canUpdate ? getPermissionDeniedReason("borrows", "update") : "Đánh dấu độc giả đã rời thư viện"}>
+                          <LibIuhTooltip title={!canUpdate ? getPermissionDeniedReason("borrows", "update") : "Đánh dấu độc giả đã rời thư viện"}>
                             <span>
-                              <Button
+                              <LibIuhButton
                                 size="small"
                                 variant="outlined"
                                 color="warning"
-                                startIcon={<LogoutIcon sx={{ fontSize: 14 }} />}
+                                startIcon={<LogoutIcon sx={logoutIconFontSizeSx2} />}
                                 disabled={!canUpdate}
                                 onClick={() => {
                                   if (!canUpdate) return;
                                   setExitPatron(patron);
                                 }}
-                                sx={{
-                                  textTransform: "none",
-                                  fontWeight: 700,
-                                  fontSize: "0.72rem",
-                                  borderRadius: 1.5,
-                                  py: 0.4,
-                                  px: 1,
-                                }}
+                                sx={buttonOutlinedTextTransformFontWeightSx2}
                               >
                                 Đánh dấu ra
-                              </Button>
+                              </LibIuhButton>
                             </span>
-                          </Tooltip>
-                        </Stack>
-                      </Stack>
-                    </Stack>
-                  </Paper>
-                </Grid>
+                          </LibIuhTooltip>
+                        </LibIuhCenteredStack>
+                      </LibIuhStack>
+                    </LibIuhStack>
+                  </LibIuhPaper>
+                </LibIuhGrid>
               );
             })}
-          </Grid>
+          </LibIuhGrid>
         )}
-      </LoadingOverlay>
+      </LibIuhLoadingOverlay>
 
       {/* Hộp thoại xác nhận đánh dấu đã ra */}
-      <Dialog
+      <LibIuhDialog
         open={!!exitPatron}
         onClose={() => (exiting ? undefined : setExitPatron(null))}
         maxWidth="xs"
         fullWidth
         slotProps={{ paper: { sx: { borderRadius: 3 } } }}
       >
-        <DialogTitle sx={{ m: 0, p: 2.5, fontWeight: 800 }}>
+        <LibIuhDialogTitle sx={dialogTitleMPSx}>
           Xác nhận đánh dấu độc giả đã ra?
-        </DialogTitle>
-        <DialogContent dividers sx={{ p: 2.5 }}>
-          <Stack spacing={2} sx={{ alignItems: "center", textAlign: "center" }}>
-            {exitPatron && <AvatarUser user={exitPatron} role="patron" size={56} />}
-            <Box>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
+        </LibIuhDialogTitle>
+        <LibIuhDialogContent dividers sx={dialogContentPSx}>
+          <LibIuhStack spacing={2} sx={stackAlignItemsTextAlignSx}>
+            {exitPatron && <LibIuhAvatarUser user={exitPatron} role="patron" size={56} />}
+            <LibIuhBox>
+              <LibIuhBoldText variant="subtitle1">
                 {exitPatron?.full_name || "Độc giả"}
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+              </LibIuhBoldText>
+              <LibIuhMonospaceText variant="body2" color="text.secondary">
                 MSSV: {exitPatron?.student_code}
-              </Typography>
-            </Box>
+              </LibIuhMonospaceText>
+            </LibIuhBox>
 
-            <Paper variant="outlined" sx={{ p: 1.5, width: "100%", borderRadius: 2, bgcolor: "action.hover" }}>
-              <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+            <LibIuhPaper variant="outlined" sx={paperOutlinedPWidthSx}>
+              <LibIuhBlockText variant="caption" color="text.secondary">
                 Giờ vào: <strong>{exitPatron ? formatTime(exitPatron.entered_at) : "—"}</strong>
-              </Typography>
-              <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+              </LibIuhBlockText>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMtSx}>
                 Thời gian có mặt: <strong>{exitPatron ? formatRelativeDuration(exitPatron.entered_at).text : "—"}</strong>
-              </Typography>
-            </Paper>
+              </LibIuhTypography>
+            </LibIuhPaper>
 
-            <Typography variant="caption" color="text.secondary">
+            <LibIuhTypography variant="caption" color="text.secondary">
               Thao tác này dùng khi cổng kiểm soát không nhận diện được lượt ra của độc giả. Dữ liệu phòng đọc sẽ được cập nhật ngay lập tức.
-            </Typography>
-          </Stack>
-        </DialogContent>
-        <DialogActions sx={{ px: 2.5, py: 2 }}>
-          <Button onClick={() => setExitPatron(null)} disabled={exiting} variant="outlined" sx={{ borderRadius: 2, textTransform: "none" }}>
+            </LibIuhTypography>
+          </LibIuhStack>
+        </LibIuhDialogContent>
+        <LibIuhDialogActions sx={dialogActionsPxPySx}>
+          <LibIuhButton onClick={() => setExitPatron(null)} disabled={exiting} variant="outlined" sx={buttonOutlinedBorderRadiusTextTransformSx}>
             Hủy
-          </Button>
-          <Button
+          </LibIuhButton>
+          <LibIuhButton
             variant="contained"
             color="warning"
             onClick={handleForceExit}
             disabled={exiting}
             startIcon={<LogoutIcon />}
-            sx={{ borderRadius: 2, fontWeight: 700, textTransform: "none" }}
+            sx={buttonContainedBorderRadiusFontWeightSx}
           >
             {exiting ? "Đang xử lý..." : "Xác nhận đã ra"}
-          </Button>
-        </DialogActions>
-      </Dialog>
-    </Stack>
+          </LibIuhButton>
+        </LibIuhDialogActions>
+      </LibIuhDialog>
+    </LibIuhPageBody>
+</LibIuhStack>
   );
 }

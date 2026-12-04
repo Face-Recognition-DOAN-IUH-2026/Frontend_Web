@@ -1,18 +1,12 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import dynamic from "next/dynamic";
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Stack,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import MenuBookIcon from "@mui/icons-material/MenuBookOutlined";
 import ContentCopyIcon from "@mui/icons-material/ContentCopyOutlined";
 import PriceCheckIcon from "@mui/icons-material/PriceCheckOutlined";
@@ -20,10 +14,19 @@ import AddBusinessIcon from "@mui/icons-material/AddBusinessOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import type { InventoryStats } from "@/lib/types";
-import DashboardCard from "../ui/DashboardCard";
-import EmptyState from "../ui/EmptyState";
-import MuiStatCard from "../ui/MuiStatCard";
-import StatSectionSkeleton from "../ui/StatSectionSkeleton";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
+import LibIuhStatCard from "@/shared/LibIuhStatCard";
+import LibIuhStatSectionSkeleton from "@/shared/LibIuhStatSectionSkeleton";
+
+const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 2 } as const;
+const typographySubtitle2FontWeightMbSx = { fontWeight: 700, mb: 1.5, color: "text.primary" } as const;
+const stackFlexWrapSx = { flexWrap: "wrap" } as const;
+const boxLayoutSx2 = { display: "grid", gridTemplateColumns: { xs: "1fr", md: "5fr 7fr" }, gap: 3 } as const;
+const typographySubtitle2FontWeightMbSx2 = { fontWeight: 700, mb: 1, color: "text.primary" } as const;
+const boxWidthHeightSx = { width: "100%", height: 260 } as const;
+const stackFlexWrapMtSx = { flexWrap: "wrap", mt: 1 } as const;
+const chipOutlinedFontSizeSx = { fontSize: 11 } as const;
 
 const BarChart = dynamic(() => import("recharts").then((m) => m.BarChart), { ssr: false });
 const Bar = dynamic(() => import("recharts").then((m) => m.Bar), { ssr: false });
@@ -74,7 +77,7 @@ export default function InventorySection() {
 
   if (loading) {
     return (
-      <StatSectionSkeleton
+      <LibIuhStatSectionSkeleton
         title="Thống kê kho sách & Hiện trạng"
         chartHeight={260}
         chartLayout="split"
@@ -85,18 +88,18 @@ export default function InventorySection() {
 
   if (error) {
     return (
-      <DashboardCard title="Thống kê kho sách & Hiện trạng">
-        <Alert
+      <LibIuhDashboardCard title="Thống kê kho sách & Hiện trạng">
+        <LibIuhAlert
           severity="error"
           action={
-            <Button color="inherit" size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
+            <LibIuhButton color="inherit" size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
               Thử lại
-            </Button>
+            </LibIuhButton>
           }
         >
           {error}
-        </Alert>
-      </DashboardCard>
+        </LibIuhAlert>
+      </LibIuhDashboardCard>
     );
   }
 
@@ -104,12 +107,12 @@ export default function InventorySection() {
 
   if (isEmpty) {
     return (
-      <DashboardCard title="Thống kê kho sách & Hiện trạng">
-        <EmptyState
+      <LibIuhDashboardCard title="Thống kê kho sách & Hiện trạng">
+        <LibIuhEmptyState
           title="Chưa có dữ liệu kho sách"
           description="Hiện chưa có đầu sách hoặc bản sao sách nào trong hệ thống thư viện."
         />
-      </DashboardCard>
+      </LibIuhDashboardCard>
     );
   }
 
@@ -123,65 +126,65 @@ export default function InventorySection() {
   const isDark = theme.palette.mode === "dark";
 
   return (
-    <DashboardCard
+    <LibIuhDashboardCard
       title="Thống kê kho sách & Hiện trạng"
       subtitle="Phân bố bản sao theo trạng thái mượn trả, tình trạng vật lý và danh mục khoa / thể loại"
       actions={
-        <Button size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
+        <LibIuhButton size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
           Làm mới
-        </Button>
+        </LibIuhButton>
       }
     >
-      <Stack spacing={3}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 2 }}>
-          <MuiStatCard
+      <LibIuhStack spacing={3}>
+        <LibIuhBox sx={boxLayoutSx}>
+          <LibIuhStatCard
             label="Tổng đầu sách"
             value={data.books_total}
             icon={MenuBookIcon}
-            gradient="linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`}
             delta="Số lượng đầu sách lưu trữ"
             deltaColor="default"
             index={0}
           />
-          <MuiStatCard
+          <LibIuhStatCard
             label="Tổng bản sao"
             value={data.copies_total}
             icon={ContentCopyIcon}
-            gradient="linear-gradient(135deg, #D4AF37 0%, #B89628 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.warning} 0%, ${LIB_IUH_COLORS.warning} 100%)`}
             delta={`Sẵn sàng mượn: ${data.copies_by_status.available ?? 0}`}
             deltaColor="success"
             index={1}
           />
-          <MuiStatCard
+          <LibIuhStatCard
             label="Định giá sách"
             value={`${data.price_coverage.priced} / ${data.books_total}`}
             icon={PriceCheckIcon}
-            gradient="linear-gradient(135deg, #059669 0%, #047857 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`}
             delta={`Đã định giá: ${data.price_coverage.priced} cuốn`}
             deltaColor="success"
             index={2}
           />
-          <MuiStatCard
+          <LibIuhStatCard
             label="Nhập mới (30 ngày)"
             value={data.imports_last_30d}
             icon={AddBusinessIcon}
-            gradient="linear-gradient(135deg, #8B0000 0%, #700000 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`}
             delta="Bản sao bổ sung gần đây"
             deltaColor="default"
             index={3}
           />
-        </Box>
+        </LibIuhBox>
 
         {/* Condition Chips */}
-        <Box sx={{ p: 2, borderRadius: 2, bgcolor: alpha(theme.palette.divider, 0.05), border: `1px solid ${theme.palette.divider}` }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5, color: "text.primary" }}>
+        <LibIuhBox sx={{ p: 2, borderRadius: 2, bgcolor: alpha(theme.palette.divider, 0.05), border: `1px solid ${theme.palette.divider}` }}>
+          <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightMbSx}>
             Tình trạng vật lý bản sao sách
-          </Typography>
-          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
+          </LibIuhTypography>
+          <LibIuhStack direction="row" spacing={1} useFlexGap sx={stackFlexWrapSx}>
             {Object.entries(data.copies_by_condition).map(([cond, count]) => {
               const meta = CONDITION_LABELS[cond] || { label: cond, color: "default" };
               return (
-                <Chip
+                <LibIuhChip
                   key={cond}
                   label={`${meta.label}: ${count} bản`}
                   color={meta.color as any}
@@ -194,10 +197,10 @@ export default function InventorySection() {
                              : meta.color === "warning" ? "rgba(251, 191, 36, 0.16)"
                              : meta.color === "error" ? "rgba(248, 113, 113, 0.16)"
                              : undefined,
-                      color: meta.color === "info" ? "#38bdf8"
-                           : meta.color === "success" ? "#34d399"
-                           : meta.color === "warning" ? "#fbbf24"
-                           : meta.color === "error" ? "#f87171"
+                      color: meta.color === "info" ? LIB_IUH_LEGACY_COLORS["#38BDF8"]
+                           : meta.color === "success" ? LIB_IUH_LEGACY_COLORS["#34D399"]
+                           : meta.color === "warning" ? LIB_IUH_LEGACY_COLORS["#FBBF24"]
+                           : meta.color === "error" ? LIB_IUH_LEGACY_COLORS["#F87171"]
                            : undefined,
                       borderColor: meta.color === "info" ? "rgba(56, 189, 248, 0.5)"
                                  : meta.color === "success" ? "rgba(52, 211, 153, 0.5)"
@@ -209,16 +212,16 @@ export default function InventorySection() {
                 />
               );
             })}
-          </Stack>
-        </Box>
+          </LibIuhStack>
+        </LibIuhBox>
 
         {/* Charts row: Status & Categories */}
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "5fr 7fr" }, gap: 3 }}>
-          <Box>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: "text.primary" }}>
+        <LibIuhBox sx={boxLayoutSx2}>
+          <LibIuhBox>
+            <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightMbSx2}>
               Phân bổ theo trạng thái
-            </Typography>
-            <Box sx={{ width: "100%", height: 260 }}>
+            </LibIuhTypography>
+            <LibIuhBox sx={boxWidthHeightSx}>
               <ResponsiveContainer width="100%" height={260}>
                 <BarChart data={statusChartData} margin={{ top: 10, right: 10, left: 10, bottom: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={theme.palette.divider} vertical={false} />
@@ -241,17 +244,17 @@ export default function InventorySection() {
                       fontWeight: 700,
                     }}
                   />
-                  <Bar dataKey="count" name="Số bản sao" fill={isDark ? "#38bdf8" : "#0A2540"} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="count" name="Số bản sao" fill={isDark ? LIB_IUH_LEGACY_COLORS["#38BDF8"] : LIB_IUH_COLORS.text} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
-            </Box>
-          </Box>
+            </LibIuhBox>
+          </LibIuhBox>
 
-          <Box>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: "text.primary" }}>
+          <LibIuhBox>
+            <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightMbSx2}>
               Phân bổ theo Khoa / Thể loại sách
-            </Typography>
-<Box sx={{ width: "100%", height: 260 }}>
+            </LibIuhTypography>
+<LibIuhBox sx={boxWidthHeightSx}>
               <ResponsiveContainer width="100%" height={260}>
                 <BarChart data={categoryChartData} margin={{ top: 10, right: 10, left: 10, bottom: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={theme.palette.divider} vertical={false} />
@@ -274,24 +277,24 @@ export default function InventorySection() {
                       fontWeight: 700,
                     }}
                   />
-                  <Bar dataKey="count" name="Số đầu sách" fill={isDark ? "#fbbf24" : "#D4AF37"} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="count" name="Số đầu sách" fill={isDark ? LIB_IUH_LEGACY_COLORS["#FBBF24"] : LIB_IUH_COLORS.warning} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
-            </Box>
-            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", mt: 1 }}>
+            </LibIuhBox>
+            <LibIuhStack direction="row" spacing={1} useFlexGap sx={stackFlexWrapMtSx}>
               {categoryChartData.map((cat) => (
-                <Chip
+                <LibIuhChip
                   key={cat.name}
                   label={`${cat.name}: ${cat.count} đầu sách`}
                   size="small"
                   variant="outlined"
-                  sx={{ fontSize: 11 }}
+                  sx={chipOutlinedFontSizeSx}
                 />
               ))}
-            </Stack>
-          </Box>
-        </Box>
-      </Stack>
-    </DashboardCard>
+            </LibIuhStack>
+          </LibIuhBox>
+        </LibIuhBox>
+      </LibIuhStack>
+    </LibIuhDashboardCard>
   );
 }

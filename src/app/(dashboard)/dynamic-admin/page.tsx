@@ -1,20 +1,13 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhPaper, LibIuhSkeleton, LibIuhStack, LibIuhTypography, LibIuhCenteredStack } from "@/shared/primitives";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Paper,
-  Skeleton,
-  Stack,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
+import { alpha, useTheme } from "@mui/material";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import { useToast } from "@/lib/toast-context";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import RefreshOutlinedIcon from "@mui/icons-material/RefreshOutlined";
@@ -44,6 +37,18 @@ import {
   EffectiveInspectorTab,
   NewRoleDialog,
 } from "../_components/dynamic-admin";
+import { styled } from "@mui/material/styles";
+
+const boxWidthMaxWidthSx = { width: "100%", maxWidth: 1440, mx: "auto", pb: 5 } as const;
+const buttonContainedBorderRadiusTextTransformSx = {
+  borderRadius: 1.5,
+  textTransform: "none",
+  fontWeight: 700,
+  px: 2.5,
+} as const;
+const LibIuhButtonContainedBorderRadiusTextTransform = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonContainedBorderRadiusTextTransformSx)) as typeof LibIuhButton;
+const stackPySx = { py: 2 } as const;
+const skeletonRoundedBorderRadiusSx = { borderRadius: 2 } as const;
 
 // Default fallback role matrix if backend is offline or booting
 const DEFAULT_FALLBACK_ROLES: Record<string, RolePermissionConfig> = {
@@ -762,60 +767,49 @@ export default function DynamicAdminPage() {
   }, [routeSearch, routeFilter, selectedRole, activeRoleConfig]);
 
   return (
-    <Box sx={{ width: "100%", maxWidth: 1440, mx: "auto", pb: 5 }}>
+    <LibIuhBox sx={boxWidthMaxWidthSx}>
       {/* ── TOP OPERATIONAL ACTION HEADER ─────────────────────────────────── */}
-      <PageHeader
+      <LibIuhPageHeader
         icon={ShieldOutlinedIcon}
-        title="Phân Quyền & Quản Lý Vai Trò"
+        title="Phân quyền và vai trò"
         subtitle="Cấu hình ma trận phân quyền theo chức vụ (Role-based) và cấp đặc quyền cá nhân (User Overrides)"
         onRefresh={loadData}
         actions={
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
             {activeTab === 0 ? (
-              <Button
+              <LibIuhButtonContainedBorderRadiusTextTransform
                 size="medium"
                 variant="contained"
-                startIcon={saving ? <CircularProgress size={16} color="inherit" /> : <SaveOutlinedIcon />}
+                startIcon={saving ? <LibIuhCircularProgress size={16} color="inherit" /> : <SaveOutlinedIcon />}
                 onClick={handleSaveRoleConfig}
                 disabled={saving || selectedRole === "admin"}
-                sx={{
-                  borderRadius: 1.5,
-                  textTransform: "none",
-                  fontWeight: 700,
-                  px: 2.5,
-                }}
               >
                 {saving ? "Đang lưu..." : `Lưu quyền [${activeRoleConfig.label}]`}
-              </Button>
+              </LibIuhButtonContainedBorderRadiusTextTransform>
             ) : activeTab === 1 ? (
-              <Button
+              <LibIuhButtonContainedBorderRadiusTextTransform
                 size="medium"
                 variant="contained"
-                startIcon={saving ? <CircularProgress size={16} color="inherit" /> : <SaveOutlinedIcon />}
+                startIcon={saving ? <LibIuhCircularProgress size={16} color="inherit" /> : <SaveOutlinedIcon />}
                 onClick={handleSaveUserOverride}
                 disabled={saving || !selectedUserId}
-                sx={{
-                  borderRadius: 1.5,
-                  textTransform: "none",
-                  fontWeight: 700,
-                  px: 2.5,
-                }}
               >
                 {saving ? "Đang lưu..." : "Lưu quyền riêng nhân viên"}
-              </Button>
+              </LibIuhButtonContainedBorderRadiusTextTransform>
             ) : null}
-          </Stack>
+          </LibIuhCenteredStack>
         }
       />
+<LibIuhPageBody>
 
       {/* ── WORKSPACE TABS SELECTOR (DATA-FIRST SEGMENTED PILLS) ───────── */}
-      <Paper
+      <LibIuhPaper
         variant="outlined"
         sx={{
           p: 0.75,
-          borderRadius: 2.5,
+          borderRadius: 1,
           borderColor: "divider",
-          bgcolor: isDark ? "background.paper" : "#F8FAFC",
+          bgcolor: isDark ? "background.paper" : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
           display: "flex",
           alignItems: "center",
           gap: 1,
@@ -847,7 +841,7 @@ export default function DynamicAdminPage() {
         ].map((tab, idx) => {
           const isSelected = activeTab === idx;
           return (
-            <Button
+            <LibIuhButton
               key={idx}
               variant={isSelected ? "contained" : "text"}
               color={isSelected ? "primary" : "inherit"}
@@ -869,20 +863,20 @@ export default function DynamicAdminPage() {
                 boxShadow: isSelected
                   ? isDark
                     ? "0 2px 8px rgba(0,0,0,0.4)"
-                    : "0 2px 8px rgba(139,0,0,0.2)"
+                    : "0 2px 8px rgba(48, 79, 254,0.2)"
                   : "none",
                 bgcolor: isSelected ? primaryColor : "transparent",
-                color: isSelected ? "#FFFFFF" : "text.secondary",
+                color: isSelected ? LIB_IUH_COLORS.white : "text.secondary",
                 "&:hover": {
                   bgcolor: isSelected ? primaryColor : alpha(primaryColor, 0.08),
-                  color: isSelected ? "#FFFFFF" : "text.primary",
+                  color: isSelected ? LIB_IUH_COLORS.white : "text.primary",
                 },
                 transition: "all 0.2s ease",
                 justifyContent: "center",
               }}
             >
               <span>{tab.label}</span>
-              <Chip
+              <LibIuhChip
                 size="small"
                 label={tab.badge}
                 sx={{
@@ -891,27 +885,27 @@ export default function DynamicAdminPage() {
                   fontSize: "0.68rem",
                   fontWeight: 700,
                   bgcolor: isSelected
-                    ? alpha("#FFFFFF", 0.22)
+                    ? alpha(LIB_IUH_COLORS.white, 0.22)
                     : isDark
-                    ? alpha("#FFFFFF", 0.08)
-                    : "#E2E8F0",
-                  color: isSelected ? "#FFFFFF" : "text.secondary",
+                    ? alpha(LIB_IUH_COLORS.white, 0.08)
+                    : LIB_IUH_LEGACY_COLORS["#E2E8F0"],
+                  color: isSelected ? LIB_IUH_COLORS.white : "text.secondary",
                   borderRadius: 1,
                   pointerEvents: "none",
                 }}
               />
-            </Button>
+            </LibIuhButton>
           );
         })}
-      </Paper>
+      </LibIuhPaper>
 
       {/* ── TAB CONTENT ───────────────────────────────────────────────────── */}
       {loading ? (
-        <Stack spacing={2} sx={{ py: 2 }}>
-          <Skeleton variant="rounded" height={60} sx={{ borderRadius: 2 }} />
-          <Skeleton variant="rounded" height={320} sx={{ borderRadius: 2 }} />
-          <Skeleton variant="rounded" height={320} sx={{ borderRadius: 2 }} />
-        </Stack>
+        <LibIuhStack spacing={2} sx={stackPySx}>
+          <LibIuhSkeleton variant="rounded" height={60} sx={skeletonRoundedBorderRadiusSx} />
+          <LibIuhSkeleton variant="rounded" height={320} sx={skeletonRoundedBorderRadiusSx} />
+          <LibIuhSkeleton variant="rounded" height={320} sx={skeletonRoundedBorderRadiusSx} />
+        </LibIuhStack>
       ) : (
         <>
           {/* TAB 0: ROLE MATRIX (BY ROLE) */}
@@ -987,6 +981,7 @@ export default function DynamicAdminPage() {
         onCreate={handleCreateCustomRole}
       />
 
-    </Box>
+    </LibIuhPageBody>
+</LibIuhBox>
   );
 }

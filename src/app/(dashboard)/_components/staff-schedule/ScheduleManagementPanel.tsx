@@ -1,20 +1,10 @@
 "use client";
 
+
+import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDivider, LibIuhDrawer, LibIuhIconButton, LibIuhMenuItem, LibIuhStack, LibIuhTab, LibIuhTabs, LibIuhTextField, LibIuhTypography, LibIuhBoldText, LibIuhCenteredStack } from "@/shared/primitives";
 import { useState } from "react";
-import {
-  Box,
-  Button,
-  CircularProgress,
-  Divider,
-  Drawer,
-  IconButton,
-  MenuItem,
-  Stack,
-  Tab,
-  Tabs,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import Alert from "antd/es/alert";
 import Modal from "antd/es/modal";
 import CloseIcon from "@mui/icons-material/Close";
@@ -22,6 +12,22 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
 import api from "@/lib/api-client";
 import type { LibraryZone, StaffShift } from "@/lib/types";
+
+const alertMarginBottomStyle = { marginBottom: 8 } as const;
+const drawerZIndexSx = { zIndex: 1300 } as const;
+const boxWidthHeightSx = { width: { xs: "100%", sm: 400 }, height: "100%", display: "flex", flexDirection: "column" } as const;
+const boxLayoutSx = { display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, py: 1.5, borderBottom: 1, borderColor: "divider" } as const;
+const tabsFullWidthBorderBottomBorderColorSx = { borderBottom: 1, borderColor: "divider", minHeight: 36 } as const;
+const tabMinHeightPySx = { minHeight: 36, py: 0, textTransform: "none", fontWeight: 600, fontSize: "0.8rem" } as const;
+const boxFlexOverflowYSx = { flex: 1, overflowY: "auto", p: 2, display: "flex", flexDirection: "column", gap: 2 } as const;
+const typographyBody2FontStyleSx = { fontStyle: "italic" } as const;
+const boxLayoutSx2 = { display: "flex", alignItems: "center", justifyContent: "space-between", px: 1.5, py: 1, borderRadius: 1, bgcolor: "background.paper", border: 1, borderColor: "divider" } as const;
+const typographyBody2FontWeightSx = { fontWeight: 500 } as const;
+const textFieldWidthSx = { width: 70 } as const;
+const textFieldFlexSx = { flex: 1 } as const;
+const typographyCaptionWhiteSpaceSx = { whiteSpace: "nowrap" } as const;
+const buttonContainedMlSx = { ml: "auto" } as const;
+const boxPxPySx = { px: 2, py: 1.5, borderTop: 1, borderColor: "divider" } as const;
 
 interface ScheduleManagementPanelProps {
   open: boolean;
@@ -76,7 +82,7 @@ export default function ScheduleManagementPanel({
       title: "Xác nhận xóa",
       content: (
         <div>
-          {warning && <Alert title={warning} type="warning" showIcon style={{ marginBottom: 8 }} />}
+          {warning && <Alert title={warning} type="warning" showIcon style={alertMarginBottomStyle} />}
           <span>Xóa khu vực này?</span>
         </div>
       ),
@@ -108,7 +114,7 @@ export default function ScheduleManagementPanel({
       title: "Xác nhận xóa",
       content: (
         <div>
-          {warning && <Alert title={warning} type="warning" showIcon style={{ marginBottom: 8 }} />}
+          {warning && <Alert title={warning} type="warning" showIcon style={alertMarginBottomStyle} />}
           <span>Xóa ca trực này?</span>
         </div>
       ),
@@ -175,155 +181,146 @@ export default function ScheduleManagementPanel({
 
   return (
     <>
-      <Drawer anchor="right" open={open} onClose={onClose} sx={{ zIndex: 1300 }}>
-        <Box sx={{ width: { xs: "100%", sm: 400 }, height: "100%", display: "flex", flexDirection: "column" }}>
-          <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, py: 1.5, borderBottom: 1, borderColor: "divider" }}>
-            <Typography variant="subtitle2" color="primary" sx={{ fontWeight: 700 }}>
+      <LibIuhDrawer anchor="right" open={open} onClose={onClose} sx={drawerZIndexSx}>
+        <LibIuhBox sx={boxWidthHeightSx}>
+          <LibIuhBox sx={boxLayoutSx}>
+            <LibIuhBoldText variant="subtitle2" color="primary">
               Quản lý lịch trực
-            </Typography>
-            <IconButton onClick={onClose} size="small">
+            </LibIuhBoldText>
+            <LibIuhIconButton onClick={onClose} size="small">
               <CloseIcon fontSize="small" />
-            </IconButton>
-          </Box>
+            </LibIuhIconButton>
+          </LibIuhBox>
 
-          <Tabs
+          <LibIuhTabs
             value={tab}
             onChange={(_, v) => setTab(v)}
             variant="fullWidth"
-            sx={{ borderBottom: 1, borderColor: "divider", minHeight: 36 }}
+            sx={tabsFullWidthBorderBottomBorderColorSx}
           >
-            <Tab label="Khu vực" value="zones" sx={{ minHeight: 36, py: 0, textTransform: "none", fontWeight: 600, fontSize: "0.8rem" }} />
-            <Tab label="Ca trực" value="shifts" sx={{ minHeight: 36, py: 0, textTransform: "none", fontWeight: 600, fontSize: "0.8rem" }} />
-          </Tabs>
+            <LibIuhTab label="Khu vực" value="zones" sx={tabMinHeightPySx} />
+            <LibIuhTab label="Ca trực" value="shifts" sx={tabMinHeightPySx} />
+          </LibIuhTabs>
 
-          <Box sx={{ flex: 1, overflowY: "auto", p: 2, display: "flex", flexDirection: "column", gap: 2 }}>
+          <LibIuhBox sx={boxFlexOverflowYSx}>
             {error && <Alert title={error} type="error" showIcon closable onClose={() => setError(null)} />}
 
             {tab === "zones" && (
               <>
-                <Stack spacing={1}>
+                <LibIuhStack spacing={1}>
                   {zones.length === 0 && (
-                    <Typography variant="body2" color="text.secondary" sx={{ fontStyle: "italic" }}>Chưa có khu vực nào</Typography>
+                    <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2FontStyleSx}>Chưa có khu vực nào</LibIuhTypography>
                   )}
                   {zones.map((z) => (
-                    <Box key={z.id} sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 1.5, py: 1, borderRadius: 1, bgcolor: "background.paper", border: 1, borderColor: "divider" }}>
-                      <Box>
-                        <Typography variant="body2" sx={{ fontWeight: 500 }}>{z.zoneName}</Typography>
-                        <Typography variant="caption" color="text.secondary">Tầng {z.floor}</Typography>
-                      </Box>
-                      <IconButton size="small" color="error" onClick={() => openDeleteZoneConfirm(z.id)}>
+                    <LibIuhBox key={z.id} sx={boxLayoutSx2}>
+                      <LibIuhBox>
+                        <LibIuhTypography variant="body2" sx={typographyBody2FontWeightSx}>{z.zoneName}</LibIuhTypography>
+                        <LibIuhTypography variant="caption" color="text.secondary">Tầng {z.floor}</LibIuhTypography>
+                      </LibIuhBox>
+                      <LibIuhIconButton size="small" color="error" onClick={() => openDeleteZoneConfirm(z.id)}>
                         <DeleteIcon fontSize="small" />
-                      </IconButton>
-                    </Box>
+                      </LibIuhIconButton>
+                    </LibIuhBox>
                   ))}
-                </Stack>
+                </LibIuhStack>
 
-                <Divider />
+                <LibIuhDivider />
 
-                <Stack direction="row" spacing={1}>
-                  <TextField
+                <LibIuhStack direction="row" spacing={1}>
+                  <LibIuhTextField
                     size="small"
                     type="number"
                     label="Tầng"
                     value={zoneFloor}
                     onChange={(e) => setZoneFloor(e.target.value)}
-                    sx={{ width: 70 }}
+                    sx={textFieldWidthSx}
                     slotProps={{ htmlInput: { min: 1 } }}
                   />
-                  <TextField
+                  <LibIuhTextField
                     size="small"
                     placeholder="Tên khu vực"
                     value={zoneName}
                     onChange={(e) => setZoneName(e.target.value)}
                     fullWidth
                   />
-                  <Button size="small" variant="contained" onClick={handleCreateZone} disabled={saving} startIcon={<AddIcon />}>
-                    Thêm
-                  </Button>
-                </Stack>
+                  <LibIuhButton variant="contained" color="primary" data-appearance="solid" size="small" onClick={handleCreateZone} disabled={saving} startIcon={<AddIcon />}>Th?m m?i khu vực</LibIuhButton>
+                </LibIuhStack>
               </>
             )}
 
             {tab === "shifts" && (
               <>
-                <Stack spacing={1}>
+                <LibIuhStack spacing={1}>
                   {shifts.length === 0 && (
-                    <Typography variant="body2" color="text.secondary" sx={{ fontStyle: "italic" }}>Chưa có ca trực nào</Typography>
+                    <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2FontStyleSx}>Chưa có ca trực nào</LibIuhTypography>
                   )}
                   {shifts.map((s) => (
-                    <Box key={s.id} sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 1.5, py: 1, borderRadius: 1, bgcolor: "background.paper", border: 1, borderColor: "divider" }}>
-                      <Box>
-                        <Typography variant="body2" sx={{ fontWeight: 500 }}>{s.name}</Typography>
-                        <Typography variant="caption" color="text.secondary">
+                    <LibIuhBox key={s.id} sx={boxLayoutSx2}>
+                      <LibIuhBox>
+                        <LibIuhTypography variant="body2" sx={typographyBody2FontWeightSx}>{s.name}</LibIuhTypography>
+                        <LibIuhTypography variant="caption" color="text.secondary">
                           {s.startTime?.slice(0, 5)}-{s.endTime?.slice(0, 5)} · {s.minStaff} NV
-                        </Typography>
-                      </Box>
-                      <IconButton size="small" color="error" onClick={() => openDeleteShiftConfirm(s.id)}>
+                        </LibIuhTypography>
+                      </LibIuhBox>
+                      <LibIuhIconButton size="small" color="error" onClick={() => openDeleteShiftConfirm(s.id)}>
                         <DeleteIcon fontSize="small" />
-                      </IconButton>
-                    </Box>
+                      </LibIuhIconButton>
+                    </LibIuhBox>
                   ))}
-                </Stack>
+                </LibIuhStack>
 
-                <Divider />
+                <LibIuhDivider />
 
-                <Stack spacing={1.5}>
-                  <TextField
+                <LibIuhStack spacing={1.5}>
+                  <LibIuhTextField
                     size="small"
                     placeholder="Tên ca (vd: Ca sáng)"
                     value={shiftName}
                     onChange={(e) => setShiftName(e.target.value)}
                     fullWidth
                   />
-                   <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                    <TextField
+                   <LibIuhCenteredStack direction="row" spacing={1}>
+                    <LibIuhTextField
                       size="small"
                       type="time"
                       value={startTime}
                       onChange={(e) => setStartTime(e.target.value)}
-                      sx={{ flex: 1 }}
+                      sx={textFieldFlexSx}
                     />
-                    <Typography variant="body2" color="text.secondary">–</Typography>
-                    <TextField
+                    <LibIuhTypography variant="body2" color="text.secondary">–</LibIuhTypography>
+                    <LibIuhTextField
                       size="small"
                       type="time"
                       value={endTime}
                       onChange={(e) => setEndTime(e.target.value)}
-                      sx={{ flex: 1 }}
+                      sx={textFieldFlexSx}
                     />
-                  </Stack>
-                   <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                    <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>Số NV tối thiểu:</Typography>
-                    <TextField
+                  </LibIuhCenteredStack>
+                   <LibIuhCenteredStack direction="row" spacing={1}>
+                    <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionWhiteSpaceSx}>Số NV tối thiểu:</LibIuhTypography>
+                    <LibIuhTextField
                       size="small"
                       type="number"
                       value={minStaff}
                       onChange={(e) => setMinStaff(e.target.value)}
-                      sx={{ width: 70 }}
+                      sx={textFieldWidthSx}
                       slotProps={{ htmlInput: { min: 1 } }}
                     />
-                    <Button size="small" variant="contained" onClick={handleCreateShift} disabled={saving} sx={{ ml: "auto" }} startIcon={<AddIcon />}>
-                      Thêm
-                    </Button>
-                  </Stack>
-                </Stack>
+                    <LibIuhButton variant="contained" color="primary" data-appearance="solid" size="small" onClick={handleCreateShift} disabled={saving} sx={buttonContainedMlSx} startIcon={<AddIcon />}>Th?m m?i ca trực</LibIuhButton>
+                  </LibIuhCenteredStack>
+                </LibIuhStack>
               </>
             )}
-          </Box>
+          </LibIuhBox>
 
-          <Box sx={{ px: 2, py: 1.5, borderTop: 1, borderColor: "divider" }}>
-            <Button
-              fullWidth
-              variant="outlined"
-              size="small"
-              onClick={createDefaults}
-              disabled={saving}
+          <LibIuhBox sx={boxPxPySx}>
+            <LibIuhButton variant="contained" color="primary" data-appearance="solid" fullWidth size="small" onClick={createDefaults} disabled={saving} startIcon={<AddOutlinedIcon />}
             >
-              {saving ? <CircularProgress size={14} color="inherit" /> : "Tạo mẫu (2 khu vực + 3 ca)"}
-            </Button>
-          </Box>
-        </Box>
-      </Drawer>
+              {saving ? <LibIuhCircularProgress size={14} color="inherit" /> : "Thêm mới mẫu lịch"}
+            </LibIuhButton>
+          </LibIuhBox>
+        </LibIuhBox>
+      </LibIuhDrawer>
 
     </>
   );

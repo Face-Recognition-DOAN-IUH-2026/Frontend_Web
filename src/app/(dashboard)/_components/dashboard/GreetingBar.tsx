@@ -1,13 +1,51 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhChip, LibIuhIconButton, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack } from "@/shared/primitives";
 import { useEffect, useState } from "react";
-import { Box, Chip, IconButton, Stack, Tooltip, Typography, alpha, useTheme } from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import WbSunnyOutlinedIcon from "@mui/icons-material/WbSunnyOutlined";
 import NightlightOutlinedIcon from "@mui/icons-material/NightlightOutlined";
 import WbTwilightOutlinedIcon from "@mui/icons-material/WbTwilightOutlined";
 import SensorIcon from "@mui/icons-material/SensorsOutlined";
 import { fadeInUp } from "@/lib/animations";
+
+const wbSunnyOutlinedIconFontSizeColorSx = { fontSize: 20, color: LIB_IUH_LEGACY_COLORS["#F59E0B"] } as const;
+const wbTwilightOutlinedIconFontSizeColorSx = { fontSize: 20, color: LIB_IUH_LEGACY_COLORS["#F97316"] } as const;
+const nightlightOutlinedIconFontSizeColorSx = { fontSize: 20, color: LIB_IUH_COLORS.warning } as const;
+
+const typographySubtitle1FontWeightColorSx = {
+  fontWeight: 700,
+  color: "text.primary",
+  lineHeight: 1.2,
+  fontFamily: "'Wix Madefor Display', -apple-system, sans-serif",
+} as const;
+const typographyCaptionLayoutSx = { textTransform: "capitalize", display: "flex", alignItems: "center", gap: 0.75 } as const;
+const boxWidthHeightSx = { width: 3, height: 3, borderRadius: "50%", bgcolor: "text.disabled" } as const;
+const spanFontFamilyFontWeightStyle = { fontFamily: "'JetBrains Mono', monospace", fontWeight: 600 } as const;
+const stackAlignItemsWidthSx = {
+  alignItems: "center",
+  width: { xs: "100%", sm: "auto" },
+  justifyContent: { xs: "space-between", sm: "flex-end" },
+} as const;
+const boxPositionWidthSx = { position: "relative", width: 10, height: 10, mr: 0.5 } as const;
+const boxWidthHeightSx2 = {
+  width: 14,
+  height: 14,
+  borderRadius: "50%",
+  bgcolor: "rgba(16, 185, 129, 0.35)",
+  position: "absolute",
+  top: -2,
+  left: -2,
+  animation: "pulseRing 2s infinite ease-out",
+  "@keyframes pulseRing": {
+    "0%": { transform: "scale(0.8)", opacity: 1 },
+    "100%": { transform: "scale(2.2)", opacity: 0 },
+  },
+} as const;
 
 interface GreetingBarProps {
   userName: string;
@@ -17,9 +55,9 @@ interface GreetingBarProps {
 
 function getTimeGreeting() {
   const hour = new Date().getHours();
-  if (hour >= 5 && hour < 12) return { text: "Chào buổi sáng", icon: <WbSunnyOutlinedIcon sx={{ fontSize: 20, color: "#f59e0b" }} /> };
-  if (hour >= 12 && hour < 18) return { text: "Chào buổi chiều", icon: <WbTwilightOutlinedIcon sx={{ fontSize: 20, color: "#f97316" }} /> };
-  return { text: "Chào buổi tối", icon: <NightlightOutlinedIcon sx={{ fontSize: 20, color: "#D4AF37" }} /> };
+  if (hour >= 5 && hour < 12) return { text: "Chào buổi sáng", icon: <WbSunnyOutlinedIcon sx={wbSunnyOutlinedIconFontSizeColorSx} /> };
+  if (hour >= 12 && hour < 18) return { text: "Chào buổi chiều", icon: <WbTwilightOutlinedIcon sx={wbTwilightOutlinedIconFontSizeColorSx} /> };
+  return { text: "Chào buổi tối", icon: <NightlightOutlinedIcon sx={nightlightOutlinedIconFontSizeColorSx} /> };
 }
 
 export default function GreetingBar({ userName, onRefresh, liveConnected }: GreetingBarProps) {
@@ -53,7 +91,7 @@ export default function GreetingBar({ userName, onRefresh, liveConnected }: Gree
   });
 
   return (
-    <Box
+    <LibIuhBox
       sx={{
         display: "flex",
         flexDirection: { xs: "column", sm: "row" },
@@ -61,7 +99,7 @@ export default function GreetingBar({ userName, onRefresh, liveConnected }: Gree
         justifyContent: "space-between",
         gap: 2,
         p: { xs: 2, sm: 2.5 },
-        borderRadius: 2.5,
+        borderRadius: 1,
         border: "1px solid",
         borderColor: isDark ? alpha(theme.palette.divider, 0.4) : alpha(theme.palette.primary.main, 0.1),
         bgcolor: isDark ? alpha(theme.palette.background.paper, 0.7) : "background.paper",
@@ -70,8 +108,8 @@ export default function GreetingBar({ userName, onRefresh, liveConnected }: Gree
         animation: `${fadeInUp} 0.4s ease-out`,
       }}
     >
-      <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-        <Box
+      <LibIuhCenteredStack direction="row" spacing={1.5}>
+        <LibIuhBox
           sx={{
             width: 44,
             height: 44,
@@ -84,73 +122,51 @@ export default function GreetingBar({ userName, onRefresh, liveConnected }: Gree
           }}
         >
           {greeting.icon}
-        </Box>
-        <Box>
-          <Typography
+        </LibIuhBox>
+        <LibIuhBox>
+          <LibIuhTypography
             variant="subtitle1"
-            sx={{
-              fontWeight: 800,
-              color: "text.primary",
-              lineHeight: 1.2,
-              fontFamily: "'Space Grotesk', -apple-system, sans-serif",
-            }}
+            sx={typographySubtitle1FontWeightColorSx}
           >
             {greeting.text}, {userName}!
-          </Typography>
-          <Typography variant="caption" color="text.secondary" sx={{ textTransform: "capitalize", display: "flex", alignItems: "center", gap: 0.75 }}>
+          </LibIuhTypography>
+          <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionLayoutSx}>
             <span>{today}</span>
             {timeStr && (
               <>
-                <Box component="span" sx={{ width: 3, height: 3, borderRadius: "50%", bgcolor: "text.disabled" }} />
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 600 }}>{timeStr}</span>
+                <LibIuhBox component="span" sx={boxWidthHeightSx} />
+                <span style={spanFontFamilyFontWeightStyle}>{timeStr}</span>
               </>
             )}
-          </Typography>
-        </Box>
-      </Stack>
+          </LibIuhTypography>
+        </LibIuhBox>
+      </LibIuhCenteredStack>
 
-      <Stack
+      <LibIuhStack
         direction="row"
         spacing={1.25}
-        sx={{
-          alignItems: "center",
-          width: { xs: "100%", sm: "auto" },
-          justifyContent: { xs: "space-between", sm: "flex-end" },
-        }}
+        sx={stackAlignItemsWidthSx}
       >
-        <Chip
+        <LibIuhChip
           icon={
-            <Box sx={{ position: "relative", width: 10, height: 10, mr: 0.5 }}>
-              <Box
+            <LibIuhBox sx={boxPositionWidthSx}>
+              <LibIuhBox
                 sx={{
                   width: 8,
                   height: 8,
                   borderRadius: "50%",
-                  bgcolor: liveConnected ? "#10b981" : "#94a3b8",
+                  bgcolor: liveConnected ? LIB_IUH_LEGACY_COLORS["#10B981"] : LIB_IUH_LEGACY_COLORS["#94A3B8"],
                   position: "absolute",
                   top: 1,
                   left: 1,
                 }}
               />
               {liveConnected && (
-                <Box
-                  sx={{
-                    width: 14,
-                    height: 14,
-                    borderRadius: "50%",
-                    bgcolor: "rgba(16, 185, 129, 0.35)",
-                    position: "absolute",
-                    top: -2,
-                    left: -2,
-                    animation: "pulseRing 2s infinite ease-out",
-                    "@keyframes pulseRing": {
-                      "0%": { transform: "scale(0.8)", opacity: 1 },
-                      "100%": { transform: "scale(2.2)", opacity: 0 },
-                    },
-                  }}
+                <LibIuhBox
+                  sx={boxWidthHeightSx2}
                 />
               )}
-            </Box>
+            </LibIuhBox>
           }
           label={liveConnected ? "WebSocket Trực Tiếp" : "Tự động đồng bộ"}
           size="small"
@@ -158,7 +174,7 @@ export default function GreetingBar({ userName, onRefresh, liveConnected }: Gree
             bgcolor: liveConnected
               ? isDark ? "rgba(16, 185, 129, 0.15)" : "rgba(16, 185, 129, 0.1)"
               : "action.hover",
-            color: liveConnected ? "#10b981" : "text.secondary",
+            color: liveConnected ? LIB_IUH_LEGACY_COLORS["#10B981"] : "text.secondary",
             border: "1px solid",
             borderColor: liveConnected ? "rgba(16, 185, 129, 0.3)" : "divider",
             fontWeight: 700,
@@ -166,8 +182,8 @@ export default function GreetingBar({ userName, onRefresh, liveConnected }: Gree
             px: 0.5,
           }}
         />
-        <Tooltip title="Làm mới toàn bộ dữ liệu">
-          <IconButton
+        <LibIuhTooltip title="Làm mới toàn bộ dữ liệu">
+          <LibIuhIconButton
             onClick={handleRefreshClick}
             size="small"
             sx={{
@@ -179,9 +195,9 @@ export default function GreetingBar({ userName, onRefresh, liveConnected }: Gree
             }}
           >
             <RefreshIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
-      </Stack>
-    </Box>
+          </LibIuhIconButton>
+        </LibIuhTooltip>
+      </LibIuhStack>
+    </LibIuhBox>
   );
 }

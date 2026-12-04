@@ -1,28 +1,13 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
+import LibIuhDateRangePicker from "@/shared/LibIuhDateRangePicker";
+import { historyStyles } from "./history.styles";
 
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDivider, LibIuhGrid, LibIuhIconButton, LibIuhInputAdornment, LibIuhLinearProgress, LibIuhMenuItem, LibIuhPaper, LibIuhStack, LibIuhSwitch, LibIuhTextField, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  Divider,
-  Grid,
-  IconButton,
-  InputAdornment,
-  LinearProgress,
-  MenuItem,
-  Paper,
-  Stack,
-  Switch,
-  TextField,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { useTheme } from "@mui/material";
 
 import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
 import LoginOutlinedIcon from "@mui/icons-material/LoginOutlined";
@@ -45,9 +30,8 @@ import BarChartOutlinedIcon from "@mui/icons-material/BarChartOutlined";
 import TrendingUpOutlinedIcon from "@mui/icons-material/TrendingUpOutlined";
 import RadioButtonCheckedIcon from "@mui/icons-material/RadioButtonChecked";
 
-import AntdDatePicker from "antd/es/date-picker";
 import dayjs, { type Dayjs } from "dayjs";
-import Table from "antd/es/table";
+import LibIuhTableView from "@/shared/LibIuhTableView";
 import type { ColumnsType } from "antd/es/table";
 
 import {
@@ -62,33 +46,31 @@ import {
 } from "recharts";
 
 import api from "@/lib/api-client";
-import { fadeInUp, slideInRight } from "@/lib/animations";
 import type { AccessFrequencyDay, AccessLogPublic, CameraEvent } from "@/lib/types";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import MuiStatCard from "@/app/(dashboard)/_components/ui/MuiStatCard";
-import LoadingOverlay from "@/app/(dashboard)/_components/ui/LoadingOverlay";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhStatCard from "@/shared/LibIuhStatCard";
+import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 
-const { RangePicker } = AntdDatePicker;
 
 const CAMERA_CONFIG: Record<string, { label: string; icon: any; color: string }> = {
-  entry_gate: { label: "Cổng vào chính", icon: DoorFrontOutlinedIcon, color: "#10B981" },
-  exit_gate: { label: "Cổng ra thư viện", icon: ExitToAppOutlinedIcon, color: "#2563EB" },
-  kiosk: { label: "Kiosk tự phục vụ", icon: TerminalOutlinedIcon, color: "#F59E0B" },
-  web_login: { label: "Đăng nhập web", icon: FaceOutlinedIcon, color: "#8B5CF6" },
+  entry_gate: { label: "Cổng vào chính", icon: DoorFrontOutlinedIcon, color: LIB_IUH_LEGACY_COLORS["#10B981"] },
+  exit_gate: { label: "Cổng ra thư viện", icon: ExitToAppOutlinedIcon, color: LIB_IUH_LEGACY_COLORS["#2563EB"] },
+  kiosk: { label: "Kiosk tự phục vụ", icon: TerminalOutlinedIcon, color: LIB_IUH_LEGACY_COLORS["#F59E0B"] },
+  web_login: { label: "Đăng nhập web", icon: FaceOutlinedIcon, color: LIB_IUH_LEGACY_COLORS["#8B5CF6"] },
 };
 
 function getStatusInfo(status: string) {
   if (status === "success" || status === "granted") {
-    return { label: "Thành công", color: "success" as const, icon: CheckCircleOutlineOutlinedIcon, bg: "rgba(16, 185, 129, 0.12)", text: "#059669" };
+    return { label: "Thành công", color: "success" as const, icon: CheckCircleOutlineOutlinedIcon, bg: "rgba(16, 185, 129, 0.12)", text: LIB_IUH_LEGACY_COLORS["#059669"] };
   }
   if (status === "expired") {
-    return { label: "Hết hạn thẻ", color: "warning" as const, icon: WarningAmberOutlinedIcon, bg: "rgba(245, 158, 11, 0.12)", text: "#d97706" };
+    return { label: "Hết hạn thẻ", color: "warning" as const, icon: WarningAmberOutlinedIcon, bg: "rgba(245, 158, 11, 0.12)", text: LIB_IUH_LEGACY_COLORS["#D97706"] };
   }
   if (status === "spoof") {
-    return { label: "Phát hiện giả mạo", color: "error" as const, icon: ShieldOutlinedIcon, bg: "rgba(239, 68, 68, 0.12)", text: "#dc2626" };
+    return { label: "Phát hiện giả mạo", color: "error" as const, icon: ShieldOutlinedIcon, bg: "rgba(239, 68, 68, 0.12)", text: LIB_IUH_LEGACY_COLORS["#DC2626"] };
   }
-  return { label: "Không khớp", color: "error" as const, icon: HighlightOffOutlinedIcon, bg: "rgba(239, 68, 68, 0.12)", text: "#dc2626" };
+  return { label: "Không khớp", color: "error" as const, icon: HighlightOffOutlinedIcon, bg: "rgba(239, 68, 68, 0.12)", text: LIB_IUH_LEGACY_COLORS["#DC2626"] };
 }
 
 function mapEventStatus(status: CameraEvent["status"]) {
@@ -320,19 +302,19 @@ export default function HistoryPage() {
         const timeStr = d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         const dateStr = d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
         return (
-          <Box>
-            <Typography variant="body2" sx={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, lineHeight: 1.2 }}>
+          <LibIuhBox>
+            <LibIuhTypography variant="body2" sx={historyStyles.timestamp}>
               {timeStr}
-            </Typography>
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mt: 0.25 }}>
-              <Typography variant="caption" color="text.secondary">
+            </LibIuhTypography>
+            <LibIuhStack direction="row" spacing={0.75} sx={historyStyles.timestampDetails}>
+              <LibIuhTypography variant="caption" color="text.secondary">
                 {dateStr}
-              </Typography>
-              <Typography variant="caption" sx={{ color: "primary.main", fontWeight: 600 }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="caption" sx={historyStyles.timestampLink}>
                 · {formatRelativeTime(val)}
-              </Typography>
-            </Stack>
-          </Box>
+              </LibIuhTypography>
+            </LibIuhStack>
+          </LibIuhBox>
         );
       },
     },
@@ -344,48 +326,29 @@ export default function HistoryPage() {
       render: (val: string, record) => {
         const initial = (val || "Đ")[0].toUpperCase();
         return (
-          <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-            <Avatar
-              sx={{
-                width: 34,
-                height: 34,
-                bgcolor: record.access_type === "entry" ? "rgba(16, 185, 129, 0.15)" : "rgba(37, 99, 235, 0.15)",
-                color: record.access_type === "entry" ? "#059669" : "#2563eb",
-                fontWeight: 800,
-                fontSize: "0.85rem",
-              }}
+          <LibIuhStack direction="row" spacing={1.25} sx={historyStyles.centered}>
+            <LibIuhAvatar
+              sx={historyStyles.patronAvatar(record.access_type === "entry")}
             >
               {initial}
-            </Avatar>
-            <Box sx={{ minWidth: 0 }}>
-              <Typography
+            </LibIuhAvatar>
+            <LibIuhBox sx={historyStyles.minWidth}>
+              <LibIuhTypography
                 noWrap
                 component={Link}
                 href={record.patron_id ? `/patrons/${record.patron_id}` : `/patrons?search=${record.student_code || ""}`}
-                sx={{
-                  fontWeight: 750,
-                  fontSize: "0.88rem",
-                  color: "text.primary",
-                  textDecoration: "none",
-                  "&:hover": { color: "primary.main", textDecoration: "underline" },
-                  display: "block",
-                }}
+                sx={historyStyles.patronLink}
               >
                 {val || "Độc giả vãng lai"}
-              </Typography>
-              <Typography
+              </LibIuhTypography>
+              <LibIuhTypography
                 variant="caption"
-                sx={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  color: "text.secondary",
-                  fontWeight: 600,
-                  display: "block",
-                }}
+                sx={historyStyles.patronIdentifier}
               >
                 MSSV: {record.student_code || "---"}
-              </Typography>
-            </Box>
-          </Stack>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhStack>
         );
       },
     },
@@ -397,19 +360,11 @@ export default function HistoryPage() {
       render: (val: string) => {
         const isEntry = val === "entry";
         return (
-          <Chip
+          <LibIuhChip
             size="small"
-            icon={isEntry ? <LoginOutlinedIcon sx={{ fontSize: "15px !important" }} /> : <LogoutOutlinedIcon sx={{ fontSize: "15px !important" }} />}
+            icon={isEntry ? <LoginOutlinedIcon sx={historyStyles.directionIcon} /> : <LogoutOutlinedIcon sx={historyStyles.directionIcon} />}
             label={isEntry ? "VÀO" : "RA"}
-            sx={{
-              height: 24,
-              fontWeight: 800,
-              fontSize: "0.72rem",
-              bgcolor: isEntry ? "rgba(16, 185, 129, 0.12)" : "rgba(37, 99, 235, 0.12)",
-              color: isEntry ? "#059669" : "#2563eb",
-              border: "1px solid",
-              borderColor: isEntry ? "rgba(16, 185, 129, 0.3)" : "rgba(37, 99, 235, 0.3)",
-            }}
+            sx={historyStyles.directionChip(isEntry)}
           />
         );
       },
@@ -427,25 +382,16 @@ export default function HistoryPage() {
         };
         const GateIcon = cfg.icon;
         return (
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-            <Box
-              sx={{
-                width: 26,
-                height: 26,
-                borderRadius: 1,
-                bgcolor: alpha(cfg.color, 0.12),
-                color: cfg.color,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
+          <LibIuhStack direction="row" spacing={0.75} sx={historyStyles.centered}>
+            <LibIuhBox
+              sx={historyStyles.gateBadge(cfg.color)}
             >
-              <GateIcon sx={{ fontSize: 16 }} />
-            </Box>
-            <Typography variant="body2" sx={{ fontSize: "0.82rem", fontWeight: 600 }}>
+              <GateIcon sx={historyStyles.gateIcon} />
+            </LibIuhBox>
+            <LibIuhTypography variant="body2" sx={historyStyles.gateName}>
               {cfg.label}
-            </Typography>
-          </Stack>
+            </LibIuhTypography>
+          </LibIuhStack>
         );
       },
     },
@@ -458,29 +404,29 @@ export default function HistoryPage() {
       render: (val: number | null, record) => {
         const pct = val != null ? Math.round(val * 100) : null;
         return (
-          <Box>
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mb: 0.5 }}>
-              <FaceOutlinedIcon sx={{ fontSize: 15, color: "text.secondary" }} />
-              <Typography variant="caption" sx={{ fontWeight: 600, color: "text.secondary" }}>
+          <LibIuhBox>
+            <LibIuhStack direction="row" spacing={0.75} sx={historyStyles.confidenceHeading}>
+              <FaceOutlinedIcon sx={historyStyles.confidenceIcon} />
+              <LibIuhTypography variant="caption" sx={historyStyles.confidenceLabel}>
                 {record.verify_method === "face" ? "Nhận diện khuôn mặt" : record.verify_method || "Thẻ RFID"}
-              </Typography>
-            </Stack>
+              </LibIuhTypography>
+            </LibIuhStack>
             {pct != null ? (
-              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                <LinearProgress
+              <LibIuhStack direction="row" spacing={1} sx={historyStyles.centered}>
+                <LibIuhLinearProgress
                   variant="determinate"
                   value={pct}
                   color={pct >= 85 ? "success" : pct >= 70 ? "warning" : "error"}
-                  sx={{ width: 68, height: 6, borderRadius: 99 }}
+                  sx={historyStyles.confidenceProgress}
                 />
-                <Typography variant="caption" sx={{ fontWeight: 800, fontFamily: "monospace", fontSize: "0.75rem" }}>
+                <LibIuhTypography variant="caption" sx={historyStyles.confidenceValue}>
                   {pct}%
-                </Typography>
-              </Stack>
+                </LibIuhTypography>
+              </LibIuhStack>
             ) : (
-              <Typography variant="caption" color="text.disabled">---</Typography>
+              <LibIuhTypography variant="caption" color="text.disabled">---</LibIuhTypography>
             )}
-          </Box>
+          </LibIuhBox>
         );
       },
     },
@@ -493,18 +439,11 @@ export default function HistoryPage() {
         const info = getStatusInfo(val);
         const Icon = info.icon;
         return (
-          <Chip
+          <LibIuhChip
             size="small"
-            icon={<Icon sx={{ fontSize: "15px !important", color: `${info.text} !important` }} />}
+            icon={<Icon sx={historyStyles.resultIcon(info.text)} />}
             label={info.label}
-            sx={{
-              height: 24,
-              fontSize: "0.72rem",
-              fontWeight: 800,
-              bgcolor: info.bg,
-              color: info.text,
-              border: `1px solid ${alpha(info.text, 0.3)}`,
-            }}
+            sx={historyStyles.resultChip(info)}
           />
         );
       },
@@ -512,122 +451,95 @@ export default function HistoryPage() {
   ];
 
   return (
-    <Stack spacing={3}>
+    <LibIuhStack spacing={3}>
       {/* Page Header */}
-      <PageHeader
+      <LibIuhPageHeader
         title="Lịch sử ra vào cổng"
         subtitle="Theo dõi chi tiết lượt quét thẻ, nhận diện khuôn mặt sinh trắc học và thời gian di chuyển qua các cổng"
         icon={HistoryOutlinedIcon}
         statBadges={`Tổng: ${total.toLocaleString("vi-VN")} lượt · ${entryTotal.toLocaleString("vi-VN")} vào · ${exitTotal.toLocaleString("vi-VN")} ra`}
         onRefresh={load}
         actions={
-          <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-            <Button
+          <LibIuhStack direction="row" spacing={1.25} sx={historyStyles.centered}>
+            <LibIuhButton
               variant="outlined"
               size="small"
-              startIcon={<FileDownloadOutlinedIcon sx={{ fontSize: 18 }} />}
+              startIcon={<FileDownloadOutlinedIcon sx={historyStyles.exportIcon} />}
               onClick={handleExportCsv}
               disabled={logs.length === 0}
-              sx={{
-                borderRadius: 2,
-                fontWeight: 700,
-                textTransform: "none",
-                borderColor: "divider",
-                color: "text.primary",
-                "&:hover": { borderColor: "primary.main", bgcolor: "action.hover" },
-              }}
+              sx={historyStyles.exportButton}
             >
               Xuất CSV
-            </Button>
+            </LibIuhButton>
 
             {/* SSE Live Real-time Status Switch */}
-            <Chip
+            <LibIuhChip
               onClick={() => setLive(!live)}
               icon={
                 <RadioButtonCheckedIcon
-                  sx={{
-                    fontSize: "14px !important",
-                    color: live ? "#059669 !important" : "#64748b !important",
-                    animation: live ? "pulse 2s infinite" : "none",
-                  }}
+                  sx={historyStyles.liveIcon(live)}
                 />
               }
               label={live ? "SSE LIVE" : "POLLING"}
               size="small"
               clickable
-              sx={{
-                height: 32,
-                bgcolor: live ? "rgba(16, 185, 129, 0.12)" : "action.hover",
-                color: live ? "#059669" : "text.secondary",
-                border: "1px solid",
-                borderColor: live ? "rgba(16, 185, 129, 0.3)" : "divider",
-                fontWeight: 800,
-                fontSize: "0.75rem",
-              }}
+              sx={historyStyles.liveChip(live)}
             />
-          </Stack>
+          </LibIuhStack>
         }
       />
+<LibIuhPageBody>
 
       {/* 4 Thẻ KPI Tóm Tắt (MuiStatCard) */}
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 2 }}>
-        <MuiStatCard
+      <LibIuhBox sx={historyStyles.metricsGrid}>
+        <LibIuhStatCard
           label="Tổng lượt truy cập"
           value={total}
           icon={HistoryOutlinedIcon}
-          gradient="linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)"
+          gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`}
           pct={100}
           delta="Bao gồm vào & ra"
           index={0}
         />
-        <MuiStatCard
+        <LibIuhStatCard
           label="Tổng lượt vào cổng"
           value={entryTotal}
           icon={LoginOutlinedIcon}
-          gradient="linear-gradient(135deg, #059669 0%, #047857 100%)"
+          gradient={`linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`}
           delta={chartGrandTotal > 0 ? `${Math.round((entryTotal / chartGrandTotal) * 100)}% tổng lượt` : "Cổng vào"}
           deltaColor="success"
           index={1}
         />
-        <MuiStatCard
+        <LibIuhStatCard
           label="Tổng lượt ra cổng"
           value={exitTotal}
           icon={LogoutOutlinedIcon}
-          gradient="linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)"
+          gradient={`linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#2563EB"]} 0%, ${LIB_IUH_LEGACY_COLORS["#1D4ED8"]} 100%)`}
           delta={chartGrandTotal > 0 ? `${Math.round((exitTotal / chartGrandTotal) * 100)}% tổng lượt` : "Cổng ra"}
           deltaColor="default"
           index={2}
         />
-        <MuiStatCard
+        <LibIuhStatCard
           label="Tần suất trung bình"
           value={frequency.length > 0 ? Math.round(chartGrandTotal / frequency.length) : 0}
           icon={TrendingUpOutlinedIcon}
-          gradient="linear-gradient(135deg, #D4AF37 0%, #B89628 100%)"
+          gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.warning} 0%, ${LIB_IUH_COLORS.warning} 100%)`}
           delta="Lượt / ngày"
           deltaColor="warning"
           index={3}
         />
-      </Box>
+      </LibIuhBox>
 
       {/* Thanh Bộ Lọc & Tìm Kiếm Chuyên Nghiệp */}
-      <Paper
+      <LibIuhPaper
         variant="outlined"
-        sx={{
-          borderRadius: 2.5,
-          p: 2.25,
-          bgcolor: "background.paper",
-          borderColor: "divider",
-          boxShadow: (t) =>
-            t.palette.mode === "dark"
-              ? "0 4px 20px rgba(0, 0, 0, 0.25)"
-              : "0 2px 10px rgba(0, 0, 0, 0.03)",
-        }}
+        sx={historyStyles.filterPanel}
       >
-        <Stack spacing={2}>
+        <LibIuhStack spacing={2}>
           {/* Hàng 1: Ô tìm kiếm + Dropdowns lọc */}
-          <Grid container spacing={1.5} sx={{ alignItems: "center" }}>
-            <Grid size={{ xs: 12, md: 3.5 }}>
-              <TextField
+          <LibIuhGrid container spacing={1.5} sx={historyStyles.centered}>
+            <LibIuhGrid size={{ xs: 12, md: 3.5 }}>
+              <LibIuhTextField
                 placeholder="Tìm theo MSSV hoặc họ tên độc giả..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -636,129 +548,111 @@ export default function HistoryPage() {
                 slotProps={{
                   input: {
                     startAdornment: (
-                      <InputAdornment position="start">
-                        <SearchOutlinedIcon fontSize="small" sx={{ color: "text.secondary" }} />
-                      </InputAdornment>
+                      <LibIuhInputAdornment position="start">
+                        <SearchOutlinedIcon fontSize="small" sx={historyStyles.searchIcon} />
+                      </LibIuhInputAdornment>
                     ),
                     endAdornment: search ? (
-                      <InputAdornment position="end">
-                        <IconButton size="small" onClick={() => setSearch("")} edge="end">
+                      <LibIuhInputAdornment position="end">
+                        <LibIuhIconButton size="small" onClick={() => setSearch("")} edge="end">
                           <ClearOutlinedIcon fontSize="small" />
-                        </IconButton>
-                      </InputAdornment>
+                        </LibIuhIconButton>
+                      </LibIuhInputAdornment>
                     ) : null,
                   },
                 }}
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 2,
-                    bgcolor: (t) => (t.palette.mode === "dark" ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)"),
-                  },
-                }}
+                sx={historyStyles.searchInput}
               />
-            </Grid>
+            </LibIuhGrid>
 
-            <Grid size={{ xs: 6, sm: 3, md: 2 }}>
-              <TextField
+            <LibIuhGrid size={{ xs: 6, sm: 3, md: 2 }}>
+              <LibIuhTextField
                 select
                 label="Chiều di chuyển"
                 value={accessType}
                 onChange={(e) => { setAccessType(e.target.value); setSkip(0); }}
                 fullWidth
                 size="small"
-                sx={{ "& .MuiOutlinedInput-root": { borderRadius: 2 } }}
+                sx={historyStyles.filterInput}
               >
-                <MenuItem value="">Tất cả chiều</MenuItem>
-                <MenuItem value="entry">Vào cổng</MenuItem>
-                <MenuItem value="exit">Ra cổng</MenuItem>
-              </TextField>
-            </Grid>
+                <LibIuhMenuItem value="">Tất cả chiều</LibIuhMenuItem>
+                <LibIuhMenuItem value="entry">Vào cổng</LibIuhMenuItem>
+                <LibIuhMenuItem value="exit">Ra cổng</LibIuhMenuItem>
+              </LibIuhTextField>
+            </LibIuhGrid>
 
-            <Grid size={{ xs: 6, sm: 3, md: 2 }}>
-              <TextField
+            <LibIuhGrid size={{ xs: 6, sm: 3, md: 2 }}>
+              <LibIuhTextField
                 select
                 label="Cổng kiểm soát"
                 value={cameraId}
                 onChange={(e) => { setCameraId(e.target.value); setSkip(0); }}
                 fullWidth
                 size="small"
-                sx={{ "& .MuiOutlinedInput-root": { borderRadius: 2 } }}
+                sx={historyStyles.filterInput}
               >
-                <MenuItem value="">Tất cả cổng</MenuItem>
-                <MenuItem value="entry_gate">Cổng vào chính</MenuItem>
-                <MenuItem value="exit_gate">Cổng ra thư viện</MenuItem>
-                <MenuItem value="kiosk">Kiosk tự phục vụ</MenuItem>
-                <MenuItem value="web_login">Đăng nhập web</MenuItem>
-              </TextField>
-            </Grid>
+                <LibIuhMenuItem value="">Tất cả cổng</LibIuhMenuItem>
+                <LibIuhMenuItem value="entry_gate">Cổng vào chính</LibIuhMenuItem>
+                <LibIuhMenuItem value="exit_gate">Cổng ra thư viện</LibIuhMenuItem>
+                <LibIuhMenuItem value="kiosk">Kiosk tự phục vụ</LibIuhMenuItem>
+                <LibIuhMenuItem value="web_login">Đăng nhập web</LibIuhMenuItem>
+              </LibIuhTextField>
+            </LibIuhGrid>
 
-            <Grid size={{ xs: 6, sm: 3, md: 2 }}>
-              <TextField
+            <LibIuhGrid size={{ xs: 6, sm: 3, md: 2 }}>
+              <LibIuhTextField
                 select
                 label="Kết quả quét"
                 value={status}
                 onChange={(e) => { setStatus(e.target.value); setSkip(0); }}
                 fullWidth
                 size="small"
-                sx={{ "& .MuiOutlinedInput-root": { borderRadius: 2 } }}
+                sx={historyStyles.filterInput}
               >
-                <MenuItem value="">Tất cả kết quả</MenuItem>
-                <MenuItem value="success">Thành công</MenuItem>
-                <MenuItem value="failed">Không khớp</MenuItem>
-                <MenuItem value="expired">Hết hạn thẻ</MenuItem>
-                <MenuItem value="spoof">Phát hiện giả mạo</MenuItem>
-              </TextField>
-            </Grid>
+                <LibIuhMenuItem value="">Tất cả kết quả</LibIuhMenuItem>
+                <LibIuhMenuItem value="success">Thành công</LibIuhMenuItem>
+                <LibIuhMenuItem value="failed">Không khớp</LibIuhMenuItem>
+                <LibIuhMenuItem value="expired">Hết hạn thẻ</LibIuhMenuItem>
+                <LibIuhMenuItem value="spoof">Phát hiện giả mạo</LibIuhMenuItem>
+              </LibIuhTextField>
+            </LibIuhGrid>
 
-            <Grid size={{ xs: 6, sm: 3, md: 2.5 }}>
-              <Stack direction="row" spacing={1}>
-                <Button
+            <LibIuhGrid size={{ xs: 6, sm: 3, md: 2.5 }}>
+              <LibIuhStack direction="row" spacing={1}>
+                <LibIuhButton
                   variant="contained"
                   onClick={load}
                   disabled={loading}
                   startIcon={<FilterAltOutlinedIcon />}
                   fullWidth
-                  sx={{
-                    borderRadius: 2,
-                    fontWeight: 700,
-                    textTransform: "none",
-                    height: 40,
-                    background: "linear-gradient(135deg, #8B0000 0%, #700000 100%)",
-                    "&:hover": { background: "linear-gradient(135deg, #700000 0%, #500000 100%)" },
-                  }}
+                  sx={historyStyles.refreshButton}
                 >
                   Lọc
-                </Button>
-                <Tooltip title="Đặt lại bộ lọc về mặc định">
-                  <IconButton
+                </LibIuhButton>
+                <LibIuhTooltip title="Đặt lại bộ lọc về mặc định">
+                  <LibIuhIconButton
                     onClick={handleResetFilters}
-                    sx={{
-                      border: "1px solid",
-                      borderColor: "divider",
-                      borderRadius: 2,
-                      width: 40,
-                      height: 40,
-                    }}
+                    sx={historyStyles.resetButton}
                   >
                     <RestartAltOutlinedIcon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-              </Stack>
-            </Grid>
-          </Grid>
+                  </LibIuhIconButton>
+                </LibIuhTooltip>
+              </LibIuhStack>
+            </LibIuhGrid>
+          </LibIuhGrid>
 
-          <Divider sx={{ borderColor: "divider" }} />
+          <LibIuhDivider sx={historyStyles.filterDivider} />
 
           {/* Hàng 2: Lọc khoảng thời gian (Presets Pills + DateRangePicker) */}
-          <Stack
+          <LibIuhStack
             direction={{ xs: "column", sm: "row" }}
             spacing={1.5}
-            sx={{ alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between" }}
+            sx={historyStyles.presetsBar}
           >
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 1 }}>
-              <Typography variant="caption" sx={{ fontWeight: 700, color: "text.secondary", mr: 0.5 }}>
+            <LibIuhStack direction="row" spacing={1} sx={historyStyles.presets}>
+              <LibIuhTypography variant="caption" sx={historyStyles.presetLabel}>
                 Khoảng thời gian:
-              </Typography>
+              </LibIuhTypography>
               {[
                 { id: "all", label: "Tất cả" },
                 { id: "today", label: "Hôm nay" },
@@ -767,27 +661,20 @@ export default function HistoryPage() {
               ].map((p) => {
                 const isSelected = datePreset === p.id;
                 return (
-                  <Chip
+                  <LibIuhChip
                     key={p.id}
                     label={p.label}
                     size="small"
                     clickable
                     onClick={() => handleDatePreset(p.id as any)}
-                    sx={{
-                      fontWeight: 700,
-                      fontSize: "0.75rem",
-                      bgcolor: isSelected ? "primary.main" : "action.hover",
-                      color: isSelected ? "primary.contrastText" : "text.secondary",
-                      border: "1px solid",
-                      borderColor: isSelected ? "primary.main" : "transparent",
-                    }}
+                    sx={historyStyles.presetChip(isSelected)}
                   />
                 );
               })}
-            </Stack>
+            </LibIuhStack>
 
-            <Box sx={{ width: { xs: "100%", sm: 280 } }}>
-              <RangePicker
+            <LibIuhBox sx={historyStyles.dateRangeContainer}>
+              <LibIuhDateRangePicker
                 size="small"
                 value={[
                   dateFrom ? dayjs(dateFrom) : null,
@@ -799,88 +686,63 @@ export default function HistoryPage() {
                   setDateTo(dates?.[1]?.format("YYYY-MM-DD") || "");
                   setSkip(0);
                 }}
-                style={{
-                  width: "100%",
-                  height: 36,
-                  borderRadius: 8,
-                  borderColor: theme.palette.divider,
-                  backgroundColor: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)",
-                }}
                 placeholder={["Từ ngày", "Đến ngày"]}
                 format="DD/MM/YYYY"
               />
-            </Box>
-          </Stack>
-        </Stack>
-      </Paper>
+            </LibIuhBox>
+          </LibIuhStack>
+        </LibIuhStack>
+      </LibIuhPaper>
 
       {/* Biểu Đồ Tần Suất Ra/Vào Theo Ngày */}
-      <Paper
+      <LibIuhPaper
         variant="outlined"
-        sx={{
-          p: { xs: 2, sm: 2.5 },
-          borderRadius: 3,
-          bgcolor: "background.paper",
-          borderColor: "divider",
-          boxShadow: (t) =>
-            t.palette.mode === "dark"
-              ? "0 4px 20px rgba(0, 0, 0, 0.25)"
-              : "0 2px 10px rgba(0, 0, 0, 0.03)",
-        }}
+        sx={historyStyles.chartPanel}
       >
-        <Stack
+        <LibIuhStack
           direction={{ xs: "column", sm: "row" }}
           spacing={1}
-          sx={{ alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between", mb: 2 }}
+          sx={historyStyles.chartHeading}
         >
-          <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-            <Box
-              sx={{
-                width: 36,
-                height: 36,
-                borderRadius: 2,
-                bgcolor: "rgba(10, 37, 64, 0.08)",
-                color: "primary.main",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
+          <LibIuhStack direction="row" spacing={1.25} sx={historyStyles.centered}>
+            <LibIuhBox
+              sx={historyStyles.chartBadge}
             >
-              <BarChartOutlinedIcon sx={{ fontSize: 20 }} />
-            </Box>
-            <Box>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
+              <BarChartOutlinedIcon sx={historyStyles.chartIcon} />
+            </LibIuhBox>
+            <LibIuhBox>
+              <LibIuhTypography variant="subtitle1" sx={historyStyles.bold}>
                 Tần suất lượt vào / ra theo ngày
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
+              </LibIuhTypography>
+              <LibIuhTypography variant="caption" color="text.secondary">
                 So sánh lưu lượng độc giả giữa cổng vào và cổng ra
-              </Typography>
-            </Box>
-          </Stack>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhStack>
 
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-              <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#10b981" }} />
-              <Typography variant="caption" sx={{ fontWeight: 700 }}>
+          <LibIuhStack direction="row" spacing={1.5} sx={historyStyles.centered}>
+            <LibIuhStack direction="row" spacing={0.75} sx={historyStyles.centered}>
+              <LibIuhBox sx={historyStyles.entryLegend} />
+              <LibIuhTypography variant="caption" sx={historyStyles.bold}>
                 Vào: {entryTotal.toLocaleString("vi-VN")}
-              </Typography>
-            </Stack>
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-              <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#2563eb" }} />
-              <Typography variant="caption" sx={{ fontWeight: 700 }}>
+              </LibIuhTypography>
+            </LibIuhStack>
+            <LibIuhStack direction="row" spacing={0.75} sx={historyStyles.centered}>
+              <LibIuhBox sx={historyStyles.exitLegend} />
+              <LibIuhTypography variant="caption" sx={historyStyles.bold}>
                 Ra: {exitTotal.toLocaleString("vi-VN")}
-              </Typography>
-            </Stack>
-          </Stack>
-        </Stack>
+              </LibIuhTypography>
+            </LibIuhStack>
+          </LibIuhStack>
+        </LibIuhStack>
 
-        <LoadingOverlay loading={freqLoading} message="Đang tải dữ liệu biểu đồ...">
+        <LibIuhLoadingOverlay loading={freqLoading} message="Đang tải dữ liệu biểu đồ...">
           {frequency.length === 0 ? (
-            <Box sx={{ py: 5, textAlign: "center" }}>
-              <EmptyState title="Chưa có dữ liệu tần suất trong khoảng thời gian đã chọn" />
-            </Box>
+            <LibIuhBox sx={historyStyles.emptyChart}>
+              <LibIuhEmptyState title="Chưa có dữ liệu tần suất trong khoảng thời gian đã chọn" />
+            </LibIuhBox>
           ) : (
-            <Box sx={{ height: 260, width: "100%", minWidth: 0, pt: 1 }}>
+            <LibIuhBox sx={historyStyles.chartContainer}>
               <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={260}>
                 <BarChart data={frequency} margin={{ top: 10, right: 15, left: -15, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={theme.palette.divider} />
@@ -915,79 +777,58 @@ export default function HistoryPage() {
                     }}
                   />
                   <Legend />
-                  <Bar dataKey="entry" fill="#10b981" name="Lượt vào" radius={[5, 5, 0, 0]} maxBarSize={36} />
-                  <Bar dataKey="exit" fill="#2563eb" name="Lượt ra" radius={[5, 5, 0, 0]} maxBarSize={36} />
+                  <Bar dataKey="entry" fill={LIB_IUH_LEGACY_COLORS["#10B981"]} name="Lượt vào" radius={[5, 5, 0, 0]} maxBarSize={36} />
+                  <Bar dataKey="exit" fill={LIB_IUH_LEGACY_COLORS["#2563EB"]} name="Lượt ra" radius={[5, 5, 0, 0]} maxBarSize={36} />
                 </BarChart>
               </ResponsiveContainer>
-            </Box>
+            </LibIuhBox>
           )}
-        </LoadingOverlay>
-      </Paper>
+        </LibIuhLoadingOverlay>
+      </LibIuhPaper>
 
       {/* Bảng Nhật Ký Truy Cập Chi Tiết */}
-      <Paper
+      <LibIuhPaper
         variant="outlined"
-        sx={{
-          borderRadius: 3,
-          bgcolor: "background.paper",
-          borderColor: "divider",
-          overflow: "hidden",
-          boxShadow: (t) =>
-            t.palette.mode === "dark"
-              ? "0 4px 20px rgba(0, 0, 0, 0.25)"
-              : "0 2px 10px rgba(0, 0, 0, 0.03)",
-        }}
+        sx={historyStyles.tablePanel}
       >
-        <Stack
+        <LibIuhStack
           direction="row"
           spacing={1.5}
-          sx={{
-            alignItems: "center",
-            justifyContent: "space-between",
-            px: 2.5,
-            py: 2,
-            borderBottom: 1,
-            borderColor: "divider",
-          }}
+          sx={historyStyles.tableHeading}
         >
-          <Box>
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <Typography variant="h6" sx={{ fontWeight: 800 }}>
+          <LibIuhBox>
+            <LibIuhStack direction="row" spacing={1} sx={historyStyles.centered}>
+              <LibIuhTypography variant="h6" sx={historyStyles.bold}>
                 Nhật ký truy cập chi tiết
-              </Typography>
-              <Chip
+              </LibIuhTypography>
+              <LibIuhChip
                 size="small"
                 label={`${total.toLocaleString("vi-VN")} bản ghi`}
-                sx={{
-                  fontWeight: 800,
-                  fontSize: "0.72rem",
-                  bgcolor: "rgba(10, 37, 64, 0.08)",
-                  color: "primary.main",
-                }}
+                sx={historyStyles.recordCount}
               />
-            </Stack>
-            <Typography variant="caption" color="text.secondary">
+            </LibIuhStack>
+            <LibIuhTypography variant="caption" color="text.secondary">
               Danh sách các sự kiện quét cổng, nhận diện sinh trắc học và đối chiếu Geofence
-            </Typography>
-          </Box>
-        </Stack>
+            </LibIuhTypography>
+          </LibIuhBox>
+        </LibIuhStack>
 
         {error ? (
-          <Alert
+          <LibIuhAlert
             severity="error"
-            sx={{ mx: 2.5, mt: 2, borderRadius: 2 }}
+            sx={historyStyles.errorAlert}
             action={
-              <Button color="inherit" size="small" onClick={() => load()}>
+              <LibIuhButton color="inherit" size="small" onClick={() => load()}>
                 Thử lại
-              </Button>
+              </LibIuhButton>
             }
           >
             {error}
-          </Alert>
+          </LibIuhAlert>
         ) : null}
 
-        <Box sx={{ width: "100%", overflowX: "auto", p: 1 }}>
-          <Table<AccessLogPublic>
+        <LibIuhBox sx={historyStyles.tableContainer}>
+          <LibIuhTableView<AccessLogPublic>
             rowKey={(record) => record.id}
             columns={columns}
             dataSource={logs}
@@ -1008,14 +849,15 @@ export default function HistoryPage() {
             size="middle"
             locale={{
               emptyText: (
-                <Box sx={{ py: 5 }}>
-                  <EmptyState title="Không tìm thấy bản ghi lịch sử nào phù hợp với bộ lọc hiện tại" />
-                </Box>
+                <LibIuhBox sx={historyStyles.emptyTable}>
+                  <LibIuhEmptyState title="Không tìm thấy bản ghi lịch sử nào phù hợp với bộ lọc hiện tại" />
+                </LibIuhBox>
               ),
             }}
           />
-        </Box>
-      </Paper>
-    </Stack>
+        </LibIuhBox>
+      </LibIuhPaper>
+    </LibIuhPageBody>
+</LibIuhStack>
   );
 }

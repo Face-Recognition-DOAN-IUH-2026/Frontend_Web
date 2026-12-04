@@ -1,20 +1,49 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhIconButton, LibIuhTextField, LibIuhTypography } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Box,
-  Button,
-  CircularProgress,
-  IconButton,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import CameraAltOutlinedIcon from "@mui/icons-material/CameraAltOutlined";
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import { bus } from "@/lib/event-bus";
 import api, { retryPendingRequests, cancelPendingRequests } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
+
+const boxLayoutSx = {
+  position: "fixed",
+  inset: 0,
+  zIndex: 9999,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  bgcolor: "rgba(0,0,0,0.55)",
+  backdropFilter: "blur(8px)",
+} as const;
+const boxBgcolorBorderRadiusSx = {
+  bgcolor: "background.paper",
+  borderRadius: 1,
+  p: 4,
+  width: "100%",
+  maxWidth: 400,
+  mx: 2,
+  position: "relative",
+} as const;
+const iconButtonPositionTopSx = { position: "absolute", top: 8, right: 8 } as const;
+const typographyH6TextAlignFontWeightSx = { textAlign: "center", fontWeight: 700, mb: 0.5 } as const;
+const typographyBody2TextAlignMbSx = { textAlign: "center", mb: 3 } as const;
+const typographyBody2TextAlignMbSx2 = { textAlign: "center", mb: 2 } as const;
+const boxDisplayFlexDirectionSx = { display: "flex", flexDirection: "column", gap: 2 } as const;
+const boxPositionOverflowSx = {
+  position: "relative",
+  overflow: "hidden",
+  borderRadius: 2,
+  bgcolor: "common.black",
+  aspectRatio: "4 / 3",
+} as const;
+const boxWidthHeightSx = { width: "100%", height: "100%", objectFit: "cover" } as const;
+const boxMtTextAlignSx = { mt: 2, textAlign: "center" } as const;
 
 export default function ReauthOverlay() {
   const { user, logout } = useAuth();
@@ -126,54 +155,37 @@ export default function ReauthOverlay() {
   if (!open) return null;
 
   return (
-    <Box
-      sx={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 9999,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        bgcolor: "rgba(0,0,0,0.55)",
-        backdropFilter: "blur(8px)",
-      }}
+    <LibIuhBox
+      sx={boxLayoutSx}
     >
-      <Box
-        sx={{
-          bgcolor: "background.paper",
-          borderRadius: 3,
-          p: 4,
-          width: "100%",
-          maxWidth: 400,
-          mx: 2,
-          position: "relative",
-        }}
+      <LibIuhBox
+        sx={boxBgcolorBorderRadiusSx}
       >
-        <IconButton
+        <LibIuhIconButton
           onClick={() => { setOpen(false); cancelPendingRequests(); }}
-          sx={{ position: "absolute", top: 8, right: 8 }}
+          sx={iconButtonPositionTopSx}
           size="small"
         >
           <CloseOutlinedIcon />
-        </IconButton>
+        </LibIuhIconButton>
 
-        <Typography variant="h6" sx={{ textAlign: "center", fontWeight: 700, mb: 0.5 }}>
+        <LibIuhTypography variant="h6" sx={typographyH6TextAlignFontWeightSx}>
           Phiên đăng nhập hết hạn
-        </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center", mb: 3 }}>
+        </LibIuhTypography>
+        <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2TextAlignMbSx}>
           Vui lòng xác thực lại để tiếp tục
-        </Typography>
+        </LibIuhTypography>
 
         {error && (
-          <Typography color="error" variant="body2" sx={{ textAlign: "center", mb: 2 }}>
+          <LibIuhTypography color="error" variant="body2" sx={typographyBody2TextAlignMbSx2}>
             {error}
-          </Typography>
+          </LibIuhTypography>
         )}
 
         {mode === "password" ? (
-          <Box component="form" onSubmit={handlePasswordSubmit} sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <TextField label="Email" value={user?.email || ""} disabled size="small" />
-            <TextField
+          <LibIuhBox component="form" onSubmit={handlePasswordSubmit} sx={boxDisplayFlexDirectionSx}>
+            <LibIuhTextField label="Email" value={user?.email || ""} disabled size="small" />
+            <LibIuhTextField
               label="Mật khẩu"
               type="password"
               value={password}
@@ -182,62 +194,52 @@ export default function ReauthOverlay() {
               autoFocus
               slotProps={{ htmlInput: { "aria-label": "mật khẩu" } }}
             />
-            <Button type="submit" variant="contained" disabled={loading || !password} sx={{ textTransform: "none" }}>
-              {loading ? <CircularProgress size={20} /> : "Đăng nhập"}
-            </Button>
-            <Button
+            <LibIuhButton type="submit" variant="contained" disabled={loading || !password}>
+              {loading ? <LibIuhCircularProgress size={20} /> : "Đăng nhập"}
+            </LibIuhButton>
+            <LibIuhButton
               variant="text"
               onClick={() => setMode("face")}
               startIcon={<CameraAltOutlinedIcon />}
-              sx={{ textTransform: "none" }}
             >
               Đăng nhập bằng khuôn mặt
-            </Button>
-          </Box>
+            </LibIuhButton>
+          </LibIuhBox>
         ) : (
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <Box
-              sx={{
-                position: "relative",
-                overflow: "hidden",
-                borderRadius: 2,
-                bgcolor: "common.black",
-                aspectRatio: "4 / 3",
-              }}
+          <LibIuhBox sx={boxDisplayFlexDirectionSx}>
+            <LibIuhBox
+              sx={boxPositionOverflowSx}
             >
-              <Box component="video" ref={videoRef} autoPlay playsInline muted sx={{ width: "100%", height: "100%", objectFit: "cover" }} />
-            </Box>
-            <Button
+              <LibIuhBox component="video" ref={videoRef} autoPlay playsInline muted sx={boxWidthHeightSx} />
+            </LibIuhBox>
+            <LibIuhButton
               variant="contained"
               onClick={captureAndLogin}
               disabled={loading}
-              startIcon={loading ? <CircularProgress size={18} color="inherit" /> : <CameraAltOutlinedIcon />}
-              sx={{ textTransform: "none" }}
+              startIcon={loading ? <LibIuhCircularProgress size={18} color="inherit" /> : <CameraAltOutlinedIcon />}
             >
               {loading ? "Đang xử lý..." : "Chụp & Xác thực"}
-            </Button>
-            <Button
+            </LibIuhButton>
+            <LibIuhButton
               variant="text"
               onClick={() => setMode("password")}
-              sx={{ textTransform: "none" }}
             >
               Quay lại đăng nhập mật khẩu
-            </Button>
-          </Box>
+            </LibIuhButton>
+          </LibIuhBox>
         )}
 
-        <Box sx={{ mt: 2, textAlign: "center" }}>
-          <Button
+        <LibIuhBox sx={boxMtTextAlignSx}>
+          <LibIuhButton
             color="error"
             size="small"
             startIcon={<LogoutOutlinedIcon />}
             onClick={handleLogout}
-            sx={{ textTransform: "none" }}
           >
             Đăng xuất
-          </Button>
-        </Box>
-      </Box>
-    </Box>
+          </LibIuhButton>
+        </LibIuhBox>
+      </LibIuhBox>
+    </LibIuhBox>
   );
 }

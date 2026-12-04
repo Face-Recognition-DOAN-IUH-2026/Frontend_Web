@@ -1,20 +1,18 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhCard, LibIuhCardContent, LibIuhChip, LibIuhDivider, LibIuhStack, LibIuhTypography, LibIuhSemiboldText, LibIuhInlineRow } from "@/shared/primitives";
 import React from "react";
-import {
-  Box,
-  Card,
-  CardContent,
-  Chip,
-  Divider,
-  Stack,
-  Typography,
-  useTheme,
-  alpha,
-} from "@mui/material";
+import { useTheme, alpha } from "@mui/material";
 import AccessTimeFilledIcon from "@mui/icons-material/AccessTimeFilled";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+
+const typographySubtitle2FontWeightLetterSpacingSx = { fontWeight: 700, letterSpacing: 0.2 } as const;
+const cardContentPSx = { p: 2, "&:last-child": { pb: 2 } } as const;
+const dividerMySx = { my: 1.5 } as const;
 
 export interface LibraryScheduleItem {
   days: string;
@@ -51,15 +49,15 @@ export default function LibraryHoursCard({ data }: LibraryHoursCardProps) {
   const note = data?.note;
 
   return (
-    <Card
+    <LibIuhCard
       elevation={0}
       sx={{
         maxWidth: 380,
         width: "100%",
         my: 1,
-        borderRadius: 2.5,
+        borderRadius: 1,
         border: "1px solid",
-        borderColor: isDark ? alpha("#0A2540", 0.4) : alpha("#0A2540", 0.15),
+        borderColor: isDark ? alpha(LIB_IUH_COLORS.text, 0.4) : alpha(LIB_IUH_COLORS.text, 0.15),
         background: isDark
           ? "linear-gradient(145deg, rgba(10, 37, 64, 0.4) 0%, rgba(15, 23, 42, 0.95) 100%)"
           : "linear-gradient(145deg, rgba(248, 250, 252, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%)",
@@ -70,13 +68,13 @@ export default function LibraryHoursCard({ data }: LibraryHoursCardProps) {
       }}
     >
       {/* Header bar */}
-      <Box
+      <LibIuhBox
         sx={{
           px: 2,
           py: 1.25,
           background: isDark
             ? "linear-gradient(90deg, rgba(10, 37, 64, 0.5) 0%, rgba(15, 60, 92, 0.3) 100%)"
-            : "linear-gradient(90deg, rgba(10, 37, 64, 0.06) 0%, rgba(139, 0, 0, 0.03) 100%)",
+            : "linear-gradient(90deg, rgba(10, 37, 64, 0.06) 0%, rgba(48, 79, 254, 0.03) 100%)",
           borderBottom: "1px solid",
           borderColor: "divider",
           display: "flex",
@@ -84,41 +82,41 @@ export default function LibraryHoursCard({ data }: LibraryHoursCardProps) {
           justifyContent: "space-between",
         }}
       >
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        <LibIuhInlineRow>
           <AccessTimeFilledIcon
             sx={{
-              color: isDark ? "#D4AF37" : "primary.main",
+              color: isDark ? LIB_IUH_COLORS.warning : "primary.main",
               fontSize: 20,
             }}
           />
-          <Typography variant="subtitle2" sx={{ fontWeight: 700, letterSpacing: 0.2 }}>
+          <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightLetterSpacingSx}>
             Lịch mở cửa thư viện IUH
-          </Typography>
-        </Box>
-        <Chip
+          </LibIuhTypography>
+        </LibIuhInlineRow>
+        <LibIuhChip
           label="Chính thức"
           size="small"
           sx={{
             height: 20,
             fontSize: "0.7rem",
             fontWeight: 600,
-            bgcolor: isDark ? alpha("#10B981", 0.2) : alpha("#10B981", 0.12),
-            color: isDark ? "#34D399" : "#059669",
+            bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.2) : alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.12),
+            color: isDark ? LIB_IUH_LEGACY_COLORS["#34D399"] : LIB_IUH_LEGACY_COLORS["#059669"],
             border: "1px solid",
-            borderColor: isDark ? alpha("#10B981", 0.3) : alpha("#10B981", 0.25),
+            borderColor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.3) : alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.25),
           }}
         />
-      </Box>
+      </LibIuhBox>
 
-      <CardContent sx={{ p: 2, "&:last-child": { pb: 2 } }}>
-        <Stack spacing={1.25}>
+      <LibIuhCardContent sx={cardContentPSx}>
+        <LibIuhStack spacing={1.25}>
           {scheduleList.map((item, idx) => {
             const displayDays = normalizeDays(item.days);
             const isWeekend =
               displayDays.includes("Thứ Bảy") || displayDays.includes("Chủ Nhật");
 
             return (
-              <Box
+              <LibIuhBox
                 key={idx}
                 sx={{
                   display: "flex",
@@ -127,39 +125,39 @@ export default function LibraryHoursCard({ data }: LibraryHoursCardProps) {
                   p: 1.25,
                   borderRadius: 1.5,
                   bgcolor: isDark
-                    ? alpha("#FFFFFF", 0.04)
-                    : alpha("#F1F5F9", 0.75),
+                    ? alpha(LIB_IUH_COLORS.white, 0.04)
+                    : alpha(LIB_IUH_LEGACY_COLORS["#F1F5F9"], 0.75),
                   border: "1px solid",
                   borderColor: isDark
-                    ? alpha("#FFFFFF", 0.06)
-                    : alpha("#E2E8F0", 0.8),
+                    ? alpha(LIB_IUH_COLORS.white, 0.06)
+                    : alpha(LIB_IUH_LEGACY_COLORS["#E2E8F0"], 0.8),
                   transition: "all 0.2s ease",
                   "&:hover": {
                     bgcolor: isDark
-                      ? alpha("#FFFFFF", 0.07)
-                      : alpha("#E2E8F0", 0.9),
+                      ? alpha(LIB_IUH_COLORS.white, 0.07)
+                      : alpha(LIB_IUH_LEGACY_COLORS["#E2E8F0"], 0.9),
                   },
                 }}
               >
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                <LibIuhInlineRow>
                   <CalendarTodayOutlinedIcon
                     sx={{
                       fontSize: 16,
                       color: isWeekend
                         ? isDark
-                          ? "#F59E0B"
-                          : "#D97706"
+                          ? LIB_IUH_LEGACY_COLORS["#F59E0B"]
+                          : LIB_IUH_LEGACY_COLORS["#D97706"]
                         : isDark
-                        ? "#94A3B8"
-                        : "#64748B",
+                        ? LIB_IUH_LEGACY_COLORS["#94A3B8"]
+                        : LIB_IUH_LEGACY_COLORS["#64748B"],
                     }}
                   />
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  <LibIuhSemiboldText variant="body2">
                     {displayDays}
-                  </Typography>
-                </Box>
+                  </LibIuhSemiboldText>
+                </LibIuhInlineRow>
 
-                <Chip
+                <LibIuhChip
                   label={item.hours}
                   size="small"
                   sx={{
@@ -168,37 +166,37 @@ export default function LibraryHoursCard({ data }: LibraryHoursCardProps) {
                     fontSize: "0.8rem",
                     bgcolor: isWeekend
                       ? isDark
-                        ? alpha("#F59E0B", 0.2)
-                        : alpha("#F59E0B", 0.12)
+                        ? alpha(LIB_IUH_LEGACY_COLORS["#F59E0B"], 0.2)
+                        : alpha(LIB_IUH_LEGACY_COLORS["#F59E0B"], 0.12)
                       : isDark
-                      ? alpha("#0A2540", 0.4)
-                      : alpha("#0A2540", 0.08),
+                      ? alpha(LIB_IUH_COLORS.text, 0.4)
+                      : alpha(LIB_IUH_COLORS.text, 0.08),
                     color: isWeekend
                       ? isDark
-                        ? "#FBBF24"
-                        : "#B45309"
+                        ? LIB_IUH_LEGACY_COLORS["#FBBF24"]
+                        : LIB_IUH_LEGACY_COLORS["#B45309"]
                       : isDark
-                      ? "#93C5FD"
-                      : "#0A2540",
+                      ? LIB_IUH_LEGACY_COLORS["#93C5FD"]
+                      : LIB_IUH_COLORS.text,
                     border: "1px solid",
                     borderColor: isWeekend
                       ? isDark
-                        ? alpha("#F59E0B", 0.3)
-                        : alpha("#F59E0B", 0.25)
+                        ? alpha(LIB_IUH_LEGACY_COLORS["#F59E0B"], 0.3)
+                        : alpha(LIB_IUH_LEGACY_COLORS["#F59E0B"], 0.25)
                       : isDark
-                      ? alpha("#0A2540", 0.5)
-                      : alpha("#0A2540", 0.2),
+                      ? alpha(LIB_IUH_COLORS.text, 0.5)
+                      : alpha(LIB_IUH_COLORS.text, 0.2),
                   }}
                 />
-              </Box>
+              </LibIuhBox>
             );
           })}
-        </Stack>
+        </LibIuhStack>
 
         {note && (
           <>
-            <Divider sx={{ my: 1.5 }} />
-            <Box
+            <LibIuhDivider sx={dividerMySx} />
+            <LibIuhBox
               sx={{
                 display: "flex",
                 alignItems: "flex-start",
@@ -206,36 +204,36 @@ export default function LibraryHoursCard({ data }: LibraryHoursCardProps) {
                 p: 1,
                 borderRadius: 1.5,
                 bgcolor: isDark
-                  ? alpha("#D97706", 0.1)
-                  : alpha("#FEF3C7", 0.7),
+                  ? alpha(LIB_IUH_LEGACY_COLORS["#D97706"], 0.1)
+                  : alpha(LIB_IUH_LEGACY_COLORS["#FEF3C7"], 0.7),
                 border: "1px solid",
                 borderColor: isDark
-                  ? alpha("#D97706", 0.2)
-                  : alpha("#FDE68A", 0.8),
+                  ? alpha(LIB_IUH_LEGACY_COLORS["#D97706"], 0.2)
+                  : alpha(LIB_IUH_LEGACY_COLORS["#FDE68A"], 0.8),
               }}
             >
               <InfoOutlinedIcon
                 sx={{
                   fontSize: 16,
-                  color: isDark ? "#FBBF24" : "#B45309",
+                  color: isDark ? LIB_IUH_LEGACY_COLORS["#FBBF24"] : LIB_IUH_LEGACY_COLORS["#B45309"],
                   mt: "2px",
                   flexShrink: 0,
                 }}
               />
-              <Typography
+              <LibIuhTypography
                 variant="caption"
                 sx={{
-                  color: isDark ? "#FDE68A" : "#92400E",
+                  color: isDark ? LIB_IUH_LEGACY_COLORS["#FDE68A"] : LIB_IUH_LEGACY_COLORS["#92400E"],
                   lineHeight: 1.4,
                   fontWeight: 500,
                 }}
               >
                 {note}
-              </Typography>
-            </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
           </>
         )}
-      </CardContent>
-    </Card>
+      </LibIuhCardContent>
+    </LibIuhCard>
   );
 }

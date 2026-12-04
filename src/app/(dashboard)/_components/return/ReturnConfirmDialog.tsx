@@ -1,27 +1,19 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogContentText, LibIuhDialogTitle, LibIuhFormControl, LibIuhInputLabel, LibIuhMenuItem, LibIuhSelect, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhBoldText, LibIuhInlineRow } from "@/shared/primitives";
 import React from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
-  TextField,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+
 import type { BorrowRecord, StaffPatronActiveBorrowsResponse } from "@/lib/types";
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import { CONDITION_CODES, CONDITION_LABELS, CopyCondition } from "@/lib/constants/copy";
 import { estimateOverdueFine, estimateDamageFee, FineConfigDto } from "@/lib/fee-estimate";
+
+const dialogTitleFontWeightSx = { fontWeight: 700 } as const;
+const dialogContentTextMbSx = { mb: 2 } as const;
+const alertMbBorderRadiusSx = { mb: 2, borderRadius: 2 } as const;
+const typographyBody2FontSizeMtSx = { fontSize: "0.82rem", mt: 0.5 } as const;
+const boxDisplayFlexDirectionSx = { display: "flex", flexDirection: "column", gap: 2, mt: 1 } as const;
 
 interface PaymentChoice {
   isPaidImmediately: boolean;
@@ -71,36 +63,36 @@ export default function ReturnConfirmDialog({
   const hasFee = estimatedTotal > 0;
 
   return (
-    <Dialog open={!!record} onClose={loading ? undefined : onClose} maxWidth="sm" fullWidth>
-      <DialogTitle sx={{ fontWeight: 800 }}>Xác nhận trả sách</DialogTitle>
-      <DialogContent>
-        <DialogContentText sx={{ mb: 2 }}>
+    <LibIuhDialog open={!!record} onClose={loading ? undefined : onClose} maxWidth="sm" fullWidth>
+      <LibIuhDialogTitle sx={dialogTitleFontWeightSx}>Xác nhận trả sách</LibIuhDialogTitle>
+      <LibIuhDialogContent>
+        <LibIuhDialogContentText sx={dialogContentTextMbSx}>
           Xác nhận nhận lại sách &quot;<strong>{record?.book?.title || record?.book_id}</strong>&quot; từ độc giả {patronName}?
-        </DialogContentText>
+        </LibIuhDialogContentText>
 
         {record && overdueDays > 0 ? (
-          <Alert severity="warning" sx={{ mb: 2, borderRadius: 2 }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+          <LibIuhAlert severity="warning" sx={alertMbBorderRadiusSx}>
+            <LibIuhBoldText variant="subtitle2">
               Sách đã quá hạn {overdueDays} ngày
-            </Typography>
-            <Typography variant="body2" sx={{ fontSize: "0.82rem", mt: 0.5 }}>
+            </LibIuhBoldText>
+            <LibIuhTypography variant="body2" sx={typographyBody2FontSizeMtSx}>
               Tiền phạt trễ hạn ước tính: <strong>{overdueFine.toLocaleString("vi-VN")} đ</strong>
               {damageFee > 0 ? <> · Phí hư hỏng ước tính: <strong>{damageFee.toLocaleString("vi-VN")} đ</strong></> : null}.
               Thủ thư vui lòng kiểm tra và thu phí (nếu có) trước khi hoàn tất.
-            </Typography>
-          </Alert>
+            </LibIuhTypography>
+          </LibIuhAlert>
         ) : null}
 
         {damageFee > 0 ? (
-          <Alert severity="info" sx={{ mb: 2, borderRadius: 2 }}>
+          <LibIuhAlert severity="info" sx={alertMbBorderRadiusSx}>
             Phí hư hỏng ước tính: <strong>{damageFee.toLocaleString("vi-VN")} đ</strong> (theo tình trạng sách đã chọn). Thủ thư vui lòng kiểm tra trước khi hoàn tất.
-          </Alert>
+          </LibIuhAlert>
         ) : null}
 
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mt: 1 }}>
-          <FormControl fullWidth size="small">
-            <InputLabel id="return-condition-label">Tình trạng sách khi trả</InputLabel>
-            <Select
+        <LibIuhBox sx={boxDisplayFlexDirectionSx}>
+          <LibIuhFormControl fullWidth size="small">
+            <LibIuhInputLabel id="return-condition-label">Tình trạng sách khi trả</LibIuhInputLabel>
+            <LibIuhSelect
               labelId="return-condition-label"
               id="return-condition-select"
               label="Tình trạng sách khi trả"
@@ -108,49 +100,49 @@ export default function ReturnConfirmDialog({
               onChange={(e) => onConditionChange(e.target.value)}
             >
               {CONDITION_CODES.map((code: CopyCondition) => (
-                <MenuItem key={code} value={code}>
+                <LibIuhMenuItem key={code} value={code}>
                   {CONDITION_LABELS[code]}
-                </MenuItem>
+                </LibIuhMenuItem>
               ))}
-            </Select>
-          </FormControl>
+            </LibIuhSelect>
+          </LibIuhFormControl>
 
           {hasFee ? (
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <LibIuhInlineRow>
             <input
               type="checkbox"
               id="pay-immediately"
               checked={isPaidImmediately}
               onChange={(e) => setIsPaidImmediately(e.target.checked)}
             />
-            <Typography component="label" htmlFor="pay-immediately" variant="body2">
+            <LibIuhTypography component="label" htmlFor="pay-immediately" variant="body2">
               Đã thu phí ngay
-            </Typography>
-          </Box>
+            </LibIuhTypography>
+          </LibIuhInlineRow>
           ) : (
-          <Typography variant="body2" color="text.secondary">
+          <LibIuhTypography variant="body2" color="text.secondary">
             Không phát sinh phí — chỉ cần xác nhận trả sách.
-          </Typography>
+          </LibIuhTypography>
           )}
 
           {isPaidImmediately && hasFee && (
-            <FormControl fullWidth size="small">
-              <InputLabel id="payment-method-label">Phương thức thanh toán</InputLabel>
-              <Select
+            <LibIuhFormControl fullWidth size="small">
+              <LibIuhInputLabel id="payment-method-label">Phương thức thanh toán</LibIuhInputLabel>
+              <LibIuhSelect
                 labelId="payment-method-label"
                 id="payment-method-select"
                 label="Phương thức thanh toán"
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value as "cash" | "qr_code")}
               >
-                <MenuItem value="cash">Tiền mặt</MenuItem>
-                <MenuItem value="qr_code">Quét mã QR</MenuItem>
-              </Select>
-            </FormControl>
+                <LibIuhMenuItem value="cash">Tiền mặt</LibIuhMenuItem>
+                <LibIuhMenuItem value="qr_code">Quét mã QR</LibIuhMenuItem>
+              </LibIuhSelect>
+            </LibIuhFormControl>
           )}
 
           {hasFee ? (
-          <TextField
+          <LibIuhTextField
             label="Ghi chú thêm (tuỳ chọn)"
             value={note}
             onChange={(e) => onNoteChange?.(e.target.value)}
@@ -161,13 +153,13 @@ export default function ReturnConfirmDialog({
             placeholder="Ghi chú thêm nếu sách có hư hỏng..."
           />
           ) : null}
-        </Box>
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose} disabled={loading}>Hủy</Button>
-        <Tooltip title={!canUpdateBorrow ? getPermissionDeniedReason("borrows", "update") : ""}>
+        </LibIuhBox>
+      </LibIuhDialogContent>
+      <LibIuhDialogActions>
+        <LibIuhButton onClick={onClose} disabled={loading}>Hủy</LibIuhButton>
+        <LibIuhTooltip title={!canUpdateBorrow ? getPermissionDeniedReason("borrows", "update") : ""}>
           <span>
-            <Button
+            <LibIuhButton
               variant="contained"
               color="success"
               onClick={() => {
@@ -175,13 +167,12 @@ export default function ReturnConfirmDialog({
                 onConfirm({ isPaidImmediately, paymentMethod });
               }}
               disabled={loading || !canUpdateBorrow}
-              sx={{ textTransform: "none", fontWeight: 700 }}
             >
               {loading ? "Đang trả..." : hasFee ? "Xác nhận trả" : "Hoàn tất"}
-            </Button>
+            </LibIuhButton>
           </span>
-        </Tooltip>
-      </DialogActions>
-    </Dialog>
+        </LibIuhTooltip>
+      </LibIuhDialogActions>
+    </LibIuhDialog>
   );
 }

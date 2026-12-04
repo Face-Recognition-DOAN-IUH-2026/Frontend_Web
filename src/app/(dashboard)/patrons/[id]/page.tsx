@@ -1,35 +1,15 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
+import LibIuhPersonDetail from "@/shared/LibIuhPersonDetail";
+import type { UserPublic } from "@/lib/types";
 
+
+
+import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhGrid, LibIuhIconButton, LibIuhLinearProgress, LibIuhMenuItem, LibIuhPaper, LibIuhStack, LibIuhTab, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTabs, LibIuhTextField, LibIuhTypography, LibIuhFlexibleBox, LibIuhCenteredStack } from "@/shared/primitives";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  Grid,
-  IconButton,
-  LinearProgress,
-  MenuItem,
-  Paper,
-  Stack,
-  Tab,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Tabs,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import AutoStoriesOutlinedIcon from "@mui/icons-material/AutoStoriesOutlined";
 import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
 import CalendarTodayIcon from "@mui/icons-material/CalendarTodayOutlined";
@@ -48,12 +28,12 @@ import PersonIcon from "@mui/icons-material/PersonOutlined";
 import LocationOnIcon from "@mui/icons-material/LocationOnOutlined";
 import VerifiedIcon from "@mui/icons-material/VerifiedOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import MultiAngleCapture from "@/app/(dashboard)/_components/MultiAngleCapture";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
-import LoadingOverlay from "@/app/(dashboard)/_components/ui/LoadingOverlay";
-import AvatarUser from "@/app/(dashboard)/_components/ui/AvatarUser";
+import LibIuhMultiAngleCapture from "@/shared/LibIuhMultiAngleCapture";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
+import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
+import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
 import { useTaskSSE } from "@/lib/hooks/useTaskSSE";
 import { useToast } from "@/lib/toast-context";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
@@ -64,7 +44,21 @@ import {
 } from "@/lib/face-enroll-errors";
 import { initials, formatDate, formatDateTime, statusLabel, statusColor } from "@/lib/utils";
 import type { AccessLogPublic, BorrowRecord, PatronPublic, PatronUpdate } from "@/lib/types";
-import type { CaptureAngle } from "@/app/(dashboard)/_components/MultiAngleCapture";
+import type { CaptureAngle } from "@/shared/LibIuhMultiAngleCapture";
+
+const stackAlignItemsPySx = { alignItems: "flex-start", py: 1 } as const;
+const boxColorMtSx = { color: "text.secondary", mt: 0.3, minWidth: 20 } as const;
+const typographyCaptionTextTransformLetterSpacingSx = { textTransform: "uppercase", letterSpacing: 0.5 } as const;
+const typographyBody2FontWeightWordBreakSx = { fontWeight: 600, wordBreak: "break-word" } as const;
+const stackFlexWrapSx = { flexWrap: "wrap" } as const;
+const personIconFontSizeSx = { fontSize: 56 } as const;
+const alertFontWeightSx = { fontWeight: 600 } as const;
+const dialogTitleMPxSx = { m: 0, px: 3, py: 2 } as const;
+const avatarBgcolorWidthSx = { bgcolor: "primary.main", width: 44, height: 44 } as const;
+const typographyH6FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.25 } as const;
+const dialogContentPxPySx = { px: 3, py: 2.5 } as const;
+const alertMtSx = { mt: 2 } as const;
+const stackPtSx = { pt: 1 } as const;
 
 const CAMERA_LABELS: Record<string, string> = {
   entry_gate: "Cổng vào",
@@ -81,17 +75,17 @@ function borrowStatus(record: BorrowRecord) {  const overdue = record.status ===
 
 function MetaRow({ icon, label, value }: { icon: React.ReactNode; label: string; value: React.ReactNode }) {
   return (
-    <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start", py: 1 }}>
-      <Box sx={{ color: "text.secondary", mt: 0.3, minWidth: 20 }}>{icon}</Box>
-      <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="caption" color="text.secondary" sx={{ textTransform: "uppercase", letterSpacing: 0.5 }}>
+    <LibIuhStack direction="row" spacing={1.5} sx={stackAlignItemsPySx}>
+      <LibIuhBox sx={boxColorMtSx}>{icon}</LibIuhBox>
+      <LibIuhFlexibleBox>
+        <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionTextTransformLetterSpacingSx}>
           {label}
-        </Typography>
-        <Typography variant="body2" sx={{ fontWeight: 600, wordBreak: "break-word" }}>
+        </LibIuhTypography>
+        <LibIuhTypography variant="body2" sx={typographyBody2FontWeightWordBreakSx}>
           {value || "-"}
-        </Typography>
-      </Box>
-    </Stack>
+        </LibIuhTypography>
+      </LibIuhFlexibleBox>
+    </LibIuhStack>
   );
 }
 
@@ -154,10 +148,10 @@ export default function PatronDetailPage() {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      await Promise.all([loadPatron(), loadLogs(), loadBorrows()]);
+      await loadPatron();
       setLoading(false);
     })();
-  }, [loadPatron, loadLogs, loadBorrows]);
+  }, [loadPatron]);
 
   const openEdit = () => {
     if (!patron) return;
@@ -289,398 +283,154 @@ export default function PatronDetailPage() {
 
   const headerActions = patron ? (
     patron.status === "deleted" ? (
-      <Button variant="contained" color="success" onClick={() => setShowRestore(true)}>
+      <LibIuhButton variant="contained" color="success" onClick={() => setShowRestore(true)}>
         Khôi phục
-      </Button>
+      </LibIuhButton>
     ) : (
-      <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
-        <Button variant="outlined" startIcon={<EditOutlinedIcon />} onClick={openEdit}>
-          Sửa
-        </Button>
-        <Button variant="outlined" startIcon={<UpdateOutlinedIcon />} onClick={handleRenew}>
+      <LibIuhStack direction="row" spacing={1} sx={stackFlexWrapSx}>
+        <LibIuhButton variant="contained" color="warning" data-appearance="solid" startIcon={<EditOutlinedIcon />} onClick={openEdit}>Ch?nh s?a th?ng tin</LibIuhButton>
+        <LibIuhButton variant="outlined" startIcon={<UpdateOutlinedIcon />} onClick={handleRenew}>
           Gia hạn
-        </Button>
-        <Button
+        </LibIuhButton>
+        <LibIuhButton
           variant={patron.has_face ? "outlined" : "contained"}
           color={patron.has_face ? "primary" : "success"}
           startIcon={<PhotoCameraOutlinedIcon />}
           onClick={() => setShowEnroll(true)}
-          sx={{ fontWeight: 700 }}
         >
           {patron.has_face ? "📸 Cập nhật khuôn mặt" : "📸 Đăng ký khuôn mặt"}
-        </Button>
-        <Button color="error" variant="outlined" startIcon={<DeleteOutlineOutlinedIcon />} onClick={() => setShowDelete(true)}>
+        </LibIuhButton>
+        <LibIuhButton color="error" variant="outlined" startIcon={<DeleteOutlineOutlinedIcon />} onClick={() => setShowDelete(true)}>
           Xóa
-        </Button>
-      </Stack>
+        </LibIuhButton>
+      </LibIuhStack>
     )
   ) : null;
 
   return (
-    <LoadingOverlay loading={loading} message="Đang tải hồ sơ độc giả...">
+    <LibIuhLoadingOverlay loading={loading} message="Đang tải hồ sơ độc giả...">
       {!patron ? (
-        <EmptyState
-          icon={<PersonIcon sx={{ fontSize: 56 }} />}
+        <LibIuhEmptyState
+          icon={<PersonIcon sx={personIconFontSizeSx} />}
           title="Không tìm thấy độc giả"
           description="Độc giả có thể đã bị xóa hoặc ID không hợp lệ."
           action={
-            <Button variant="contained" startIcon={<PersonIcon />} onClick={() => router.push("/patrons")}>
+            <LibIuhButton variant="contained" startIcon={<PersonIcon />} onClick={() => router.push("/patrons")}>
               Quay lại danh sách
-            </Button>
+            </LibIuhButton>
           }
         />
       ) : (
-        <Stack spacing={3}>
-          <PageHeader
+        <LibIuhStack spacing={3}>
+          <LibIuhPageHeader
             backHref="/patrons"
-            title={patron.full_name}
+            title="Chi tiết độc giả"
             subtitle={`MSSV: ${patron.student_code} · Mã thẻ: ${patron.card_number || "-"}`}
             icon={PersonIcon}
             actions={headerActions}
           />
+<LibIuhPageBody>
 
-          {patron.status === "deleted" && <Alert severity="error" sx={{ fontWeight: 600 }}>Độc giả này đã bị xóa. Dữ liệu sẽ được giữ lại và có thể khôi phục.</Alert>}
-          {patron.status === "inactive" && <Alert severity="warning" sx={{ fontWeight: 600 }}>Thẻ độc giả đang bị tạm khóa.</Alert>}
-          {expired && <Alert severity="warning" sx={{ fontWeight: 600 }}>Thẻ độc giả đã hết hạn. Vui lòng gia hạn để tiếp tục sử dụng.</Alert>}
-          {enrollSuccess && <Alert severity="success">{enrollSuccess}</Alert>}
+          {patron.status === "deleted" && <LibIuhAlert severity="error" sx={alertFontWeightSx}>Độc giả này đã bị xóa. Dữ liệu sẽ được giữ lại và có thể khôi phục.</LibIuhAlert>}
+          {patron.status === "inactive" && <LibIuhAlert severity="warning" sx={alertFontWeightSx}>Thẻ độc giả đang bị tạm khóa.</LibIuhAlert>}
+          {expired && <LibIuhAlert severity="warning" sx={alertFontWeightSx}>Thẻ độc giả đã hết hạn. Vui lòng gia hạn để tiếp tục sử dụng.</LibIuhAlert>}
+          {enrollSuccess && <LibIuhAlert severity="success">{enrollSuccess}</LibIuhAlert>}
 
-          <Grid container spacing={3}>
-            {/* Left column — Profile card */}
-            <Grid size={{ xs: 12, md: 4 }} sx={staggerSx(0)}>
-              <DashboardCard noPadding>
-                <Box
-                  sx={{
-                    height: 100,
-                    background: patron.status === "active" && !expired
-                      ? "linear-gradient(135deg, #10b981 0%, #059669 100%)"
-                      : expired
-                        ? "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)"
-                        : "linear-gradient(135deg, #64748b 0%, #475569 100%)",
-                  }}
-                />
-                <Box sx={{ px: 2.5, pb: 2.5, mt: -5, textAlign: "center" }}>
-                  <AvatarUser
-                    user={patron}
-                    role="patron"
-                    size={80}
-                    border="4px solid rgba(255,255,255,0.9)"
-                    sx={{ mx: "auto", boxShadow: 2, fontSize: "1.8rem" }}
-                  />
-
-                  <Typography variant="h6" sx={{ fontWeight: 800, mt: 1.5 }}>{patron.full_name}</Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ fontFamily: "monospace" }}>{patron.student_code}</Typography>
-
-                  <Stack direction="row" spacing={0.75} sx={{ justifyContent: "center", mt: 1.5, flexWrap: "wrap", gap: 0.5 }}>
-                    <Chip label={statusLabel(patron.status)} color={statusColor(patron.status)} size="small" sx={{ fontWeight: 600 }} />
-                    <Chip
-                      icon={<FaceRetouchingNaturalOutlinedIcon sx={{ fontSize: "16px !important" }} />}
-                      label={patron.has_face ? "Đã có khuôn mặt" : "Chưa có khuôn mặt"}
-                      color={patron.has_face ? "success" : "default"}
-                      size="small"
-                      variant="outlined"
-                    />
-                  </Stack>
-
-                  <Box sx={{ mt: 1.5 }}>
-                    <Button
-                      fullWidth
-                      size="small"
-                      variant={patron.has_face ? "outlined" : "contained"}
-                      color={patron.has_face ? "primary" : "success"}
-                      startIcon={<PhotoCameraOutlinedIcon />}
-                      onClick={() => setShowEnroll(true)}
-                      sx={{ fontWeight: 700, borderRadius: 2 }}
-                    >
-                      {patron.has_face ? "📸 Chụp lại khuôn mặt" : "📸 Đăng ký khuôn mặt"}
-                    </Button>
-                  </Box>
-
-                  <Divider sx={{ my: 2 }} />
-
-                  <Stack spacing={0}>
-                    <MetaRow icon={<SchoolIcon fontSize="small" />} label="Khóa học" value={patron.course} />
-                    <MetaRow icon={<BadgeOutlinedIcon fontSize="small" />} label="Lớp" value={patron.class_name} />
-                    <MetaRow icon={<CalendarTodayIcon fontSize="small" />} label="Hạn thẻ" value={
-                      <span style={{ color: expired ? "#d32f2f" : undefined, fontWeight: 700 }}>
-                        {formatDate(patron.membership_expiry)}{expired ? " (Hết hạn)" : ""}
-                      </span>
-                    } />
-                    <MetaRow icon={<MailIcon fontSize="small" />} label="Email" value={patron.email} />
-                    <MetaRow icon={<PhoneIcon fontSize="small" />} label="Số điện thoại" value={patron.phone} />
-                    <MetaRow icon={<LocationOnIcon fontSize="small" />} label="HKTT" value={patron.permanent_address} />
-                  </Stack>
-                </Box>
-              </DashboardCard>
-            </Grid>
-
-            {/* Right column — Tabs */}
-            <Grid size={{ xs: 12, md: 8 }} sx={staggerSx(1)}>
-              <Stack spacing={3}>
-                {/* Stats row */}
-                <Stack direction="row" spacing={1.5}>
-                  {[
-                    { label: "Đang mượn", value: activeBorrowCount, color: "info" as const, icon: <AutoStoriesOutlinedIcon fontSize="small" /> },
-                    { label: "Quá hạn", value: overdueCount, color: "error" as const, icon: <EventAvailableOutlinedIcon fontSize="small" /> },
-                    { label: "Lượt ra/vào", value: logsTotal, color: "success" as const, icon: <HistoryOutlinedIcon fontSize="small" /> },
-                  ].map((item, idx) => (
-                    <Paper key={item.label} variant="outlined" sx={{
-                      flex: 1,
-                      p: 1.5,
-                      textAlign: "center",
-                      borderColor: `${item.color}.main`,
-                      borderRadius: 2,
-                      background: item.color === "info" ? "rgba(2,136,209,0.08)" : item.color === "error" ? "rgba(211,47,47,0.08)" : "rgba(46,125,50,0.08)",
-                      ...staggerSx(idx),
-                    }}>
-                      <Box sx={{ color: `${item.color}.main`, mb: 0.5 }}>{item.icon}</Box>
-                      <Typography variant="h5" sx={{ fontWeight: 900, color: `${item.color}.main` }}>{item.value}</Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ textTransform: "uppercase", letterSpacing: 0.5 }}>{item.label}</Typography>
-                    </Paper>
-                  ))}
-                </Stack>
-
-                {/* Tabs */}
-                <DashboardCard noPadding>
-                  <Box sx={{ borderBottom: 1, borderColor: "divider", px: 2.5 }}>
-                    <Tabs value={tab} onChange={(_, v) => setTab(v)}>
-                      <Tab label="Thông tin chi tiết" />
-                      <Tab label={`Lịch sử mượn (${borrows.length})`} />
-                      <Tab label={`Lịch sử ra/vào (${logsTotal})`} />
-                    </Tabs>
-                  </Box>
-
-                  {/* Tab 0: Info detail */}
-                  {tab === 0 && (
-                    <Box sx={{ p: 2.5 }}>
-                      <Grid container spacing={0.5}>
-                        {[
-                          { label: "Họ tên", value: patron.full_name, icon: <PersonIcon fontSize="small" /> },
-                          { label: "MSSV", value: patron.student_code, icon: <BadgeOutlinedIcon fontSize="small" /> },
-                          { label: "Lớp", value: patron.class_name, icon: <SchoolIcon fontSize="small" /> },
-                          { label: "Khóa học", value: patron.course, icon: <SchoolIcon fontSize="small" /> },
-                          { label: "Mã thẻ", value: patron.card_number, icon: <BadgeOutlinedIcon fontSize="small" /> },
-                          { label: "CCCD/CMND", value: patron.identity_number, icon: <BadgeOutlinedIcon fontSize="small" /> },
-                          { label: "Email", value: patron.email, icon: <MailIcon fontSize="small" /> },
-                          { label: "Số điện thoại", value: patron.phone, icon: <PhoneIcon fontSize="small" /> },
-                          { label: "HKTT", value: patron.permanent_address, icon: <LocationOnIcon fontSize="small" /> },
-                          { label: "Ngày cấp thẻ", value: formatDate(patron.issue_date), icon: <CalendarTodayIcon fontSize="small" /> },
-                          { label: "Ngày tạo", value: formatDateTime(patron.created_at), icon: <CalendarTodayIcon fontSize="small" /> },
-                        ].map((item) => (
-                          <Grid key={item.label} size={{ xs: 12, sm: 6 }}>
-                            <MetaRow icon={item.icon} label={item.label} value={item.value} />
-                          </Grid>
-                        ))}
-                      </Grid>
-                    </Box>
-                  )}
-
-                  {/* Tab 1: Borrow history */}
-                  {tab === 1 && (
-                    <Box>
-                      {borrows.length === 0 ? (
-                        <Alert severity="info" sx={{ m: 2 }}>Độc giả này chưa mượn cuốn sách nào.</Alert>
-                      ) : (
-                        <TableContainer sx={{ overflowX: "auto" }}>
-                          <Table sx={{ minWidth: 700 }} size="small">
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>Sách</TableCell>
-                                <TableCell>Mượn</TableCell>
-                                <TableCell>Hạn trả</TableCell>
-                                <TableCell>Trả</TableCell>
-                                <TableCell>Trạng thái</TableCell>
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              {borrows.map((record) => {
-                                const status = borrowStatus(record);
-                                return (
-                                  <TableRow key={record.id} hover>
-                                    <TableCell>
-                                      <Typography variant="body2" sx={{ fontWeight: 700 }}>{record.book?.title || record.book_id}</Typography>
-                                      <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>{record.book?.isbn || ""}</Typography>
-                                    </TableCell>
-                                    <TableCell>{formatDate(record.borrow_at)}</TableCell>
-                                    <TableCell sx={{ color: status.color === "error" ? "error.main" : "inherit", fontWeight: status.color === "error" ? 800 : 400 }}>
-                                      {formatDate(record.due_at)}
-                                    </TableCell>
-                                    <TableCell>{formatDate(record.return_at)}</TableCell>
-                                    <TableCell><Chip size="small" color={status.color} label={status.label} /></TableCell>
-                                  </TableRow>
-                                );
-                              })}
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      )}
-                    </Box>
-                  )}
-
-                  {/* Tab 2: Access logs */}
-                  {tab === 2 && (
-                    <Box>
-                      {logs.length === 0 ? (
-                        <Alert severity="info" sx={{ m: 2 }}>Chưa có lịch sử ra/vào.</Alert>
-                      ) : (
-                        <>
-                          <TableContainer sx={{ overflowX: "auto" }}>
-                            <Table sx={{ minWidth: 700 }} size="small">
-                              <TableHead>
-                                <TableRow>
-                                  <TableCell>Thời gian</TableCell>
-                                  <TableCell>Loại</TableCell>
-                                  <TableCell>Cổng</TableCell>
-                                  <TableCell>Phương thức</TableCell>
-                                  <TableCell>Độ tin cậy</TableCell>
-                                  <TableCell>Kết quả</TableCell>
-                                </TableRow>
-                              </TableHead>
-                              <TableBody>
-                                {logs.map((log) => {
-                                  const confidence = log.confidence == null ? null : Math.round(log.confidence * 100);
-                                  return (
-                                    <TableRow key={log.id} hover>
-                                      <TableCell sx={{ whiteSpace: "nowrap" }}>{formatDateTime(log.access_time)}</TableCell>
-                                      <TableCell>
-                                        <Chip size="small" color={log.access_type === "entry" ? "success" : "warning"} label={log.access_type === "entry" ? "Vào" : "Ra"} />
-                                      </TableCell>
-                                      <TableCell>{CAMERA_LABELS[log.camera_id] || log.camera_id}</TableCell>
-                                      <TableCell>{log.verify_method}</TableCell>
-                                      <TableCell sx={{ minWidth: 120 }}>
-                                        {confidence == null ? (
-                                          <Typography color="text.secondary">-</Typography>
-                                        ) : (
-                                          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                                            <LinearProgress
-                                              variant="determinate"
-                                              value={confidence}
-                                              color={confidence >= 80 ? "success" : confidence >= 60 ? "warning" : "error"}
-                                              sx={{ width: 60, height: 6, borderRadius: 99 }}
-                                            />
-                                            <Typography variant="caption" color="text.secondary">{confidence}%</Typography>
-                                          </Stack>
-                                        )}
-                                      </TableCell>
-                                      <TableCell>
-                                        <Chip size="small" color={["success", "granted"].includes(log.status) ? "success" : "error"} label={["success", "granted"].includes(log.status) ? "Thành công" : "Thất bại"} />
-                                      </TableCell>
-                                    </TableRow>
-                                  );
-                                })}
-                              </TableBody>
-                            </Table>
-                          </TableContainer>
-                          {logsTotal > logsLimit && (
-                            <Stack direction="row" spacing={1} sx={{ p: 2, alignItems: "center", justifyContent: "space-between" }}>
-                              <Typography color="text.secondary">Tổng: {logsTotal}</Typography>
-                              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                                <Button variant="outlined" size="small" disabled={logsCurrentPage <= 1} onClick={() => setLogsSkip(0)}>Đầu</Button>
-                                <Typography color="text.secondary" variant="body2">Trang {logsCurrentPage}/{logsPageCount}</Typography>
-                                <Button variant="outlined" size="small" disabled={logsCurrentPage >= logsPageCount} onClick={() => setLogsSkip((logsPageCount - 1) * logsLimit)}>Cuối</Button>
-                              </Stack>
-                            </Stack>
-                          )}
-                        </>
-                      )}
-                    </Box>
-                  )}
-                </DashboardCard>
-              </Stack>
-            </Grid>
-          </Grid>
+          <LibIuhPersonDetail key={patron.id} linkedPatronId={patron.id} user={{ ...patron, email: patron.email || "", role: "patron" } as UserPublic} />
 
           {/* Face enrollment dialog */}
-          <Dialog open={showEnroll} onClose={() => { setShowEnroll(false); setEnrollError(""); setConsent(false); }} fullWidth maxWidth="md">
-            <DialogTitle sx={{ m: 0, px: 3, py: 2 }}>
-              <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                <Avatar sx={{ bgcolor: "primary.main", width: 44, height: 44 }}>
+          <LibIuhDialog open={showEnroll} onClose={() => { setShowEnroll(false); setEnrollError(""); setConsent(false); }} fullWidth maxWidth="md">
+            <LibIuhDialogTitle sx={dialogTitleMPxSx}>
+              <LibIuhCenteredStack direction="row" spacing={1.5}>
+                <LibIuhAvatar sx={avatarBgcolorWidthSx}>
                   <FaceRetouchingNaturalOutlinedIcon />
-                </Avatar>
-                <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.25 }}>
+                </LibIuhAvatar>
+                <LibIuhFlexibleBox>
+                  <LibIuhTypography variant="h6" sx={typographyH6FontWeightLineHeightSx}>
                     {patron.has_face ? "Cập nhật khuôn mặt" : "Đăng ký khuôn mặt 4 góc"}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="body2" color="text.secondary">
                     {patron.full_name} · MSSV {patron.student_code} · Chụp đủ các góc để tăng độ chính xác khi nhận diện
-                  </Typography>
-                </Box>
-                <IconButton aria-label="Đóng" onClick={() => { setShowEnroll(false); setEnrollError(""); setConsent(false); }}>
+                  </LibIuhTypography>
+                </LibIuhFlexibleBox>
+                <LibIuhIconButton aria-label="Đóng" onClick={() => { setShowEnroll(false); setEnrollError(""); setConsent(false); }}>
                   <CloseIcon />
-                </IconButton>
-              </Stack>
-            </DialogTitle>
-            <DialogContent dividers sx={{ px: 3, py: 2.5 }}>
-              <MultiAngleCapture consent={consent} setConsent={setConsent} onFilesReady={handleEnroll} />
-              {enrollError && <Alert severity="error" sx={{ mt: 2 }}>{enrollError}</Alert>}
-              {enrollLoading && <Alert severity="info" sx={{ mt: 2 }}>Đang xử lý khuôn mặt trên máy chủ, vui lòng chờ...</Alert>}
-            </DialogContent>
-          </Dialog>
+                </LibIuhIconButton>
+              </LibIuhCenteredStack>
+            </LibIuhDialogTitle>
+            <LibIuhDialogContent dividers sx={dialogContentPxPySx}>
+              <LibIuhMultiAngleCapture consent={consent} setConsent={setConsent} onFilesReady={handleEnroll} />
+              {enrollError && <LibIuhAlert severity="error" sx={alertMtSx}>{enrollError}</LibIuhAlert>}
+              {enrollLoading && <LibIuhAlert severity="info" sx={alertMtSx}>Đang xử lý khuôn mặt trên máy chủ, vui lòng chờ...</LibIuhAlert>}
+            </LibIuhDialogContent>
+          </LibIuhDialog>
 
           {/* Edit dialog */}
-          <Dialog open={showEdit} onClose={() => setShowEdit(false)} fullWidth maxWidth="sm">
-            <DialogTitle>Sửa độc giả</DialogTitle>
-            <DialogContent>
-              <Stack spacing={2} sx={{ pt: 1 }}>
-                <TextField label="Họ tên" value={editForm.full_name || ""} onChange={(e) => setEditForm({ ...editForm, full_name: e.target.value })} fullWidth />
-                <TextField label="Lớp" value={editForm.class_name || ""} onChange={(e) => setEditForm({ ...editForm, class_name: e.target.value })} fullWidth />
-                <TextField label="Khóa học" value={editForm.course || ""} onChange={(e) => setEditForm({ ...editForm, course: e.target.value })} fullWidth />
-                <TextField label="CCCD/CMND" value={editForm.identity_number || ""} onChange={(e) => setEditForm({ ...editForm, identity_number: e.target.value })} fullWidth />
-                <TextField label="Email" value={editForm.email || ""} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} fullWidth />
-                <TextField label="Số điện thoại" value={editForm.phone || ""} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })} fullWidth />
-                <TextField label="Hạn thẻ" type="date" value={editForm.membership_expiry || ""} onChange={(e) => setEditForm({ ...editForm, membership_expiry: e.target.value })} fullWidth slotProps={{ inputLabel: { shrink: true } }} />
-                <TextField select label="Trạng thái" value={editForm.status || "active"} onChange={(e) => setEditForm({ ...editForm, status: e.target.value })} fullWidth>
-                  <MenuItem value="active">Đang hoạt động</MenuItem>
-                  <MenuItem value="inactive">Tạm khóa</MenuItem>
-                </TextField>
-              </Stack>
-            </DialogContent>
-            <DialogActions>
-              <Button onClick={() => setShowEdit(false)}>Hủy</Button>
-              <Button variant="contained" onClick={handleEdit}>Lưu</Button>
-            </DialogActions>
-          </Dialog>
+          <LibIuhDialog open={showEdit} onClose={() => setShowEdit(false)} fullWidth maxWidth="sm">
+            <LibIuhDialogTitle>Sửa độc giả</LibIuhDialogTitle>
+            <LibIuhDialogContent>
+              <LibIuhStack spacing={2} sx={stackPtSx}>
+                <LibIuhTextField label="Họ tên" value={editForm.full_name || ""} onChange={(e) => setEditForm({ ...editForm, full_name: e.target.value })} fullWidth />
+                <LibIuhTextField label="Lớp" value={editForm.class_name || ""} onChange={(e) => setEditForm({ ...editForm, class_name: e.target.value })} fullWidth />
+                <LibIuhTextField label="Khóa học" value={editForm.course || ""} onChange={(e) => setEditForm({ ...editForm, course: e.target.value })} fullWidth />
+                <LibIuhTextField label="CCCD/CMND" value={editForm.identity_number || ""} onChange={(e) => setEditForm({ ...editForm, identity_number: e.target.value })} fullWidth />
+                <LibIuhTextField label="Email" value={editForm.email || ""} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} fullWidth />
+                <LibIuhTextField label="Số điện thoại" value={editForm.phone || ""} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })} fullWidth />
+                <LibIuhTextField label="Hạn thẻ" type="date" value={editForm.membership_expiry || ""} onChange={(e) => setEditForm({ ...editForm, membership_expiry: e.target.value })} fullWidth slotProps={{ inputLabel: { shrink: true } }} />
+                <LibIuhTextField select label="Trạng thái" value={editForm.status || "active"} onChange={(e) => setEditForm({ ...editForm, status: e.target.value })} fullWidth>
+                  <LibIuhMenuItem value="active">Đang hoạt động</LibIuhMenuItem>
+                  <LibIuhMenuItem value="inactive">Tạm khóa</LibIuhMenuItem>
+                </LibIuhTextField>
+              </LibIuhStack>
+            </LibIuhDialogContent>
+            <LibIuhDialogActions>
+              <LibIuhButton onClick={() => setShowEdit(false)}>Hủy</LibIuhButton>
+              <LibIuhButton variant="contained" onClick={handleEdit}>Lưu</LibIuhButton>
+            </LibIuhDialogActions>
+          </LibIuhDialog>
 
           {/* Delete dialog */}
-          <Dialog open={showDelete} onClose={() => { setShowDelete(false); setDeleteConfirmText(""); }} fullWidth maxWidth="xs">
-            <DialogTitle>Xóa độc giả?</DialogTitle>
-            <DialogContent>
-              <Stack spacing={2}>
-                <Typography color="text.secondary">
+          <LibIuhDialog open={showDelete} onClose={() => { setShowDelete(false); setDeleteConfirmText(""); }} fullWidth maxWidth="xs">
+            <LibIuhDialogTitle>Xóa độc giả?</LibIuhDialogTitle>
+            <LibIuhDialogContent>
+              <LibIuhStack spacing={2}>
+                <LibIuhTypography color="text.secondary">
                   Hồ sơ <strong>{patron.full_name}</strong> sẽ bị xóa khỏi danh sách độc giả.
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
+                </LibIuhTypography>
+                <LibIuhTypography variant="body2" color="text.secondary">
                   Nhập <strong>XÓA</strong> để xác nhận:
-                </Typography>
-                <TextField value={deleteConfirmText} onChange={(e) => setDeleteConfirmText(e.target.value)} placeholder="Nhập XÓA" size="small" autoFocus fullWidth />
-              </Stack>
-            </DialogContent>
-            <DialogActions>
-              <Button onClick={() => { setShowDelete(false); setDeleteConfirmText(""); }}>Hủy</Button>
-              <Button color="error" variant="contained" onClick={handleDelete} disabled={deleteConfirmText !== "XÓA"}>Xóa vĩnh viễn</Button>
-            </DialogActions>
-          </Dialog>
+                </LibIuhTypography>
+                <LibIuhTextField value={deleteConfirmText} onChange={(e) => setDeleteConfirmText(e.target.value)} placeholder="Nhập XÓA" size="small" autoFocus fullWidth />
+              </LibIuhStack>
+            </LibIuhDialogContent>
+            <LibIuhDialogActions>
+              <LibIuhButton onClick={() => { setShowDelete(false); setDeleteConfirmText(""); }}>Hủy</LibIuhButton>
+              <LibIuhButton color="error" variant="contained" onClick={handleDelete} disabled={deleteConfirmText !== "XÓA"}>Xóa vĩnh viễn</LibIuhButton>
+            </LibIuhDialogActions>
+          </LibIuhDialog>
 
           {/* Restore dialog */}
-          <Dialog open={showRestore} onClose={() => { setShowRestore(false); setRestoreConfirmText(""); }} fullWidth maxWidth="xs">
-            <DialogTitle>Khôi phục độc giả?</DialogTitle>
-            <DialogContent>
-              <Stack spacing={2}>
-                <Typography color="text.secondary">
+          <LibIuhDialog open={showRestore} onClose={() => { setShowRestore(false); setRestoreConfirmText(""); }} fullWidth maxWidth="xs">
+            <LibIuhDialogTitle>Khôi phục độc giả?</LibIuhDialogTitle>
+            <LibIuhDialogContent>
+              <LibIuhStack spacing={2}>
+                <LibIuhTypography color="text.secondary">
                   Khôi phục hồ sơ <strong>{patron.full_name}</strong>? Nếu thẻ đã hết hạn, hạn thẻ sẽ được tự động gia hạn 1 năm.
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
+                </LibIuhTypography>
+                <LibIuhTypography variant="body2" color="text.secondary">
                   Nhập <strong>KHÔI PHỤC</strong> để xác nhận:
-                </Typography>
-                <TextField value={restoreConfirmText} onChange={(e) => setRestoreConfirmText(e.target.value)} placeholder="Nhập KHÔI PHỤC" size="small" autoFocus fullWidth />
-              </Stack>
-            </DialogContent>
-            <DialogActions>
-              <Button onClick={() => { setShowRestore(false); setRestoreConfirmText(""); }}>Hủy</Button>
-              <Button color="success" variant="contained" onClick={handleRestore} disabled={restoreConfirmText !== "KHÔI PHỤC"}>Khôi phục</Button>
-            </DialogActions>
-          </Dialog>
-        </Stack>
+                </LibIuhTypography>
+                <LibIuhTextField value={restoreConfirmText} onChange={(e) => setRestoreConfirmText(e.target.value)} placeholder="Nhập KHÔI PHỤC" size="small" autoFocus fullWidth />
+              </LibIuhStack>
+            </LibIuhDialogContent>
+            <LibIuhDialogActions>
+              <LibIuhButton onClick={() => { setShowRestore(false); setRestoreConfirmText(""); }}>Hủy</LibIuhButton>
+              <LibIuhButton color="success" variant="contained" onClick={handleRestore} disabled={restoreConfirmText !== "KHÔI PHỤC"}>Khôi phục</LibIuhButton>
+            </LibIuhDialogActions>
+          </LibIuhDialog>
+        </LibIuhPageBody>
+</LibIuhStack>
       )}
-    </LoadingOverlay>
+    </LibIuhLoadingOverlay>
   );
 }

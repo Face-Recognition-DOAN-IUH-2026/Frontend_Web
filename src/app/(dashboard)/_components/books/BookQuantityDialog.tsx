@@ -1,21 +1,20 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
 import React from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Paper,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import BookIcon from "@mui/icons-material/MenuBookOutlined";
 import type { BookWithStats } from "@/lib/types";
+
+const dialogTitleFontFamilyFontWeightSx = { fontFamily: "'Wix Madefor Display', sans-serif", fontWeight: 700 } as const;
+const stackMtSx = { mt: 1 } as const;
+const boxWidthHeightSx = { width: 48, height: 64, objectFit: "cover", borderRadius: 1 } as const;
+const paperOutlinedWidthHeightSx = { width: 48, height: 64, display: "grid", placeItems: "center", borderRadius: 1 } as const;
+const typographyCaptionFontFamilySx = { fontFamily: "'JetBrains Mono', monospace" } as const;
+const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 1 } as const;
+const typographyBody2DisplayWebkitLineClampSx = { display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" } as const;
+const dialogActionsPSx = { p: 2 } as const;
 
 export interface BookQuantityDialogProps {
   selectedBook: BookWithStats | null;
@@ -41,82 +40,82 @@ export function BookQuantityDialog({
   if (!selectedBook) return null;
 
   return (
-    <Dialog open={!!selectedBook} onClose={onClose} fullWidth maxWidth="sm">
-      <DialogTitle sx={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700 }}>
+    <LibIuhDialog open={!!selectedBook} onClose={onClose} fullWidth maxWidth="sm">
+      <LibIuhDialogTitle sx={dialogTitleFontFamilyFontWeightSx}>
         Sửa số lượng sách
-      </DialogTitle>
-      <DialogContent>
-        <Stack spacing={2} sx={{ mt: 1 }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+      </LibIuhDialogTitle>
+      <LibIuhDialogContent>
+        <LibIuhStack spacing={2} sx={stackMtSx}>
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
             {selectedBook.cover_url ? (
-              <Box
+              <LibIuhBox
                 component="img"
                 src={selectedBook.cover_url}
                 alt={selectedBook.title}
-                sx={{ width: 48, height: 64, objectFit: "cover", borderRadius: 1 }}
+                sx={boxWidthHeightSx}
               />
             ) : (
-              <Paper
+              <LibIuhPaper
                 variant="outlined"
-                sx={{ width: 48, height: 64, display: "grid", placeItems: "center", borderRadius: 1 }}
+                sx={paperOutlinedWidthHeightSx}
               >
                 <BookIcon />
-              </Paper>
+              </LibIuhPaper>
             )}
-            <Box sx={{ minWidth: 0 }}>
-              <Typography sx={{ fontWeight: 800 }} noWrap>
+            <LibIuhBox>
+              <LibIuhBoldText noWrap>
                 {selectedBook.title}
-              </Typography>
-              <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "'JetBrains Mono', monospace" }}>
+              </LibIuhBoldText>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontFamilySx}>
                 ISBN: {selectedBook.isbn}
-              </Typography>
-            </Box>
-          </Stack>
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 1 }}>
-            <Alert severity="info">Tổng: {selectedBook.total_copies}</Alert>
-            <Alert severity="success">Sẵn sàng: {selectedBook.available_copies}</Alert>
-            <Alert severity="warning">Đang mượn: {selectedBook.total_copies - selectedBook.available_copies}</Alert>
-          </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+          <LibIuhBox sx={boxLayoutSx}>
+            <LibIuhAlert severity="info">Tổng: {selectedBook.total_copies}</LibIuhAlert>
+            <LibIuhAlert severity="success">Sẵn sàng: {selectedBook.available_copies}</LibIuhAlert>
+            <LibIuhAlert severity="warning">Đang mượn: {selectedBook.total_copies - selectedBook.available_copies}</LibIuhAlert>
+          </LibIuhBox>
           {selectedBook.publisher ? (
-            <Typography variant="body2">
+            <LibIuhTypography variant="body2">
               <strong>NXB:</strong> {selectedBook.publisher}
-            </Typography>
+            </LibIuhTypography>
           ) : null}
           {selectedBook.published_date ? (
-            <Typography variant="body2">
+            <LibIuhTypography variant="body2">
               <strong>Năm XB:</strong> {selectedBook.published_date}
-            </Typography>
+            </LibIuhTypography>
           ) : null}
           {selectedBook.categories ? (
-            <Typography variant="body2">
+            <LibIuhTypography variant="body2">
               <strong>Thể loại:</strong> {selectedBook.categories}
-            </Typography>
+            </LibIuhTypography>
           ) : null}
           {selectedBook.page_count ? (
-            <Typography variant="body2">
+            <LibIuhTypography variant="body2">
               <strong>Số trang:</strong> {selectedBook.page_count}
-            </Typography>
+            </LibIuhTypography>
           ) : null}
           {selectedBook.average_rating ? (
-            <Typography variant="body2">
+            <LibIuhTypography variant="body2">
               <strong>Đánh giá:</strong> {selectedBook.average_rating}/5
-            </Typography>
+            </LibIuhTypography>
           ) : null}
           {selectedBook.language ? (
-            <Typography variant="body2">
+            <LibIuhTypography variant="body2">
               <strong>Ngôn ngữ:</strong> {selectedBook.language}
-            </Typography>
+            </LibIuhTypography>
           ) : null}
           {selectedBook.description ? (
-            <Typography
+            <LibIuhTypography
               variant="body2"
               color="text.secondary"
-              sx={{ display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}
+              sx={typographyBody2DisplayWebkitLineClampSx}
             >
               {selectedBook.description}
-            </Typography>
+            </LibIuhTypography>
           ) : null}
-          <TextField
+          <LibIuhTextField
             label="Số lượng mới"
             type="number"
             value={editQuantity}
@@ -129,21 +128,20 @@ export function BookQuantityDialog({
             fullWidth
             slotProps={{ htmlInput: { min: 1 } }}
           />
-        </Stack>
-      </DialogContent>
-      <DialogActions sx={{ p: 2 }}>
-        <Button onClick={onClose} sx={{ textTransform: "none" }}>
+        </LibIuhStack>
+      </LibIuhDialogContent>
+      <LibIuhDialogActions sx={dialogActionsPSx}>
+        <LibIuhButton onClick={onClose}>
           Hủy
-        </Button>
-        <Button
+        </LibIuhButton>
+        <LibIuhButton
           variant="contained"
           onClick={onSave}
           disabled={savingQuantity}
-          sx={{ textTransform: "none", fontWeight: 700 }}
         >
           {savingQuantity ? "Đang lưu..." : "Lưu thay đổi"}
-        </Button>
-      </DialogActions>
-    </Dialog>
+        </LibIuhButton>
+      </LibIuhDialogActions>
+    </LibIuhDialog>
   );
 }

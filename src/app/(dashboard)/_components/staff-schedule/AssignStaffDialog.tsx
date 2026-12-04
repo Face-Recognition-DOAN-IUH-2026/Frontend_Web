@@ -1,5 +1,7 @@
 "use client";
 
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { useMemo, useState } from "react";
 import Modal from "antd/es/modal";
 import Form from "antd/es/form";
@@ -11,6 +13,11 @@ import notification from "antd/es/notification";
 import { useColorMode } from "@/lib/mui-theme";
 import api from "@/lib/api-client";
 import type { ScheduleStaff, StaffShift, LibraryZone, StaffScheduleAssignment } from "@/lib/types";
+
+const divDisplayJustifyContentStyle = { display: "flex", justifyContent: "flex-end", gap: 8 } as const;
+const divDisplayGapStyle = { display: "flex", gap: 8, marginBottom: 16, fontSize: "0.75rem" } as const;
+const alertMarginBottomStyle = { marginBottom: 12 } as const;
+const alertMarginBottomStyle2 = { marginBottom: 8 } as const;
 
 interface AssignStaffDialogProps {
   open: boolean;
@@ -143,7 +150,7 @@ export default function AssignStaffDialog({
       title="Phân ca trực"
       width={420}
       footer={
-        <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+        <div style={divDisplayJustifyContentStyle}>
           <Button onClick={() => { reset(); onClose(); }} disabled={saving}>Hủy</Button>
           <Button
             type="primary"
@@ -156,11 +163,11 @@ export default function AssignStaffDialog({
         </div>
       }
     >
-      <div style={{ display: "flex", gap: 8, marginBottom: 16, fontSize: "0.75rem" }}>
-        <span style={{ color: isDark ? "#B8B0A4" : "#344054" }}>Ngày: {date}</span>
-        <span style={{ color: isDark ? "#D4AF37" : "#8B0000", fontWeight: 700 }}>Ca: {shiftName}</span>
+      <div style={divDisplayGapStyle}>
+        <span style={{ color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_COLORS.darkBorder }}>Ngày: {date}</span>
+        <span style={{ color: isDark ? LIB_IUH_COLORS.warning : LIB_IUH_COLORS.primary, fontWeight: 700 }}>Ca: {shiftName}</span>
         {shift && (
-          <span style={{ color: isDark ? "#B8B0A4" : "#999" }}>
+          <span style={{ color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"] }}>
             {shift.startTime?.slice(0, 5)} – {shift.endTime?.slice(0, 5)}
           </span>
         )}
@@ -191,7 +198,7 @@ export default function AssignStaffDialog({
             <span>
               Nhân viên
               {availableStaff.length < staff.length && (
-                <span style={{ fontWeight: 400, color: isDark ? "#B8B0A4" : "#999", marginLeft: 4 }}>
+                <span style={{ fontWeight: 400, color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"], marginLeft: 4 }}>
                   ({staff.length - availableStaff.length} đã xếp)
                 </span>
               )}
@@ -208,15 +215,15 @@ export default function AssignStaffDialog({
         </Form.Item>
       </Form>
 
-      {error && <Alert title={error} type="error" showIcon closable onClose={() => setError(null)} style={{ marginBottom: 12 }} />}
+      {error && <Alert title={error} type="error" showIcon closable onClose={() => setError(null)} style={alertMarginBottomStyle} />}
 
       {warnings.length > 0 && (
-        <div style={{ marginBottom: 12 }}>
+        <div style={alertMarginBottomStyle}>
           <Alert
             type="warning"
             showIcon
             description={warnings.map((w, i) => <div key={i}>⚠ {w}</div>)}
-            style={{ marginBottom: 8 }}
+            style={alertMarginBottomStyle2}
           />
           <Checkbox checked={forceSave} onChange={(e) => setForceSave(e.target.checked)}>
             Vẫn xếp ca bất chấp cảnh báo

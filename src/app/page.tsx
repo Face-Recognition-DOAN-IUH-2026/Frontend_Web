@@ -1,6 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { LibIuhBox } from "@/shared/primitives";
+import styles from "./landing.module.css";
 import LandingOverlay from "@/app/_components/landing/LandingOverlay";
 
 // Lazy-load canvas animation — splits it from the initial JS bundle
@@ -9,26 +11,16 @@ const TechLibraryBackground = dynamic(
   () => import("@/app/_components/landing/TechLibraryBackground"),
   {
     ssr: false,
-    loading: () => (
-      <div
-        style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: 0,
-          background:
-            "linear-gradient(135deg, #0A2540 0%, #1E6091 50%, #0F3C5C 100%)",
-        }}
-      />
-    ),
+    loading: () => <LibIuhBox aria-hidden className={styles.backgroundFallback} />,
   }
 );
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-transparent overflow-hidden">
+    <LibIuhBox className="relative min-h-screen bg-transparent overflow-hidden">
       <TechLibraryBackground />
       <LandingOverlay />
-    </div>
+    </LibIuhBox>
   );
 }
 

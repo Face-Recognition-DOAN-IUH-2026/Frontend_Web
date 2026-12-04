@@ -1,30 +1,11 @@
 "use client";
 
+
+
+import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhAutocomplete, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhInputAdornment, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSpacedStack, LibIuhCenteredStack, LibIuhBoldText, LibIuhStartAlignedStack, LibIuhCompactChip } from "@/shared/primitives";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  Alert,
-  Autocomplete,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  IconButton,
-  InputAdornment,
-  Paper,
-  Stack,
-  Step,
-  StepLabel,
-  Stepper,
-  TextField,
-  Typography,
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
+import { Step, StepLabel, Stepper, useMediaQuery, useTheme } from "@mui/material";
 import BookIcon from "@mui/icons-material/MenuBookOutlined";
 import CameraAltIcon from "@mui/icons-material/CameraAltOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
@@ -42,6 +23,107 @@ import type { BorrowCartItem } from "./borrow/types";
 import type { SlipReceiptItem } from "./borrow/BorrowSlipReceipt";
 import { toSlipReceiptItems } from "./borrow/BorrowSlipReceipt";
 import SelectBookCopyModal from "./borrow/SelectBookCopyModal";
+
+const boxPositionBottomSx = {
+  position: "absolute",
+  bottom: 8,
+  left: 8,
+  right: 8,
+  bgcolor: "rgba(0,0,0,0.8)",
+  color: LIB_IUH_LEGACY_COLORS["#4EFF91"],
+  borderRadius: 1,
+  px: 1,
+  py: 0.5,
+  fontFamily: "monospace",
+  fontSize: 12,
+  textAlign: "center",
+  zIndex: 10,
+  pointerEvents: "none",
+} as const;
+
+const typographyH6FontWeightSx = { fontWeight: 900 } as const;
+const stepperMtSx = {
+  mt: 1.5,
+  "& .MuiStepIcon-root.Mui-active": { color: "primary.main" },
+  "& .MuiStepIcon-root.Mui-completed": { color: "secondary.main" },
+} as const;
+const dialogContentPDisplaySx = { p: 2, display: "flex", flexDirection: "column", overflow: "hidden" } as const;
+const stackAlignItemsPySx = { alignItems: "center", py: 4, textAlign: "center" } as const;
+const boxWidthHeightSx = {
+  width: 64,
+  height: 64,
+  borderRadius: "50%",
+  bgcolor: "success.light",
+  color: "success.dark",
+  display: "grid",
+  placeItems: "center",
+} as const;
+const checkCircleIconFontSizeSx = { fontSize: 36 } as const;
+const buttonContainedMtBorderRadiusSx = { mt: 1, borderRadius: 2 } as const;
+const boxDisplayGapSx = { display: "flex", gap: 2, flexDirection: { xs: "column", md: "row" }, flex: 1, overflow: "hidden" } as const;
+const boxWidthDisplaySx = { width: { md: "50%" }, display: "flex", flexDirection: "column", flexShrink: 0 } as const;
+const paperOutlinedLayoutSx = {
+  position: "relative",
+  overflow: "hidden",
+  bgcolor: "black",
+  width: "100%",
+  aspectRatio: { xs: "16/9", md: "4/3" },
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  borderRadius: 2,
+} as const;
+const stackAlignItemsColorSx = { alignItems: "center", color: "grey.300", p: 3, textAlign: "center" } as const;
+const cameraAltIconFontSizeSx = { fontSize: 42 } as const;
+const buttonOutlinedTextTransformMtSx = { textTransform: "none", mt: 1 } as const;
+const boxLayoutSx = {
+  position: "absolute",
+  inset: "25% 10%",
+  border: "2px dashed rgba(255,255,255,0.75)",
+  borderRadius: 2,
+  pointerEvents: "none",
+  boxShadow: "0 0 0 9999px rgba(0,0,0,0.35)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+} as const;
+const boxWidthHeightSx2 = {
+  width: "90%",
+  height: "2px",
+  bgcolor: "error.main",
+  boxShadow: "0 0 8px red",
+  opacity: 0.85,
+} as const;
+const stackPositionInsetSx = {
+  position: "absolute",
+  inset: 0,
+  bgcolor: "rgba(0,0,0,.7)",
+  color: "common.white",
+  alignItems: "center",
+  justifyContent: "center",
+  zIndex: 5,
+} as const;
+const circularProgressStrokeWidthSx = { strokeWidth: 2 } as const;
+const stackFlexOverflowSx = { flex: 1, overflow: "auto" } as const;
+const qrCodeScannerIconFontSizeSx = { fontSize: 20 } as const;
+const paperOutlinedPBorderColorSx = { p: 1.5, borderColor: "error.main", bgcolor: "error.50" } as const;
+const typographyBody2FontWeightColorSx = { fontWeight: 600, color: "error.900", flex: 1 } as const;
+const buttonOutlinedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 600, alignSelf: "flex-start" } as const;
+const boxLayoutSx2 = { display: "flex", alignItems: "center", gap: 1, px: 2, py: 1.2 } as const;
+const boxDisplayFlexDirectionSx = { display: "flex", flexDirection: "column", gap: 0.25, minWidth: 0, flex: 1 } as const;
+const typographyBody2FontWeightTextOverflowSx = { fontWeight: 700, textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" } as const;
+const typographyCaptionTextOverflowOverflowSx = { textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" } as const;
+const chipFontSizeHeightSx = { fontSize: "0.68rem", height: 20, fontWeight: 600, minWidth: 70 } as const;
+const textFieldAppearanceSx = { "& .MuiOutlinedInput-root": { borderRadius: 2 } } as const;
+const qrCodeScannerIconColorSx = { color: "text.secondary" } as const;
+const buttonTextTransformFontWeightSx = { textTransform: "none", fontWeight: 700, borderRadius: "6px", ml: 1 } as const;
+const alertLayoutSx = { flex: 1, display: "flex", alignItems: "center" } as const;
+const avatarRoundedWidthHeightSx = { width: 40, height: 56, bgcolor: "background.default", flexShrink: 0 } as const;
+const boxWidthHeightSx3 = { width: 40, height: 56, objectFit: "cover", borderRadius: 0.5, flexShrink: 0 } as const;
+const stackFlexMinWidthSx = { flex: 1, minWidth: 0 } as const;
+const typographyCaptionFontFamilyColorSx = { fontFamily: "monospace", color: "primary.main" } as const;
+const stackAlignItemsFlexWrapSx = { alignItems: "center", flexWrap: "wrap", mt: 0.5 } as const;
+const iconButtonMtSx = { mt: 0.5 } as const;
 
 interface ScannedBorrowItem {
   barcode: string;
@@ -634,30 +716,26 @@ export default function BorrowScannerDialog({
 
   return (
     <>
-      <Dialog
+      <LibIuhDialog
         open={open}
         onClose={lookingUp ? undefined : onClose}
         fullWidth
         maxWidth="xl"
         fullScreen={isMobile}
       >
-        <DialogTitle>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+        <LibIuhDialogTitle>
+          <LibIuhSpacedStack direction="row" spacing={1}>
+            <LibIuhCenteredStack direction="row" spacing={1}>
               <QrCodeScannerIcon color="primary" />
-              <Typography variant="h6" sx={{ fontWeight: 900 }}>Quét ISBN sách</Typography>
-            </Stack>
+              <LibIuhTypography variant="h6" sx={typographyH6FontWeightSx}>Quét ISBN sách</LibIuhTypography>
+            </LibIuhCenteredStack>
             {!lookingUp && !successResult && (
-              <IconButton size="small" onClick={onClose}><CloseIcon /></IconButton>
+              <LibIuhIconButton size="small" onClick={onClose}><CloseIcon /></LibIuhIconButton>
             )}
-          </Stack>
+          </LibIuhSpacedStack>
           <Stepper
             activeStep={currentStep}
-            sx={{
-              mt: 1.5,
-              "& .MuiStepIcon-root.Mui-active": { color: "primary.main" },
-              "& .MuiStepIcon-root.Mui-completed": { color: "secondary.main" },
-            }}
+            sx={stepperMtSx}
           >
             {["Quét sách", "Xác nhận", "Hoàn tất"].map((label) => (
               <Step key={label}>
@@ -665,30 +743,22 @@ export default function BorrowScannerDialog({
               </Step>
             ))}
           </Stepper>
-        </DialogTitle>
-        <DialogContent dividers sx={{ p: 2, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+        </LibIuhDialogTitle>
+        <LibIuhDialogContent dividers sx={dialogContentPDisplaySx}>
           {successResult ? (
-            <Stack spacing={2} sx={{ alignItems: "center", py: 4, textAlign: "center" }}>
-              <Box
-                sx={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: "50%",
-                  bgcolor: "success.light",
-                  color: "success.dark",
-                  display: "grid",
-                  placeItems: "center",
-                }}
+            <LibIuhStack spacing={2} sx={stackAlignItemsPySx}>
+              <LibIuhBox
+                sx={boxWidthHeightSx}
               >
-                <CheckCircleIcon sx={{ fontSize: 36 }} />
-              </Box>
-              <Typography variant="h6" sx={{ fontWeight: 800 }}>
+                <CheckCircleIcon sx={checkCircleIconFontSizeSx} />
+              </LibIuhBox>
+              <LibIuhBoldText variant="h6">
                 Tạo phiếu mượn thành công
-              </Typography>
-              <Typography color="text.secondary">
+              </LibIuhBoldText>
+              <LibIuhTypography color="text.secondary">
                 {successResult.bookCount} cuốn sách đã được thêm vào phiếu
-              </Typography>
-              <Button
+              </LibIuhTypography>
+              <LibIuhButton
                 variant="contained"
                   onClick={() => {
                     setSuccessResult(null);
@@ -696,33 +766,23 @@ export default function BorrowScannerDialog({
                     onSuccess({ message: successResult.message, count: successResult.bookCount, items: successResult.items });
                     onClose();
                   }}
-                sx={{ mt: 1, borderRadius: 2 }}
+                sx={buttonContainedMtBorderRadiusSx}
               >
                 Đóng
-              </Button>
-            </Stack>
+              </LibIuhButton>
+            </LibIuhStack>
           ) : (
-          <Box sx={{ display: "flex", gap: 2, flexDirection: { xs: "column", md: "row" }, flex: 1, overflow: "hidden" }}>
-            <Box sx={{ width: { md: "50%" }, display: "flex", flexDirection: "column", flexShrink: 0 }}>
-              <Paper
+          <LibIuhBox sx={boxDisplayGapSx}>
+            <LibIuhBox sx={boxWidthDisplaySx}>
+              <LibIuhPaper
                 variant="outlined"
-                sx={{
-                  position: "relative",
-                  overflow: "hidden",
-                  bgcolor: "black",
-                  width: "100%",
-                  aspectRatio: { xs: "16/9", md: "4/3" },
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: 2,
-                }}
+                sx={paperOutlinedLayoutSx}
               >
                 {cameraError ? (
-                  <Stack spacing={1} sx={{ alignItems: "center", color: "grey.300", p: 3, textAlign: "center" }}>
-                    <CameraAltIcon sx={{ fontSize: 42 }} />
-                    <Typography variant="body2">{cameraError}</Typography>
-                    <Button
+                  <LibIuhStack spacing={1} sx={stackAlignItemsColorSx}>
+                    <CameraAltIcon sx={cameraAltIconFontSizeSx} />
+                    <LibIuhTypography variant="body2">{cameraError}</LibIuhTypography>
+                    <LibIuhButton
                       variant="outlined"
                       color="inherit"
                       size="small"
@@ -730,11 +790,11 @@ export default function BorrowScannerDialog({
                         setCameraError("");
                         startCamera();
                       }}
-                      sx={{ textTransform: "none", mt: 1 }}
+                      sx={buttonOutlinedTextTransformMtSx}
                     >
                       Thử lại
-                    </Button>
-                  </Stack>
+                    </LibIuhButton>
+                  </LibIuhStack>
                 ) : (
                   <>
                     <video
@@ -752,78 +812,39 @@ export default function BorrowScannerDialog({
 
                     {/* Laser Scanner Viewfinder Overlay */}
                     {cameraReady && (
-                      <Box
-                        sx={{
-                          position: "absolute",
-                          inset: "25% 10%",
-                          border: "2px dashed rgba(255,255,255,0.75)",
-                          borderRadius: 2,
-                          pointerEvents: "none",
-                          boxShadow: "0 0 0 9999px rgba(0,0,0,0.35)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}
+                      <LibIuhBox
+                        sx={boxLayoutSx}
                       >
-                        <Box
-                          sx={{
-                            width: "90%",
-                            height: "2px",
-                            bgcolor: "error.main",
-                            boxShadow: "0 0 8px red",
-                            opacity: 0.85,
-                          }}
+                        <LibIuhBox
+                          sx={boxWidthHeightSx2}
                         />
-                      </Box>
+                      </LibIuhBox>
                     )}
 
                     {!cameraReady && (
-                      <Stack
-                        sx={{
-                          position: "absolute",
-                          inset: 0,
-                          bgcolor: "rgba(0,0,0,.7)",
-                          color: "common.white",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          zIndex: 5,
-                        }}
+                      <LibIuhStack
+                        sx={stackPositionInsetSx}
                         spacing={1}
                       >
-                        <CircularProgress size={28} color="inherit" />
-                        <Typography variant="body2">Đang kết nối camera...</Typography>
-                      </Stack>
+                        <LibIuhCircularProgress size={28} color="inherit" />
+                        <LibIuhTypography variant="body2">Đang kết nối camera...</LibIuhTypography>
+                      </LibIuhStack>
                     )}
                     {debugRaw && (
-                      <Box
-                        sx={{
-                          position: "absolute",
-                          bottom: 8,
-                          left: 8,
-                          right: 8,
-                          bgcolor: "rgba(0,0,0,0.8)",
-                          color: "#4eff91",
-                          borderRadius: 1,
-                          px: 1,
-                          py: 0.5,
-                          fontFamily: "monospace",
-                          fontSize: 12,
-                          textAlign: "center",
-                          zIndex: 10,
-                          pointerEvents: "none",
-                        }}
+                      <LibIuhBox
+                        sx={boxPositionBottomSx}
                       >
                         {"📷"} {debugRaw}
-                      </Box>
+                      </LibIuhBox>
                     )}
                     {ocrMode && (
-                      <Box
+                      <LibIuhBox
                         sx={{
                           position: "absolute",
                           top: 8,
                           right: 8,
                           bgcolor: "rgba(0,0,0,0.75)",
-                          color: ocrState.status === "loading" ? "#ffeb3b" : ocrState.status === "ready" ? "#4caf50" : "#f44336",
+                          color: ocrState.status === "loading" ? LIB_IUH_LEGACY_COLORS["#FFEB3B"] : ocrState.status === "ready" ? LIB_IUH_LEGACY_COLORS["#4CAF50"] : LIB_IUH_LEGACY_COLORS["#F44336"],
                           borderRadius: 1,
                           px: 1,
                           py: 0.5,
@@ -836,55 +857,55 @@ export default function BorrowScannerDialog({
                           gap: 0.5,
                         }}
                       >
-                        {ocrState.status === "loading" && <CircularProgress size={14} sx={{ strokeWidth: 2 }} />}
+                        {ocrState.status === "loading" && <LibIuhCircularProgress size={14} sx={circularProgressStrokeWidthSx} />}
                         <span>{ocrState.status === "loading" ? "OCR..." : ocrState.status === "ready" ? "OCR sẵn sàng" : "OCR lỗi"}</span>
-                      </Box>
+                      </LibIuhBox>
                     )}
                   </>
                 )}
-              </Paper>
+              </LibIuhPaper>
 
               
-            </Box>
+            </LibIuhBox>
 
-            <Stack spacing={1.5} sx={{ flex: 1, overflow: "auto" }}>
-              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                <QrCodeScannerIcon color="primary" sx={{ fontSize: 20 }} />
-                <Typography variant="subtitle2" sx={{ fontWeight: 900 }}>
+            <LibIuhStack spacing={1.5} sx={stackFlexOverflowSx}>
+              <LibIuhCenteredStack direction="row" spacing={1}>
+                <QrCodeScannerIcon color="primary" sx={qrCodeScannerIconFontSizeSx} />
+                <LibIuhTypography variant="subtitle2" sx={typographyH6FontWeightSx}>
                   {totalScanned > 0 ? `Đã quét (${totalScanned} cuốn)` : "Sách đã quét"}
-                </Typography>
-              </Stack>
+                </LibIuhTypography>
+              </LibIuhCenteredStack>
 
-              {createError ? <Alert severity={getAlertSeverity(createError)} onClose={() => setCreateError("")}>{createError}</Alert> : null}
+              {createError ? <LibIuhAlert severity={getAlertSeverity(createError)} onClose={() => setCreateError("")}>{createError}</LibIuhAlert> : null}
 
               {lookupError ? (
-                <Paper variant="outlined" sx={{ p: 1.5, borderColor: "error.main", bgcolor: "error.50" }}>
-                  <Stack spacing={1}>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                      <ErrorIcon color="error" sx={{ fontSize: 20 }} />
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: "error.900", flex: 1 }}>
+                <LibIuhPaper variant="outlined" sx={paperOutlinedPBorderColorSx}>
+                  <LibIuhStack spacing={1}>
+                    <LibIuhCenteredStack direction="row" spacing={1}>
+                      <ErrorIcon color="error" sx={qrCodeScannerIconFontSizeSx} />
+                      <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>
                         {lookupError}
-                      </Typography>
-                      <IconButton size="small" onClick={() => setLookupError(null)}>
+                      </LibIuhTypography>
+                      <LibIuhIconButton size="small" onClick={() => setLookupError(null)}>
                         <CloseIcon fontSize="small" />
-                      </IconButton>
-                    </Stack>
-                    <Button
+                      </LibIuhIconButton>
+                    </LibIuhCenteredStack>
+                    <LibIuhButton
                       size="small"
                       variant="outlined"
                       onClick={() => {
                         setManualIsbn("");
                         setLookupError(null);
                       }}
-                      sx={{ textTransform: "none", fontWeight: 600, alignSelf: "flex-start" }}
+                      sx={buttonOutlinedTextTransformFontWeightSx}
                     >
                       Nhập mã sách thủ công
-                    </Button>
-                  </Stack>
-                </Paper>
+                    </LibIuhButton>
+                  </LibIuhStack>
+                </LibIuhPaper>
               ) : null}
 
-              <Autocomplete<QuickSearchCopy, false, false, true>
+              <LibIuhAutocomplete<QuickSearchCopy, false, false, true>
                 freeSolo
                 forcePopupIcon={false}
                 options={suggestions}
@@ -946,34 +967,34 @@ export default function BorrowScannerDialog({
                 renderOption={(props, option) => {
                   const { key, ...optionProps } = props;
                   return (
-                    <Box
+                    <LibIuhBox
                       component="li"
                       key={key}
                       {...optionProps}
-                      sx={{ display: "flex", alignItems: "center", gap: 1, px: 2, py: 1.2 }}
+                      sx={boxLayoutSx2}
                     >
-                      <Box sx={{ display: "flex", flexDirection: "column", gap: 0.25, minWidth: 0, flex: 1 }}>
-                        <Typography component="span" variant="body2" sx={{ fontWeight: 700, textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
+                      <LibIuhBox sx={boxDisplayFlexDirectionSx}>
+                        <LibIuhTypography component="span" variant="body2" sx={typographyBody2FontWeightTextOverflowSx}>
                           {option.book?.title || option.barcode}
-                        </Typography>
-                        <Typography component="span" variant="caption" color="text.secondary" sx={{ textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
+                        </LibIuhTypography>
+                        <LibIuhTypography component="span" variant="caption" color="text.secondary" sx={typographyCaptionTextOverflowOverflowSx}>
                           {option.barcode} | {option.book?.author || "—"} | {option.book?.isbn || "—"}
-                        </Typography>
-                        <Typography component="span" variant="caption" color="text.secondary" sx={{ textOverflow: "ellipsis", overflow: "hidden", whiteSpace: "nowrap" }}>
+                        </LibIuhTypography>
+                        <LibIuhTypography component="span" variant="caption" color="text.secondary" sx={typographyCaptionTextOverflowOverflowSx}>
                           Kệ: {option.shelf_location || "Chưa xếp"}
-                        </Typography>
-                      </Box>
-                      <Chip
+                        </LibIuhTypography>
+                      </LibIuhBox>
+                      <LibIuhChip
                         size="small"
                         label={option.is_available ? "Sẵn sàng" : "Đã mượn / Bảo trì"}
                         color={option.is_available ? "success" : "default"}
-                        sx={{ fontSize: "0.68rem", height: 20, fontWeight: 600, minWidth: 70 }}
+                        sx={chipFontSizeHeightSx}
                       />
-                    </Box>
+                    </LibIuhBox>
                   );
                 }}
                 renderInput={(params) => (
-                  <TextField
+                  <LibIuhTextField
                     {...params}
                     size="small"
                     placeholder="Quét hoặc nhập mã bản sao (VD: LIB-9780140328721-001) hoặc ISBN..."
@@ -983,18 +1004,18 @@ export default function BorrowScannerDialog({
                       input: {
                         ...params.slotProps?.input,
                         startAdornment: (
-                          <InputAdornment position="start">
-                            <QrCodeScannerIcon fontSize="small" sx={{ color: "text.secondary" }} />
-                          </InputAdornment>
+                          <LibIuhInputAdornment position="start">
+                            <QrCodeScannerIcon fontSize="small" sx={qrCodeScannerIconColorSx} />
+                          </LibIuhInputAdornment>
                         ),
                       },
                     }}
-                    sx={{ "& .MuiOutlinedInput-root": { borderRadius: 2 } }}
+                    sx={textFieldAppearanceSx}
                   />
                 )}
               />
               {ocrVideoRef.current && (
-                <Button
+                <LibIuhButton
                   size="small"
                   variant={ocrMode ? "contained" : "outlined"}
                   color="primary"
@@ -1013,23 +1034,23 @@ export default function BorrowScannerDialog({
                       return next;
                     });
                   }}
-                  sx={{ textTransform: "none", fontWeight: 700, borderRadius: "6px", ml: 1 }}
+                  sx={buttonTextTransformFontWeightSx}
                 >
                   {ocrMode ? "Tắt OCR" : "Bật OCR"}
-                </Button>
+                </LibIuhButton>
               )}
 
               {scanned.length === 0 ? (
-                <Alert severity="info" sx={{ flex: 1, display: "flex", alignItems: "center" }}>
+                <LibIuhAlert severity="info" sx={alertLayoutSx}>
                   Đưa mã vạch sách (ISBN hoặc mã bản sao LIB-...) vào trước camera, hoặc nhập mã ở trên.
-                </Alert>
+                </LibIuhAlert>
               ) : (
                 scanned.map((item) => {
                   const isLastScanned = item.barcode === lastScannedRef.current;
                   const hasError = !item.loading && !item.can_borrow;
                   const isSuccess = !item.loading && item.can_borrow;
                   return (
-                    <Paper
+                    <LibIuhPaper
                       key={item.barcode}
                       variant="outlined"
                       sx={{
@@ -1043,81 +1064,81 @@ export default function BorrowScannerDialog({
                           : undefined,
                       }}
                     >
-                      <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
+                      <LibIuhStartAlignedStack direction="row" spacing={1.5}>
                         {item.loading ? (
-                          <Avatar variant="rounded" sx={{ width: 40, height: 56, bgcolor: "background.default", flexShrink: 0 }}>
-                            <CircularProgress size={20} />
-                          </Avatar>
+                          <LibIuhAvatar variant="rounded" sx={avatarRoundedWidthHeightSx}>
+                            <LibIuhCircularProgress size={20} />
+                          </LibIuhAvatar>
                         ) : item.book?.cover_url ? (
-                          <Box
+                          <LibIuhBox
                             component="img"
                             src={item.book.cover_url}
                             alt={item.book.title}
-                            sx={{ width: 40, height: 56, objectFit: "cover", borderRadius: 0.5, flexShrink: 0 }}
+                            sx={boxWidthHeightSx3}
                           />
                         ) : (
-                          <Avatar variant="rounded" sx={{ width: 40, height: 56, bgcolor: hasError ? "error.main" : "background.default", flexShrink: 0 }}>
+                          <LibIuhAvatar variant="rounded" sx={{ width: 40, height: 56, bgcolor: hasError ? "error.main" : "background.default", flexShrink: 0 }}>
                             {hasError ? <ErrorIcon fontSize="small" /> : <BookIcon />}
-                          </Avatar>
+                          </LibIuhAvatar>
                         )}
-                        <Stack spacing={0.3} sx={{ flex: 1, minWidth: 0 }}>
+                        <LibIuhStack spacing={0.3} sx={stackFlexMinWidthSx}>
                           {item.loading ? (
-                            <Typography variant="body2" color="text.secondary">Đang tra cứu...</Typography>
+                            <LibIuhTypography variant="body2" color="text.secondary">Đang tra cứu...</LibIuhTypography>
                           ) : item.can_borrow && item.book ? (
                             <>
-                              <Typography variant="body2" sx={{ fontWeight: 900 }} noWrap>
+                              <LibIuhTypography variant="body2" sx={typographyH6FontWeightSx} noWrap>
                                 {item.book.title}
-                              </Typography>
-                              <Typography variant="caption" color="text.secondary" noWrap>
+                              </LibIuhTypography>
+                              <LibIuhTypography variant="caption" color="text.secondary" noWrap>
                                 {item.book.author || "-"}
-                              </Typography>
-                              <Typography variant="caption" sx={{ fontFamily: "monospace", color: "primary.main" }}>
+                              </LibIuhTypography>
+                              <LibIuhTypography variant="caption" sx={typographyCaptionFontFamilyColorSx}>
                                 {item.barcode}
-                              </Typography>
-                              <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", flexWrap: "wrap", mt: 0.5 }}>
-                                <Chip size="small" variant="outlined" label={`Kho: ${item.book.total_copies}`} sx={{ height: 20, fontSize: 11 }} />
-                                <Chip size="small" variant="outlined" color="success" label={`Sẵn: ${item.book.available_copies}`} sx={{ height: 20, fontSize: 11 }} />
-                              </Stack>
+                              </LibIuhTypography>
+                              <LibIuhStack direction="row" spacing={0.5} sx={stackAlignItemsFlexWrapSx}>
+                                <LibIuhCompactChip size="small" variant="outlined" label={`Kho: ${item.book.total_copies}`} />
+                                <LibIuhCompactChip size="small" variant="outlined" color="success" label={`Sẵn: ${item.book.available_copies}`} />
+                              </LibIuhStack>
                             </>
                           ) : (
                             <>
-                              <Typography variant="body2" sx={{ fontWeight: 900 }} noWrap color="error">
+                              <LibIuhTypography variant="body2" sx={typographyH6FontWeightSx} noWrap color="error">
                                 {item.book?.title || item.barcode}
-                              </Typography>
+                              </LibIuhTypography>
                               {item.reason && (
-                                <Typography variant="caption" color="error">
+                                <LibIuhTypography variant="caption" color="error">
                                   {item.reason}
-                                </Typography>
+                                </LibIuhTypography>
                               )}
                             </>
                           )}
-                        </Stack>
-                        <IconButton size="small" color="error" onClick={() => removeItem(item.barcode)} sx={{ mt: 0.5 }}>
+                        </LibIuhStack>
+                        <LibIuhIconButton size="small" color="error" onClick={() => removeItem(item.barcode)} sx={iconButtonMtSx}>
                           <DeleteIcon fontSize="small" />
-                        </IconButton>
-                      </Stack>
-                    </Paper>
+                        </LibIuhIconButton>
+                      </LibIuhStartAlignedStack>
+                    </LibIuhPaper>
                   );
                 })
               )}
-            </Stack>
-          </Box>
+            </LibIuhStack>
+          </LibIuhBox>
 
 )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={onClose} disabled={lookingUp}>Hủy</Button>
+        </LibIuhDialogContent>
+        <LibIuhDialogActions>
+          <LibIuhButton onClick={onClose} disabled={lookingUp}>Hủy</LibIuhButton>
           {!successResult && (
-            <Button
+            <LibIuhButton
               variant="contained"
               disabled={lookingUp || validCount === 0}
               onClick={handleCreateSlip}
             >
               {lookingUp ? "Đang xử lý..." : `Tạo phiếu mượn (${validCount} cuốn)`}
-            </Button>
+            </LibIuhButton>
           )}
-        </DialogActions>
-      </Dialog>
+        </LibIuhDialogActions>
+      </LibIuhDialog>
 
       <SelectBookCopyModal
         open={Boolean(pendingIsbn)}

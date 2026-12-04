@@ -1,21 +1,9 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDivider, LibIuhGrid, LibIuhLinearProgress, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhFlexibleBox, LibIuhBoldText, LibIuhSemiboldText, LibIuhSemiboldChip, LibIuhBoldChip, LibIuhBlockText } from "@/shared/primitives";
 import React from "react";
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Divider,
-  Grid,
-  LinearProgress,
-  Stack,
-  TextField,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { useTheme } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import BadgeIcon from "@mui/icons-material/BadgeOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
@@ -23,10 +11,89 @@ import FaceIcon from "@mui/icons-material/FaceOutlined";
 import VideocamIcon from "@mui/icons-material/VideocamOutlined";
 import WarningIcon from "@mui/icons-material/WarningAmberOutlined";
 
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import AvatarUser from "@/app/(dashboard)/_components/ui/AvatarUser";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
 import { fadeInUp } from "@/lib/animations";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
+import { styled } from "@mui/material/styles";
+
+const gridFlexMinHeightSx = { flex: 1, minHeight: 0 } as const;
+const gridDisplayFlexDirectionSx = { display: "flex", flexDirection: "column", gap: 2, overflowY: "auto", minHeight: 0 } as const;
+const badgeIconFontSizeSx = { fontSize: 18 } as const;
+const textFieldAppearanceSx = {
+  "& .MuiOutlinedInput-root": {
+    borderRadius: "4px",
+    bgcolor: "background.paper",
+    "&:hover": { "& fieldset": { borderColor: "primary.main" } },
+  },
+} as const;
+const buttonContainedBorderRadiusFontWeightSx = {
+  borderRadius: "4px",
+  fontWeight: 700,
+  textTransform: "none",
+  py: 1.2,
+} as const;
+const boxLayoutSx = { display: "flex", alignItems: "center", gap: 2 } as const;
+const typographyCaptionFontFamilySx = { fontFamily: "'JetBrains Mono', monospace" } as const;
+const boxLayoutSx2 = { display: "flex", justifyContent: "space-between", alignItems: "center" } as const;
+const linearProgressDeterminateBorderRadiusHeightSx = { borderRadius: "2px", height: 6, bgcolor: "action.hover" } as const;
+const alertPyBorderRadiusSx = { py: 0.5, borderRadius: "4px" } as const;
+const warningIconMrSx = { mr: 0.5 } as const;
+const buttonOutlinedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 600, borderRadius: "4px" } as const;
+const LibIuhButtonOutlinedTextTransformFontWeight = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonOutlinedTextTransformFontWeightSx)) as typeof LibIuhButton;
+const buttonContainedBorderRadiusFontWeightSx2 = {
+  borderRadius: "4px",
+  fontWeight: 700,
+  textTransform: "none",
+  py: 1.4,
+} as const;
+const stackAlignItemsColorSx = { alignItems: "center", color: "text.secondary", minHeight: 200, justifyContent: "center" } as const;
+const badgeIconFontSizeOpacitySx = { fontSize: 56, opacity: 0.2 } as const;
+const typographyBody1FontWeightTextAlignSx = { fontWeight: 700, textAlign: "center" } as const;
+const stackAlignItemsTextAlignSx = { alignItems: "center", textAlign: "center", py: 3 } as const;
+const avatarBgcolorWidthSx = { bgcolor: "success.main", width: 64, height: 64 } as const;
+const checkCircleIconFontSizeSx = { fontSize: 36 } as const;
+const typographyBody2MtSx = { mt: 0.5 } as const;
+const boxWidthMaxWidthSx = {
+  width: "100%",
+  maxWidth: 460,
+  p: 2,
+  borderRadius: "4px",
+  border: "1px solid",
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  textAlign: "left",
+} as const;
+const typographySubtitle2FontWeightMbSx = { fontWeight: 700, mb: 1 } as const;
+const typographyBody2DisplayMtSx = { display: "block", mt: 0.5 } as const;
+const buttonContainedBorderRadiusFontWeightSx3 = { borderRadius: "4px", fontWeight: 700, textTransform: "none", py: 1.4, minWidth: 280 } as const;
+const boxLayoutSx3 = {
+  bgcolor: "background.paper",
+  border: "1px solid",
+  borderColor: "divider",
+  borderRadius: "4px",
+  overflow: "hidden",
+  position: "relative",
+  minHeight: 400,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+} as const;
+const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: "center", height: "100%", color: "grey.300", p: 3 } as const;
+const videocamIconFontSizeColorSx = { fontSize: 48, color: "error.main" } as const;
+const typographyTextAlignColorSx = { textAlign: "center", color: "text.primary" } as const;
+const stackAlignItemsJustifyContentSx2 = { alignItems: "center", justifyContent: "center", p: 4, textAlign: "center" } as const;
+const videocamIconFontSizeColorSx2 = { fontSize: 36, color: "text.secondary" } as const;
+const typographyBody2MtMaxWidthSx = { mt: 0.5, maxWidth: 340 } as const;
+const buttonContainedBorderRadiusTextTransformSx = {
+  borderRadius: "4px",
+  textTransform: "none",
+  fontWeight: 700,
+  px: 3,
+} as const;
+const videoWidthHeightStyle = { width: "100%", height: "100%", objectFit: "contain", display: "block", transform: "scaleX(-1)" } as const;
+const stackPositionInsetSx = { position: "absolute", inset: 0, bgcolor: "rgba(0,0,0,.65)", color: "common.white", alignItems: "center", justifyContent: "center" } as const;
+const stackPositionBottomSx = { position: "absolute", bottom: 12, left: 12, right: 12, justifyContent: "center" } as const;
 
 export interface BorrowStepPatronProps {
   patronCode: string;
@@ -87,20 +154,20 @@ export function BorrowStepPatron({
   const theme = useTheme();
 
   return (
-    <Grid container spacing={2} sx={{ flex: 1, minHeight: 0 }}>
+    <LibIuhGrid container spacing={2} sx={gridFlexMinHeightSx}>
       {/* Left Column: Patron Info */}
-      <Grid size={{ xs: 12, md: 5, lg: 4 }} sx={{ display: "flex", flexDirection: "column", gap: 2, overflowY: "auto", minHeight: 0 }}>
-        <Box sx={staggerSx(1)}>
-          <DashboardCard
+      <LibIuhGrid size={{ xs: 12, md: 5, lg: 4 }} sx={gridDisplayFlexDirectionSx}>
+        <LibIuhBox sx={staggerSx(1)}>
+          <LibIuhDashboardCard
             title="Xác minh độc giả"
             actions={
-              <Avatar sx={{ bgcolor: theme.palette.primary.main, width: 32, height: 32 }}>
-                <BadgeIcon sx={{ fontSize: 18 }} />
-              </Avatar>
+              <LibIuhAvatar sx={{ bgcolor: theme.palette.primary.main, width: 32, height: 32 }}>
+                <BadgeIcon sx={badgeIconFontSizeSx} />
+              </LibIuhAvatar>
             }
           >
-            <Stack spacing={2}>
-              <TextField
+            <LibIuhStack spacing={2}>
+              <LibIuhTextField
                 value={patronCode}
                 onChange={(e) => setPatronCode(e.target.value)}
                 onKeyDown={(e) => {
@@ -111,37 +178,26 @@ export function BorrowStepPatron({
                 size="small"
                 fullWidth
                 disabled={!!patronId}
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: "4px",
-                    bgcolor: "background.paper",
-                    "&:hover": { "& fieldset": { borderColor: "primary.main" } },
-                  },
-                }}
+                sx={textFieldAppearanceSx}
               />
-              <Button
+              <LibIuhButton
                 variant="contained"
                 fullWidth
                 onClick={handleLookupAndOpenCamera}
                 disabled={faceVerifyDisabled}
                 startIcon={<FaceIcon />}
-                sx={{
-                  borderRadius: "4px",
-                  fontWeight: 700,
-                  textTransform: "none",
-                  py: 1.2,
-                }}
+                sx={buttonContainedBorderRadiusFontWeightSx}
               >
                 Kiểm tra & Bật camera
-              </Button>
-            </Stack>
-          </DashboardCard>
-        </Box>
+              </LibIuhButton>
+            </LibIuhStack>
+          </LibIuhDashboardCard>
+        </LibIuhBox>
 
         {patronId ? (
-          <Box sx={{ ...staggerSx(2), animation: `${fadeInUp} 0.4s ease-out` }}>
-            <DashboardCard noPadding>
-              <Box
+          <LibIuhBox sx={{ ...staggerSx(2), animation: `${fadeInUp} 0.4s ease-out` }}>
+            <LibIuhDashboardCard noPadding>
+              <LibIuhBox
                 sx={{
                   px: 2.5,
                   pt: 2,
@@ -150,142 +206,125 @@ export function BorrowStepPatron({
                   borderLeftColor: overdueCount > 0 ? "error.main" : "success.main",
                 }}
               >
-                <Stack spacing={2}>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                    <AvatarUser name={patronName || patronId} role="patron" size={48} />
-                    <Box sx={{ flex: 1, minWidth: 0 }}>
-                      <Typography variant="subtitle1" sx={{ fontWeight: 800 }} noWrap>
+                <LibIuhStack spacing={2}>
+                  <LibIuhBox sx={boxLayoutSx}>
+                    <LibIuhAvatarUser name={patronName || patronId} role="patron" size={48} />
+                    <LibIuhFlexibleBox>
+                      <LibIuhBoldText variant="subtitle1" noWrap>
                         {patronName || patronId}
-                      </Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                      </LibIuhBoldText>
+                      <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontFamilySx}>
                         MSSV: {patronCode}
-                      </Typography>
-                    </Box>
-                    <Chip size="small" color="success" label="Đã xác minh" icon={<CheckCircleIcon />} sx={{ fontWeight: 600 }} />
-                  </Box>
-                  <Divider />
-                  <Stack spacing={1}>
-                    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
+                      </LibIuhTypography>
+                    </LibIuhFlexibleBox>
+                    <LibIuhSemiboldChip size="small" color="success" label="Đã xác minh" icon={<CheckCircleIcon />} />
+                  </LibIuhBox>
+                  <LibIuhDivider />
+                  <LibIuhStack spacing={1}>
+                    <LibIuhBox sx={boxLayoutSx2}>
+                      <LibIuhSemiboldText variant="body2" color="text.secondary">
                         Số sách đã mượn
-                      </Typography>
-                      <Chip
+                      </LibIuhSemiboldText>
+                      <LibIuhBoldChip
                         size="small"
                         color={activeCount >= borrowConfig.max_borrow_books ? "error" : "primary"}
                         label={`${activeCount}/${borrowConfig.max_borrow_books}`}
-                        sx={{ fontWeight: 700 }}
                       />
-                    </Box>
-                    <LinearProgress
+                    </LibIuhBox>
+                    <LibIuhLinearProgress
                       variant="determinate"
                       value={(activeCount / borrowConfig.max_borrow_books) * 100}
                       color={activeCount >= borrowConfig.max_borrow_books ? "error" : "primary"}
-                      sx={{ borderRadius: "2px", height: 6, bgcolor: "action.hover" }}
+                      sx={linearProgressDeterminateBorderRadiusHeightSx}
                     />
                     {overdueCount > 0 ? (
                       <>
-                        <Alert severity="error" sx={{ py: 0.5, borderRadius: "4px" }}>
-                          <WarningIcon fontSize="small" sx={{ mr: 0.5 }} />
+                        <LibIuhAlert severity="error" sx={alertPyBorderRadiusSx}>
+                          <WarningIcon fontSize="small" sx={warningIconMrSx} />
                           Có {overdueCount} cuốn sách quá hạn
-                        </Alert>
-                        <Button
+                        </LibIuhAlert>
+                        <LibIuhButtonOutlinedTextTransformFontWeight
                           variant="outlined"
                           size="small"
                           onClick={() => setOverdueGuideOpen(true)}
-                          sx={{ textTransform: "none", fontWeight: 600, borderRadius: "4px" }}
                         >
                           Xem hướng dẫn xử lý
-                        </Button>
-                        <Button
+                        </LibIuhButtonOutlinedTextTransformFontWeight>
+                        <LibIuhButtonOutlinedTextTransformFontWeight
                           variant="contained"
                           size="small"
                           component="a"
                           href="/return"
-                          sx={{ textTransform: "none", fontWeight: 600, borderRadius: "4px" }}
                         >
                           Đi đến trang trả sách
-                        </Button>
+                        </LibIuhButtonOutlinedTextTransformFontWeight>
                       </>
                     ) : null}
-                    <Typography variant="body2" color={remaining > 0 ? "text.secondary" : "error"} sx={{ fontWeight: 600 }}>
+                    <LibIuhSemiboldText variant="body2" color={remaining > 0 ? "text.secondary" : "error"}>
                       {remaining > 0 ? `Được phép mượn thêm ${remaining} cuốn` : "Đã đạt giới hạn số lượng mượn"}
-                    </Typography>
-                  </Stack>
-                  <Divider />
-                  <Button
+                    </LibIuhSemiboldText>
+                  </LibIuhStack>
+                  <LibIuhDivider />
+                  <LibIuhButton
                     variant="contained"
                     fullWidth
                     size="large"
                     endIcon={<ArrowForwardIcon />}
                     disabled={!canBorrow}
                     onClick={() => setCurrentStep(1)}
-                    sx={{
-                      borderRadius: "4px",
-                      fontWeight: 700,
-                      textTransform: "none",
-                      py: 1.4,
-                    }}
+                    sx={buttonContainedBorderRadiusFontWeightSx2}
                   >
                     {canBorrow ? "Tiếp tục: Quét mã vạch sách" : overdueCount > 0 ? "Cần trả sách quá hạn" : "Đã đạt giới hạn mượn"}
-                  </Button>
-                </Stack>
-              </Box>
-            </DashboardCard>
-          </Box>
+                  </LibIuhButton>
+                </LibIuhStack>
+              </LibIuhBox>
+            </LibIuhDashboardCard>
+          </LibIuhBox>
         ) : (
-          <Box sx={staggerSx(2)}>
-            <DashboardCard>
-              <Stack spacing={1.5} sx={{ alignItems: "center", color: "text.secondary", minHeight: 200, justifyContent: "center" }}>
-                <BadgeIcon sx={{ fontSize: 56, opacity: 0.2 }} />
-                <Typography variant="body1" sx={{ fontWeight: 700, textAlign: "center" }}>
+          <LibIuhBox sx={staggerSx(2)}>
+            <LibIuhDashboardCard>
+              <LibIuhStack spacing={1.5} sx={stackAlignItemsColorSx}>
+                <BadgeIcon sx={badgeIconFontSizeOpacitySx} />
+                <LibIuhTypography variant="body1" sx={typographyBody1FontWeightTextAlignSx}>
                   Nhập MSSV hoặc quét khuôn mặt<br />để xác minh độc giả
-                </Typography>
-              </Stack>
-            </DashboardCard>
-          </Box>
+                </LibIuhTypography>
+              </LibIuhStack>
+            </LibIuhDashboardCard>
+          </LibIuhBox>
         )}
-      </Grid>
+      </LibIuhGrid>
 
       {/* Right Column: Face Camera Feed (before verification) / Ready summary (after) */}
-      <Grid size={{ xs: 12, md: 7, lg: 8 }} sx={{ display: "flex", flexDirection: "column", gap: 2, overflowY: "auto", minHeight: 0 }}>
+      <LibIuhGrid size={{ xs: 12, md: 7, lg: 8 }} sx={gridDisplayFlexDirectionSx}>
         {patronId ? (
-        <Box sx={staggerSx(1)}>
-          <DashboardCard
+        <LibIuhBox sx={staggerSx(1)}>
+          <LibIuhDashboardCard
             title="Sẵn sàng quét sách"
             actions={<CheckCircleIcon color="success" />}
           >
-            <Stack spacing={2} sx={{ alignItems: "center", textAlign: "center", py: 3 }}>
-              <Avatar sx={{ bgcolor: "success.main", width: 64, height: 64 }}>
-                <CheckCircleIcon sx={{ fontSize: 36 }} />
-              </Avatar>
-              <Box>
-                <Typography variant="h6" sx={{ fontWeight: 800 }}>
+            <LibIuhStack spacing={2} sx={stackAlignItemsTextAlignSx}>
+              <LibIuhAvatar sx={avatarBgcolorWidthSx}>
+                <CheckCircleIcon sx={checkCircleIconFontSizeSx} />
+              </LibIuhAvatar>
+              <LibIuhBox>
+                <LibIuhBoldText variant="h6">
                   Đã xác minh khuôn mặt
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                </LibIuhBoldText>
+                <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MtSx}>
                   {patronName} • Đang mượn {activeCount}/{borrowConfig.max_borrow_books} • Được mượn thêm {remaining} cuốn
-                </Typography>
-              </Box>
-              <Box
-                sx={{
-                  width: "100%",
-                  maxWidth: 460,
-                  p: 2,
-                  borderRadius: "4px",
-                  border: "1px solid",
-                  borderColor: "divider",
-                  bgcolor: "background.paper",
-                  textAlign: "left",
-                }}
+                </LibIuhTypography>
+              </LibIuhBox>
+              <LibIuhBox
+                sx={boxWidthMaxWidthSx}
               >
-                <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 1 }}>
+                <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightMbSx}>
                   Quy định mượn trả
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ display: "block" }}>
+                </LibIuhTypography>
+                <LibIuhBlockText variant="body2" color="text.secondary">
                   • Thời hạn mượn: <strong>{borrowConfig.max_borrow_days ?? 14} ngày</strong>.
-                </Typography>
+                </LibIuhBlockText>
                 {borrowConfig.fine?.fine_brackets && borrowConfig.fine.fine_brackets.length > 0 ? (
-                  <Typography variant="body2" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                  <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2DisplayMtSx}>
                     • Phí phạt quá hạn theo bậc:{" "}
                     <strong>
                       {borrowConfig.fine.fine_brackets
@@ -293,57 +332,46 @@ export function BorrowStepPatron({
                         .join(" • ")}
                     </strong>
                     .
-                  </Typography>
+                  </LibIuhTypography>
                 ) : (
-                  <Typography variant="body2" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                  <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2DisplayMtSx}>
                     • Phí phạt quá hạn: <strong>{Number(borrowConfig.fine?.fine_per_day ?? 5000).toLocaleString("vi-VN")} đ/ngày/cuốn</strong>.
-                  </Typography>
+                  </LibIuhTypography>
                 )}
-                <Typography variant="body2" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2DisplayMtSx}>
                   • Bảo quản sách nguyên vẹn khi hoàn trả.
-                </Typography>
-              </Box>
-              <Button
+                </LibIuhTypography>
+              </LibIuhBox>
+              <LibIuhButton
                 variant="contained"
                 size="large"
                 endIcon={<ArrowForwardIcon />}
                 disabled={!canBorrow}
                 onClick={() => setCurrentStep(1)}
-                sx={{ borderRadius: "4px", fontWeight: 700, textTransform: "none", py: 1.4, minWidth: 280 }}
+                sx={buttonContainedBorderRadiusFontWeightSx3}
               >
                 {canBorrow ? "Tiếp tục: Quét mã vạch sách" : overdueCount > 0 ? "Cần trả sách quá hạn" : "Đã đạt giới hạn mượn"}
-              </Button>
-            </Stack>
-          </DashboardCard>
-        </Box>
+              </LibIuhButton>
+            </LibIuhStack>
+          </LibIuhDashboardCard>
+        </LibIuhBox>
         ) : (
-        <Box sx={staggerSx(1)}>
-          <DashboardCard title="Camera nhận diện khuôn mặt" actions={<VideocamIcon color="primary" />} noPadding>
-            <Box
-              sx={{
-                bgcolor: "background.paper",
-                border: "1px solid",
-                borderColor: "divider",
-                borderRadius: "4px",
-                overflow: "hidden",
-                position: "relative",
-                minHeight: 400,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
+        <LibIuhBox sx={staggerSx(1)}>
+          <LibIuhDashboardCard title="Camera nhận diện khuôn mặt" actions={<VideocamIcon color="primary" />} noPadding>
+            <LibIuhBox
+              sx={boxLayoutSx3}
             >
               {cameraError ? (
-                <Stack spacing={1.5} sx={{ alignItems: "center", justifyContent: "center", height: "100%", color: "grey.300", p: 3 }}>
-                  <VideocamIcon sx={{ fontSize: 48, color: "error.main" }} />
-                  <Typography sx={{ textAlign: "center", color: "text.primary" }}>{cameraError}</Typography>
-                  <Button size="small" variant="outlined" color="primary" onClick={startWebcam}>
+                <LibIuhStack spacing={1.5} sx={stackAlignItemsJustifyContentSx}>
+                  <VideocamIcon sx={videocamIconFontSizeColorSx} />
+                  <LibIuhTypography sx={typographyTextAlignColorSx}>{cameraError}</LibIuhTypography>
+                  <LibIuhButton size="small" variant="outlined" color="primary" onClick={startWebcam}>
                     Thử lại
-                  </Button>
-                </Stack>
+                  </LibIuhButton>
+                </LibIuhStack>
               ) : !cameraStarted ? (
-                <Stack spacing={2} sx={{ alignItems: "center", justifyContent: "center", p: 4, textAlign: "center" }}>
-                  <Box
+                <LibIuhStack spacing={2} sx={stackAlignItemsJustifyContentSx2}>
+                  <LibIuhBox
                     sx={{
                       width: 68,
                       height: 68,
@@ -353,31 +381,26 @@ export function BorrowStepPatron({
                       placeItems: "center",
                     }}
                   >
-                    <VideocamIcon sx={{ fontSize: 36, color: "text.secondary" }} />
-                  </Box>
-                  <Box>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+                    <VideocamIcon sx={videocamIconFontSizeColorSx2} />
+                  </LibIuhBox>
+                  <LibIuhBox>
+                    <LibIuhBoldText variant="subtitle1">
                       Camera xác minh đang ở chế độ chờ
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, maxWidth: 340 }}>
+                    </LibIuhBoldText>
+                    <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MtMaxWidthSx}>
                       Bấm nút bên dưới hoặc nhập MSSV để bật camera nhận diện độc giả
-                    </Typography>
-                  </Box>
-                  <Button
+                    </LibIuhTypography>
+                  </LibIuhBox>
+                  <LibIuhButton
                     variant="contained"
                     size="medium"
                     startIcon={<VideocamIcon />}
                     onClick={startWebcam}
-                    sx={{
-                      borderRadius: "4px",
-                      textTransform: "none",
-                      fontWeight: 700,
-                      px: 3,
-                    }}
+                    sx={buttonContainedBorderRadiusTextTransformSx}
                   >
                     Mở camera
-                  </Button>
-                </Stack>
+                  </LibIuhButton>
+                </LibIuhStack>
               ) : (
                 <>
                   <video
@@ -385,22 +408,22 @@ export function BorrowStepPatron({
                     autoPlay
                     playsInline
                     muted
-                    style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", transform: "scaleX(-1)" }}
+                    style={videoWidthHeightStyle}
                   />
                   {cameraLoading && !cameraReady ? (
-                    <Stack sx={{ position: "absolute", inset: 0, bgcolor: "rgba(0,0,0,.65)", color: "common.white", alignItems: "center", justifyContent: "center" }} spacing={1.5}>
-                      <CircularProgress size={32} color="inherit" />
-                      <Typography variant="body2" sx={{ fontWeight: 600 }}>Đang kết nối camera...</Typography>
-                    </Stack>
+                    <LibIuhStack sx={stackPositionInsetSx} spacing={1.5}>
+                      <LibIuhCircularProgress size={32} color="inherit" />
+                      <LibIuhSemiboldText variant="body2">Đang kết nối camera...</LibIuhSemiboldText>
+                    </LibIuhStack>
                   ) : null}
                   {faceScanning && cameraReady ? (
-                    <Stack sx={{ position: "absolute", inset: 0, bgcolor: "rgba(0,0,0,.65)", color: "common.white", alignItems: "center", justifyContent: "center" }} spacing={1.5}>
-                      <CircularProgress size={32} color="inherit" />
-                      <Typography variant="body2" sx={{ fontWeight: 600 }}>Đang xác minh khuôn mặt...</Typography>
-                    </Stack>
+                    <LibIuhStack sx={stackPositionInsetSx} spacing={1.5}>
+                      <LibIuhCircularProgress size={32} color="inherit" />
+                      <LibIuhSemiboldText variant="body2">Đang xác minh khuôn mặt...</LibIuhSemiboldText>
+                    </LibIuhStack>
                   ) : null}
-                  <Stack direction="row" spacing={1} sx={{ position: "absolute", bottom: 12, left: 12, right: 12, justifyContent: "center" }}>
-                    <Button
+                  <LibIuhStack direction="row" spacing={1} sx={stackPositionBottomSx}>
+                    <LibIuhButton
                       variant="contained"
                       size="large"
                       startIcon={<FaceIcon />}
@@ -409,8 +432,8 @@ export function BorrowStepPatron({
                       sx={{ display: cameraReady ? undefined : "none", minWidth: 200, borderRadius: "4px", fontWeight: 700, textTransform: "none" }}
                     >
                       {faceScanning ? "Đang xác minh..." : "Xác minh khuôn mặt"}
-                    </Button>
-                    <Button
+                    </LibIuhButton>
+                    <LibIuhButton
                       variant="outlined"
                       size="large"
                       onClick={stopWebcam}
@@ -426,15 +449,15 @@ export function BorrowStepPatron({
                       }}
                     >
                       Tắt camera
-                    </Button>
-                  </Stack>
+                    </LibIuhButton>
+                  </LibIuhStack>
                 </>
               )}
-            </Box>
-          </DashboardCard>
-        </Box>
+            </LibIuhBox>
+          </LibIuhDashboardCard>
+        </LibIuhBox>
         )}
-      </Grid>
-    </Grid>
+      </LibIuhGrid>
+    </LibIuhGrid>
   );
 }

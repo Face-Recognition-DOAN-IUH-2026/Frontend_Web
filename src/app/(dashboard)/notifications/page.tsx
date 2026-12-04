@@ -1,33 +1,14 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAvatar, LibIuhBadge, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDivider, LibIuhIconButton, LibIuhInputAdornment, LibIuhList, LibIuhPagination, LibIuhPaper, LibIuhSkeleton, LibIuhStack, LibIuhTab, LibIuhTabs, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhStartAlignedStack, LibIuhFlexibleBox } from "@/shared/primitives";
 import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Avatar,
-  Badge,
-  Box,
-  Button,
-  Chip,
-  Collapse,
-  Divider,
-  Fade,
-  IconButton,
-  InputAdornment,
-  List,
-  ListItemAvatar,
-  ListSubheader,
-  Pagination,
-  Paper,
-  Skeleton,
-  Stack,
-  Tab,
-  Tabs,
-  TextField,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
+import { LibIuhCollapse as Collapse, LibIuhFade as Fade, LibIuhListItemAvatar as ListItemAvatar, LibIuhListSubheader as ListSubheader } from "@/shared/primitives";
 
 // Icons
 import NotificationsOutlinedIcon from "@mui/icons-material/NotificationsOutlined";
@@ -67,9 +48,149 @@ import api from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { useToast } from "@/lib/toast-context";
 import type { Notification } from "@/lib/types";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
+import { styled } from "@mui/material/styles";
+
+const doneAllOutlinedIconFontSizeColorSx = { fontSize: 48, color: LIB_IUH_LEGACY_COLORS["#10B981"] } as const;
+
+const todayOutlinedIconFontSizeSx = { fontSize: 16 } as const;
+const stackMaxWidthMxSx = { maxWidth: 960, mx: "auto", p: { xs: 1.5, sm: 3 } } as const;
+const skeletonRoundedBorderRadiusSx = { borderRadius: 3 } as const;
+const skeletonRoundedBorderRadiusSx2 = { borderRadius: 2 } as const;
+const skeletonRoundedBorderRadiusSx3 = { borderRadius: 2.5 } as const;
+const stackMaxWidthMxSx2 = { maxWidth: 980, mx: "auto", pb: 6, px: { xs: 1, sm: 2 } } as const;
+const iconButtonBorderBorderColorSx = {
+  border: "1px solid",
+  borderColor: "divider",
+  borderRadius: 2,
+  p: 0.9,
+  bgcolor: "background.paper",
+  transition: "all 0.2s ease",
+  "&:hover": {
+    bgcolor: "action.hover",
+    transform: "rotate(45deg)",
+  },
+} as const;
+const boxLayoutSx = {
+  display: "grid",
+  gridTemplateColumns: { xs: "repeat(2, 1fr)", sm: "repeat(4, 1fr)" },
+  gap: 1.5,
+} as const;
+const typographyCaptionFontWeightDisplaySx = { fontWeight: 600, display: "block" } as const;
+const typographyH6FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.1 } as const;
+const tabsScrollableMinHeightSx = {
+  minHeight: 40,
+  "& .MuiTabs-indicator": {
+    height: 3,
+    borderRadius: "3px 3px 0 0",
+  },
+  "& .MuiTab-root": {
+    minHeight: 40,
+    textTransform: "none",
+    fontWeight: 700,
+    fontSize: "0.82rem",
+    px: 1.75,
+    py: 0.5,
+    borderRadius: 1.5,
+    transition: "all 0.15s ease",
+  },
+} as const;
+const chipHeightFontSizeSx = {
+  height: 18,
+  fontSize: "0.68rem",
+  fontWeight: 700,
+} as const;
+const boxWidthSx = { width: { xs: "100%", md: 280 } } as const;
+const searchOutlinedIconColorSx = { color: "text.secondary" } as const;
+const boxPSx = { p: { xs: 1.5, sm: 2.5 } } as const;
+const paperOutlinedLayoutSx = {
+  p: 2,
+  display: "flex",
+  alignItems: "flex-start",
+  gap: 2,
+  borderRadius: 1,
+  borderColor: "divider",
+} as const;
+const boxFlexSx = { flex: 1 } as const;
+const stackMbAlignItemsSx = { mb: 1, alignItems: "center" } as const;
+const skeletonRoundedBorderRadiusSx4 = { borderRadius: 1 } as const;
+const skeletonRoundedBorderRadiusSx5 = { borderRadius: 1.5 } as const;
+const boxPySx = { py: 6 } as const;
+const searchOutlinedIconFontSizeSx = { fontSize: 44 } as const;
+const buttonOutlinedMtTextTransformSx = { mt: 1, textTransform: "none", fontWeight: 700, borderRadius: 2 } as const;
+const LibIuhButtonOutlinedMtTextTransform = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonOutlinedMtTextTransformSx)) as typeof LibIuhButton;
+const menuBookOutlinedIconFontSizeSx = { fontSize: 48 } as const;
+const listWidthSx = { width: "100%" } as const;
+const boxMbSx = { mb: 3 } as const;
+const boxLayoutSx2 = {
+  display: "flex",
+  alignItems: "center",
+  gap: 1.5,
+  mb: 1.5,
+  px: 0.5,
+} as const;
+const typographyCaptionFontWeightFontSizeSx = {
+  fontWeight: 700,
+  fontSize: "0.72rem",
+  letterSpacing: 0.3,
+  textTransform: "uppercase",
+} as const;
+const dividerFlexBorderColorSx = { flex: 1, borderColor: "divider" } as const;
+const stackAlignItemsJustifyContentSx = {
+  alignItems: "center",
+  justifyContent: "space-between",
+  mb: 0.5,
+  flexWrap: "wrap",
+} as const;
+const stackAlignItemsFlexWrapSx = { alignItems: "center", flexWrap: "wrap", gap: 0.5 } as const;
+const chipHeightFontSizeSx2 = {
+  height: 18,
+  fontSize: "0.62rem",
+  fontWeight: 900,
+  borderRadius: 1,
+  px: 0.3,
+} as const;
+const accessTimeOutlinedIconFontSizeColorSx = { fontSize: 13, color: "text.secondary" } as const;
+const chipOutlinedHeightFontSizeSx = {
+  height: 22,
+  fontSize: "0.7rem",
+  borderRadius: 1,
+  borderColor: "divider",
+} as const;
+const stackAlignItemsJustifyContentSx2 = {
+  alignItems: "center",
+  justifyContent: "space-between",
+  mt: 1.25,
+  pt: 0.5,
+} as const;
+const buttonTextPMinWidthSx = {
+  p: 0,
+  minWidth: 0,
+  fontSize: "0.75rem",
+  fontWeight: 700,
+  textTransform: "none",
+  color: "primary.main",
+} as const;
+const expandLessOutlinedIconFontSizeSx = { fontSize: "14px !important" } as const;
+const arrowForwardOutlinedIconFontSizeSx = { fontSize: "13px !important" } as const;
+const boxLayoutSx3 = {
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  pt: 3.5,
+  pb: 1,
+  borderTop: 1,
+  borderColor: "divider",
+  mt: 2,
+} as const;
+const paginationAppearanceSx = {
+  "& .MuiPaginationItem-root": {
+    fontWeight: 700,
+    borderRadius: 1.5,
+  },
+} as const;
 
 // ── Notification Configuration ────────────────────────────────────────────────
 interface NotificationTypeMeta {
@@ -84,7 +205,7 @@ interface NotificationTypeMeta {
 const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   borrow: {
     icon: <MenuBookOutlinedIcon fontSize="small" />,
-    color: "#059669",
+    color: LIB_IUH_LEGACY_COLORS["#059669"],
     label: "Mượn sách",
     category: "borrow",
     route: "/borrow",
@@ -92,7 +213,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   return: {
     icon: <AssignmentReturnedOutlinedIcon fontSize="small" />,
-    color: "#0284C7",
+    color: LIB_IUH_LEGACY_COLORS["#0284C7"],
     label: "Trả sách",
     category: "borrow",
     route: "/return",
@@ -100,7 +221,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   book_available: {
     icon: <AutoStoriesOutlinedIcon fontSize="small" />,
-    color: "#10B981",
+    color: LIB_IUH_LEGACY_COLORS["#10B981"],
     label: "Sách có sẵn",
     category: "borrow",
     route: "/books",
@@ -108,7 +229,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   overdue_reminder: {
     icon: <WarningAmberOutlinedIcon fontSize="small" />,
-    color: "#DC2626",
+    color: LIB_IUH_LEGACY_COLORS["#DC2626"],
     label: "Quá hạn",
     category: "borrow",
     route: "/borrow",
@@ -116,7 +237,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   due_soon_reminder: {
     icon: <AccessTimeOutlinedIcon fontSize="small" />,
-    color: "#D97706",
+    color: LIB_IUH_LEGACY_COLORS["#D97706"],
     label: "Sắp đến hạn",
     category: "borrow",
     route: "/borrow",
@@ -124,7 +245,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   fine_notice: {
     icon: <ReceiptLongOutlinedIcon fontSize="small" />,
-    color: "#E11D48",
+    color: LIB_IUH_LEGACY_COLORS["#E11D48"],
     label: "Phí phạt",
     category: "borrow",
     route: "/borrow",
@@ -132,7 +253,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   schedule_change: {
     icon: <CalendarMonthOutlinedIcon fontSize="small" />,
-    color: "#8B5CF6",
+    color: LIB_IUH_LEGACY_COLORS["#8B5CF6"],
     label: "Lịch trực",
     category: "schedule",
     route: "/staff-schedules",
@@ -140,7 +261,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   shift_reminder: {
     icon: <EventNoteOutlinedIcon fontSize="small" />,
-    color: "#2563EB",
+    color: LIB_IUH_LEGACY_COLORS["#2563EB"],
     label: "Nhắc ca",
     category: "schedule",
     route: "/staff-schedules",
@@ -148,7 +269,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   staff_absence: {
     icon: <PersonOffOutlinedIcon fontSize="small" />,
-    color: "#F59E0B",
+    color: LIB_IUH_LEGACY_COLORS["#F59E0B"],
     label: "Vắng mặt",
     category: "schedule",
     route: "/staff-schedules",
@@ -156,7 +277,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   bid_warning: {
     icon: <WarningAmberOutlinedIcon fontSize="small" />,
-    color: "#F59E0B",
+    color: LIB_IUH_LEGACY_COLORS["#F59E0B"],
     label: "Đăng ký ca",
     category: "schedule",
     route: "/staff-schedules",
@@ -164,7 +285,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   swap_warning: {
     icon: <SwapHorizOutlinedIcon fontSize="small" />,
-    color: "#06B6D4",
+    color: LIB_IUH_LEGACY_COLORS["#06B6D4"],
     label: "Đổi ca trực",
     category: "schedule",
     route: "/staff-schedules",
@@ -172,7 +293,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   checkin_reminder: {
     icon: <HowToRegOutlinedIcon fontSize="small" />,
-    color: "#4F46E5",
+    color: LIB_IUH_LEGACY_COLORS["#4F46E5"],
     label: "Điểm danh ca",
     category: "schedule",
     route: "/staff-schedules",
@@ -180,7 +301,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   membership_expiry: {
     icon: <BadgeOutlinedIcon fontSize="small" />,
-    color: "#DC2626",
+    color: LIB_IUH_LEGACY_COLORS["#DC2626"],
     label: "Hạn thẻ độc giả",
     category: "system",
     route: "/patrons",
@@ -188,7 +309,7 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   anomaly_alert: {
     icon: <ShieldOutlinedIcon fontSize="small" />,
-    color: "#DC2626",
+    color: LIB_IUH_LEGACY_COLORS["#DC2626"],
     label: "Cảnh báo an ninh",
     category: "system",
     route: "/history",
@@ -196,31 +317,31 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   },
   fire_hazard: {
     icon: <LocalFireDepartmentOutlinedIcon fontSize="small" />,
-    color: "#DC2626",
+    color: LIB_IUH_LEGACY_COLORS["#DC2626"],
     label: "Báo động cháy",
     category: "system",
   },
   hazard_alert: {
     icon: <LocalFireDepartmentOutlinedIcon fontSize="small" />,
-    color: "#DC2626",
+    color: LIB_IUH_LEGACY_COLORS["#DC2626"],
     label: "Nguy cơ an toàn",
     category: "system",
   },
   smoke_alert: {
     icon: <ShieldOutlinedIcon fontSize="small" />,
-    color: "#EA580C",
+    color: LIB_IUH_LEGACY_COLORS["#EA580C"],
     label: "Khói bất thường",
     category: "system",
   },
   smoke_hazard: {
     icon: <ShieldOutlinedIcon fontSize="small" />,
-    color: "#EA580C",
+    color: LIB_IUH_LEGACY_COLORS["#EA580C"],
     label: "Phát hiện khói",
     category: "system",
   },
   daily_report: {
     icon: <BarChartOutlinedIcon fontSize="small" />,
-    color: "#0284C7",
+    color: LIB_IUH_LEGACY_COLORS["#0284C7"],
     label: "Báo cáo thống kê",
     category: "system",
     route: "/stats",
@@ -232,7 +353,7 @@ function getConfig(type: string): NotificationTypeMeta {
   return (
     NOTIFICATION_CONFIG[type] || {
       icon: <NotificationsOutlinedIcon fontSize="small" />,
-      color: "#0284C7",
+      color: LIB_IUH_LEGACY_COLORS["#0284C7"],
       label: "Hệ thống",
       category: "system",
     }
@@ -481,29 +602,29 @@ export default function NotificationsPage() {
       {
         key: "today",
         title: "Hôm nay",
-        icon: <TodayOutlinedIcon sx={{ fontSize: 16 }} />,
-        color: "#2563EB",
+        icon: <TodayOutlinedIcon sx={todayOutlinedIconFontSizeSx} />,
+        color: LIB_IUH_LEGACY_COLORS["#2563EB"],
         items: groups.today,
       },
       {
         key: "yesterday",
         title: "Hôm qua",
-        icon: <DateRangeOutlinedIcon sx={{ fontSize: 16 }} />,
-        color: "#64748B",
+        icon: <DateRangeOutlinedIcon sx={todayOutlinedIconFontSizeSx} />,
+        color: LIB_IUH_LEGACY_COLORS["#64748B"],
         items: groups.yesterday,
       },
       {
         key: "thisWeek",
         title: "Trong 7 ngày qua",
-        icon: <DateRangeOutlinedIcon sx={{ fontSize: 16 }} />,
-        color: "#8B5CF6",
+        icon: <DateRangeOutlinedIcon sx={todayOutlinedIconFontSizeSx} />,
+        color: LIB_IUH_LEGACY_COLORS["#8B5CF6"],
         items: groups.thisWeek,
       },
       {
         key: "earlier",
         title: "Trước đó",
-        icon: <HistoryOutlinedIcon sx={{ fontSize: 16 }} />,
-        color: "#94A3B8",
+        icon: <HistoryOutlinedIcon sx={todayOutlinedIconFontSizeSx} />,
+        color: LIB_IUH_LEGACY_COLORS["#94A3B8"],
         items: groups.earlier,
       },
     ].filter((g) => g.items.length > 0);
@@ -513,28 +634,28 @@ export default function NotificationsPage() {
 
   if (authLoading) {
     return (
-      <Stack spacing={2.5} sx={{ maxWidth: 960, mx: "auto", p: { xs: 1.5, sm: 3 } }}>
-        <Skeleton variant="rounded" height={70} sx={{ borderRadius: 3 }} />
-        <Skeleton variant="rounded" height={52} sx={{ borderRadius: 2 }} />
-        <Skeleton variant="rounded" height={110} sx={{ borderRadius: 2.5 }} />
-        <Skeleton variant="rounded" height={110} sx={{ borderRadius: 2.5 }} />
-        <Skeleton variant="rounded" height={110} sx={{ borderRadius: 2.5 }} />
-      </Stack>
+      <LibIuhStack spacing={2.5} sx={stackMaxWidthMxSx}>
+        <LibIuhSkeleton variant="rounded" height={70} sx={skeletonRoundedBorderRadiusSx} />
+        <LibIuhSkeleton variant="rounded" height={52} sx={skeletonRoundedBorderRadiusSx2} />
+        <LibIuhSkeleton variant="rounded" height={110} sx={skeletonRoundedBorderRadiusSx3} />
+        <LibIuhSkeleton variant="rounded" height={110} sx={skeletonRoundedBorderRadiusSx3} />
+        <LibIuhSkeleton variant="rounded" height={110} sx={skeletonRoundedBorderRadiusSx3} />
+      </LibIuhStack>
     );
   }
 
   return (
-    <Stack spacing={3} sx={{ maxWidth: 980, mx: "auto", pb: 6, px: { xs: 1, sm: 2 } }}>
+    <LibIuhStack spacing={3} sx={stackMaxWidthMxSx2}>
       {/* ── HEADER ──────────────────────────────────────────────────────── */}
-      <PageHeader
+      <LibIuhPageHeader
         title="Trung tâm Thông báo"
         subtitle="Quản lý và theo dõi thông tin mượn trả sách, lịch trực nhân sự và các cảnh báo hệ thống"
         icon={NotificationsOutlinedIcon}
         statBadges={unreadCount > 0 ? `${unreadCount} thông báo mới` : undefined}
         onRefresh={() => fetchNotifications(true)}
         actions={
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <Button
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
+            <LibIuhButton
               size="small"
               variant={unreadCount > 0 ? "contained" : "outlined"}
               color="primary"
@@ -555,24 +676,13 @@ export default function NotificationsPage() {
               }}
             >
               Đánh dấu tất cả đã đọc
-            </Button>
-            <Tooltip title="Tải lại danh sách" arrow>
-              <IconButton
+            </LibIuhButton>
+            <LibIuhTooltip title="Tải lại danh sách" arrow>
+              <LibIuhIconButton
                 size="small"
                 onClick={() => fetchNotifications(true)}
                 disabled={loading || refreshing}
-                sx={{
-                  border: "1px solid",
-                  borderColor: "divider",
-                  borderRadius: 2,
-                  p: 0.9,
-                  bgcolor: "background.paper",
-                  transition: "all 0.2s ease",
-                  "&:hover": {
-                    bgcolor: "action.hover",
-                    transform: "rotate(45deg)",
-                  },
-                }}
+                sx={iconButtonBorderBorderColorSx}
               >
                 <RefreshOutlinedIcon
                   fontSize="small"
@@ -584,22 +694,19 @@ export default function NotificationsPage() {
                     },
                   }}
                 />
-              </IconButton>
-            </Tooltip>
-          </Stack>
+              </LibIuhIconButton>
+            </LibIuhTooltip>
+          </LibIuhCenteredStack>
         }
       />
+<LibIuhPageBody>
 
       {/* ── OVERVIEW SUMMARY STRIP ──────────────────────────────────────── */}
-      <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: { xs: "repeat(2, 1fr)", sm: "repeat(4, 1fr)" },
-          gap: 1.5,
-        }}
+      <LibIuhBox
+        sx={boxLayoutSx}
       >
         {/* Total Metric */}
-        <Paper
+        <LibIuhPaper
           variant="outlined"
           onClick={() => {
             setActiveTab("all");
@@ -607,9 +714,9 @@ export default function NotificationsPage() {
           }}
           sx={{
             p: 1.75,
-            borderRadius: 2.5,
+            borderRadius: 1,
             borderColor: activeTab === "all" ? "primary.main" : "divider",
-            bgcolor: activeTab === "all" ? (isDark ? alpha("#2563EB", 0.12) : "#EFF6FF") : "background.paper",
+            bgcolor: activeTab === "all" ? (isDark ? alpha(LIB_IUH_LEGACY_COLORS["#2563EB"], 0.12) : LIB_IUH_LEGACY_COLORS["#EFF6FF"]) : "background.paper",
             cursor: "pointer",
             transition: "all 0.2s ease",
             "&:hover": {
@@ -619,31 +726,31 @@ export default function NotificationsPage() {
             },
           }}
         >
-          <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-            <Avatar
+          <LibIuhCenteredStack direction="row" spacing={1.25}>
+            <LibIuhAvatar
               sx={{
                 width: 38,
                 height: 38,
                 borderRadius: 2,
-                bgcolor: alpha("#2563EB", 0.12),
-                color: "#2563EB",
+                bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#2563EB"], 0.12),
+                color: LIB_IUH_LEGACY_COLORS["#2563EB"],
               }}
             >
               <NotificationsOutlinedIcon fontSize="small" />
-            </Avatar>
-            <Box>
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: "block" }}>
+            </LibIuhAvatar>
+            <LibIuhBox>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightDisplaySx}>
                 Tổng số
-              </Typography>
-              <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="h6" sx={typographyH6FontWeightLineHeightSx}>
                 {total}
-              </Typography>
-            </Box>
-          </Stack>
-        </Paper>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhPaper>
 
         {/* Unread Metric */}
-        <Paper
+        <LibIuhPaper
           variant="outlined"
           onClick={() => {
             setActiveTab("unread");
@@ -651,50 +758,50 @@ export default function NotificationsPage() {
           }}
           sx={{
             p: 1.75,
-            borderRadius: 2.5,
-            borderColor: activeTab === "unread" ? "#DC2626" : "divider",
-            bgcolor: activeTab === "unread" ? (isDark ? alpha("#DC2626", 0.15) : "#FEF2F2") : "background.paper",
+            borderRadius: 1,
+            borderColor: activeTab === "unread" ? LIB_IUH_LEGACY_COLORS["#DC2626"] : "divider",
+            bgcolor: activeTab === "unread" ? (isDark ? alpha(LIB_IUH_LEGACY_COLORS["#DC2626"], 0.15) : LIB_IUH_LEGACY_COLORS["#FEF2F2"]) : "background.paper",
             cursor: "pointer",
             transition: "all 0.2s ease",
             "&:hover": {
-              borderColor: "#DC2626",
+              borderColor: LIB_IUH_LEGACY_COLORS["#DC2626"],
               transform: "translateY(-2px)",
               boxShadow: "0 4px 12px rgba(220,38,38,0.1)",
             },
           }}
         >
-          <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-            <Avatar
+          <LibIuhCenteredStack direction="row" spacing={1.25}>
+            <LibIuhAvatar
               sx={{
                 width: 38,
                 height: 38,
                 borderRadius: 2,
-                bgcolor: alpha("#DC2626", 0.12),
-                color: "#DC2626",
+                bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#DC2626"], 0.12),
+                color: LIB_IUH_LEGACY_COLORS["#DC2626"],
               }}
             >
               {unreadCount > 0 ? <MarkEmailUnreadOutlinedIcon fontSize="small" /> : <MarkEmailReadOutlinedIcon fontSize="small" />}
-            </Avatar>
-            <Box>
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: "block" }}>
+            </LibIuhAvatar>
+            <LibIuhBox>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightDisplaySx}>
                 Chưa đọc
-              </Typography>
-              <Typography
+              </LibIuhTypography>
+              <LibIuhTypography
                 variant="h6"
                 sx={{
-                  fontWeight: 800,
+                  fontWeight: 700,
                   lineHeight: 1.1,
-                  color: unreadCount > 0 ? "#DC2626" : "text.primary",
+                  color: unreadCount > 0 ? LIB_IUH_LEGACY_COLORS["#DC2626"] : "text.primary",
                 }}
               >
                 {unreadCount}
-              </Typography>
-            </Box>
-          </Stack>
-        </Paper>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhPaper>
 
         {/* Borrow & Return Metric */}
-        <Paper
+        <LibIuhPaper
           variant="outlined"
           onClick={() => {
             setActiveTab("borrow");
@@ -702,43 +809,43 @@ export default function NotificationsPage() {
           }}
           sx={{
             p: 1.75,
-            borderRadius: 2.5,
-            borderColor: activeTab === "borrow" ? "#059669" : "divider",
-            bgcolor: activeTab === "borrow" ? (isDark ? alpha("#059669", 0.12) : "#ECFDF5") : "background.paper",
+            borderRadius: 1,
+            borderColor: activeTab === "borrow" ? LIB_IUH_LEGACY_COLORS["#059669"] : "divider",
+            bgcolor: activeTab === "borrow" ? (isDark ? alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.12) : LIB_IUH_LEGACY_COLORS["#ECFDF5"]) : "background.paper",
             cursor: "pointer",
             transition: "all 0.2s ease",
             "&:hover": {
-              borderColor: "#059669",
+              borderColor: LIB_IUH_LEGACY_COLORS["#059669"],
               transform: "translateY(-2px)",
               boxShadow: "0 4px 12px rgba(5,150,105,0.08)",
             },
           }}
         >
-          <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-            <Avatar
+          <LibIuhCenteredStack direction="row" spacing={1.25}>
+            <LibIuhAvatar
               sx={{
                 width: 38,
                 height: 38,
                 borderRadius: 2,
-                bgcolor: alpha("#059669", 0.12),
-                color: "#059669",
+                bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.12),
+                color: LIB_IUH_LEGACY_COLORS["#059669"],
               }}
             >
               <MenuBookOutlinedIcon fontSize="small" />
-            </Avatar>
-            <Box>
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: "block" }}>
+            </LibIuhAvatar>
+            <LibIuhBox>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightDisplaySx}>
                 Mượn & Trả
-              </Typography>
-              <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="h6" sx={typographyH6FontWeightLineHeightSx}>
                 {tabCounts.borrow}
-              </Typography>
-            </Box>
-          </Stack>
-        </Paper>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhPaper>
 
         {/* Schedule Metric */}
-        <Paper
+        <LibIuhPaper
           variant="outlined"
           onClick={() => {
             setActiveTab("schedule");
@@ -746,47 +853,47 @@ export default function NotificationsPage() {
           }}
           sx={{
             p: 1.75,
-            borderRadius: 2.5,
-            borderColor: activeTab === "schedule" ? "#8B5CF6" : "divider",
-            bgcolor: activeTab === "schedule" ? (isDark ? alpha("#8B5CF6", 0.12) : "#F5F3FF") : "background.paper",
+            borderRadius: 1,
+            borderColor: activeTab === "schedule" ? LIB_IUH_LEGACY_COLORS["#8B5CF6"] : "divider",
+            bgcolor: activeTab === "schedule" ? (isDark ? alpha(LIB_IUH_LEGACY_COLORS["#8B5CF6"], 0.12) : LIB_IUH_LEGACY_COLORS["#F5F3FF"]) : "background.paper",
             cursor: "pointer",
             transition: "all 0.2s ease",
             "&:hover": {
-              borderColor: "#8B5CF6",
+              borderColor: LIB_IUH_LEGACY_COLORS["#8B5CF6"],
               transform: "translateY(-2px)",
               boxShadow: "0 4px 12px rgba(139,92,246,0.08)",
             },
           }}
         >
-          <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-            <Avatar
+          <LibIuhCenteredStack direction="row" spacing={1.25}>
+            <LibIuhAvatar
               sx={{
                 width: 38,
                 height: 38,
                 borderRadius: 2,
-                bgcolor: alpha("#8B5CF6", 0.12),
-                color: "#8B5CF6",
+                bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#8B5CF6"], 0.12),
+                color: LIB_IUH_LEGACY_COLORS["#8B5CF6"],
               }}
             >
               <CalendarMonthOutlinedIcon fontSize="small" />
-            </Avatar>
-            <Box>
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: "block" }}>
+            </LibIuhAvatar>
+            <LibIuhBox>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightDisplaySx}>
                 Lịch trực
-              </Typography>
-              <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="h6" sx={typographyH6FontWeightLineHeightSx}>
                 {tabCounts.schedule}
-              </Typography>
-            </Box>
-          </Stack>
-        </Paper>
-      </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhPaper>
+      </LibIuhBox>
 
       {/* ── MAIN CONTENT CONTAINER ──────────────────────────────────────── */}
-      <Paper
+      <LibIuhPaper
         variant="outlined"
         sx={{
-          borderRadius: 3,
+          borderRadius: 1,
           borderColor: "divider",
           bgcolor: "background.paper",
           overflow: "hidden",
@@ -794,12 +901,12 @@ export default function NotificationsPage() {
         }}
       >
         {/* ── CONTROLS ROW: TABS & SEARCH INPUT ──────────────────────────── */}
-        <Box
+        <LibIuhBox
           sx={{
             p: 1.5,
             borderBottom: 1,
             borderColor: "divider",
-            bgcolor: isDark ? alpha("#FFFFFF", 0.02) : "#F8FAFC",
+            bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.02) : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
             display: "flex",
             flexDirection: { xs: "column", md: "row" },
             gap: 1.5,
@@ -808,7 +915,7 @@ export default function NotificationsPage() {
           }}
         >
           {/* Segmented Category Tabs */}
-          <Tabs
+          <LibIuhTabs
             value={activeTab}
             onChange={(_, val) => {
               setActiveTab(val);
@@ -816,71 +923,51 @@ export default function NotificationsPage() {
             }}
             variant="scrollable"
             scrollButtons="auto"
-            sx={{
-              minHeight: 40,
-              "& .MuiTabs-indicator": {
-                height: 3,
-                borderRadius: "3px 3px 0 0",
-              },
-              "& .MuiTab-root": {
-                minHeight: 40,
-                textTransform: "none",
-                fontWeight: 700,
-                fontSize: "0.82rem",
-                px: 1.75,
-                py: 0.5,
-                borderRadius: 1.5,
-                transition: "all 0.15s ease",
-              },
-            }}
+            sx={tabsScrollableMinHeightSx}
           >
-            <Tab
+            <LibIuhTab
               value="all"
               label={
-                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                <LibIuhCenteredStack direction="row" spacing={0.75}>
                   <span>Tất cả</span>
-                  <Chip
+                  <LibIuhChip
                     size="small"
                     label={total}
                     sx={{
                       height: 18,
                       fontSize: "0.68rem",
-                      fontWeight: 800,
-                      bgcolor: activeTab === "all" ? alpha("#2563EB", 0.15) : (isDark ? alpha("#FFFFFF", 0.08) : "#E2E8F0"),
+                      fontWeight: 700,
+                      bgcolor: activeTab === "all" ? alpha(LIB_IUH_LEGACY_COLORS["#2563EB"], 0.15) : (isDark ? alpha(LIB_IUH_COLORS.white, 0.08) : LIB_IUH_LEGACY_COLORS["#E2E8F0"]),
                       color: activeTab === "all" ? "primary.main" : "text.secondary",
                     }}
                   />
-                </Stack>
+                </LibIuhCenteredStack>
               }
             />
-            <Tab
+            <LibIuhTab
               value="unread"
               label={
-                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+                <LibIuhCenteredStack direction="row" spacing={0.75}>
                   <span>Chưa đọc</span>
                   {unreadCount > 0 && (
-                    <Chip
+                    <LibIuhChip
                       size="small"
                       label={unreadCount}
                       color="error"
-                      sx={{
-                        height: 18,
-                        fontSize: "0.68rem",
-                        fontWeight: 800,
-                      }}
+                      sx={chipHeightFontSizeSx}
                     />
                   )}
-                </Stack>
+                </LibIuhCenteredStack>
               }
             />
-            <Tab value="borrow" label="Mượn & Trả" />
-            <Tab value="schedule" label="Lịch trực" />
-            <Tab value="system" label="Hệ thống & An ninh" />
-          </Tabs>
+            <LibIuhTab value="borrow" label="Mượn & Trả" />
+            <LibIuhTab value="schedule" label="Lịch trực" />
+            <LibIuhTab value="system" label="Hệ thống & An ninh" />
+          </LibIuhTabs>
 
           {/* Quick Search Field */}
-          <Box sx={{ width: { xs: "100%", md: 280 } }}>
-            <TextField
+          <LibIuhBox sx={boxWidthSx}>
+            <LibIuhTextField
               size="small"
               fullWidth
               placeholder="Tìm kiếm thông báo..."
@@ -889,133 +976,118 @@ export default function NotificationsPage() {
               slotProps={{
                 input: {
                   startAdornment: (
-                    <InputAdornment position="start">
-                      <SearchOutlinedIcon fontSize="small" sx={{ color: "text.secondary" }} />
-                    </InputAdornment>
+                    <LibIuhInputAdornment position="start">
+                      <SearchOutlinedIcon fontSize="small" sx={searchOutlinedIconColorSx} />
+                    </LibIuhInputAdornment>
                   ),
                   endAdornment: searchQuery ? (
-                    <InputAdornment position="end">
-                      <IconButton size="small" onClick={() => setSearchQuery("")} edge="end">
+                    <LibIuhInputAdornment position="end">
+                      <LibIuhIconButton size="small" onClick={() => setSearchQuery("")} edge="end">
                         <ClearOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    </InputAdornment>
+                      </LibIuhIconButton>
+                    </LibIuhInputAdornment>
                   ) : null,
                   sx: {
                     borderRadius: 2,
                     fontSize: "0.82rem",
-                    bgcolor: isDark ? "background.paper" : "#FFFFFF",
+                    bgcolor: isDark ? "background.paper" : LIB_IUH_COLORS.white,
                   },
                 },
               }}
             />
-          </Box>
-        </Box>
+          </LibIuhBox>
+        </LibIuhBox>
 
         {/* ── NOTIFICATIONS LIST ─────────────────────────────────────────── */}
-        <Box sx={{ p: { xs: 1.5, sm: 2.5 } }}>
+        <LibIuhBox sx={boxPSx}>
           {loading ? (
-            <Stack spacing={2}>
+            <LibIuhStack spacing={2}>
               {[1, 2, 3, 4, 5].map((i) => (
-                <Paper
+                <LibIuhPaper
                   key={i}
                   variant="outlined"
-                  sx={{
-                    p: 2,
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: 2,
-                    borderRadius: 2.5,
-                    borderColor: "divider",
-                  }}
+                  sx={paperOutlinedLayoutSx}
                 >
-                  <Skeleton variant="rounded" width={44} height={44} sx={{ borderRadius: 2 }} />
-                  <Box sx={{ flex: 1 }}>
-                    <Stack direction="row" spacing={1} sx={{ mb: 1, alignItems: "center" }}>
-                      <Skeleton variant="rounded" width={70} height={20} sx={{ borderRadius: 1 }} />
-                      <Skeleton variant="text" width="40%" height={22} />
-                    </Stack>
-                    <Skeleton variant="text" width="90%" height={18} />
-                    <Skeleton variant="text" width="60%" height={18} />
-                  </Box>
-                  <Skeleton variant="rounded" width={32} height={32} sx={{ borderRadius: 1.5 }} />
-                </Paper>
+                  <LibIuhSkeleton variant="rounded" width={44} height={44} sx={skeletonRoundedBorderRadiusSx2} />
+                  <LibIuhBox sx={boxFlexSx}>
+                    <LibIuhStack direction="row" spacing={1} sx={stackMbAlignItemsSx}>
+                      <LibIuhSkeleton variant="rounded" width={70} height={20} sx={skeletonRoundedBorderRadiusSx4} />
+                      <LibIuhSkeleton variant="text" width="40%" height={22} />
+                    </LibIuhStack>
+                    <LibIuhSkeleton variant="text" width="90%" height={18} />
+                    <LibIuhSkeleton variant="text" width="60%" height={18} />
+                  </LibIuhBox>
+                  <LibIuhSkeleton variant="rounded" width={32} height={32} sx={skeletonRoundedBorderRadiusSx5} />
+                </LibIuhPaper>
               ))}
-            </Stack>
+            </LibIuhStack>
           ) : filteredNotifications.length === 0 ? (
-            <Box sx={{ py: 6 }}>
+            <LibIuhBox sx={boxPySx}>
               {searchQuery ? (
-                <EmptyState
-                  icon={<SearchOutlinedIcon sx={{ fontSize: 44 }} />}
+                <LibIuhEmptyState
+                  icon={<SearchOutlinedIcon sx={searchOutlinedIconFontSizeSx} />}
                   title="Không tìm thấy thông báo nào"
                   description={`Không có kết quả nào khớp với từ khóa "${searchQuery}". Vui lòng thử từ khóa khác.`}
                   action={
-                    <Button
+                    <LibIuhButtonOutlinedMtTextTransform
                       variant="outlined"
                       size="small"
                       onClick={() => setSearchQuery("")}
-                      sx={{ mt: 1, textTransform: "none", fontWeight: 700, borderRadius: 2 }}
                     >
                       Xóa bộ lọc tìm kiếm
-                    </Button>
+                    </LibIuhButtonOutlinedMtTextTransform>
                   }
                 />
               ) : activeTab === "unread" ? (
-                <EmptyState
-                  icon={<DoneAllOutlinedIcon sx={{ fontSize: 48, color: "#10B981" }} />}
+                <LibIuhEmptyState
+                  icon={<DoneAllOutlinedIcon sx={doneAllOutlinedIconFontSizeColorSx} />}
                   title="Tuyệt vời! Không còn thông báo chưa đọc"
                   description="Bạn đã cập nhật và xử lý hết tất cả các thông báo mới nhất."
                   action={
-                    <Button
+                    <LibIuhButtonOutlinedMtTextTransform
                       variant="outlined"
                       size="small"
                       onClick={() => setActiveTab("all")}
-                      sx={{ mt: 1, textTransform: "none", fontWeight: 700, borderRadius: 2 }}
                     >
                       Xem tất cả thông báo
-                    </Button>
+                    </LibIuhButtonOutlinedMtTextTransform>
                   }
                 />
               ) : activeTab === "borrow" ? (
-                <EmptyState
-                  icon={<MenuBookOutlinedIcon sx={{ fontSize: 48 }} />}
+                <LibIuhEmptyState
+                  icon={<MenuBookOutlinedIcon sx={menuBookOutlinedIconFontSizeSx} />}
                   title="Không có thông báo mượn trả sách"
                   description="Các cập nhật về mượn sách, trả sách và nhắc hạn sẽ hiển thị tại đây."
                 />
               ) : activeTab === "schedule" ? (
-                <EmptyState
-                  icon={<CalendarMonthOutlinedIcon sx={{ fontSize: 48 }} />}
+                <LibIuhEmptyState
+                  icon={<CalendarMonthOutlinedIcon sx={menuBookOutlinedIconFontSizeSx} />}
                   title="Không có thông báo lịch trực"
                   description="Lịch trực ca, thông báo đổi ca và nhắc ca sẽ hiển thị tại đây."
                 />
               ) : activeTab === "system" ? (
-                <EmptyState
-                  icon={<ShieldOutlinedIcon sx={{ fontSize: 48 }} />}
+                <LibIuhEmptyState
+                  icon={<ShieldOutlinedIcon sx={menuBookOutlinedIconFontSizeSx} />}
                   title="Không có thông báo hệ thống"
                   description="Các cảnh báo an ninh, bảo trì và trạng thái hệ thống sẽ hiển thị tại đây."
                 />
               ) : (
-                <EmptyState
-                  icon={<NotificationsOutlinedIcon sx={{ fontSize: 48 }} />}
+                <LibIuhEmptyState
+                  icon={<NotificationsOutlinedIcon sx={menuBookOutlinedIconFontSizeSx} />}
                   title="Hộp thư thông báo trống"
                   description="Bạn chưa có thông báo nào được lưu trong hệ thống."
                 />
               )}
-            </Box>
+            </LibIuhBox>
           ) : (
-            <List disablePadding sx={{ width: "100%" }}>
+            <LibIuhList disablePadding sx={listWidthSx}>
               {groupedNotifications.map((group) => (
-                <Box key={group.key} sx={{ mb: 3 }}>
+                <LibIuhBox key={group.key} sx={boxMbSx}>
                   {/* Modern Date Section Header */}
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 1.5,
-                      mb: 1.5,
-                      px: 0.5,
-                    }}
+                  <LibIuhBox
+                    sx={boxLayoutSx2}
                   >
-                    <Stack
+                    <LibIuhStack
                       direction="row"
                       spacing={0.75}
                       sx={{
@@ -1028,34 +1100,29 @@ export default function NotificationsPage() {
                       }}
                     >
                       {group.icon}
-                      <Typography
+                      <LibIuhTypography
                         variant="caption"
-                        sx={{
-                          fontWeight: 800,
-                          fontSize: "0.72rem",
-                          letterSpacing: 0.3,
-                          textTransform: "uppercase",
-                        }}
+                        sx={typographyCaptionFontWeightFontSizeSx}
                       >
                         {group.title}
-                      </Typography>
-                    </Stack>
-                    <Chip
+                      </LibIuhTypography>
+                    </LibIuhStack>
+                    <LibIuhChip
                       size="small"
                       label={`${group.items.length} tin`}
                       sx={{
                         height: 20,
                         fontSize: "0.68rem",
                         fontWeight: 700,
-                        bgcolor: isDark ? alpha("#FFFFFF", 0.06) : "#F1F5F9",
+                        bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.06) : LIB_IUH_LEGACY_COLORS["#F1F5F9"],
                         color: "text.secondary",
                       }}
                     />
-                    <Divider sx={{ flex: 1, borderColor: "divider" }} />
-                  </Box>
+                    <LibIuhDivider sx={dividerFlexBorderColorSx} />
+                  </LibIuhBox>
 
                   {/* Notification Items */}
-                  <Stack spacing={1.5}>
+                  <LibIuhStack spacing={1.5}>
                     {group.items.map((notification, idx) => {
                       const config = getConfig(notification.type);
                       const isExpanded = expandedIds.has(notification.id);
@@ -1063,12 +1130,12 @@ export default function NotificationsPage() {
                       const isUnread = !notification.isRead;
 
                       return (
-                        <Paper
+                        <LibIuhPaper
                           key={notification.id}
                           variant="outlined"
                           onClick={() => handleNotificationClick(notification)}
                           sx={{
-                            borderRadius: 2.5,
+                            borderRadius: 1,
                             p: { xs: 1.75, sm: 2 },
                             display: "flex",
                             flexDirection: "column",
@@ -1091,7 +1158,7 @@ export default function NotificationsPage() {
                               : "none",
                             "&:hover": {
                               bgcolor: isDark
-                                ? alpha("#FFFFFF", 0.04)
+                                ? alpha(LIB_IUH_COLORS.white, 0.04)
                                 : alpha(config.color, 0.06),
                               borderColor: config.color,
                               transform: "translateY(-1px)",
@@ -1100,9 +1167,9 @@ export default function NotificationsPage() {
                             ...staggerSx(idx),
                           }}
                         >
-                          <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start" }}>
+                          <LibIuhStartAlignedStack direction="row" spacing={2}>
                             {/* Avatar with Dot Indicator */}
-                            <Badge
+                            <LibIuhBadge
                               variant="dot"
                               invisible={notification.isRead}
                               color="error"
@@ -1113,12 +1180,12 @@ export default function NotificationsPage() {
                                   width: 10,
                                   height: 10,
                                   borderRadius: "50%",
-                                  border: `2px solid ${isDark ? "#1E293B" : "#FFFFFF"}`,
-                                  boxShadow: `0 0 6px ${alpha("#DC2626", 0.6)}`,
+                                  border: `2px solid ${isDark ? LIB_IUH_LEGACY_COLORS["#1E293B"] : LIB_IUH_COLORS.white}`,
+                                  boxShadow: `0 0 6px ${alpha(LIB_IUH_LEGACY_COLORS["#DC2626"], 0.6)}`,
                                 },
                               }}
                             >
-                              <Avatar
+                              <LibIuhAvatar
                                 sx={{
                                   width: 44,
                                   height: 44,
@@ -1129,53 +1196,42 @@ export default function NotificationsPage() {
                                 }}
                               >
                                 {config.icon}
-                              </Avatar>
-                            </Badge>
+                              </LibIuhAvatar>
+                            </LibIuhBadge>
 
                             {/* Main Body */}
-                            <Box sx={{ flex: 1, minWidth: 0 }}>
+                            <LibIuhFlexibleBox>
                               {/* Meta Header Row */}
-                              <Stack
+                              <LibIuhStack
                                 direction="row"
                                 spacing={1}
-                                sx={{
-                                  alignItems: "center",
-                                  justifyContent: "space-between",
-                                  mb: 0.5,
-                                  flexWrap: "wrap",
-                                }}
+                                sx={stackAlignItemsJustifyContentSx}
                               >
-                                <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap", gap: 0.5 }}>
-                                  <Chip
+                                <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsFlexWrapSx}>
+                                  <LibIuhChip
                                     size="small"
                                     label={config.label}
                                     sx={{
                                       height: 22,
                                       fontSize: "0.7rem",
-                                      fontWeight: 800,
+                                      fontWeight: 700,
                                       bgcolor: alpha(config.color, 0.12),
                                       color: config.color,
                                       borderRadius: 1.25,
                                     }}
                                   />
                                   {isUnread && (
-                                    <Chip
+                                    <LibIuhChip
                                       size="small"
                                       label="MỚI"
                                       color="error"
-                                      sx={{
-                                        height: 18,
-                                        fontSize: "0.62rem",
-                                        fontWeight: 900,
-                                        borderRadius: 1,
-                                        px: 0.3,
-                                      }}
+                                      sx={chipHeightFontSizeSx2}
                                     />
                                   )}
-                                </Stack>
+                                </LibIuhStack>
 
-                                <Tooltip title={formatExactDate(notification.createdAt)} arrow>
-                                  <Typography
+                                <LibIuhTooltip title={formatExactDate(notification.createdAt)} arrow>
+                                  <LibIuhTypography
                                     variant="caption"
                                     sx={{
                                       color: isUnread ? "text.primary" : "text.secondary",
@@ -1186,14 +1242,14 @@ export default function NotificationsPage() {
                                       gap: 0.5,
                                     }}
                                   >
-                                    <AccessTimeOutlinedIcon sx={{ fontSize: 13, color: "text.secondary" }} />
+                                    <AccessTimeOutlinedIcon sx={accessTimeOutlinedIconFontSizeColorSx} />
                                     {formatRelativeTime(notification.createdAt)}
-                                  </Typography>
-                                </Tooltip>
-                              </Stack>
+                                  </LibIuhTypography>
+                                </LibIuhTooltip>
+                              </LibIuhStack>
 
                               {/* Title */}
-                              <Typography
+                              <LibIuhTypography
                                 variant="subtitle2"
                                 sx={{
                                   fontWeight: isUnread ? 800 : 600,
@@ -1204,10 +1260,10 @@ export default function NotificationsPage() {
                                 }}
                               >
                                 {notification.title}
-                              </Typography>
+                              </LibIuhTypography>
 
                               {/* Message Content */}
-                              <Typography
+                              <LibIuhTypography
                                 variant="body2"
                                 color="text.secondary"
                                 sx={{
@@ -1222,18 +1278,18 @@ export default function NotificationsPage() {
                                 }}
                               >
                                 {notification.body}
-                              </Typography>
+                              </LibIuhTypography>
 
                               {/* Structured Metadata (if available) */}
                               {notification.data && Object.keys(notification.data).length > 0 && (
                                 <Collapse in={isExpanded} timeout="auto">
-                                  <Box
+                                  <LibIuhBox
                                     sx={{
                                       mt: 1.5,
                                       p: 1.25,
                                       borderRadius: 1.5,
-                                      bgcolor: isDark ? alpha("#FFFFFF", 0.04) : "#F8FAFC",
-                                      border: `1px solid ${isDark ? alpha("#FFFFFF", 0.08) : "#E2E8F0"}`,
+                                      bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.04) : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
+                                      border: `1px solid ${isDark ? alpha(LIB_IUH_COLORS.white, 0.08) : LIB_IUH_LEGACY_COLORS["#E2E8F0"]}`,
                                       display: "flex",
                                       flexWrap: "wrap",
                                       gap: 1,
@@ -1242,71 +1298,54 @@ export default function NotificationsPage() {
                                     {Object.entries(notification.data).map(([k, v]) => {
                                       if (typeof v === "object" && v !== null) return null;
                                       return (
-                                        <Chip
+                                        <LibIuhChip
                                           key={k}
                                           size="small"
                                           variant="outlined"
                                           label={`${k}: ${String(v)}`}
-                                          sx={{
-                                            height: 22,
-                                            fontSize: "0.7rem",
-                                            borderRadius: 1,
-                                            borderColor: "divider",
-                                          }}
+                                          sx={chipOutlinedHeightFontSizeSx}
                                         />
                                       );
                                     })}
-                                  </Box>
+                                  </LibIuhBox>
                                 </Collapse>
                               )}
 
                               {/* Bottom Action Row */}
-                              <Stack
+                              <LibIuhStack
                                 direction="row"
                                 spacing={1}
-                                sx={{
-                                  alignItems: "center",
-                                  justifyContent: "space-between",
-                                  mt: 1.25,
-                                  pt: 0.5,
-                                }}
+                                sx={stackAlignItemsJustifyContentSx2}
                               >
                                 {/* Expand / Collapse text button */}
-                                <Box>
+                                <LibIuhBox>
                                   {(notification.body?.length ?? 0) > 100 && (
-                                    <Button
+                                    <LibIuhButton
                                       size="small"
                                       variant="text"
                                       onClick={(e) => toggleExpand(e, notification.id)}
                                       endIcon={
                                         isExpanded ? (
-                                          <ExpandLessOutlinedIcon sx={{ fontSize: "14px !important" }} />
+                                          <ExpandLessOutlinedIcon sx={expandLessOutlinedIconFontSizeSx} />
                                         ) : (
-                                          <ExpandMoreOutlinedIcon sx={{ fontSize: "14px !important" }} />
+                                          <ExpandMoreOutlinedIcon sx={expandLessOutlinedIconFontSizeSx} />
                                         )
                                       }
-                                      sx={{
-                                        p: 0,
-                                        minWidth: 0,
-                                        fontSize: "0.75rem",
-                                        fontWeight: 700,
-                                        textTransform: "none",
-                                        color: "primary.main",
-                                      }}
+                                      sx={buttonTextPMinWidthSx}
                                     >
                                       {isExpanded ? "Thu gọn chi tiết" : "Xem toàn bộ nội dung"}
-                                    </Button>
+                                    </LibIuhButton>
                                   )}
-                                </Box>
+                                </LibIuhBox>
 
                                 {/* Action Buttons */}
-                                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                                <LibIuhCenteredStack direction="row" spacing={1}>
                                   {hasRoute && (
-                                    <Button
+                                    <LibIuhButton
                                       size="small"
                                       variant="outlined"
                                       color="primary"
-                                      endIcon={<ArrowForwardOutlinedIcon sx={{ fontSize: "13px !important" }} />}
+                                      endIcon={<ArrowForwardOutlinedIcon sx={arrowForwardOutlinedIconFontSizeSx} />}
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         handleNotificationClick(notification);
@@ -1328,60 +1367,51 @@ export default function NotificationsPage() {
                                       }}
                                     >
                                       {config.routeLabel || "Xem ngay"}
-                                    </Button>
+                                    </LibIuhButton>
                                   )}
 
                                   {isUnread && (
-                                    <Tooltip title="Đánh dấu đã đọc" arrow>
-                                      <IconButton
+                                    <LibIuhTooltip title="Đánh dấu đã đọc" arrow>
+                                      <LibIuhIconButton
                                         size="small"
                                         color="primary"
                                         onClick={(e) => handleMarkAsRead(e, notification.id)}
                                         sx={{
                                           p: 0.6,
                                           borderRadius: 1.5,
-                                          bgcolor: isDark ? alpha("#FFFFFF", 0.06) : "#F1F5F9",
+                                          bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.06) : LIB_IUH_LEGACY_COLORS["#F1F5F9"],
                                           border: "1px solid",
                                           borderColor: "divider",
                                           "&:hover": {
-                                            bgcolor: alpha("#10B981", 0.15),
-                                            color: "#10B981",
-                                            borderColor: "#10B981",
+                                            bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.15),
+                                            color: LIB_IUH_LEGACY_COLORS["#10B981"],
+                                            borderColor: LIB_IUH_LEGACY_COLORS["#10B981"],
                                           },
                                         }}
                                       >
-                                        <CheckCircleOutlinedIcon sx={{ fontSize: 16 }} />
-                                      </IconButton>
-                                    </Tooltip>
+                                        <CheckCircleOutlinedIcon sx={todayOutlinedIconFontSizeSx} />
+                                      </LibIuhIconButton>
+                                    </LibIuhTooltip>
                                   )}
-                                </Stack>
-                              </Stack>
-                            </Box>
-                          </Stack>
-                        </Paper>
+                                </LibIuhCenteredStack>
+                              </LibIuhStack>
+                            </LibIuhFlexibleBox>
+                          </LibIuhStartAlignedStack>
+                        </LibIuhPaper>
                       );
                     })}
-                  </Stack>
-                </Box>
+                  </LibIuhStack>
+                </LibIuhBox>
               ))}
-            </List>
+            </LibIuhList>
           )}
 
           {/* ── PAGINATION ────────────────────────────────────────────── */}
           {totalPages > 1 && (
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                pt: 3.5,
-                pb: 1,
-                borderTop: 1,
-                borderColor: "divider",
-                mt: 2,
-              }}
+            <LibIuhBox
+              sx={boxLayoutSx3}
             >
-              <Pagination
+              <LibIuhPagination
                 count={totalPages}
                 page={page}
                 onChange={(_, p) => {
@@ -1393,17 +1423,13 @@ export default function NotificationsPage() {
                 size="medium"
                 showFirstButton
                 showLastButton
-                sx={{
-                  "& .MuiPaginationItem-root": {
-                    fontWeight: 700,
-                    borderRadius: 1.5,
-                  },
-                }}
+                sx={paginationAppearanceSx}
               />
-            </Box>
+            </LibIuhBox>
           )}
-        </Box>
-      </Paper>
-    </Stack>
+        </LibIuhBox>
+      </LibIuhPaper>
+    </LibIuhPageBody>
+</LibIuhStack>
   );
 }

@@ -133,7 +133,8 @@ describe("ConditionAttentionSection", () => {
     render(<ConditionAttentionSection />);
     await waitFor(() => expect(screen.getByText("Gone Book")).toBeInTheDocument());
 
-    await user.click(screen.getByRole("button", { name: "Thanh lý" }));
+    await user.click(screen.getAllByRole("button", { name: "Thao tác" })[0]);
+    await user.click(screen.getByRole("menuitem", { name: "Thanh lý" }));
     expect(screen.getByText("Xác nhận thanh lý bản sao")).toBeInTheDocument();
     expect(screen.getByText(/không thể hoàn tác/i)).toBeInTheDocument();
     expect(mockedApi.deleteBookCopy).not.toHaveBeenCalled();

@@ -42,7 +42,7 @@ describe('PatronDebtSection', () => {
     patronId: 'pat-1',
     amount: 30000,
     status: 'pending',
-    paymentMethod: 'vietqr',
+    paymentMethod: 'sepay',
     qrData: 'qr-payload',
     qrUrl: 'https://img.vietqr.io/image/test.png',
     expiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
@@ -80,7 +80,7 @@ describe('PatronDebtSection', () => {
     expect(screen.getByText(/Thanh toán tất cả \(80.000 đ\)/)).toBeInTheDocument();
   });
 
-  it('handles single item VietQR creation and opens payment dialog', async () => {
+  it('handles single item SePay creation and opens payment dialog', async () => {
     (api.getMyUnpaidFines as jest.Mock).mockResolvedValue(mockFines);
     (api.createPaymentOrder as jest.Mock).mockResolvedValue(mockOrder);
 
@@ -90,8 +90,8 @@ describe('PatronDebtSection', () => {
       expect(screen.getByText('Lập trình TypeScript')).toBeInTheDocument();
     });
 
-    const singlePayButtons = screen.getAllByRole('button', { name: /Quét SePay/i });
-    fireEvent.click(singlePayButtons[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Thao tác' })[0]);
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Thanh toán qua SePay' }));
 
     await waitFor(() => {
       expect(api.createPaymentOrder).toHaveBeenCalledWith({
@@ -100,7 +100,7 @@ describe('PatronDebtSection', () => {
       });
     });
 
-    expect(screen.getByText('Thanh toán Chuyển khoản (SePay)')).toBeInTheDocument();
+    expect(screen.getByText('Thanh toán Chuyển khoản (SePay / VietQR)')).toBeInTheDocument();
   });
 
   it('handles bulk payment for all debt records', async () => {

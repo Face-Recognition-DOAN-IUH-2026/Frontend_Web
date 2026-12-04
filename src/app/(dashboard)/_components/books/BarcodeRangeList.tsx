@@ -6,6 +6,36 @@ import Chip from "@mui/material/Chip";
 import Typography from "@mui/material/Typography";
 import Collapse from "@mui/material/Collapse";
 
+const typographyFontFamilyColorSx = { fontFamily: "'JetBrains Mono', monospace", color: "text.secondary" } as const;
+const typographyFontFamilyFontSizeSx = { fontFamily: "'JetBrains Mono', monospace", fontSize: "0.875rem" } as const;
+const boxDisplayFlexDirectionSx = { display: "inline-flex", flexDirection: "column", gap: 0.5 } as const;
+const boxLayoutSx = { display: "inline-flex", alignItems: "center", gap: 1 } as const;
+const typographyFontFamilyFontSizeSx2 = {
+  fontFamily: "'JetBrains Mono', monospace",
+  fontSize: "0.875rem",
+  fontWeight: 500,
+} as const;
+const chipOutlinedFontFamilyCursorSx = {
+  fontFamily: "'JetBrains Mono', monospace",
+  cursor: "pointer",
+  fontSize: "0.75rem",
+  height: 20,
+  "&:hover": { bgcolor: "action.hover" },
+} as const;
+const boxMtPSx = {
+  mt: 0.5,
+  p: 1,
+  maxHeight: 160,
+  overflowY: "auto",
+  bgcolor: "background.paper",
+  borderRadius: 1,
+  border: "1px solid",
+  borderColor: "divider",
+  fontFamily: "'JetBrains Mono', monospace",
+  fontSize: "0.75rem",
+} as const;
+const boxPySx = { py: 0.25 } as const;
+
 interface BarcodeRangeListProps {
   barcodes?: string[];
 }
@@ -52,12 +82,12 @@ export function BarcodeRangeList({ barcodes }: BarcodeRangeListProps) {
   const [expanded, setExpanded] = useState(false);
 
   if (!barcodes || barcodes.length === 0) {
-    return <Typography component="span" sx={{ fontFamily: "'JetBrains Mono', monospace", color: "text.secondary" }}>-</Typography>;
+    return <Typography component="span" sx={typographyFontFamilyColorSx}>-</Typography>;
   }
 
   if (barcodes.length === 1) {
     return (
-      <Typography component="span" sx={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.875rem" }}>
+      <Typography component="span" sx={typographyFontFamilyFontSizeSx}>
         {barcodes[0]}
       </Typography>
     );
@@ -66,15 +96,11 @@ export function BarcodeRangeList({ barcodes }: BarcodeRangeListProps) {
   const parsed = parseBarcodeSequence(barcodes);
 
   return (
-    <Box sx={{ display: "inline-flex", flexDirection: "column", gap: 0.5 }}>
-      <Box sx={{ display: "inline-flex", alignItems: "center", gap: 1 }}>
+    <Box sx={boxDisplayFlexDirectionSx}>
+      <Box sx={boxLayoutSx}>
         <Typography
           component="span"
-          sx={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: "0.875rem",
-            fontWeight: 500,
-          }}
+          sx={typographyFontFamilyFontSizeSx2}
         >
           {parsed?.summary}
         </Typography>
@@ -87,34 +113,17 @@ export function BarcodeRangeList({ barcodes }: BarcodeRangeListProps) {
             e.stopPropagation();
             setExpanded((prev) => !prev);
           }}
-          sx={{
-            fontFamily: "'JetBrains Mono', monospace",
-            cursor: "pointer",
-            fontSize: "0.75rem",
-            height: 20,
-            "&:hover": { bgcolor: "action.hover" },
-          }}
+          sx={chipOutlinedFontFamilyCursorSx}
         />
       </Box>
 
       {expanded && (
         <Box
           data-testid="barcode-expanded-list"
-          sx={{
-            mt: 0.5,
-            p: 1,
-            maxHeight: 160,
-            overflowY: "auto",
-            bgcolor: "background.paper",
-            borderRadius: 1,
-            border: "1px solid",
-            borderColor: "divider",
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: "0.75rem",
-          }}
+          sx={boxMtPSx}
         >
           {barcodes.map((code) => (
-            <Box key={code} sx={{ py: 0.25 }}>
+            <Box key={code} sx={boxPySx}>
               {code}
             </Box>
           ))}

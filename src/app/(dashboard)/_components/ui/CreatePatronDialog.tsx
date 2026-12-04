@@ -1,25 +1,39 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhGrid, LibIuhIconButton, LibIuhTextField, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
 import { useState } from "react";
-import {
-  Box,
-  Button,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Grid,
-  IconButton,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import CloseIcon from "@mui/icons-material/Close";
 import PersonAddOutlinedIcon from "@mui/icons-material/PersonAddOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useToast } from "@/lib/toast-context";
 import type { PatronCreate } from "@/lib/types";
+
+const boxLayoutSx = {
+  width: 40,
+  height: 40,
+  borderRadius: 2,
+  bgcolor: "rgba(48, 79, 254, 0.08)",
+  color: LIB_IUH_COLORS.primary,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+} as const;
+const buttonContainedTextTransformBorderRadiusSx = {
+    textTransform: "none",
+    borderRadius: 2,
+    fontWeight: 700,
+    bgcolor: LIB_IUH_COLORS.primary,
+    "&:hover": { bgcolor: LIB_IUH_COLORS.primaryDark },
+  } as const;
+
+const dialogTitleLayoutSx = { m: 0, p: 2.5, display: "flex", alignItems: "center", justifyContent: "space-between" } as const;
+const dialogContentPSx = { p: 3 } as const;
+const dialogActionsPxPySx = { px: 3, py: 2 } as const;
+const buttonOutlinedTextTransformBorderRadiusSx = { textTransform: "none", borderRadius: 2 } as const;
 
 interface CreatePatronDialogProps {
   open: boolean;
@@ -115,7 +129,7 @@ export default function CreatePatronDialog({ open, onClose, onSuccess }: CreateP
   };
 
   return (
-    <Dialog
+    <LibIuhDialog
       open={open}
       onClose={handleClose}
       maxWidth="md"
@@ -127,40 +141,31 @@ export default function CreatePatronDialog({ open, onClose, onSuccess }: CreateP
       }}
     >
       <form onSubmit={handleSubmit}>
-        <DialogTitle sx={{ m: 0, p: 2.5, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <Box
-              sx={{
-                width: 40,
-                height: 40,
-                borderRadius: 2,
-                bgcolor: "rgba(139, 0, 0, 0.08)",
-                color: "#8B0000",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
+        <LibIuhDialogTitle sx={dialogTitleLayoutSx}>
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
+            <LibIuhBox
+              sx={boxLayoutSx}
             >
               <PersonAddOutlinedIcon />
-            </Box>
-            <Box>
-              <Typography variant="h6" sx={{ fontWeight: 800 }}>
+            </LibIuhBox>
+            <LibIuhBox>
+              <LibIuhBoldText variant="h6">
                 Thêm độc giả mới
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
+              </LibIuhBoldText>
+              <LibIuhTypography variant="caption" color="text.secondary">
                 Đăng ký tài khoản thẻ thư viện cho sinh viên / giảng viên
-              </Typography>
-            </Box>
-          </Stack>
-          <IconButton onClick={handleClose} disabled={saving} size="small">
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+          <LibIuhIconButton onClick={handleClose} disabled={saving} size="small">
             <CloseIcon fontSize="small" />
-          </IconButton>
-        </DialogTitle>
+          </LibIuhIconButton>
+        </LibIuhDialogTitle>
 
-        <DialogContent dividers sx={{ p: 3 }}>
-          <Grid container spacing={2}>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField
+        <LibIuhDialogContent dividers sx={dialogContentPSx}>
+          <LibIuhGrid container spacing={2}>
+            <LibIuhGrid size={{ xs: 12, sm: 6 }}>
+              <LibIuhTextField
                 label="Họ và tên *"
                 placeholder="Nguyễn Văn A"
                 value={form.full_name}
@@ -170,9 +175,9 @@ export default function CreatePatronDialog({ open, onClose, onSuccess }: CreateP
                 fullWidth
                 autoFocus
               />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField
+            </LibIuhGrid>
+            <LibIuhGrid size={{ xs: 12, sm: 6 }}>
+              <LibIuhTextField
                 label="Mã số sinh viên (MSSV) *"
                 placeholder="21012345"
                 value={form.student_code}
@@ -181,27 +186,27 @@ export default function CreatePatronDialog({ open, onClose, onSuccess }: CreateP
                 helperText={errors.student_code}
                 fullWidth
               />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField
+            </LibIuhGrid>
+            <LibIuhGrid size={{ xs: 12, sm: 6 }}>
+              <LibIuhTextField
                 label="Lớp"
                 placeholder="DHKTPM17A"
                 value={form.class_name}
                 onChange={(e) => setForm({ ...form, class_name: e.target.value })}
                 fullWidth
               />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField
+            </LibIuhGrid>
+            <LibIuhGrid size={{ xs: 12, sm: 6 }}>
+              <LibIuhTextField
                 label="Khóa học"
                 placeholder="K17 (2021 - 2025)"
                 value={form.course}
                 onChange={(e) => setForm({ ...form, course: e.target.value })}
                 fullWidth
               />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField
+            </LibIuhGrid>
+            <LibIuhGrid size={{ xs: 12, sm: 6 }}>
+              <LibIuhTextField
                 label="Email"
                 type="email"
                 placeholder="student@iuh.edu.vn"
@@ -211,27 +216,27 @@ export default function CreatePatronDialog({ open, onClose, onSuccess }: CreateP
                 helperText={errors.email}
                 fullWidth
               />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField
+            </LibIuhGrid>
+            <LibIuhGrid size={{ xs: 12, sm: 6 }}>
+              <LibIuhTextField
                 label="Số điện thoại"
                 placeholder="0987654321"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 fullWidth
               />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField
+            </LibIuhGrid>
+            <LibIuhGrid size={{ xs: 12, sm: 6 }}>
+              <LibIuhTextField
                 label="CMND / CCCD"
                 placeholder="079..."
                 value={form.identity_number}
                 onChange={(e) => setForm({ ...form, identity_number: e.target.value })}
                 fullWidth
               />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField
+            </LibIuhGrid>
+            <LibIuhGrid size={{ xs: 12, sm: 6 }}>
+              <LibIuhTextField
                 label="Hạn thẻ thư viện *"
                 type="date"
                 value={form.membership_expiry}
@@ -241,9 +246,9 @@ export default function CreatePatronDialog({ open, onClose, onSuccess }: CreateP
                 slotProps={{ inputLabel: { shrink: true } }}
                 fullWidth
               />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <TextField
+            </LibIuhGrid>
+            <LibIuhGrid size={{ xs: 12 }}>
+              <LibIuhTextField
                 label="Hộ khẩu thường trú / Địa chỉ"
                 placeholder="Số nhà, đường, phường/xã, quận/huyện..."
                 value={form.permanent_address}
@@ -252,31 +257,18 @@ export default function CreatePatronDialog({ open, onClose, onSuccess }: CreateP
                 rows={2}
                 fullWidth
               />
-            </Grid>
-          </Grid>
-        </DialogContent>
+            </LibIuhGrid>
+          </LibIuhGrid>
+        </LibIuhDialogContent>
 
-        <DialogActions sx={{ px: 3, py: 2 }}>
-          <Button onClick={handleClose} disabled={saving} variant="outlined" sx={{ textTransform: "none", borderRadius: 2 }}>
+        <LibIuhDialogActions sx={dialogActionsPxPySx}>
+          <LibIuhButton onClick={handleClose} disabled={saving} variant="outlined" sx={buttonOutlinedTextTransformBorderRadiusSx}>
             Hủy
-          </Button>
-          <Button
-            type="submit"
-            variant="contained"
-            disabled={saving}
-            startIcon={saving ? <CircularProgress size={18} /> : <PersonAddOutlinedIcon />}
-            sx={{
-              textTransform: "none",
-              borderRadius: 2,
-              fontWeight: 700,
-              bgcolor: "#8B0000",
-              "&:hover": { bgcolor: "#700000" },
-            }}
-          >
-            {saving ? "Đang lưu..." : "Thêm độc giả"}
-          </Button>
-        </DialogActions>
+          </LibIuhButton>
+          <LibIuhButton variant="contained" color="primary" data-appearance="solid" type="submit" disabled={saving} startIcon={saving ? <LibIuhCircularProgress size={18} /> : <PersonAddOutlinedIcon />} sx={buttonContainedTextTransformBorderRadiusSx}
+          >{saving ? "Đang lưu..." : "Thêm mới độc giả"}</LibIuhButton>
+        </LibIuhDialogActions>
       </form>
-    </Dialog>
+    </LibIuhDialog>
   );
 }

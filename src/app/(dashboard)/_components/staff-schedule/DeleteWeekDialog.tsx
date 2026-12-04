@@ -1,5 +1,7 @@
 "use client";
 
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { useCallback, useEffect, useState } from "react";
 import Modal from "antd/es/modal";
 import Alert from "antd/es/alert";
@@ -7,6 +9,15 @@ import Switch from "antd/es/switch";
 import { useColorMode } from "@/lib/mui-theme";
 import api from "@/lib/api-client";
 import type { StaffScheduleAssignment } from "@/lib/types";
+
+const divFontSizeColorStyle = { fontSize: "0.75rem", color: LIB_IUH_LEGACY_COLORS["#D97706"] } as const;
+const spanColorFontWeightStyle = { color: LIB_IUH_LEGACY_COLORS["#EF4444"], fontWeight: 700 } as const;
+
+const alertMarginBottomStyle = { marginBottom: 8 } as const;
+const alertMarginBottomStyle2 = { marginBottom: 12 } as const;
+const divLayoutStyle = { display: "flex", alignItems: "center", gap: 8, marginBottom: 8 } as const;
+const spanFontSizeFontWeightStyle = { fontSize: "0.75rem", fontWeight: 500 } as const;
+const alertMarginTopStyle = { marginTop: 12 } as const;
 
 interface Props {
   open: boolean;
@@ -94,9 +105,9 @@ export default function DeleteWeekDialog({ open, onClose, weekFrom, weekTo, affe
     >
       {result ? (
         <div>
-          <Alert title={result.message} type="success" showIcon style={{ marginBottom: 8 }} />
+          <Alert title={result.message} type="success" showIcon style={alertMarginBottomStyle} />
           {result.skipped > 0 && (
-            <div style={{ fontSize: "0.75rem", color: "#d97706" }}>
+            <div style={divFontSizeColorStyle}>
               Đã bỏ qua {result.skipped} ca trong quá khứ (không thể hủy).
             </div>
           )}
@@ -105,34 +116,34 @@ export default function DeleteWeekDialog({ open, onClose, weekFrom, weekTo, affe
         <Alert title="Toàn bộ lịch trong tuần này đã qua. Không có ca nào để hủy." type="warning" showIcon />
       ) : (
         <div>
-          <div style={{ padding: 12, borderRadius: 8, border: `1px solid ${isDark ? "#2E3345" : "#D0D7E2"}`, marginBottom: 12, background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)" }}>
-            <div style={{ fontSize: "0.75rem", color: isDark ? "#B8B0A4" : "#344054", marginBottom: 4 }}>
-              Thao tác này sẽ <span style={{ color: "#ef4444", fontWeight: 700 }}>hủy toàn bộ ca trực</span> từ hôm nay đến cuối tuần:
+          <div style={{ padding: 12, borderRadius: 8, border: `1px solid ${isDark ? LIB_IUH_LEGACY_COLORS["#2E3345"] : LIB_IUH_LEGACY_COLORS["#D0D7E2"]}`, marginBottom: 12, background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)" }}>
+            <div style={{ fontSize: "0.75rem", color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_COLORS.darkBorder, marginBottom: 4 }}>
+              Thao tác này sẽ <span style={spanColorFontWeightStyle}>hủy toàn bộ ca trực</span> từ hôm nay đến cuối tuần:
             </div>
-            <div style={{ fontWeight: 600, fontSize: "0.875rem", color: isDark ? "#EDE2DF" : "#101828" }}>
+            <div style={{ fontWeight: 600, fontSize: "0.875rem", color: isDark ? LIB_IUH_LEGACY_COLORS["#EDE2DF"] : LIB_IUH_COLORS.darkBackground }}>
               {effectiveFrom === today && weekFrom < today
                 ? `${fmtDate(today)} → ${fmtDate(weekTo)} (các ngày quá khứ đã bỏ qua)`
                 : `${fmtDate(weekFrom)} → ${fmtDate(weekTo)}`
               }
             </div>
-            <div style={{ fontSize: "0.7rem", color: isDark ? "#B8B0A4" : "#999", marginTop: 6 }}>
+            <div style={{ fontSize: "0.7rem", color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"], marginTop: 6 }}>
               Tất cả yêu cầu đăng ký ca (bids) và đổi ca (swaps) đang chờ duyệt liên quan cũng sẽ bị hủy tự động.
             </div>
           </div>
 
           {displayCount !== undefined && displayCount !== null && (
-            <Alert title={`${displayCount} ca trực sẽ bị ảnh hưởng trong khoảng thời gian này.`} type="info" showIcon style={{ marginBottom: 12 }} />
+            <Alert title={`${displayCount} ca trực sẽ bị ảnh hưởng trong khoảng thời gian này.`} type="info" showIcon style={alertMarginBottomStyle2} />
           )}
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+          <div style={divLayoutStyle}>
             <Switch checked={notify} onChange={setNotify} size="small" />
-            <span style={{ fontSize: "0.75rem", fontWeight: 500 }}>Gửi thông báo hủy lịch đến nhân viên</span>
+            <span style={spanFontSizeFontWeightStyle}>Gửi thông báo hủy lịch đến nhân viên</span>
           </div>
 
           {notify && (
             <div style={{
               fontSize: "0.7rem",
-              color: isDark ? "#93C5FD" : "#0A2540",
+              color: isDark ? LIB_IUH_LEGACY_COLORS["#93C5FD"] : LIB_IUH_COLORS.text,
               background: isDark ? "rgba(10,37,64,0.3)" : "rgba(10,37,64,0.06)",
               border: `1px solid ${isDark ? "rgba(147,197,253,0.3)" : "rgba(10,37,64,0.18)"}`,
               borderRadius: 6,
@@ -142,7 +153,7 @@ export default function DeleteWeekDialog({ open, onClose, weekFrom, weekTo, affe
             </div>
           )}
 
-          {error && <Alert title={error} type="error" showIcon closable onClose={() => setError(null)} style={{ marginTop: 12 }} />}
+          {error && <Alert title={error} type="error" showIcon closable onClose={() => setError(null)} style={alertMarginTopStyle} />}
         </div>
       )}
     </Modal>

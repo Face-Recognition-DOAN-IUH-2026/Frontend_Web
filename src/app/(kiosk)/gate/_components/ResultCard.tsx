@@ -1,6 +1,10 @@
 "use client";
 
-import { Avatar, Box, Chip, CircularProgress, Stack, Typography } from "@mui/material";
+
+
+
+import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAvatar, LibIuhBox, LibIuhChip, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ErrorIcon from "@mui/icons-material/Error";
 import CancelIcon from "@mui/icons-material/Cancel";
@@ -8,6 +12,35 @@ import LoginIcon from "@mui/icons-material/LoginOutlined";
 import LogoutIcon from "@mui/icons-material/LogoutOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import PulseAnimation from "./PulseAnimation";
+
+const shieldOutlinedIconFontSizeColorSx = { fontSize: 16, color: LIB_IUH_LEGACY_COLORS["#10B981"] } as const;
+const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#059669"] } as const;
+
+const checkCircleIconFontSizeSx = { fontSize: 64 } as const;
+const circularProgressColorSx = { color: "primary.main" } as const;
+const boxLayoutSx = {
+  position: "absolute",
+  inset: 0,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  pointerEvents: "none",
+} as const;
+const boxPositionZIndexSx = { position: "relative", zIndex: 1 } as const;
+const boxMbSx = { mb: 1.5 } as const;
+const loginIconFontSizeSx = { fontSize: 16 } as const;
+const boxMbSx2 = { mb: 2 } as const;
+const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: "center", mb: 1 } as const;
+const boxTextAlignSx = { textAlign: "left" } as const;
+const typographyH6FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.2 } as const;
+const typographyBody2FontFamilyFontWeightSx = {
+  fontFamily: "'JetBrains Mono', monospace",
+  fontWeight: 700,
+  color: "primary.main",
+  letterSpacing: 1,
+} as const;
+const typographyBody2MtSx = { mt: 0.5 } as const;
+const stackAlignItemsJustifyContentSx2 = { alignItems: "center", justifyContent: "center", mt: 1 } as const;
 
 export interface ResultCardProps {
   status: "success" | "error" | "unregistered" | "processing";
@@ -34,39 +67,39 @@ const statusConfig: Record<
   }
 > = {
   success: {
-    borderColor: "#10b981",
+    borderColor: LIB_IUH_LEGACY_COLORS["#10B981"],
     bgColor: "rgba(16, 185, 129, 0.08)",
     pulseColor: "emerald",
-    iconColor: "#10b981",
-    icon: <CheckCircleIcon sx={{ fontSize: 64 }} />,
+    iconColor: LIB_IUH_LEGACY_COLORS["#10B981"],
+    icon: <CheckCircleIcon sx={checkCircleIconFontSizeSx} />,
   },
   error: {
-    borderColor: "#ef4444",
+    borderColor: LIB_IUH_LEGACY_COLORS["#EF4444"],
     bgColor: "rgba(239, 68, 68, 0.08)",
     pulseColor: "red",
-    iconColor: "#ef4444",
-    icon: <ErrorIcon sx={{ fontSize: 64 }} />,
+    iconColor: LIB_IUH_LEGACY_COLORS["#EF4444"],
+    icon: <ErrorIcon sx={checkCircleIconFontSizeSx} />,
   },
   unregistered: {
-    borderColor: "#f59e0b",
+    borderColor: LIB_IUH_LEGACY_COLORS["#F59E0B"],
     bgColor: "rgba(245, 158, 11, 0.08)",
     pulseColor: "blue",
-    iconColor: "#f59e0b",
-    icon: <CancelIcon sx={{ fontSize: 64 }} />,
+    iconColor: LIB_IUH_LEGACY_COLORS["#F59E0B"],
+    icon: <CancelIcon sx={checkCircleIconFontSizeSx} />,
   },
   processing: {
     borderColor: "primary.main",
-    bgColor: "rgba(139, 0, 0, 0.05)",
+    bgColor: "rgba(48, 79, 254, 0.05)",
     pulseColor: "none",
     iconColor: "primary.main",
-    icon: <CircularProgress size={52} sx={{ color: "primary.main" }} />,
+    icon: <LibIuhCircularProgress size={52} sx={circularProgressColorSx} />,
   },
 };
 
 const messageColors: Record<string, string> = {
-  success: "#059669",
-  error: "#dc2626",
-  unregistered: "#d97706",
+  success: LIB_IUH_LEGACY_COLORS["#059669"],
+  error: LIB_IUH_LEGACY_COLORS["#DC2626"],
+  unregistered: LIB_IUH_LEGACY_COLORS["#D97706"],
   processing: "text.secondary",
 };
 
@@ -80,7 +113,7 @@ export default function ResultCard({
   const config = statusConfig[status];
 
   return (
-    <Box
+    <LibIuhBox
       sx={{
         position: "relative",
         border: 2,
@@ -100,117 +133,105 @@ export default function ResultCard({
       }}
     >
       {config.pulseColor !== "none" && (
-        <Box
-          sx={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            pointerEvents: "none",
-          }}
+        <LibIuhBox
+          sx={boxLayoutSx}
         >
           <PulseAnimation color={config.pulseColor} />
-        </Box>
+        </LibIuhBox>
       )}
 
-      <Box sx={{ position: "relative", zIndex: 1 }}>
+      <LibIuhBox sx={boxPositionZIndexSx}>
         {accessType && (
-          <Box sx={{ mb: 1.5 }}>
-            <Chip
+          <LibIuhBox sx={boxMbSx}>
+            <LibIuhChip
               size="small"
               icon={
                 accessType === "entry" ? (
-                  <LoginIcon sx={{ fontSize: 16 }} />
+                  <LoginIcon sx={loginIconFontSizeSx} />
                 ) : (
-                  <LogoutIcon sx={{ fontSize: 16 }} />
+                  <LogoutIcon sx={loginIconFontSizeSx} />
                 )
               }
               label={accessType === "entry" ? "CỔNG VÀO THƯ VIỆN" : "CỔNG RA THƯ VIỆN"}
               sx={{
                 bgcolor: accessType === "entry" ? "rgba(16,185,129,0.15)" : "rgba(59,130,246,0.15)",
-                color: accessType === "entry" ? "#059669" : "#2563eb",
+                color: accessType === "entry" ? LIB_IUH_LEGACY_COLORS["#059669"] : LIB_IUH_LEGACY_COLORS["#2563EB"],
                 border: "1px solid",
                 borderColor: accessType === "entry" ? "rgba(16,185,129,0.3)" : "rgba(59,130,246,0.3)",
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: "0.72rem",
                 letterSpacing: 0.5,
               }}
             />
-          </Box>
+          </LibIuhBox>
         )}
 
-        <Box sx={{ display: "flex", justifyContent: "center", mb: 1.5, color: config.iconColor }}>
+        <LibIuhBox sx={{ display: "flex", justifyContent: "center", mb: 1.5, color: config.iconColor }}>
           {config.icon}
-        </Box>
+        </LibIuhBox>
 
         {patronInfo && (
-          <Box sx={{ mb: 2 }}>
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", justifyContent: "center", mb: 1 }}>
-              <Avatar
+          <LibIuhBox sx={boxMbSx2}>
+            <LibIuhStack direction="row" spacing={1.5} sx={stackAlignItemsJustifyContentSx}>
+              <LibIuhAvatar
                 sx={{
-                  bgcolor: status === "success" ? "#10b981" : "primary.main",
+                  bgcolor: status === "success" ? LIB_IUH_LEGACY_COLORS["#10B981"] : "primary.main",
                   color: "white",
-                  fontWeight: 800,
+                  fontWeight: 700,
                   width: 44,
                   height: 44,
                   fontSize: "1.1rem",
                 }}
               >
                 {patronInfo.fullName.slice(0, 1).toUpperCase()}
-              </Avatar>
-              <Box sx={{ textAlign: "left" }}>
-                <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.2 }}>
+              </LibIuhAvatar>
+              <LibIuhBox sx={boxTextAlignSx}>
+                <LibIuhTypography variant="h6" sx={typographyH6FontWeightLineHeightSx}>
                   {patronInfo.fullName}
-                </Typography>
-                <Typography
+                </LibIuhTypography>
+                <LibIuhTypography
                   variant="body2"
-                  sx={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontWeight: 700,
-                    color: "primary.main",
-                    letterSpacing: 1,
-                  }}
+                  sx={typographyBody2FontFamilyFontWeightSx}
                 >
                   {patronInfo.mssv}
-                </Typography>
-              </Box>
-            </Stack>
+                </LibIuhTypography>
+              </LibIuhBox>
+            </LibIuhStack>
 
             {patronInfo.faculty && (
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+              <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MtSx}>
                 {patronInfo.faculty}
-              </Typography>
+              </LibIuhTypography>
             )}
 
             {confidence != null && (
-              <Stack
+              <LibIuhStack
                 direction="row"
                 spacing={0.75}
-                sx={{ alignItems: "center", justifyContent: "center", mt: 1 }}
+                sx={stackAlignItemsJustifyContentSx2}
               >
-                <ShieldOutlinedIcon sx={{ fontSize: 16, color: "#10b981" }} />
-                <Typography variant="caption" sx={{ fontWeight: 700, color: "#059669" }}>
+                <ShieldOutlinedIcon sx={shieldOutlinedIconFontSizeColorSx} />
+                <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
                   Độ tin cậy nhận diện: {Math.round(confidence * 100)}%
-                </Typography>
-              </Stack>
+                </LibIuhTypography>
+              </LibIuhStack>
             )}
-          </Box>
+          </LibIuhBox>
         )}
 
         {message && (
-          <Typography
+          <LibIuhTypography
             variant="subtitle1"
             sx={{
-              fontWeight: 800,
+              fontWeight: 700,
               color: messageColors[status],
               letterSpacing: 0.25,
             }}
           >
             {message}
-          </Typography>
+          </LibIuhTypography>
         )}
-      </Box>
-    </Box>
+      </LibIuhBox>
+    </LibIuhBox>
   );
 }

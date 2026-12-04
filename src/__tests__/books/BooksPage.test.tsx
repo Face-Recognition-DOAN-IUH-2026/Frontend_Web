@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import BooksPage from "@/app/(dashboard)/books/page";
 import * as apiClient from "@/lib/api-client";
@@ -8,6 +8,7 @@ import * as apiClient from "@/lib/api-client";
 let mockBooksResponseVal: any;
 let mockSearchResultsVal: any;
 let mockBarcodesVal: any;
+const mockPush = jest.fn();
 
 jest.mock("@/lib/api-client", () => {
   const mockObj = {
@@ -30,7 +31,7 @@ jest.mock("@/lib/api-client", () => {
 
 jest.mock("next/navigation", () => ({
   useRouter: () => ({
-    push: jest.fn(),
+    push: mockPush,
     replace: jest.fn(),
     prefetch: jest.fn(),
   }),
@@ -93,6 +94,30 @@ describe("BooksPage", () => {
     expect(screen.getByText("Harry Potter")).toBeInTheDocument();
   });
 
+  it("retries a failed book list request", async () => {
+    mockApi.listBooks.mockRejectedValueOnce(new Error("Books request failed"));
+    render(<BooksPage />);
+
+    const retry = await screen.findByRole("button", { name: "Thử lại" });
+    expect(screen.getByText("Books request failed")).toBeInTheDocument();
+    await userEvent.click(retry);
+
+    expect(await screen.findByText("The Lord of the Rings")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Thử lại" })).not.toBeInTheDocument();
+  });
+
+  it("filters table rows through the Figma status tabs", async () => {
+    const user = userEvent.setup();
+    render(<BooksPage />);
+    await screen.findByText("Harry Potter");
+    await user.click(screen.getByRole("tab", { name: /Có sẵn/i }));
+    expect(screen.getByText("The Lord of the Rings")).toBeInTheDocument();
+    expect(screen.queryByText("Harry Potter")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: /Hết bản sao sẵn có/i }));
+    expect(screen.getByText("Harry Potter")).toBeInTheDocument();
+    expect(screen.queryByText("The Lord of the Rings")).not.toBeInTheDocument();
+  });
+
   it("shows search input", async () => {
     render(<BooksPage />);
 
@@ -105,7 +130,7 @@ describe("BooksPage", () => {
     render(<BooksPage />);
 
     await waitFor(() => {
-      expect(screen.getByText("HẾT BẢN SAO SẴN CÓ")).toBeInTheDocument();
+      expect(screen.getByText(/hết bản sao sẵn có/i, { selector: "p" })).toBeInTheDocument();
     });
     // Page has 1 out-of-stock book but the warehouse total is 7
     expect(screen.getByText("7 đầu sách cần bổ sung")).toBeInTheDocument();
@@ -138,9 +163,9 @@ describe("BooksPage", () => {
   it("shows zero available copies for fully borrowed book", async () => {
     render(<BooksPage />);
 
-    await waitFor(() => {
-      expect(screen.getByText("0")).toBeInTheDocument();
-    });
+    const row = (await screen.findByText("Harry Potter")).closest("tr");
+    expect(row).not.toBeNull();
+    expect(within(row!).getByText("0")).toBeInTheDocument();
   });
 
   it("calls listBooks with search query when typing in search", async () => {
@@ -214,6 +239,14 @@ describe("BooksPage", () => {
     await userEvent.click(saveButton);
 
     expect(mockApi.updateBookQuantity).not.toHaveBeenCalled();
+  });
+
+  it("opens the create page from the add book button", async () => {
+    render(<BooksPage />);
+    await userEvent.click(await screen.findByRole("button", { name: "Thêm mới đầu sách" }));
+
+    expect(mockPush).toHaveBeenCalledWith("/books/new");
+    expect(screen.queryByText("Chọn phương thức nhập dữ liệu Excel")).not.toBeInTheDocument();
   });
 
   it("opens import choice modal when clicking 'Nhập Excel' button", async () => {

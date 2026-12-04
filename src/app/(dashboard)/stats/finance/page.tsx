@@ -1,17 +1,12 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Stack,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { useTheme } from "@mui/material";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoneyOutlined";
 import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
 import QrCode2Icon from "@mui/icons-material/QrCode2Outlined";
@@ -19,7 +14,16 @@ import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import type { FinanceStats } from "@/lib/types";
-import { StatCard, ChartCard, SectionLayout, TabNavigation, KpiGrid, type KpiCardProps } from "../_components";
+import LibIuhReportStatCard from "@/shared/LibIuhReportStatCard";
+import LibIuhChartCard from "@/shared/LibIuhChartCard";
+import LibIuhSectionLayout from "@/shared/LibIuhSectionLayout";
+import LibIuhTabNavigation from "@/shared/LibIuhTabNavigation";
+import LibIuhKpiGrid from "@/shared/LibIuhKpiGrid";
+import type { KpiCardProps } from "@/shared/LibIuhKpiGrid";
+
+const boxMtSx = { mt: 3 } as const;
+const typographyH6FontWeightMbSx = { fontWeight: 700, mb: 2 } as const;
+const stackFlexWrapSx = { flexWrap: "wrap" } as const;
 
 const BarChart = dynamic(() => import("recharts").then((m) => m.BarChart), { ssr: false });
 const Bar = dynamic(() => import("recharts").then((m) => m.Bar), { ssr: false });
@@ -72,7 +76,7 @@ export default function FinancePage() {
           label: "Tổng tiền phạt đã thu",
           value: formatCurrency(data.collected_total),
           icon: <AttachMoneyIcon />,
-          gradient: "linear-gradient(135deg, #059669 0%, #047857 100%)",
+          gradient: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`,
           delta: `${data.paid_count} lượt đã thanh toán`,
           deltaColor: "success" as const,
           pct: data.paid_count > 0 ? Math.min(100, (data.paid_count / (data.paid_count + data.unpaid_count)) * 100) : 0,
@@ -81,7 +85,7 @@ export default function FinancePage() {
           label: "Tiền mặt (Cash)",
           value: formatCurrency(data.by_method.cash),
           icon: <AccountBalanceWalletIcon />,
-          gradient: "linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)",
+          gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`,
           delta: "Thu trực tiếp tại quầy",
           deltaColor: "default" as const,
         },
@@ -89,7 +93,7 @@ export default function FinancePage() {
           label: "Chuyển khoản QR",
           value: formatCurrency(data.by_method.qr ?? data.by_method.qr_code ?? 0),
           icon: <QrCode2Icon />,
-          gradient: "linear-gradient(135deg, #D4AF37 0%, #B89628 100%)",
+          gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.warning} 0%, ${LIB_IUH_COLORS.warning} 100%)`,
           delta: "Cổng thanh toán điện tử",
           deltaColor: "default" as const,
         },
@@ -97,7 +101,7 @@ export default function FinancePage() {
           label: "Tiền phạt tồn đọng",
           value: formatCurrency(data.outstanding_total),
           icon: <WarningAmberIcon />,
-          gradient: "linear-gradient(135deg, #DC2626 0%, #B91C1C 100%)",
+          gradient: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#DC2626"]} 0%, ${LIB_IUH_LEGACY_COLORS["#B91C1C"]} 100%)`,
           delta: `${data.unpaid_count} lượt chưa thanh toán`,
           deltaColor: data.outstanding_total > 0 ? "error" : "success",
           pct: data.unpaid_count > 0 ? Math.min(100, (data.unpaid_count / (data.paid_count + data.unpaid_count)) * 100) : 0,
@@ -106,45 +110,46 @@ export default function FinancePage() {
     : [];
 
   return (
-    <Stack spacing={3} >
-      <TabNavigation tabs={tabs} />
+    <LibIuhStack spacing={3} >
 
-      <SectionLayout
+
+      <LibIuhSectionLayout
+        navigation={<LibIuhTabNavigation tabs={tabs} />}
         title="Thống kê tài chính & Tiền phạt"
         subtitle="Tổng hợp tiền phạt đã thu theo phương thức thanh toán và xu hướng 12 tháng"
         icon={<AttachMoneyIcon />}
         actions={
-          <Button size="small" startIcon={<RefreshIcon />} onClick={fetchData} disabled={loading}>
-            {loading ? <CircularProgress size={20} /> : "Làm mới"}
-          </Button>
+          <LibIuhButton size="small" startIcon={<RefreshIcon />} onClick={fetchData} disabled={loading}>
+            {loading ? <LibIuhCircularProgress size={20} /> : "Làm mới"}
+          </LibIuhButton>
         }
-        kpiCards={<KpiGrid cards={kpiCards} />}
+        kpiCards={<LibIuhKpiGrid cards={kpiCards} />}
       >
         {loading && (
-          <Chip variant="outlined" label="Đang tải dữ liệu..." icon={<CircularProgress size={16} />} color="info" />
+          <LibIuhChip variant="outlined" label="Đang tải dữ liệu..." icon={<LibIuhCircularProgress size={16} />} color="info" />
         )}
 
         {error && (
-          <Alert
+          <LibIuhAlert
             severity="error"
             action={
-              <Button color="inherit" size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
+              <LibIuhButton color="inherit" size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
                 Thử lại
-              </Button>
+              </LibIuhButton>
             }
           >
             {error}
-          </Alert>
+          </LibIuhAlert>
         )}
 
         {isEmpty && (
-          <Alert severity="info">
+          <LibIuhAlert severity="info">
             Chưa có dữ liệu tài chính. Hiện chưa có bản ghi thu tiền phạt hoặc nợ phạt nào trong hệ thống.
-          </Alert>
+          </LibIuhAlert>
         )}
 
         {data && data.monthly && data.monthly.length > 0 && (
-          <ChartCard
+          <LibIuhChartCard
             title="Doanh thu tiền phạt theo tháng"
             subtitle="12 tháng gần nhất"
             height={350}
@@ -169,50 +174,50 @@ export default function FinancePage() {
                   labelStyle={{ color: theme.palette.text.secondary, fontWeight: 700 }}
                   formatter={(val: any) => [formatCurrency(Number(val) || 0), "Doanh thu"]}
                 />
-                <Bar dataKey="collected" name="Tiền phạt đã thu" fill={theme.palette.mode === "dark" ? "#34D399" : "#059669"} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="collected" name="Tiền phạt đã thu" fill={theme.palette.mode === "dark" ? LIB_IUH_LEGACY_COLORS["#34D399"] : LIB_IUH_LEGACY_COLORS["#059669"]} radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
-          </ChartCard>
+          </LibIuhChartCard>
         )}
 
         {data && (
-          <Box sx={{ mt: 3 }}>
-            <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
+          <LibIuhBox sx={boxMtSx}>
+            <LibIuhTypography variant="h6" sx={typographyH6FontWeightMbSx}>
               Chi tiết phương thức thanh toán
-            </Typography>
-            <Stack direction="row" spacing={2} sx={{ flexWrap: "wrap" }}>
-              <Chip
+            </LibIuhTypography>
+            <LibIuhStack direction="row" spacing={2} sx={stackFlexWrapSx}>
+              <LibIuhChip
                 label={`Tiền mặt: ${formatCurrency(data.by_method.cash)}`}
                 icon={<AccountBalanceWalletIcon />}
                 size="medium"
                 color="info"
                 variant="outlined"
               />
-              <Chip
+              <LibIuhChip
                 label={`QR Code: ${formatCurrency(data.by_method.qr ?? data.by_method.qr_code ?? 0)}`}
                 icon={<QrCode2Icon />}
                 size="medium"
                 color="warning"
                 variant="outlined"
               />
-              <Chip
+              <LibIuhChip
                 label={`Tổng thu: ${formatCurrency(data.collected_total)}`}
                 icon={<AttachMoneyIcon />}
                 size="medium"
                 color="success"
                 variant="outlined"
               />
-              <Chip
+              <LibIuhChip
                 label={`Còn nợ: ${formatCurrency(data.outstanding_total)}`}
                 icon={<WarningAmberIcon />}
                 size="medium"
                 color="error"
                 variant="outlined"
               />
-            </Stack>
-          </Box>
+            </LibIuhStack>
+          </LibIuhBox>
         )}
-      </SectionLayout>
-    </Stack>
+      </LibIuhSectionLayout>
+    </LibIuhStack>
   );
 }

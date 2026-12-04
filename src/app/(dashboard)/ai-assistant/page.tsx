@@ -1,32 +1,13 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogTitle, LibIuhDialogContent, LibIuhDialogActions, LibIuhDivider, LibIuhIconButton, LibIuhList, LibIuhListItem, LibIuhListItemIcon, LibIuhListItemText, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhFlexibleBox, LibIuhBoldText, LibIuhStartAlignedStack, LibIuhBlockText } from "@/shared/primitives";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Divider,
-  IconButton,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
-  Paper,
-  Stack,
-  TextField,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import SendIcon from "@mui/icons-material/SendOutlined";
 import AssistantIcon from "@mui/icons-material/SupportAgentOutlined";
 import WarningIcon from "@mui/icons-material/WarningAmberOutlined";
@@ -44,10 +25,10 @@ import AutoStoriesOutlinedIcon from "@mui/icons-material/AutoStoriesOutlined";
 import LightbulbOutlinedIcon from "@mui/icons-material/LightbulbOutlined";
 
 import Markdown from "react-markdown";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
-import LoadingOverlay from "@/app/(dashboard)/_components/ui/LoadingOverlay";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
+import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import api from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
@@ -55,6 +36,96 @@ import BookCard, { parseBookCard } from "@/app/(dashboard)/_components/BookCard"
 import LibraryHoursCard, { type LibraryScheduleData } from "@/app/(dashboard)/_components/LibraryHoursCard";
 import { fadeInUp } from "@/lib/animations";
 import type { AIToolSummary } from "@/lib/types";
+import { styled } from "@mui/material/styles";
+
+const typographyBody2FontWeightColorSx = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#10B981"] } as const;
+const boxWidthBgcolorSx4 = { width: 4, bgcolor: LIB_IUH_LEGACY_COLORS["#EF4444"], flexShrink: 0 } as const;
+
+const searchIconFontSizeSx = { fontSize: 16 } as const;
+const stackHeightOverflowSx = { height: "100%", overflow: "hidden" } as const;
+const chipOutlinedColorBorderColorSx = { color: "text.secondary", borderColor: "divider", fontWeight: 600, fontSize: "0.72rem" } as const;
+const boxFlexDisplaySx = { flex: 1, display: "flex", flexDirection: "column", overflow: "hidden", m: 0, borderRadius: 0 } as const;
+const boxFlexOverflowYSx = { flex: 1, overflowY: "auto", px: 3, py: 2 } as const;
+const avatarWidthHeightSx = { width: 72, height: 72, bgcolor: "rgba(48, 79, 254,0.12)", border: "2px solid rgba(48, 79, 254,0.25)" } as const;
+const smartToyIconFontSizeColorSx = { fontSize: 36, color: "primary.main" } as const;
+const boxDisplayFlexWrapSx = { display: "flex", flexWrap: "wrap", gap: 1, justifyContent: "center", maxWidth: 640, mx: "auto" } as const;
+const boxPxPySx = { px: 3, py: 2, borderTop: 1, borderColor: "divider", bgcolor: "background.paper" } as const;
+const alertMbBorderRadiusSx = { mb: 1.5, borderRadius: 2 } as const;
+const boxDisplayGapSx = {
+  display: "flex",
+  gap: 1,
+  overflowX: "auto",
+  pb: 1.25,
+  mb: 1,
+  scrollbarWidth: "none",
+  "&::-webkit-scrollbar": { display: "none" },
+} as const;
+const paperOutlinedPBorderRadiusSx = {
+  p: 1,
+  borderRadius: 1,
+  borderColor: "divider",
+  transition: "border-color 0.2s, box-shadow 0.2s",
+  "&:focus-within": { borderColor: "primary.main", boxShadow: "0 0 0 2px rgba(48, 79, 254,0.12)" },
+} as const;
+const stackAlignItemsSx = { alignItems: "flex-end" } as const;
+const textFieldStandardPxSx = {
+  px: 1,
+  "& .MuiInput-root": { borderBottom: "none" },
+  "& .MuiInput-root:before": { borderBottom: "none" },
+  "& .MuiInput-root:after": { borderBottom: "none" },
+} as const;
+const sendIconFontSizeSx = { fontSize: 20 } as const;
+const typographyCaptionMtDisplaySx = { mt: 0.75, display: "block", textAlign: "center", fontSize: "0.7rem" } as const;
+const dialogTitleLayoutSx = { fontWeight: 700, display: "flex", alignItems: "center", gap: 1.5 } as const;
+const typographyBody2MbSx = { mb: 2 } as const;
+const listPtSx = { pt: 0 } as const;
+const smartToyIconFontSizeSx = { fontSize: 18 } as const;
+const stackAlignItemsMbSx = { alignItems: "center", mb: 0.5 } as const;
+const chipHeightFontSizeSx = { height: 20, fontSize: "0.68rem" } as const;
+const typographyBody2TextAlignPySx = { textAlign: "center", py: 3 } as const;
+const dialogActionsPxPySx = { px: 3, py: 1.5 } as const;
+const paperOutlinedPBorderRadiusSx2 = { p: 2, borderRadius: 2, borderColor: "error.main", overflow: "hidden" } as const;
+const boxDisplaySx = { display: "flex" } as const;
+const boxWidthBgcolorSx = { width: 4, bgcolor: "error.main", flexShrink: 0 } as const;
+const boxFlexPlSx = { flex: 1, pl: 1.5 } as const;
+const avatarWidthHeightSx2 = { width: 32, height: 32, bgcolor: "error.main", fontSize: 14 } as const;
+const chipFontWeightFontSizeSx = { fontWeight: 700, fontSize: 10, height: 20 } as const;
+const typographyBody2FontSizeFontWeightSx = { fontSize: 12, fontWeight: 500, mt: 0.25 } as const;
+const chipFontWeightFontSizeSx2 = { fontWeight: 700, fontSize: 11, mb: 1, height: 24 } as const;
+const paperBorderRadiusOverflowSx = { borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "divider" } as const;
+const LibIuhPaperBorderRadiusOverflow = styled(LibIuhPaper)(({ theme }) => theme.unstable_sx(paperBorderRadiusOverflowSx)) as typeof LibIuhPaper;
+const boxFlexPSx = { flex: 1, p: 1.5 } as const;
+const typographyBody2FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.3, fontSize: 13 } as const;
+const typographyCaptionDisplayLineHeightSx = { display: "block", lineHeight: 1.4 } as const;
+const stackMtFlexWrapSx = { mt: 0.75, flexWrap: "wrap", gap: 0.5 } as const;
+const chipOutlinedFontSizeHeightSx = { fontSize: 10, height: 20, fontWeight: 600, borderRadius: 1.5 } as const;
+const chipOutlinedFontSizeHeightSx2 = { fontSize: 10, height: 20, fontFamily: "monospace", borderRadius: 1.5 } as const;
+const chipFontSizeHeightSx = { fontSize: 10, height: 20, fontWeight: 700, borderRadius: 1.5 } as const;
+const chipOutlinedMtFontSizeSx = { mt: 0.5, fontSize: 10, height: 20, fontWeight: 700, fontFamily: "monospace", borderRadius: 1.5 } as const;
+const paperBorderRadiusOverflowSx2 = { borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "error.main" } as const;
+const boxFlexSx = { flex: 1 } as const;
+const typographyBody2FontWeightFontSizeSx = { fontWeight: 700, fontSize: 13 } as const;
+const chipMtFontSizeSx = { mt: 0.5, fontSize: 10, height: 20, fontWeight: 700, borderRadius: 1.5 } as const;
+const boxWidthBgcolorSx2 = { width: 4, bgcolor: "primary.main", flexShrink: 0 } as const;
+const stackMtFlexWrapSx2 = { mt: 0.5, flexWrap: "wrap", gap: 0.5 } as const;
+const chipOutlinedFontSizeHeightSx3 = { fontSize: 10, height: 20, borderRadius: 1.5 } as const;
+const paperPBorderRadiusSx = { p: 2, borderRadius: 2, border: "1px solid", borderColor: "divider" } as const;
+const chipHeightFontSizeSx2 = { height: 20, fontSize: 10, fontWeight: 700, borderRadius: 1.5 } as const;
+const chipOutlinedHeightFontSizeSx = { height: 20, fontSize: 10, borderRadius: 1.5 } as const;
+const boxWidthBgcolorSx3 = { width: 4, bgcolor: "secondary.main", flexShrink: 0 } as const;
+const typographyBody2FontWeightMbSx = { fontWeight: 700, mb: 0.75, fontSize: 13 } as const;
+const paperOutlinedPBorderRadiusSx3 = { p: 1, borderRadius: 1 } as const;
+const typographyBody2FontWeightFontSizeSx2 = { fontWeight: 700, fontSize: 12 } as const;
+const stackAlignItemsMbSx2 = { alignItems: "center", mb: 1 } as const;
+const typographyCaptionFontWeightDisplaySx = { fontWeight: 700, display: "block", lineHeight: 1.3 } as const;
+const typographyCaptionFontSizeSx = { fontSize: 10 } as const;
+const chipFontSizeHeightSx2 = { fontSize: 9, height: 18, fontWeight: 600, borderRadius: 1.5 } as const;
+const assistantIconFontSizeSx = { fontSize: { xs: 16, sm: 18 } } as const;
+const boxDisplayFlexDirectionSx = { display: "flex", flexDirection: "column", gap: 0.5, flex: 1, minWidth: 0 } as const;
+const typographyWhiteSpaceLineHeightSx = { whiteSpace: "pre-wrap", lineHeight: 1.65, fontSize: { xs: "0.875rem", sm: "0.925rem" } } as const;
+const stackMaxWidthMtSx = { maxWidth: "100%", mt: 0.5 } as const;
+const typographyCaptionFontSizeSx2 = { fontSize: "0.7rem" } as const;
+const checkIconFontSizeSx = { fontSize: 14 } as const;
 
 interface Message {
   id: string;
@@ -109,12 +180,12 @@ function getFriendlyToolDescription(name: string, fallbackDesc: string): string 
 const STORAGE_KEY = "ai-assistant-session";
 
 const SUGGESTIONS = [
-  { label: "Tìm sách về AI", icon: <SearchIcon sx={{ fontSize: 16 }} />, color: "#0A2540" },
-  { label: "Lịch trực hôm nay", icon: <ScheduleIcon sx={{ fontSize: 16 }} />, color: "#8B0000" },
-  { label: "Sách quá hạn", icon: <WarningIcon sx={{ fontSize: 16 }} />, color: "#DC2626" },
-  { label: "Giờ mở cửa", icon: <AccessTimeIcon sx={{ fontSize: 16 }} />, color: "#059669" },
-  { label: "Quy định mượn trả", icon: <RuleIcon sx={{ fontSize: 16 }} />, color: "#D97706" },
-  { label: "Độc giả trong thư viện", icon: <GroupsIcon sx={{ fontSize: 16 }} />, color: "#0F3C5C" },
+  { label: "Tìm sách về AI", icon: <SearchIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.text },
+  { label: "Lịch trực hôm nay", icon: <ScheduleIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.primary },
+  { label: "Sách quá hạn", icon: <WarningIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_LEGACY_COLORS["#DC2626"] },
+  { label: "Giờ mở cửa", icon: <AccessTimeIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_LEGACY_COLORS["#059669"] },
+  { label: "Quy định mượn trả", icon: <RuleIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_LEGACY_COLORS["#D97706"] },
+  { label: "Độc giả trong thư viện", icon: <GroupsIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.textSecondary },
 ];
 
 async function chat(message: string, sessionId?: string, role?: string) {
@@ -238,27 +309,27 @@ export default function AiAssistantPage() {
     const role = user?.role || "patron";
     if (role === "admin") {
       return [
-        { label: "Tất cả ca trực hôm nay", icon: <ScheduleIcon sx={{ fontSize: 16 }} />, color: "#8B0000", prompt: "Xem tất cả lịch trực của nhân viên hôm nay" },
-        { label: "Sách quá hạn", icon: <WarningIcon sx={{ fontSize: 16 }} />, color: "#DC2626", prompt: "Danh sách sách đang mượn quá hạn" },
-        { label: "Độc giả trong thư viện", icon: <GroupsIcon sx={{ fontSize: 16 }} />, color: "#0F3C5C", prompt: "Hiện có bao nhiêu bạn đọc đang ở trong thư viện?" },
-        { label: "Tìm sách AI", icon: <SearchIcon sx={{ fontSize: 16 }} />, color: "#0A2540", prompt: "Tìm sách về Trí tuệ nhân tạo và Machine Learning" },
-        { label: "Quy định mượn trả", icon: <RuleIcon sx={{ fontSize: 16 }} />, color: "#D97706", prompt: "Cho tôi biết quy định mượn trả sách và thời hạn tối đa" },
+        { label: "Tất cả ca trực hôm nay", icon: <ScheduleIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.primary, prompt: "Xem tất cả lịch trực của nhân viên hôm nay" },
+        { label: "Sách quá hạn", icon: <WarningIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_LEGACY_COLORS["#DC2626"], prompt: "Danh sách sách đang mượn quá hạn" },
+        { label: "Độc giả trong thư viện", icon: <GroupsIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.textSecondary, prompt: "Hiện có bao nhiêu bạn đọc đang ở trong thư viện?" },
+        { label: "Tìm sách AI", icon: <SearchIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.text, prompt: "Tìm sách về Trí tuệ nhân tạo và Machine Learning" },
+        { label: "Quy định mượn trả", icon: <RuleIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_LEGACY_COLORS["#D97706"], prompt: "Cho tôi biết quy định mượn trả sách và thời hạn tối đa" },
       ];
     }
     if (role === "staff") {
       return [
-        { label: "Lịch trực của tôi hôm nay", icon: <ScheduleIcon sx={{ fontSize: 16 }} />, color: "#8B0000", prompt: "Xem lịch trực của tôi hôm nay" },
-        { label: "Sách quá hạn", icon: <WarningIcon sx={{ fontSize: 16 }} />, color: "#DC2626", prompt: "Danh sách sách đang mượn quá hạn" },
-        { label: "Giờ mở cửa", icon: <AccessTimeIcon sx={{ fontSize: 16 }} />, color: "#059669", prompt: "Giờ mở cửa phục vụ của thư viện hôm nay" },
-        { label: "Độc giả trong thư viện", icon: <GroupsIcon sx={{ fontSize: 16 }} />, color: "#0F3C5C", prompt: "Hiện có bao nhiêu bạn đọc đang ở trong thư viện?" },
-        { label: "Tìm giáo trình CNTT", icon: <SearchIcon sx={{ fontSize: 16 }} />, color: "#0A2540", prompt: "Tìm sách giáo trình Công nghệ thông tin" },
+        { label: "Lịch trực của tôi hôm nay", icon: <ScheduleIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.primary, prompt: "Xem lịch trực của tôi hôm nay" },
+        { label: "Sách quá hạn", icon: <WarningIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_LEGACY_COLORS["#DC2626"], prompt: "Danh sách sách đang mượn quá hạn" },
+        { label: "Giờ mở cửa", icon: <AccessTimeIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_LEGACY_COLORS["#059669"], prompt: "Giờ mở cửa phục vụ của thư viện hôm nay" },
+        { label: "Độc giả trong thư viện", icon: <GroupsIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.textSecondary, prompt: "Hiện có bao nhiêu bạn đọc đang ở trong thư viện?" },
+        { label: "Tìm giáo trình CNTT", icon: <SearchIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.text, prompt: "Tìm sách giáo trình Công nghệ thông tin" },
       ];
     }
     return [
-      { label: "Tìm sách Lập trình & AI", icon: <SearchIcon sx={{ fontSize: 16 }} />, color: "#0A2540", prompt: "Tìm cho tôi sách về Lập trình và Trí tuệ nhân tạo" },
-      { label: "Giờ mở cửa thư viện", icon: <AccessTimeIcon sx={{ fontSize: 16 }} />, color: "#059669", prompt: "Thư viện mở cửa vào những khung giờ nào?" },
-      { label: "Quy định mượn sách", icon: <RuleIcon sx={{ fontSize: 16 }} />, color: "#D97706", prompt: "Sinh viên được mượn tối đa bao nhiêu cuốn sách và trong bao lâu?" },
-      { label: "Vị trí phòng đọc", icon: <GroupsIcon sx={{ fontSize: 16 }} />, color: "#0F3C5C", prompt: "Phòng đọc và các khu vực tự học nằm ở tầng mấy?" },
+      { label: "Tìm sách Lập trình & AI", icon: <SearchIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.text, prompt: "Tìm cho tôi sách về Lập trình và Trí tuệ nhân tạo" },
+      { label: "Giờ mở cửa thư viện", icon: <AccessTimeIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_LEGACY_COLORS["#059669"], prompt: "Thư viện mở cửa vào những khung giờ nào?" },
+      { label: "Quy định mượn sách", icon: <RuleIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_LEGACY_COLORS["#D97706"], prompt: "Sinh viên được mượn tối đa bao nhiêu cuốn sách và trong bao lâu?" },
+      { label: "Vị trí phòng đọc", icon: <GroupsIcon sx={searchIconFontSizeSx} />, color: LIB_IUH_COLORS.textSecondary, prompt: "Phòng đọc và các khu vực tự học nằm ở tầng mấy?" },
     ];
   }, [user?.role]);
 
@@ -394,9 +465,9 @@ export default function AiAssistantPage() {
   };
 
   const stats = [
-    { key: "msg", label: "Tin nhắn", value: messages.length, gradient: "linear-gradient(135deg, #8B0000 0%, #700000 100%)" },
-    { key: "session", label: "Phiên", value: sessionId ? sessionId.slice(0, 6) : "Mới", gradient: "linear-gradient(135deg, #059669 0%, #047857 100%)" },
-    { key: "status", label: "Trạng thái", value: loading ? "Xử lý..." : "Sẵn sàng", gradient: "linear-gradient(135deg, #D97706 0%, #B45309 100%)" },
+    { key: "msg", label: "Tin nhắn", value: messages.length, gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)` },
+    { key: "session", label: "Phiên", value: sessionId ? sessionId.slice(0, 6) : "Mới", gradient: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)` },
+    { key: "status", label: "Trạng thái", value: loading ? "Xử lý..." : "Sẵn sàng", gradient: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#D97706"]} 0%, ${LIB_IUH_LEGACY_COLORS["#B45309"]} 100%)` },
   ];
 
   const showEmpty = messages.length <= 1 && messages[0]?.role === "assistant";
@@ -406,30 +477,25 @@ export default function AiAssistantPage() {
     .join(" • ");
 
   return (
-    <Stack spacing={3} sx={{ height: "100%", overflow: "hidden" }}>
-      <PageHeader
+    <LibIuhStack spacing={3} sx={stackHeightOverflowSx}>
+      <LibIuhPageHeader
         title="AI Trợ lý"
         icon={SmartToyIcon}
         statBadges={statBadges}
         onRefresh={clearChat}
         actions={
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <Button
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
+            <LibIuhButton
               variant="outlined"
               size="small"
               startIcon={<BuildOutlinedIcon />}
               onClick={() => setToolsModalOpen(true)}
-              sx={{
-                textTransform: "none",
-                fontWeight: 700,
-                borderRadius: 1.5,
-              }}
             >
               Khả năng hỗ trợ ({tools.length})
-            </Button>
+            </LibIuhButton>
 
             {isAdmin && (
-              <Button
+              <LibIuhButton
                 variant="outlined"
                 size="small"
                 startIcon={<AutoStoriesOutlinedIcon />}
@@ -438,19 +504,19 @@ export default function AiAssistantPage() {
                   textTransform: "none",
                   fontWeight: 700,
                   borderRadius: 1.5,
-                  borderColor: "#0A2540",
-                  color: "#0A2540",
-                  bgcolor: alpha("#0A2540", 0.04),
+                  borderColor: LIB_IUH_COLORS.text,
+                  color: LIB_IUH_COLORS.text,
+                  bgcolor: alpha(LIB_IUH_COLORS.text, 0.04),
                   "&:hover": {
-                    bgcolor: alpha("#0A2540", 0.1),
+                    bgcolor: alpha(LIB_IUH_COLORS.text, 0.1),
                   },
                 }}
               >
                 Kho tài liệu thư viện
-              </Button>
+              </LibIuhButton>
             )}
 
-            <Button
+            <LibIuhButton
               variant="outlined"
               size="small"
               startIcon={<AddCommentOutlinedIcon />}
@@ -461,44 +527,45 @@ export default function AiAssistantPage() {
                 borderRadius: 1.5,
                 borderColor: "primary.main",
                 color: "primary.main",
-                bgcolor: alpha("#8B0000", 0.04),
+                bgcolor: alpha(LIB_IUH_COLORS.primary, 0.04),
                 "&:hover": {
-                  bgcolor: alpha("#8B0000", 0.1),
+                  bgcolor: alpha(LIB_IUH_COLORS.primary, 0.1),
                   borderColor: "primary.main",
                 },
               }}
             >
               Đoạn chat mới
-            </Button>
+            </LibIuhButton>
             {sessionId ? (
-              <Chip
+              <LibIuhChip
                 label={`Phiên: ${sessionId.slice(0, 8)}...`}
                 size="small"
-                sx={{ color: "text.secondary", borderColor: "divider", fontWeight: 600, fontSize: "0.72rem" }}
+                sx={chipOutlinedColorBorderColorSx}
                 variant="outlined"
               />
             ) : null}
-          </Stack>
+          </LibIuhCenteredStack>
         }
       />
+<LibIuhPageBody>
 
-      <Box sx={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden", m: 0, borderRadius: 0 }}>
-        <DashboardCard noPadding>
-        <Box sx={{ flex: 1, overflowY: "auto", px: 3, py: 2 }}>
-          <Stack spacing={2.5}>
+      <LibIuhBox sx={boxFlexDisplaySx}>
+        <LibIuhDashboardCard noPadding>
+        <LibIuhBox sx={boxFlexOverflowYSx}>
+          <LibIuhStack spacing={2.5}>
             {showEmpty ? (
-              <EmptyState
+              <LibIuhEmptyState
                 icon={
-                  <Avatar sx={{ width: 72, height: 72, bgcolor: "rgba(139,0,0,0.12)", border: "2px solid rgba(139,0,0,0.25)" }}>
-                    <SmartToyIcon sx={{ fontSize: 36, color: "primary.main" }} />
-                  </Avatar>
+                  <LibIuhAvatar sx={avatarWidthHeightSx}>
+                    <SmartToyIcon sx={smartToyIconFontSizeColorSx} />
+                  </LibIuhAvatar>
                 }
                 title="Trợ lý AI Thư viện IUH"
                 description="Hỏi tôi về sách, lịch trực, quy định thư viện, vị trí phòng đọc..."
                 action={
-                  <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, justifyContent: "center", maxWidth: 640, mx: "auto" }}>
+                  <LibIuhBox sx={boxDisplayFlexWrapSx}>
                     {roleSuggestions.map((s) => (
-                      <Button
+                      <LibIuhButton
                         key={s.label}
                         startIcon={s.icon}
                         variant="outlined"
@@ -518,42 +585,34 @@ export default function AiAssistantPage() {
                         }}
                       >
                         {s.label}
-                      </Button>
+                      </LibIuhButton>
                     ))}
-                  </Box>
+                  </LibIuhBox>
                 }
               />
             ) : (
               messages.map((msg) => <MessageBubble key={msg.id} msg={msg} />)
             )}
 
-            <LoadingOverlay loading={loading} message="AI đang suy nghĩ..." />
+            <LibIuhLoadingOverlay loading={loading} message="AI đang suy nghĩ..." />
 
             <div ref={bottomRef} />
-          </Stack>
-        </Box>
+          </LibIuhStack>
+        </LibIuhBox>
 
-        <Box sx={{ px: 3, py: 2, borderTop: 1, borderColor: "divider", bgcolor: "background.paper" }}>
+        <LibIuhBox sx={boxPxPySx}>
           {error ? (
-            <Alert severity="error" sx={{ mb: 1.5, borderRadius: 2 }} onClose={() => setError("")}>
+            <LibIuhAlert severity="error" sx={alertMbBorderRadiusSx} onClose={() => setError("")}>
               {error}
-            </Alert>
+            </LibIuhAlert>
           ) : null}
 
           {/* Quick Suggestions Chips Bar */}
-          <Box
-            sx={{
-              display: "flex",
-              gap: 1,
-              overflowX: "auto",
-              pb: 1.25,
-              mb: 1,
-              scrollbarWidth: "none",
-              "&::-webkit-scrollbar": { display: "none" },
-            }}
+          <LibIuhBox
+            sx={boxDisplayGapSx}
           >
             {roleSuggestions.map((s) => (
-              <Chip
+              <LibIuhChip
                 key={s.label}
                 icon={s.icon}
                 label={s.label}
@@ -575,20 +634,14 @@ export default function AiAssistantPage() {
                 }}
               />
             ))}
-          </Box>
+          </LibIuhBox>
 
-          <Paper
+          <LibIuhPaper
             variant="outlined"
-            sx={{
-              p: 1,
-              borderRadius: 3,
-              borderColor: "divider",
-              transition: "border-color 0.2s, box-shadow 0.2s",
-              "&:focus-within": { borderColor: "primary.main", boxShadow: "0 0 0 2px rgba(139,0,0,0.12)" },
-            }}
+            sx={paperOutlinedPBorderRadiusSx}
           >
-            <Stack direction="row" spacing={1} sx={{ alignItems: "flex-end" }}>
-              <TextField
+            <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsSx}>
+              <LibIuhTextField
                 inputRef={inputRef}
                 placeholder="Hỏi tôi về thư viện, sách, lịch trực, chính sách..."
                 value={input}
@@ -601,28 +654,23 @@ export default function AiAssistantPage() {
                 size="small"
                 variant="standard"
                 slotProps={{ inputLabel: { shrink: true } }}
-                sx={{
-                  px: 1,
-                  "& .MuiInput-root": { borderBottom: "none" },
-                  "& .MuiInput-root:before": { borderBottom: "none" },
-                  "& .MuiInput-root:after": { borderBottom: "none" },
-                }}
+                sx={textFieldStandardPxSx}
               />
-              <IconButton
+              <LibIuhIconButton
                 onClick={() => sendMessage()}
                 disabled={loading || !input.trim()}
                 sx={{
-                  background: "linear-gradient(135deg, #8B0000 0%, #700000 100%)",
+                  background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`,
                   color: "white",
                   width: 40,
                   height: 40,
                   borderRadius: 2,
-                  boxShadow: "0 4px 14px rgba(139,0,0,0.3)",
+                  boxShadow: "0 4px 14px rgba(48, 79, 254,0.3)",
                   transition: "transform 0.2s, box-shadow 0.2s",
                   "&:hover": {
-                    background: "linear-gradient(135deg, #700000 0%, #500000 100%)",
+                    background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primaryDark} 0%, ${LIB_IUH_LEGACY_COLORS["#500000"]} 100%)`,
                     transform: "scale(1.05)",
-                    boxShadow: "0 6px 20px rgba(139,0,0,0.4)",
+                    boxShadow: "0 6px 20px rgba(48, 79, 254,0.4)",
                   },
                   "&:disabled": {
                     background: "action.disabledBackground",
@@ -631,36 +679,36 @@ export default function AiAssistantPage() {
                   },
                 }}
               >
-                {loading ? <CircularProgress size={20} color="inherit" /> : <SendIcon sx={{ fontSize: 20 }} />}
-              </IconButton>
-            </Stack>
-          </Paper>
-          <Typography variant="caption" color="text.secondary" sx={{ mt: 0.75, display: "block", textAlign: "center", fontSize: "0.7rem" }}>
+                {loading ? <LibIuhCircularProgress size={20} color="inherit" /> : <SendIcon sx={sendIconFontSizeSx} />}
+              </LibIuhIconButton>
+            </LibIuhStack>
+          </LibIuhPaper>
+          <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionMtDisplaySx}>
             AI có thể sai. Luôn kiểm tra thông tin trước khi hành động.
-          </Typography>
-        </Box>
-      </DashboardCard>
-      </Box>
+          </LibIuhTypography>
+        </LibIuhBox>
+      </LibIuhDashboardCard>
+      </LibIuhBox>
 
       {/* AI Tools Dialog */}
-      <Dialog
+      <LibIuhDialog
         open={toolsModalOpen}
         onClose={() => setToolsModalOpen(false)}
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 800, display: "flex", alignItems: "center", gap: 1.5 }}>
+        <LibIuhDialogTitle sx={dialogTitleLayoutSx}>
           <BuildOutlinedIcon color="primary" />
           Các Tính Năng Hỗ Trợ Của Trợ Lý
-        </DialogTitle>
-        <DialogContent dividers>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+        </LibIuhDialogTitle>
+        <LibIuhDialogContent dividers>
+          <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MbSx}>
             Trợ lý thư viện có thể tự động tra cứu giúp bạn các thông tin sau:
-          </Typography>
+          </LibIuhTypography>
 
-          <List sx={{ pt: 0 }}>
+          <LibIuhList sx={listPtSx}>
             {tools.map((t, idx) => (
-              <Paper
+              <LibIuhPaper
                 key={t.name}
                 variant="outlined"
                 sx={{
@@ -673,7 +721,7 @@ export default function AiAssistantPage() {
                   bgcolor: alpha(theme.palette.primary.main, 0.02),
                 }}
               >
-                <Box
+                <LibIuhBox
                   sx={{
                     width: 32,
                     height: 32,
@@ -686,36 +734,37 @@ export default function AiAssistantPage() {
                     mt: 0.5,
                   }}
                 >
-                  <SmartToyIcon sx={{ fontSize: 18 }} />
-                </Box>
-                <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.5 }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                  <SmartToyIcon sx={smartToyIconFontSizeSx} />
+                </LibIuhBox>
+                <LibIuhFlexibleBox>
+                  <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsMbSx}>
+                    <LibIuhBoldText variant="subtitle2">
                       {getFriendlyToolName(t.name)}
-                    </Typography>
-                    <Chip label={`#${idx + 1}`} size="small" sx={{ height: 20, fontSize: "0.68rem" }} />
-                  </Stack>
-                  <Typography variant="body2" color="text.secondary">
+                    </LibIuhBoldText>
+                    <LibIuhChip label={`#${idx + 1}`} size="small" sx={chipHeightFontSizeSx} />
+                  </LibIuhStack>
+                  <LibIuhTypography variant="body2" color="text.secondary">
                     {getFriendlyToolDescription(t.name, t.description)}
-                  </Typography>
-                </Box>
-              </Paper>
+                  </LibIuhTypography>
+                </LibIuhFlexibleBox>
+              </LibIuhPaper>
             ))}
 
             {tools.length === 0 && (
-              <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center", py: 3 }}>
+              <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2TextAlignPySx}>
                 Đang tải danh sách tính năng...
-              </Typography>
+              </LibIuhTypography>
             )}
-          </List>
-        </DialogContent>
-        <DialogActions sx={{ px: 3, py: 1.5 }}>
-          <Button onClick={() => setToolsModalOpen(false)} sx={{ textTransform: "none", fontWeight: 700 }}>
+          </LibIuhList>
+        </LibIuhDialogContent>
+        <LibIuhDialogActions sx={dialogActionsPxPySx}>
+          <LibIuhButton onClick={() => setToolsModalOpen(false)}>
             Đóng
-          </Button>
-        </DialogActions>
-      </Dialog>
-    </Stack>
+          </LibIuhButton>
+        </LibIuhDialogActions>
+      </LibIuhDialog>
+    </LibIuhPageBody>
+</LibIuhStack>
   );
 }
 
@@ -725,22 +774,22 @@ function ToolResultCards({ tr }: { tr: ToolResult }) {
 
   if (isError) {
     return (
-      <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, borderColor: "error.main", overflow: "hidden" }}>
-        <Box sx={{ display: "flex" }}>
-          <Box sx={{ width: 4, bgcolor: "error.main", flexShrink: 0 }} />
-          <Box sx={{ flex: 1, pl: 1.5 }}>
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-              <Avatar sx={{ width: 32, height: 32, bgcolor: "error.main", fontSize: 14 }}>✕</Avatar>
-              <Box>
-                <Chip label={tr.name} size="small" color="error" sx={{ fontWeight: 800, fontSize: 10, height: 20 }} />
-                <Typography variant="body2" color="error.main" sx={{ fontSize: 12, fontWeight: 500, mt: 0.25 }}>
+      <LibIuhPaper variant="outlined" sx={paperOutlinedPBorderRadiusSx2}>
+        <LibIuhBox sx={boxDisplaySx}>
+          <LibIuhBox sx={boxWidthBgcolorSx} />
+          <LibIuhBox sx={boxFlexPlSx}>
+            <LibIuhCenteredStack direction="row" spacing={1.5}>
+              <LibIuhAvatar sx={avatarWidthHeightSx2}>✕</LibIuhAvatar>
+              <LibIuhBox>
+                <LibIuhChip label={tr.name} size="small" color="error" sx={chipFontWeightFontSizeSx} />
+                <LibIuhTypography variant="body2" color="error.main" sx={typographyBody2FontSizeFontWeightSx}>
                   {tr.result.error}
-                </Typography>
-              </Box>
-            </Stack>
-          </Box>
-        </Box>
-      </Paper>
+                </LibIuhTypography>
+              </LibIuhBox>
+            </LibIuhCenteredStack>
+          </LibIuhBox>
+        </LibIuhBox>
+      </LibIuhPaper>
     );
   }
 
@@ -765,40 +814,40 @@ function ToolResultCards({ tr }: { tr: ToolResult }) {
       : [];
     if (books.length > 0) {
       return (
-        <Box>
-          <Chip
+        <LibIuhBox>
+          <LibIuhChip
             label={tr.name === "lookup_book" ? "📖 Chi tiết sách" : `📖 Tìm thấy ${books.length} cuốn sách`}
             size="small"
             color="primary"
-            sx={{ fontWeight: 800, fontSize: 11, mb: 1, height: 24 }}
+            sx={chipFontWeightFontSizeSx2}
           />
-          <Stack spacing={1}>
+          <LibIuhStack spacing={1}>
             {books.map((book: any, i: number) => (
-              <Paper key={i} elevation={0} sx={{ borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "divider" }}>
-                <Box sx={{ display: "flex" }}>
-                  <Box sx={{ width: 4, bgcolor: book.is_available ? "#10b981" : "#f59e0b", flexShrink: 0 }} />
-                  <Box sx={{ flex: 1, p: 1.5 }}>
-                    <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
-                      <Avatar sx={{ width: 40, height: 40, background: "linear-gradient(135deg, #8B0000 0%, #700000 100%)", fontSize: 18, flexShrink: 0, boxShadow: "0 2px 8px rgba(139,0,0,0.2)" }}>📖</Avatar>
-                      <Box sx={{ flex: 1, minWidth: 0 }}>
-                        <Typography variant="body2" sx={{ fontWeight: 800, lineHeight: 1.3, fontSize: 13 }}>{book.title}</Typography>
-                        <Typography variant="caption" color="text.secondary" sx={{ display: "block", lineHeight: 1.4 }}>{book.author}</Typography>
-                        <Stack direction="row" spacing={0.5} sx={{ mt: 0.75, flexWrap: "wrap", gap: 0.5 }}>
-                          <Chip label={book.categories || "Sách"} size="small" variant="outlined" sx={{ fontSize: 10, height: 20, fontWeight: 600, borderRadius: 1.5 }} />
-                          {book.isbn && <Chip label={book.isbn} size="small" variant="outlined" sx={{ fontSize: 10, height: 20, fontFamily: "monospace", borderRadius: 1.5 }} />}
-                          <Chip label={book.is_available !== false ? "Có sẵn" : "Đang mượn"} size="small" color={book.is_available !== false ? "success" : "warning"} sx={{ fontSize: 10, height: 20, fontWeight: 700, borderRadius: 1.5 }} />
-                        </Stack>
+              <LibIuhPaperBorderRadiusOverflow key={i} elevation={0}>
+                <LibIuhBox sx={boxDisplaySx}>
+                  <LibIuhBox sx={{ width: 4, bgcolor: book.is_available ? LIB_IUH_LEGACY_COLORS["#10B981"] : LIB_IUH_LEGACY_COLORS["#F59E0B"], flexShrink: 0 }} />
+                  <LibIuhBox sx={boxFlexPSx}>
+                    <LibIuhStartAlignedStack direction="row" spacing={1.5}>
+                      <LibIuhAvatar sx={{ width: 40, height: 40, background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`, fontSize: 18, flexShrink: 0, boxShadow: "0 2px 8px rgba(48, 79, 254,0.2)" }}>📖</LibIuhAvatar>
+                      <LibIuhFlexibleBox>
+                        <LibIuhTypography variant="body2" sx={typographyBody2FontWeightLineHeightSx}>{book.title}</LibIuhTypography>
+                        <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayLineHeightSx}>{book.author}</LibIuhTypography>
+                        <LibIuhStack direction="row" spacing={0.5} sx={stackMtFlexWrapSx}>
+                          <LibIuhChip label={book.categories || "Sách"} size="small" variant="outlined" sx={chipOutlinedFontSizeHeightSx} />
+                          {book.isbn && <LibIuhChip label={book.isbn} size="small" variant="outlined" sx={chipOutlinedFontSizeHeightSx2} />}
+                          <LibIuhChip label={book.is_available !== false ? "Có sẵn" : "Đang mượn"} size="small" color={book.is_available !== false ? "success" : "warning"} sx={chipFontSizeHeightSx} />
+                        </LibIuhStack>
                         {book.shelf_location ? (
-                          <Chip label={`📍 ${book.shelf_location}`} size="small" color="primary" variant="outlined" sx={{ mt: 0.5, fontSize: 10, height: 20, fontWeight: 700, fontFamily: "monospace", borderRadius: 1.5 }} />
+                          <LibIuhChip label={`📍 ${book.shelf_location}`} size="small" color="primary" variant="outlined" sx={chipOutlinedMtFontSizeSx} />
                         ) : null}
-                      </Box>
-                    </Stack>
-                  </Box>
-                </Box>
-              </Paper>
+                      </LibIuhFlexibleBox>
+                    </LibIuhStartAlignedStack>
+                  </LibIuhBox>
+                </LibIuhBox>
+              </LibIuhPaperBorderRadiusOverflow>
             ))}
-          </Stack>
-        </Box>
+          </LibIuhStack>
+        </LibIuhBox>
       );
     }
   }
@@ -806,45 +855,45 @@ function ToolResultCards({ tr }: { tr: ToolResult }) {
   if (tr.name === "get_overdue_borrows" && Array.isArray(data)) {
     if (data.length === 0) {
       return (
-        <Paper elevation={0} sx={{ p: 2, borderRadius: 2, border: "1px solid", borderColor: "#10b981", bgcolor: alpha("#10b981", 0.04) }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <Avatar sx={{ width: 36, height: 36, background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", fontSize: 18 }}>✓</Avatar>
-            <Box>
-              <Typography variant="body2" sx={{ fontWeight: 800, color: "#10b981" }}>Không có sách quá hạn</Typography>
-              <Typography variant="caption" color="text.secondary">Tất cả sách đều trong hạn trả</Typography>
-            </Box>
-          </Stack>
-        </Paper>
+        <LibIuhPaper elevation={0} sx={{ p: 2, borderRadius: 2, border: "1px solid", borderColor: LIB_IUH_LEGACY_COLORS["#10B981"], bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.04) }}>
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
+            <LibIuhAvatar sx={{ width: 36, height: 36, background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#10B981"]} 0%, ${LIB_IUH_LEGACY_COLORS["#059669"]} 100%)`, fontSize: 18 }}>✓</LibIuhAvatar>
+            <LibIuhBox>
+              <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>Không có sách quá hạn</LibIuhTypography>
+              <LibIuhTypography variant="caption" color="text.secondary">Tất cả sách đều trong hạn trả</LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhPaper>
       );
     }
     return (
-      <Box>
-        <Chip label={`⚠️ ${data.length} sách quá hạn`} size="small" color="error" sx={{ fontWeight: 800, fontSize: 11, mb: 1, height: 24 }} />
-        <Stack spacing={1}>
+      <LibIuhBox>
+        <LibIuhChip label={`⚠️ ${data.length} sách quá hạn`} size="small" color="error" sx={chipFontWeightFontSizeSx2} />
+        <LibIuhStack spacing={1}>
           {data.map((item: any, i: number) => (
-            <Paper key={i} elevation={0} sx={{ borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "error.main" }}>
-              <Box sx={{ display: "flex" }}>
-                <Box sx={{ width: 4, bgcolor: "#ef4444", flexShrink: 0 }} />
-                <Box sx={{ flex: 1, p: 1.5, bgcolor: alpha("#ef4444", 0.04) }}>
-                  <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
-                    <Avatar sx={{ width: 36, height: 36, background: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)", fontSize: 16, flexShrink: 0 }}>⚠️</Avatar>
-                    <Box sx={{ flex: 1 }}>
-                      <Typography variant="body2" sx={{ fontWeight: 800, fontSize: 13 }}>{item.book?.title || "N/A"}</Typography>
-                      <Typography variant="caption" color="text.secondary">Độc giả: {item.patron_id?.slice(0, 8)}...</Typography>
-                      <Chip
+            <LibIuhPaper key={i} elevation={0} sx={paperBorderRadiusOverflowSx2}>
+              <LibIuhBox sx={boxDisplaySx}>
+                <LibIuhBox sx={boxWidthBgcolorSx4} />
+                <LibIuhBox sx={{ flex: 1, p: 1.5, bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#EF4444"], 0.04) }}>
+                  <LibIuhStartAlignedStack direction="row" spacing={1.5}>
+                    <LibIuhAvatar sx={{ width: 36, height: 36, background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#EF4444"]} 0%, ${LIB_IUH_LEGACY_COLORS["#DC2626"]} 100%)`, fontSize: 16, flexShrink: 0 }}>⚠️</LibIuhAvatar>
+                    <LibIuhBox sx={boxFlexSx}>
+                      <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx}>{item.book?.title || "N/A"}</LibIuhTypography>
+                      <LibIuhTypography variant="caption" color="text.secondary">Độc giả: {item.patron_id?.slice(0, 8)}...</LibIuhTypography>
+                      <LibIuhChip
                         label={`⏰ Quá hạn: ${item.due_at ? new Date(item.due_at).toLocaleDateString("vi-VN") : "N/A"}`}
                         size="small"
                         color="error"
-                        sx={{ mt: 0.5, fontSize: 10, height: 20, fontWeight: 700, borderRadius: 1.5 }}
+                        sx={chipMtFontSizeSx}
                       />
-                    </Box>
-                  </Stack>
-                </Box>
-              </Box>
-            </Paper>
+                    </LibIuhBox>
+                  </LibIuhStartAlignedStack>
+                </LibIuhBox>
+              </LibIuhBox>
+            </LibIuhPaper>
           ))}
-        </Stack>
-      </Box>
+        </LibIuhStack>
+      </LibIuhBox>
     );
   }
 
@@ -857,45 +906,45 @@ function ToolResultCards({ tr }: { tr: ToolResult }) {
   ) {
     if (data.length === 0) {
       return (
-        <Paper elevation={0} sx={{ p: 2, borderRadius: 2, border: "1px solid", borderColor: "#10b981", bgcolor: alpha("#10b981", 0.04) }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <Avatar sx={{ width: 36, height: 36, background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", fontSize: 18 }}>✓</Avatar>
-            <Box>
-              <Typography variant="body2" sx={{ fontWeight: 800, color: "#10b981" }}>Không có sách mượn / lịch sử</Typography>
-              <Typography variant="caption" color="text.secondary">Độc giả chưa có bản ghi mượn trả</Typography>
-            </Box>
-          </Stack>
-        </Paper>
+        <LibIuhPaper elevation={0} sx={{ p: 2, borderRadius: 2, border: "1px solid", borderColor: LIB_IUH_LEGACY_COLORS["#10B981"], bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.04) }}>
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
+            <LibIuhAvatar sx={{ width: 36, height: 36, background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#10B981"]} 0%, ${LIB_IUH_LEGACY_COLORS["#059669"]} 100%)`, fontSize: 18 }}>✓</LibIuhAvatar>
+            <LibIuhBox>
+              <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>Không có sách mượn / lịch sử</LibIuhTypography>
+              <LibIuhTypography variant="caption" color="text.secondary">Độc giả chưa có bản ghi mượn trả</LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhPaper>
       );
     }
     return (
-      <Box>
-        <Chip label={`📚 Danh sách sách (${data.length} cuốn)`} size="small" color="info" sx={{ fontWeight: 800, fontSize: 11, mb: 1, height: 24 }} />
-        <Stack spacing={1}>
+      <LibIuhBox>
+        <LibIuhChip label={`📚 Danh sách sách (${data.length} cuốn)`} size="small" color="info" sx={chipFontWeightFontSizeSx2} />
+        <LibIuhStack spacing={1}>
           {data.map((item: any, i: number) => (
-            <Paper key={i} elevation={0} sx={{ borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "divider" }}>
-              <Box sx={{ display: "flex" }}>
-                <Box sx={{ width: 4, bgcolor: "primary.main", flexShrink: 0 }} />
-                <Box sx={{ flex: 1, p: 1.5 }}>
-                  <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
-                    <Avatar sx={{ width: 36, height: 36, background: "linear-gradient(135deg, #8B0000 0%, #0A2540 100%)", fontSize: 16, flexShrink: 0 }}>📚</Avatar>
-                    <Box sx={{ flex: 1 }}>
-                      <Typography variant="body2" sx={{ fontWeight: 800, fontSize: 13 }}>{item.book?.title || item.title || "N/A"}</Typography>
-                      <Typography variant="caption" color="text.secondary">{item.book?.author || item.author || ""}</Typography>
-                      <Stack direction="row" spacing={0.5} sx={{ mt: 0.5, flexWrap: "wrap", gap: 0.5 }}>
-                        <Chip label={item.status === "borrowed" ? "Đang mượn" : "Đã trả"} size="small" color={item.status === "borrowed" ? "warning" : "success"} sx={{ fontSize: 10, height: 20, fontWeight: 700, borderRadius: 1.5 }} />
+            <LibIuhPaperBorderRadiusOverflow key={i} elevation={0}>
+              <LibIuhBox sx={boxDisplaySx}>
+                <LibIuhBox sx={boxWidthBgcolorSx2} />
+                <LibIuhBox sx={boxFlexPSx}>
+                  <LibIuhStartAlignedStack direction="row" spacing={1.5}>
+                    <LibIuhAvatar sx={{ width: 36, height: 36, background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.text} 100%)`, fontSize: 16, flexShrink: 0 }}>📚</LibIuhAvatar>
+                    <LibIuhBox sx={boxFlexSx}>
+                      <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx}>{item.book?.title || item.title || "N/A"}</LibIuhTypography>
+                      <LibIuhTypography variant="caption" color="text.secondary">{item.book?.author || item.author || ""}</LibIuhTypography>
+                      <LibIuhStack direction="row" spacing={0.5} sx={stackMtFlexWrapSx2}>
+                        <LibIuhChip label={item.status === "borrowed" ? "Đang mượn" : "Đã trả"} size="small" color={item.status === "borrowed" ? "warning" : "success"} sx={chipFontSizeHeightSx} />
                         {item.due_at ? (
-                          <Chip label={`Hạn: ${new Date(item.due_at).toLocaleDateString("vi-VN")}`} size="small" variant="outlined" sx={{ fontSize: 10, height: 20, borderRadius: 1.5 }} />
+                          <LibIuhChip label={`Hạn: ${new Date(item.due_at).toLocaleDateString("vi-VN")}`} size="small" variant="outlined" sx={chipOutlinedFontSizeHeightSx3} />
                         ) : null}
-                      </Stack>
-                    </Box>
-                  </Stack>
-                </Box>
-              </Box>
-            </Paper>
+                      </LibIuhStack>
+                    </LibIuhBox>
+                  </LibIuhStartAlignedStack>
+                </LibIuhBox>
+              </LibIuhBox>
+            </LibIuhPaperBorderRadiusOverflow>
           ))}
-        </Stack>
-      </Box>
+        </LibIuhStack>
+      </LibIuhBox>
     );
   }
 
@@ -905,60 +954,60 @@ function ToolResultCards({ tr }: { tr: ToolResult }) {
     (data.full_name || data.email || data.name)
   ) {
     return (
-      <Paper elevation={0} sx={{ p: 2, borderRadius: 2, border: "1px solid", borderColor: "divider" }}>
-        <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-          <Avatar sx={{ width: 42, height: 42, background: "linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)", fontWeight: 700, fontSize: 16 }}>
+      <LibIuhPaper elevation={0} sx={paperPBorderRadiusSx}>
+        <LibIuhCenteredStack direction="row" spacing={2}>
+          <LibIuhAvatar sx={{ width: 42, height: 42, background: `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`, fontWeight: 700, fontSize: 16 }}>
             {(data.full_name || data.name || data.email || "ĐG").slice(0, 2).toUpperCase()}
-          </Avatar>
-          <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+          </LibIuhAvatar>
+          <LibIuhFlexibleBox>
+            <LibIuhBoldText variant="subtitle2">
               {data.full_name || data.name || "Thông tin độc giả"}
-            </Typography>
-            <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+            </LibIuhBoldText>
+            <LibIuhBlockText variant="caption" color="text.secondary">
               {data.email} {data.patron_code ? `• Mã SV: ${data.patron_code}` : ""}
-            </Typography>
-            <Stack direction="row" spacing={0.75} sx={{ mt: 0.5, flexWrap: "wrap", gap: 0.5 }}>
-              <Chip
+            </LibIuhBlockText>
+            <LibIuhStack direction="row" spacing={0.75} sx={stackMtFlexWrapSx2}>
+              <LibIuhChip
                 label={data.status === "active" ? "Đang hoạt động" : data.status || "Hoạt động"}
                 size="small"
                 color={data.status === "active" ? "success" : "default"}
-                sx={{ height: 20, fontSize: 10, fontWeight: 700, borderRadius: 1.5 }}
+                sx={chipHeightFontSizeSx2}
               />
               {data.membership_type && (
-                <Chip label={`Hạng: ${data.membership_type}`} size="small" variant="outlined" sx={{ height: 20, fontSize: 10, borderRadius: 1.5 }} />
+                <LibIuhChip label={`Hạng: ${data.membership_type}`} size="small" variant="outlined" sx={chipOutlinedHeightFontSizeSx} />
               )}
-            </Stack>
-          </Box>
-        </Stack>
-      </Paper>
+            </LibIuhStack>
+          </LibIuhFlexibleBox>
+        </LibIuhCenteredStack>
+      </LibIuhPaper>
     );
   }
 
   if (tr.name === "get_shelf_location" && typeof data === "object" && data !== null && !Array.isArray(data)) {
     return (
-      <Box>
-        <Chip label="📍 Vị trí sách trên kệ" size="small" color="primary" sx={{ fontWeight: 800, fontSize: 11, mb: 1, height: 24 }} />
-        <Stack spacing={1}>
+      <LibIuhBox>
+        <LibIuhChip label="📍 Vị trí sách trên kệ" size="small" color="primary" sx={chipFontWeightFontSizeSx2} />
+        <LibIuhStack spacing={1}>
           {Object.entries(data).map(([shelf, books]: [string, any], i: number) => (
-            <Paper key={i} elevation={0} sx={{ borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "divider" }}>
-              <Box sx={{ display: "flex" }}>
-                <Box sx={{ width: 4, bgcolor: "secondary.main", flexShrink: 0 }} />
-                <Box sx={{ flex: 1, p: 1.5 }}>
-                  <Typography variant="body2" sx={{ fontWeight: 800, mb: 0.75, fontSize: 13 }}>📍 {shelf}</Typography>
-                  <Stack spacing={0.5}>
+            <LibIuhPaperBorderRadiusOverflow key={i} elevation={0}>
+              <LibIuhBox sx={boxDisplaySx}>
+                <LibIuhBox sx={boxWidthBgcolorSx3} />
+                <LibIuhBox sx={boxFlexPSx}>
+                  <LibIuhTypography variant="body2" sx={typographyBody2FontWeightMbSx}>📍 {shelf}</LibIuhTypography>
+                  <LibIuhStack spacing={0.5}>
                     {Array.isArray(books) ? books.map((book: any, j: number) => (
-                      <Paper key={j} variant="outlined" sx={{ p: 1, borderRadius: 1 }}>
-                        <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 12 }}>{book.title}</Typography>
-                        <Typography variant="caption" color="text.secondary">{book.author}</Typography>
-                      </Paper>
+                      <LibIuhPaper key={j} variant="outlined" sx={paperOutlinedPBorderRadiusSx3}>
+                        <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx2}>{book.title}</LibIuhTypography>
+                        <LibIuhTypography variant="caption" color="text.secondary">{book.author}</LibIuhTypography>
+                      </LibIuhPaper>
                     )) : null}
-                  </Stack>
-                </Box>
-              </Box>
-            </Paper>
+                  </LibIuhStack>
+                </LibIuhBox>
+              </LibIuhBox>
+            </LibIuhPaperBorderRadiusOverflow>
           ))}
-        </Stack>
-      </Box>
+        </LibIuhStack>
+      </LibIuhBox>
     );
   }
 
@@ -966,15 +1015,15 @@ function ToolResultCards({ tr }: { tr: ToolResult }) {
     const scheduleItems = data?.items || (Array.isArray(data) ? data : []);
     if (scheduleItems.length === 0) {
       return (
-        <Paper elevation={0} sx={{ p: 2, borderRadius: 2, border: "1px solid", borderColor: "#10b981", bgcolor: alpha("#10b981", 0.04) }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <Avatar sx={{ width: 36, height: 36, background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", fontSize: 18 }}>✓</Avatar>
-            <Box>
-              <Typography variant="body2" sx={{ fontWeight: 800, color: "#10b981" }}>Hôm nay không có lịch trực</Typography>
-              <Typography variant="caption" color="text.secondary">Chưa có nhân viên nào được xếp ca</Typography>
-            </Box>
-          </Stack>
-        </Paper>
+        <LibIuhPaper elevation={0} sx={{ p: 2, borderRadius: 2, border: "1px solid", borderColor: LIB_IUH_LEGACY_COLORS["#10B981"], bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.04) }}>
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
+            <LibIuhAvatar sx={{ width: 36, height: 36, background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#10B981"]} 0%, ${LIB_IUH_LEGACY_COLORS["#059669"]} 100%)`, fontSize: 18 }}>✓</LibIuhAvatar>
+            <LibIuhBox>
+              <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>Hôm nay không có lịch trực</LibIuhTypography>
+              <LibIuhTypography variant="caption" color="text.secondary">Chưa có nhân viên nào được xếp ca</LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhPaper>
       );
     }
 
@@ -986,64 +1035,64 @@ function ToolResultCards({ tr }: { tr: ToolResult }) {
     });
 
     const shiftMeta: Record<string, { icon: string; gradient: string }> = {
-      "Ca sáng": { icon: "🌅", gradient: "linear-gradient(135deg, #D4AF37 0%, #B89628 100%)" },
-      "Ca chiều": { icon: "🌤️", gradient: "linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)" },
-      "Ca tối": { icon: "🌙", gradient: "linear-gradient(135deg, #8B0000 0%, #700000 100%)" },
-      "Sáng": { icon: "🌅", gradient: "linear-gradient(135deg, #D4AF37 0%, #B89628 100%)" },
-      "Chiều": { icon: "🌤️", gradient: "linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)" },
-      "Tối": { icon: "🌙", gradient: "linear-gradient(135deg, #8B0000 0%, #700000 100%)" },
+      "Ca sáng": { icon: "🌅", gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.warning} 0%, ${LIB_IUH_COLORS.warning} 100%)` },
+      "Ca chiều": { icon: "🌤️", gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)` },
+      "Ca tối": { icon: "🌙", gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)` },
+      "Sáng": { icon: "🌅", gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.warning} 0%, ${LIB_IUH_COLORS.warning} 100%)` },
+      "Chiều": { icon: "🌤️", gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)` },
+      "Tối": { icon: "🌙", gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)` },
     };
 
     return (
-      <Box>
-        <Chip label={`📅 Lịch trực hôm nay: ${scheduleItems.length} ca`} size="small" color="primary" sx={{ fontWeight: 800, fontSize: 11, mb: 1, height: 24 }} />
-        <Stack spacing={1.5}>
+      <LibIuhBox>
+        <LibIuhChip label={`📅 Lịch trực hôm nay: ${scheduleItems.length} ca`} size="small" color="primary" sx={chipFontWeightFontSizeSx2} />
+        <LibIuhStack spacing={1.5}>
           {Object.entries(groupedByShift).map(([shiftName, items], i) => {
-            const meta = shiftMeta[shiftName] || { icon: "📋", gradient: "linear-gradient(135deg, #6b7280 0%, #4b5563 100%)" };
+            const meta = shiftMeta[shiftName] || { icon: "📋", gradient: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#6B7280"]} 0%, ${LIB_IUH_LEGACY_COLORS["#4B5563"]} 100%)` };
             const shiftTime = items[0]?.shift ? `${items[0].shift.startTime?.slice(0, 5)} - ${items[0].shift.endTime?.slice(0, 5)}` : "";
             return (
-              <Paper key={i} elevation={0} sx={{ borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "divider" }}>
-                <Box sx={{ display: "flex" }}>
-                  <Box sx={{ width: 4, background: meta.gradient, flexShrink: 0 }} />
-                  <Box sx={{ flex: 1, p: 1.5 }}>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1 }}>
-                      <Avatar sx={{ width: 30, height: 30, background: meta.gradient, fontSize: 14 }}>{meta.icon}</Avatar>
-                      <Box>
-                        <Typography variant="body2" sx={{ fontWeight: 800, fontSize: 13 }}>{shiftName}</Typography>
-                        {shiftTime ? <Typography variant="caption" color="text.secondary">{shiftTime}</Typography> : null}
-                      </Box>
-                    </Stack>
-                    <Stack spacing={0.75}>
+              <LibIuhPaperBorderRadiusOverflow key={i} elevation={0}>
+                <LibIuhBox sx={boxDisplaySx}>
+                  <LibIuhBox sx={{ width: 4, background: meta.gradient, flexShrink: 0 }} />
+                  <LibIuhBox sx={boxFlexPSx}>
+                    <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsMbSx2}>
+                      <LibIuhAvatar sx={{ width: 30, height: 30, background: meta.gradient, fontSize: 14 }}>{meta.icon}</LibIuhAvatar>
+                      <LibIuhBox>
+                        <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx}>{shiftName}</LibIuhTypography>
+                        {shiftTime ? <LibIuhTypography variant="caption" color="text.secondary">{shiftTime}</LibIuhTypography> : null}
+                      </LibIuhBox>
+                    </LibIuhStack>
+                    <LibIuhStack spacing={0.75}>
                       {items.map((item: any, j: number) => {
                         const staffName = item.staff?.fullName || item.staff?.email || item.staffId?.slice(0, 8) || "N/A";
                         const zoneName = item.zone?.zoneName || (item.zone?.floor ? `Tầng ${item.zone.floor}` : "");
                         const isCheckedIn = item.staff?.currentStatus === "inside" || !!item.attendance?.checkInAt;
                         return (
-                          <Paper key={j} variant="outlined" sx={{ p: 1, borderRadius: 1.5, display: "flex", alignItems: "center", gap: 1, transition: "background 0.15s", "&:hover": { bgcolor: (t) => alpha(t.palette.primary.main, 0.04) } }}>
-                            <Avatar sx={{ width: 26, height: 26, background: isCheckedIn ? "linear-gradient(135deg, #10b981 0%, #059669 100%)" : "grey.300", fontSize: 11 }}>{isCheckedIn ? "✓" : "👤"}</Avatar>
-                            <Box sx={{ flex: 1, minWidth: 0 }}>
-                              <Typography variant="caption" sx={{ fontWeight: 700, display: "block", lineHeight: 1.3 }}>{staffName}</Typography>
+                          <LibIuhPaper key={j} variant="outlined" sx={{ p: 1, borderRadius: 1.5, display: "flex", alignItems: "center", gap: 1, transition: "background 0.15s", "&:hover": { bgcolor: (t) => alpha(t.palette.primary.main, 0.04) } }}>
+                            <LibIuhAvatar sx={{ width: 26, height: 26, background: isCheckedIn ? `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#10B981"]} 0%, ${LIB_IUH_LEGACY_COLORS["#059669"]} 100%)` : "grey.300", fontSize: 11 }}>{isCheckedIn ? "✓" : "👤"}</LibIuhAvatar>
+                            <LibIuhFlexibleBox>
+                              <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightDisplaySx}>{staffName}</LibIuhTypography>
                               {zoneName ? (
-                                <Typography variant="caption" color="text.secondary" sx={{ fontSize: 10 }}>📍 {zoneName}</Typography>
+                                <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontSizeSx}>📍 {zoneName}</LibIuhTypography>
                               ) : null}
-                            </Box>
-                            <Chip
+                            </LibIuhFlexibleBox>
+                            <LibIuhChip
                               label={isCheckedIn ? "Đang trực" : item.status === "scheduled" ? "Đã xếp" : item.status}
                               size="small"
                               color={isCheckedIn ? "success" : "default"}
-                              sx={{ fontSize: 9, height: 18, fontWeight: 600, borderRadius: 1.5 }}
+                              sx={chipFontSizeHeightSx2}
                             />
-                          </Paper>
+                          </LibIuhPaper>
                         );
                       })}
-                    </Stack>
-                  </Box>
-                </Box>
-              </Paper>
+                    </LibIuhStack>
+                  </LibIuhBox>
+                </LibIuhBox>
+              </LibIuhPaperBorderRadiusOverflow>
             );
           })}
-        </Stack>
-      </Box>
+        </LibIuhStack>
+      </LibIuhBox>
     );
   }
 
@@ -1065,8 +1114,8 @@ function MessageBubble({ msg }: { msg: Message }) {
   };
 
   return (
-    <Box sx={{ display: "flex", justifyContent: isUser ? "flex-end" : "flex-start", animation: `${fadeInUp} 0.3s ease-out` }}>
-      <Box
+    <LibIuhBox sx={{ display: "flex", justifyContent: isUser ? "flex-end" : "flex-start", animation: `${fadeInUp} 0.3s ease-out` }}>
+      <LibIuhBox
         sx={{
           display: "flex",
           gap: { xs: 1, sm: 1.5 },
@@ -1075,41 +1124,41 @@ function MessageBubble({ msg }: { msg: Message }) {
           alignItems: "flex-start",
         }}
       >
-        <Avatar
+        <LibIuhAvatar
           sx={{
             width: { xs: 32, sm: 36 },
             height: { xs: 32, sm: 36 },
             background: isUser
-              ? "linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)"
-              : "linear-gradient(135deg, #8B0000 0%, #700000 100%)",
+              ? `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`
+              : `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`,
             fontSize: 14,
             mt: 0.25,
             boxShadow: "0 2px 8px rgba(0,0,0,0.12)",
             flexShrink: 0,
           }}
         >
-          {isUser ? "👤" : <AssistantIcon sx={{ fontSize: { xs: 16, sm: 18 } }} />}
-        </Avatar>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5, flex: 1, minWidth: 0 }}>
-          <Paper
+          {isUser ? "👤" : <AssistantIcon sx={assistantIconFontSizeSx} />}
+        </LibIuhAvatar>
+        <LibIuhBox sx={boxDisplayFlexDirectionSx}>
+          <LibIuhPaper
             elevation={0}
             sx={{
               px: { xs: 1.75, sm: 2.25 },
               py: { xs: 1.25, sm: 1.75 },
               bgcolor: isUser
                 ? "primary.main"
-                : (theme) => (theme.palette.mode === "dark" ? "#1E293B" : "#FFFFFF"),
+                : (theme) => (theme.palette.mode === "dark" ? LIB_IUH_LEGACY_COLORS["#1E293B"] : LIB_IUH_COLORS.white),
               background: isUser
-                ? "linear-gradient(135deg, #8B0000 0%, #700000 100%)"
+                ? `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`
                 : undefined,
-              color: isUser ? "#FFFFFF" : "text.primary",
+              color: isUser ? LIB_IUH_COLORS.white : "text.primary",
               border: isUser ? "none" : "1px solid",
               borderColor: isUser
                 ? "transparent"
                 : (theme) => (theme.palette.mode === "dark" ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"),
               borderRadius: isUser ? "18px 18px 4px 18px" : "18px 18px 18px 4px",
               boxShadow: isUser
-                ? "0 3px 12px rgba(139,0,0,0.22)"
+                ? "0 3px 12px rgba(48, 79, 254,0.22)"
                 : (theme) =>
                     theme.palette.mode === "dark"
                       ? "0 2px 8px rgba(0,0,0,0.3)"
@@ -1117,7 +1166,7 @@ function MessageBubble({ msg }: { msg: Message }) {
               maxWidth: "100%",
               overflow: "hidden",
               wordBreak: "break-word",
-              "& h1, & h2, & h3, & h4": { fontWeight: 800, mt: 1.5, mb: 0.75, lineHeight: 1.35 },
+              "& h1, & h2, & h3, & h4": { fontWeight: 700, mt: 1.5, mb: 0.75, lineHeight: 1.35 },
               "& h1": { fontSize: { xs: "1.15rem", sm: "1.25rem" } },
               "& h2": { fontSize: { xs: "1.05rem", sm: "1.15rem" } },
               "& h3": { fontSize: { xs: "0.95rem", sm: "1.05rem" } },
@@ -1130,8 +1179,8 @@ function MessageBubble({ msg }: { msg: Message }) {
                 fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
                 bgcolor: isUser
                   ? "rgba(255,255,255,0.18)"
-                  : (theme) => (theme.palette.mode === "dark" ? "rgba(255,255,255,0.08)" : "#F1F5F9"),
-                color: isUser ? "#FFFFFF" : "primary.main",
+                  : (theme) => (theme.palette.mode === "dark" ? "rgba(255,255,255,0.08)" : LIB_IUH_LEGACY_COLORS["#F1F5F9"]),
+                color: isUser ? LIB_IUH_COLORS.white : "primary.main",
                 px: 0.6,
                 py: 0.2,
                 borderRadius: 1,
@@ -1141,7 +1190,7 @@ function MessageBubble({ msg }: { msg: Message }) {
               "& pre": {
                 bgcolor: isUser
                   ? "rgba(255,255,255,0.1)"
-                  : (theme) => (theme.palette.mode === "dark" ? "#0F172A" : "#F8FAFC"),
+                  : (theme) => (theme.palette.mode === "dark" ? LIB_IUH_LEGACY_COLORS["#0F172A"] : LIB_IUH_LEGACY_COLORS["#F8FAFC"]),
                 p: 1.5,
                 borderRadius: 2,
                 border: isUser ? "none" : "1px solid",
@@ -1172,7 +1221,7 @@ function MessageBubble({ msg }: { msg: Message }) {
               "& th": {
                 bgcolor: isUser
                   ? "rgba(255,255,255,0.12)"
-                  : (theme) => (theme.palette.mode === "dark" ? "rgba(255,255,255,0.06)" : "#F8FAFC"),
+                  : (theme) => (theme.palette.mode === "dark" ? "rgba(255,255,255,0.06)" : LIB_IUH_LEGACY_COLORS["#F8FAFC"]),
                 fontWeight: 700,
                 textAlign: "left",
                 px: 1.5,
@@ -1214,23 +1263,23 @@ function MessageBubble({ msg }: { msg: Message }) {
             }}
           >
             {isUser ? (
-              <Typography sx={{ whiteSpace: "pre-wrap", lineHeight: 1.65, fontSize: { xs: "0.875rem", sm: "0.925rem" } }}>
+              <LibIuhTypography sx={typographyWhiteSpaceLineHeightSx}>
                 {msg.content}
-              </Typography>
+              </LibIuhTypography>
             ) : (
               <MessageContent content={msg.content} />
             )}
-          </Paper>
+          </LibIuhPaper>
 
           {msg.toolResults && msg.toolResults.length > 0 ? (
-            <Stack spacing={1} sx={{ maxWidth: "100%", mt: 0.5 }}>
+            <LibIuhStack spacing={1} sx={stackMaxWidthMtSx}>
               {msg.toolResults.map((tr, i) => (
                 <ToolResultCards key={i} tr={tr} />
               ))}
-            </Stack>
+            </LibIuhStack>
           ) : null}
 
-          <Stack
+          <LibIuhStack
             direction="row"
             spacing={1}
             sx={{
@@ -1240,12 +1289,12 @@ function MessageBubble({ msg }: { msg: Message }) {
               mt: 0.25,
             }}
           >
-            <Typography variant="caption" color="text.secondary" sx={{ fontSize: "0.7rem" }}>
+            <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontSizeSx2}>
               {msg.timestamp.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}
-            </Typography>
+            </LibIuhTypography>
             {!isUser && (
-              <Tooltip title={copied ? "Đã sao chép!" : "Sao chép câu trả lời"} placement="top">
-                <IconButton
+              <LibIuhTooltip title={copied ? "Đã sao chép!" : "Sao chép câu trả lời"} placement="top">
+                <LibIuhIconButton
                   size="small"
                   onClick={handleCopy}
                   sx={{
@@ -1258,13 +1307,13 @@ function MessageBubble({ msg }: { msg: Message }) {
                     },
                   }}
                 >
-                  {copied ? <CheckIcon sx={{ fontSize: 14 }} /> : <CopyIcon sx={{ fontSize: 14 }} />}
-                </IconButton>
-              </Tooltip>
+                  {copied ? <CheckIcon sx={checkIconFontSizeSx} /> : <CopyIcon sx={checkIconFontSizeSx} />}
+                </LibIuhIconButton>
+              </LibIuhTooltip>
             )}
-          </Stack>
-        </Box>
-      </Box>
-    </Box>
+          </LibIuhStack>
+        </LibIuhBox>
+      </LibIuhBox>
+    </LibIuhBox>
   );
 }

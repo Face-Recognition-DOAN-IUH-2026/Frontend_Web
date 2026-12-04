@@ -1,45 +1,11 @@
 "use client";
 
+
+
+import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhCard, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhFormControl, LibIuhIconButton, LibIuhInputAdornment, LibIuhLinearProgress, LibIuhPaper, LibIuhRadio, LibIuhRadioGroup, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTablePagination, LibIuhTableRow, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhSpacedStack, LibIuhSemiboldText, LibIuhStartAlignedStack, LibIuhBoldText, LibIuhSemiboldChip, LibIuhBoldChip, LibIuhWrappingStack, LibIuhSemiboldTableCell, LibIuhBlockText, LibIuhBoldTableCell } from "@/shared/primitives";
 import React, { useMemo, useRef, useState } from "react";
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Card,
-  CardActionArea,
-  Chip,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  Fade,
-  FormControl,
-  IconButton,
-  InputAdornment,
-  LinearProgress,
-  Paper,
-  Radio,
-  RadioGroup,
-  Stack,
-  Step,
-  StepLabel,
-  Stepper,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TablePagination,
-  TableRow,
-  TextField,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { CardActionArea, Fade, Step, StepLabel, Stepper, alpha, useTheme } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import CloudUploadIcon from "@mui/icons-material/CloudUploadOutlined";
 import FileDownloadIcon from "@mui/icons-material/FileDownloadOutlined";
@@ -64,6 +30,86 @@ import type {
   PatronImportPreviewRow,
   PatronImportResponse,
 } from "@/lib/types";
+import { styled } from "@mui/material/styles";
+
+const tableViewOutlinedIconFontSizeSx = { fontSize: 26 } as const;
+const typographyH6FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.2 } as const;
+const iconButtonColorSx = { color: "text.secondary" } as const;
+const LibIuhIconButtonColor = styled(LibIuhIconButton)(({ theme }) => theme.unstable_sx(iconButtonColorSx)) as typeof LibIuhIconButton;
+const dialogContentPFlexSx = { p: 3, flex: 1, overflowY: "auto", display: "flex", flexDirection: "column" } as const;
+const alertMbBorderRadiusSx = { mb: 2.5, borderRadius: 2 } as const;
+const inputDisplayStyle = { display: "none" } as const;
+const cloudUploadIconFontSizeSx = { fontSize: 36 } as const;
+const typographyH6FontWeightMbSx = { fontWeight: 700, mb: 0.5 } as const;
+const buttonOutlinedBorderRadiusFontWeightSx = { borderRadius: 2, fontWeight: 600, textTransform: "none" } as const;
+const LibIuhButtonOutlinedBorderRadiusFontWeight = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonOutlinedBorderRadiusFontWeightSx)) as typeof LibIuhButton;
+const typographySubtitle2LayoutSx = { fontWeight: 700, mb: 1.5, display: "flex", alignItems: "center", gap: 1 } as const;
+const boxDisplayFlexWrapSx = { display: "flex", flexWrap: "wrap", gap: 1 } as const;
+const typographyCaptionDisplayMtSx = { display: "block", mt: 1.5 } as const;
+const alertBorderRadiusSx = { borderRadius: 2.5 } as const;
+const typographyBody2LineHeightSx = { lineHeight: 1.6 } as const;
+const boxLayoutSx = {
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr 1fr", md: "1.2fr 1fr 1fr 1fr" },
+  gap: 1.75,
+} as const;
+const typographyH5FontWeightMtSx = { fontWeight: 700, mt: 0.25 } as const;
+const typographyCaptionColorFontWeightSx = { color: "success.dark", fontWeight: 700 } as const;
+const checkCircleRoundedIconFontSizeSx = { fontSize: 18 } as const;
+const typographyH5FontWeightColorSx = { fontWeight: 700, color: "success.main", mt: 0.25 } as const;
+const typographyCaptionColorSx = { color: "success.dark" } as const;
+const typographyCaptionColorFontWeightSx2 = { color: "warning.dark", fontWeight: 700 } as const;
+const typographyH5FontWeightColorSx2 = { fontWeight: 700, color: "warning.main", mt: 0.25 } as const;
+const typographyCaptionColorSx2 = { color: "warning.dark" } as const;
+const typographyCaptionColorFontWeightSx3 = { color: "error.dark", fontWeight: 700 } as const;
+const typographyH5FontWeightColorSx3 = { fontWeight: 700, color: "error.main", mt: 0.25 } as const;
+const typographyCaptionColorSx3 = { color: "error.dark" } as const;
+const typographySubtitle2FontWeightMbSx = { fontWeight: 700, mb: 1 } as const;
+const boxLayoutSx2 = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 1.5, width: "100%" } as const;
+const cardActionAreaPSx = { p: 1.75 } as const;
+const radioPMtSx = { p: 0.25, mt: 0.25 } as const;
+const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: "text.secondary", mr: 0.5 } as const;
+const textFieldWidthSx = { width: { xs: "100%", sm: 280 } } as const;
+const tableCellFontWeightBgcolorSx = { fontWeight: 700, bgcolor: "background.paper" } as const;
+const tableCellPyColorSx = { py: 5, color: "text.secondary" } as const;
+const tableCellColorFontWeightSx = { color: "text.secondary", fontWeight: 600 } as const;
+const typographyCaptionColorDisplaySx = { color: "primary.main", display: "block" } as const;
+const boxPSx = { p: 0.5 } as const;
+const typographyCaptionFontWeightDisplaySx = { fontWeight: 700, display: "block" } as const;
+const chipFontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.75rem", cursor: "help" } as const;
+const chipFontWeightFontSizeSx2 = { fontWeight: 700, fontSize: "0.75rem" } as const;
+const boxLayoutSx3 = { display: "flex", justifyContent: "space-between", alignItems: "center" } as const;
+const tablePaginationBorderSx = { border: "none" } as const;
+const alertBorderRadiusSx2 = { borderRadius: 2 } as const;
+const boxLayoutSx4 = {
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr 1fr", sm: "1fr 1fr 1fr 1fr" },
+  gap: 1.5,
+} as const;
+const cardOutlinedPTextAlignSx = { p: 2, textAlign: "center", borderRadius: 2.5 } as const;
+const typographyH4FontWeightMtSx = { fontWeight: 700, mt: 0.5 } as const;
+const typographyH4FontWeightColorSx = { fontWeight: 700, color: "success.main", mt: 0.5 } as const;
+const typographyCaptionColorFontWeightSx4 = { color: "primary.dark", fontWeight: 700 } as const;
+const typographyH4FontWeightColorSx2 = { fontWeight: 700, color: "primary.main", mt: 0.5 } as const;
+const typographySubtitle2FontWeightColorSx = { fontWeight: 700, color: "error.main" } as const;
+const buttonOutlinedTextTransformBorderRadiusSx = { textTransform: "none", borderRadius: 1.5 } as const;
+const tableCellFontWeightColorSx = { fontWeight: 700, color: "text.primary" } as const;
+const tableCellColorSx = { color: "error.main" } as const;
+const buttonFontWeightPxSx = { fontWeight: 600, px: 2.5 } as const;
+const buttonContainedBorderRadiusPxSx = {
+  borderRadius: 2,
+  px: 3.5,
+  py: 1,
+  fontWeight: 700,
+  boxShadow: "0 2px 8px rgba(48, 79, 254,0.25)",
+} as const;
+const LibIuhButtonContainedBorderRadiusPx = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonContainedBorderRadiusPxSx)) as typeof LibIuhButton;
+const buttonContainedBorderRadiusPxSx2 = {
+  borderRadius: 2,
+  px: 4,
+  py: 1,
+  fontWeight: 700,
+} as const;
 
 interface PatronImportWizardProps {
   open: boolean;
@@ -260,7 +306,7 @@ export default function PatronImportWizard({
   };
 
   return (
-    <Dialog
+    <LibIuhDialog
       open={open}
       onClose={handleClose}
       maxWidth="lg"
@@ -282,7 +328,7 @@ export default function PatronImportWizard({
       }}
     >
       {/* DIALOG HEADER */}
-      <DialogTitle
+      <LibIuhDialogTitle
         component="div"
         sx={{
           m: 0,
@@ -294,37 +340,37 @@ export default function PatronImportWizard({
           borderBottom: `1px solid ${theme.palette.divider}`,
           background: theme.palette.mode === "dark"
             ? "linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%)"
-            : "linear-gradient(135deg, rgba(139,0,0,0.04) 0%, rgba(10,37,64,0.03) 100%)",
+            : "linear-gradient(135deg, rgba(48, 79, 254,0.04) 0%, rgba(10,37,64,0.03) 100%)",
         }}
       >
-        <Stack direction="row" spacing={1.75} sx={{ alignItems: "center" }}>
-          <Avatar
+        <LibIuhCenteredStack direction="row" spacing={1.75}>
+          <LibIuhAvatar
             sx={{
               bgcolor: alpha(theme.palette.primary.main, 0.12),
               color: "primary.main",
               width: 44,
               height: 44,
-              borderRadius: 2.5,
+              borderRadius: 1,
             }}
           >
-            <TableViewOutlinedIcon sx={{ fontSize: 26 }} />
-          </Avatar>
-          <Box>
-            <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.2 }}>
+            <TableViewOutlinedIcon sx={tableViewOutlinedIconFontSizeSx} />
+          </LibIuhAvatar>
+          <LibIuhBox>
+            <LibIuhTypography variant="h6" sx={typographyH6FontWeightLineHeightSx}>
               Import Độc Giả Hàng Loạt Bằng Excel
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
+            </LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.secondary">
               Tải danh sách sinh viên đầu khóa vào hệ thống và khởi tạo tài khoản tự động
-            </Typography>
-          </Box>
-        </Stack>
-        <IconButton onClick={handleClose} size="small" aria-label="close" sx={{ color: "text.secondary" }}>
+            </LibIuhTypography>
+          </LibIuhBox>
+        </LibIuhCenteredStack>
+        <LibIuhIconButtonColor onClick={handleClose} size="small" aria-label="close">
           <CloseIcon />
-        </IconButton>
-      </DialogTitle>
+        </LibIuhIconButtonColor>
+      </LibIuhDialogTitle>
 
       {/* STEPPER BAR */}
-      <Box
+      <LibIuhBox
         sx={{
           px: 4,
           py: 1.75,
@@ -345,29 +391,29 @@ export default function PatronImportWizard({
                   },
                 }}
               >
-                <Typography variant="body2" sx={{ fontWeight: activeStep === idx ? 700 : 500 }}>
+                <LibIuhTypography variant="body2" sx={{ fontWeight: activeStep === idx ? 700 : 500 }}>
                   {label}
-                </Typography>
+                </LibIuhTypography>
               </StepLabel>
             </Step>
           ))}
         </Stepper>
-      </Box>
+      </LibIuhBox>
 
       {/* CONTENT AREA */}
-      <DialogContent sx={{ p: 3, flex: 1, overflowY: "auto", display: "flex", flexDirection: "column" }}>
+      <LibIuhDialogContent sx={dialogContentPFlexSx}>
         {error && (
-          <Alert severity="error" sx={{ mb: 2.5, borderRadius: 2 }} onClose={() => setError(null)}>
+          <LibIuhAlert severity="error" sx={alertMbBorderRadiusSx} onClose={() => setError(null)}>
             {error}
-          </Alert>
+          </LibIuhAlert>
         )}
 
         {/* ── STEP 0: CHỌN FILE ──────────────────────────────────────────────── */}
         {activeStep === 0 && (
           <Fade in timeout={300}>
-            <Stack spacing={3}>
+            <LibIuhStack spacing={3}>
               {/* Dropzone */}
-              <Box
+              <LibIuhBox
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
@@ -381,7 +427,7 @@ export default function PatronImportWizard({
                     ? alpha(theme.palette.primary.main, 0.04)
                     : theme.palette.mode === "dark"
                     ? "background.paper"
-                    : "#fafbfc",
+                    : LIB_IUH_LEGACY_COLORS["#FAFBFC"],
                   cursor: "pointer",
                   transition: "all 0.25s ease",
                   "&:hover": {
@@ -396,9 +442,9 @@ export default function PatronImportWizard({
                   ref={fileInputRef}
                   onChange={handleFileChange}
                   accept=".xlsx,.xls"
-                  style={{ display: "none" }}
+                  style={inputDisplayStyle}
                 />
-                <Avatar
+                <LibIuhAvatar
                   sx={{
                     width: 64,
                     height: 64,
@@ -408,145 +454,138 @@ export default function PatronImportWizard({
                     color: file ? "primary.main" : "text.secondary",
                   }}
                 >
-                  <CloudUploadIcon sx={{ fontSize: 36 }} />
-                </Avatar>
+                  <CloudUploadIcon sx={cloudUploadIconFontSizeSx} />
+                </LibIuhAvatar>
 
                 {file ? (
-                  <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
+                  <LibIuhBox>
+                    <LibIuhTypography variant="h6" sx={typographyH6FontWeightMbSx}>
                       {file.name}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    </LibIuhTypography>
+                    <LibIuhTypography variant="body2" color="text.secondary">
                       Dung lượng: {(file.size / 1024).toFixed(1)} KB — Bấm vào đây nếu muốn chọn file khác
-                    </Typography>
-                  </Box>
+                    </LibIuhTypography>
+                  </LibIuhBox>
                 ) : (
-                  <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
+                  <LibIuhBox>
+                    <LibIuhTypography variant="h6" sx={typographyH6FontWeightMbSx}>
                       Kéo thả file Excel vào đây hoặc bấm để chọn file
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    </LibIuhTypography>
+                    <LibIuhTypography variant="body2" color="text.secondary">
                       Hỗ trợ định dạng chuẩn <b>.xlsx, .xls</b> (Tối đa 2000 dòng, dung lượng file ≤ 5MB)
-                    </Typography>
-                  </Box>
+                    </LibIuhTypography>
+                  </LibIuhBox>
                 )}
-              </Box>
+              </LibIuhBox>
 
               {/* Action Downloads */}
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ justifyContent: "space-between", alignItems: "center" }}>
-                <Stack direction="row" spacing={1.5}>
-                  <Button
+              <LibIuhSpacedStack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+                <LibIuhStack direction="row" spacing={1.5}>
+                  <LibIuhButtonOutlinedBorderRadiusFontWeight
                     variant="outlined"
                     startIcon={<FileDownloadIcon />}
                     onClick={handleDownloadTemplate}
-                    sx={{ borderRadius: 2, fontWeight: 600, textTransform: "none" }}
                   >
                     Tải file Excel mẫu (.xlsx)
-                  </Button>
-                  <Button
+                  </LibIuhButtonOutlinedBorderRadiusFontWeight>
+                  <LibIuhButtonOutlinedBorderRadiusFontWeight
                     variant="text"
                     color="secondary"
                     startIcon={<InsertDriveFileOutlinedIcon />}
                     onClick={handleDownloadSample100}
-                    sx={{ borderRadius: 2, fontWeight: 600, textTransform: "none" }}
                   >
                     Tải file test mẫu (100 độc giả)
-                  </Button>
-                </Stack>
+                  </LibIuhButtonOutlinedBorderRadiusFontWeight>
+                </LibIuhStack>
 
                 {file && (
-                  <Chip
+                  <LibIuhSemiboldChip
                     icon={<InsertDriveFileOutlinedIcon />}
                     label={`${file.name} (${(file.size / 1024).toFixed(1)} KB)`}
                     color="primary"
                     variant="outlined"
                     onDelete={() => setFile(null)}
-                    sx={{ fontWeight: 600 }}
                   />
                 )}
-              </Stack>
+              </LibIuhSpacedStack>
 
               {/* Supported Columns Guide */}
-              <Paper
+              <LibIuhPaper
                 variant="outlined"
                 sx={{
                   p: 2.5,
-                  borderRadius: 3,
-                  bgcolor: theme.palette.mode === "dark" ? "background.paper" : "#fcfcfd",
+                  borderRadius: 1,
+                  bgcolor: theme.palette.mode === "dark" ? "background.paper" : LIB_IUH_LEGACY_COLORS["#FCFCFD"],
                 }}
               >
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5, display: "flex", alignItems: "center", gap: 1 }}>
+                <LibIuhTypography variant="subtitle2" sx={typographySubtitle2LayoutSx}>
                   <InfoOutlinedIcon fontSize="small" color="primary" /> Cấu trúc các cột trong file Excel:
-                </Typography>
-                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                  <Chip size="small" label="Mã sinh viên *" color="primary" variant="filled" sx={{ fontWeight: 700 }} />
-                  <Chip size="small" label="Họ và tên *" color="primary" variant="filled" sx={{ fontWeight: 700 }} />
-                  <Chip size="small" label="Lớp" variant="outlined" />
-                  <Chip size="small" label="Khóa học / Niên khóa" variant="outlined" />
-                  <Chip size="small" label="Email (Tùy chọn)" variant="outlined" />
-                  <Chip size="small" label="Số điện thoại (10 số)" variant="outlined" />
-                  <Chip size="small" label="CCCD/CMND" variant="outlined" />
-                  <Chip size="small" label="Hạn thẻ (YYYY-MM-DD)" variant="outlined" />
-                </Box>
-                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1.5 }}>
+                </LibIuhTypography>
+                <LibIuhBox sx={boxDisplayFlexWrapSx}>
+                  <LibIuhBoldChip size="small" label="Mã sinh viên *" color="primary" variant="filled" />
+                  <LibIuhBoldChip size="small" label="Họ và tên *" color="primary" variant="filled" />
+                  <LibIuhChip size="small" label="Lớp" variant="outlined" />
+                  <LibIuhChip size="small" label="Khóa học / Niên khóa" variant="outlined" />
+                  <LibIuhChip size="small" label="Email (Tùy chọn)" variant="outlined" />
+                  <LibIuhChip size="small" label="Số điện thoại (10 số)" variant="outlined" />
+                  <LibIuhChip size="small" label="CCCD/CMND" variant="outlined" />
+                  <LibIuhChip size="small" label="Hạn thẻ (YYYY-MM-DD)" variant="outlined" />
+                </LibIuhBox>
+                <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMtSx}>
                   * Cột có dấu sao bắt buộc phải có dữ liệu. Email để trống sẽ tự động cấp theo định dạng <code>[mssv]@library.local</code>.
-                </Typography>
-              </Paper>
+                </LibIuhTypography>
+              </LibIuhPaper>
 
               {/* Policy Alert */}
-              <Alert severity="info" sx={{ borderRadius: 2.5 }}>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 0.5 }}>
+              <LibIuhAlert severity="info" sx={alertBorderRadiusSx}>
+                <LibIuhTypography variant="subtitle2" sx={typographyH6FontWeightMbSx}>
                   Chính sách tài khoản sinh viên được tạo tự động:
-                </Typography>
-                <Typography variant="body2" sx={{ lineHeight: 1.6 }}>
+                </LibIuhTypography>
+                <LibIuhTypography variant="body2" sx={typographyBody2LineHeightSx}>
                   • <b>Mật khẩu mặc định:</b> Cấp mã mặc định <b>11111111</b>. Độc giả bắt buộc phải đổi mật khẩu ở lần đăng nhập đầu tiên.
                   <br />
                   • <b>Mã thẻ thư viện:</b> Tự động sinh tiền tố chuẩn <b>THV-[MSSV]</b> với trạng thái hoạt động ngay lập tức.
-                </Typography>
-              </Alert>
-            </Stack>
+                </LibIuhTypography>
+              </LibIuhAlert>
+            </LibIuhStack>
           </Fade>
         )}
 
         {/* ── STEP 1: XEM TRƯỚC & THẨM ĐỊNH (REVIEW KHI IMPORT) ─────────────────── */}
         {activeStep === 1 && previewData && (
           <Fade in timeout={300}>
-            <Stack spacing={2.5}>
+            <LibIuhStack spacing={2.5}>
               {/* 4 KPI METRIC CARDS */}
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: { xs: "1fr 1fr", md: "1.2fr 1fr 1fr 1fr" },
-                  gap: 1.75,
-                }}
+              <LibIuhBox
+                sx={boxLayoutSx}
               >
                 {/* Total */}
-                <Card
+                <LibIuhCard
                   variant="outlined"
                   sx={{
                     p: 2,
-                    borderRadius: 2.5,
-                    bgcolor: theme.palette.mode === "dark" ? "background.paper" : "#f8fafc",
+                    borderRadius: 1,
+                    bgcolor: theme.palette.mode === "dark" ? "background.paper" : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
                   }}
                 >
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                  <LibIuhSemiboldText variant="caption" color="text.secondary">
                     TỔNG SỐ DÒNG
-                  </Typography>
-                  <Typography variant="h5" sx={{ fontWeight: 800, mt: 0.25 }}>
+                  </LibIuhSemiboldText>
+                  <LibIuhTypography variant="h5" sx={typographyH5FontWeightMtSx}>
                     {previewData.total_rows}
-                  </Typography>
-                  <Typography variant="caption" color="text.secondary">
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="caption" color="text.secondary">
                     Đã đọc từ file
-                  </Typography>
-                </Card>
+                  </LibIuhTypography>
+                </LibIuhCard>
 
                 {/* New */}
-                <Card
+                <LibIuhCard
                   variant="outlined"
                   onClick={() => setStatusFilter(statusFilter === "new" ? "all" : "new")}
                   sx={{
                     p: 2,
-                    borderRadius: 2.5,
+                    borderRadius: 1,
                     cursor: "pointer",
                     borderColor: statusFilter === "new" ? "success.main" : "divider",
                     bgcolor: alpha(theme.palette.success.main, 0.06),
@@ -554,27 +593,27 @@ export default function PatronImportWizard({
                     "&:hover": { borderColor: "success.main" },
                   }}
                 >
-                  <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-                    <Typography variant="caption" sx={{ color: "success.dark", fontWeight: 700 }}>
+                  <LibIuhSpacedStack direction="row">
+                    <LibIuhTypography variant="caption" sx={typographyCaptionColorFontWeightSx}>
                       BẢN GHI MỚI
-                    </Typography>
-                    <CheckCircleRoundedIcon color="success" sx={{ fontSize: 18 }} />
-                  </Stack>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: "success.main", mt: 0.25 }}>
+                    </LibIuhTypography>
+                    <CheckCircleRoundedIcon color="success" sx={checkCircleRoundedIconFontSizeSx} />
+                  </LibIuhSpacedStack>
+                  <LibIuhTypography variant="h5" sx={typographyH5FontWeightColorSx}>
                     {previewData.summary.new}
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: "success.dark" }}>
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionColorSx}>
                     Sẵn sàng tạo mới
-                  </Typography>
-                </Card>
+                  </LibIuhTypography>
+                </LibIuhCard>
 
                 {/* Exists */}
-                <Card
+                <LibIuhCard
                   variant="outlined"
                   onClick={() => setStatusFilter(statusFilter === "exists" ? "all" : "exists")}
                   sx={{
                     p: 2,
-                    borderRadius: 2.5,
+                    borderRadius: 1,
                     cursor: "pointer",
                     borderColor: statusFilter === "exists" ? "warning.main" : "divider",
                     bgcolor: alpha(theme.palette.warning.main, 0.08),
@@ -582,27 +621,27 @@ export default function PatronImportWizard({
                     "&:hover": { borderColor: "warning.main" },
                   }}
                 >
-                  <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-                    <Typography variant="caption" sx={{ color: "warning.dark", fontWeight: 700 }}>
+                  <LibIuhSpacedStack direction="row">
+                    <LibIuhTypography variant="caption" sx={typographyCaptionColorFontWeightSx2}>
                       BẢN GHI ĐÃ CÓ
-                    </Typography>
-                    <WarningAmberIcon color="warning" sx={{ fontSize: 18 }} />
-                  </Stack>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: "warning.main", mt: 0.25 }}>
+                    </LibIuhTypography>
+                    <WarningAmberIcon color="warning" sx={checkCircleRoundedIconFontSizeSx} />
+                  </LibIuhSpacedStack>
+                  <LibIuhTypography variant="h5" sx={typographyH5FontWeightColorSx2}>
                     {previewData.summary.exists}
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: "warning.dark" }}>
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionColorSx2}>
                     Đã có MSSV trong DB
-                  </Typography>
-                </Card>
+                  </LibIuhTypography>
+                </LibIuhCard>
 
                 {/* Error */}
-                <Card
+                <LibIuhCard
                   variant="outlined"
                   onClick={() => setStatusFilter(statusFilter === "error" ? "all" : "error")}
                   sx={{
                     p: 2,
-                    borderRadius: 2.5,
+                    borderRadius: 1,
                     cursor: "pointer",
                     borderColor: statusFilter === "error" ? "error.main" : "divider",
                     bgcolor: alpha(theme.palette.error.main, 0.06),
@@ -610,120 +649,116 @@ export default function PatronImportWizard({
                     "&:hover": { borderColor: "error.main" },
                   }}
                 >
-                  <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-                    <Typography variant="caption" sx={{ color: "error.dark", fontWeight: 700 }}>
+                  <LibIuhSpacedStack direction="row">
+                    <LibIuhTypography variant="caption" sx={typographyCaptionColorFontWeightSx3}>
                       BẢN GHI LỖI
-                    </Typography>
-                    <ErrorOutlineIcon color="error" sx={{ fontSize: 18 }} />
-                  </Stack>
-                  <Typography variant="h5" sx={{ fontWeight: 800, color: "error.main", mt: 0.25 }}>
+                    </LibIuhTypography>
+                    <ErrorOutlineIcon color="error" sx={checkCircleRoundedIconFontSizeSx} />
+                  </LibIuhSpacedStack>
+                  <LibIuhTypography variant="h5" sx={typographyH5FontWeightColorSx3}>
                     {previewData.summary.error}
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: "error.dark" }}>
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionColorSx3}>
                     Sẽ được tự động bỏ qua
-                  </Typography>
-                </Card>
-              </Box>
+                  </LibIuhTypography>
+                </LibIuhCard>
+              </LibIuhBox>
 
               {/* STRATEGY SELECTOR CARDS */}
-              <Box>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
+              <LibIuhBox>
+                <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightMbSx}>
                   Chiến lược xử lý khi sinh viên đã tồn tại:
-                </Typography>
-                <RadioGroup row value={mode} onChange={(e) => setMode(e.target.value as "skip" | "update")}>
-                  <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 1.5, width: "100%" }}>
-                    <Card
+                </LibIuhTypography>
+                <LibIuhRadioGroup row value={mode} onChange={(e) => setMode(e.target.value as "skip" | "update")}>
+                  <LibIuhBox sx={boxLayoutSx2}>
+                    <LibIuhCard
                       variant="outlined"
                       sx={{
-                        borderRadius: 2.5,
+                        borderRadius: 1,
                         borderColor: mode === "skip" ? "primary.main" : "divider",
                         bgcolor: mode === "skip" ? alpha(theme.palette.primary.main, 0.04) : "background.paper",
                         transition: "all 0.2s",
                       }}
                     >
-                      <CardActionArea onClick={() => setMode("skip")} sx={{ p: 1.75 }}>
-                        <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
-                          <Radio checked={mode === "skip"} value="skip" sx={{ p: 0.25, mt: 0.25 }} />
-                          <Box>
-                            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                      <CardActionArea onClick={() => setMode("skip")} sx={cardActionAreaPSx}>
+                        <LibIuhStartAlignedStack direction="row" spacing={1.5}>
+                          <LibIuhRadio checked={mode === "skip"} value="skip" sx={radioPMtSx} />
+                          <LibIuhBox>
+                            <LibIuhBoldText variant="subtitle2">
                               Bỏ qua (Giữ nguyên độc giả cũ)
-                            </Typography>
-                            <Typography variant="caption" color="text.secondary">
+                            </LibIuhBoldText>
+                            <LibIuhTypography variant="caption" color="text.secondary">
                               Khuyên dùng: Chỉ thêm các độc giả mới, bảo toàn tuyệt đối mọi thông tin sinh viên đã có.
-                            </Typography>
-                          </Box>
-                        </Stack>
+                            </LibIuhTypography>
+                          </LibIuhBox>
+                        </LibIuhStartAlignedStack>
                       </CardActionArea>
-                    </Card>
+                    </LibIuhCard>
 
-                    <Card
+                    <LibIuhCard
                       variant="outlined"
                       sx={{
-                        borderRadius: 2.5,
+                        borderRadius: 1,
                         borderColor: mode === "update" ? "primary.main" : "divider",
                         bgcolor: mode === "update" ? alpha(theme.palette.primary.main, 0.04) : "background.paper",
                         transition: "all 0.2s",
                       }}
                     >
-                      <CardActionArea onClick={() => setMode("update")} sx={{ p: 1.75 }}>
-                        <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
-                          <Radio checked={mode === "update"} value="update" sx={{ p: 0.25, mt: 0.25 }} />
-                          <Box>
-                            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                      <CardActionArea onClick={() => setMode("update")} sx={cardActionAreaPSx}>
+                        <LibIuhStartAlignedStack direction="row" spacing={1.5}>
+                          <LibIuhRadio checked={mode === "update"} value="update" sx={radioPMtSx} />
+                          <LibIuhBox>
+                            <LibIuhBoldText variant="subtitle2">
                               Cập nhật (Lớp, Khóa học, SĐT, Email, Hạn thẻ)
-                            </Typography>
-                            <Typography variant="caption" color="text.secondary">
+                            </LibIuhBoldText>
+                            <LibIuhTypography variant="caption" color="text.secondary">
                               Cập nhật thông tin lớp, khóa, hạn thẻ cho sinh viên đã có. Mật khẩu và mã thẻ được giữ nguyên.
-                            </Typography>
-                          </Box>
-                        </Stack>
+                            </LibIuhTypography>
+                          </LibIuhBox>
+                        </LibIuhStartAlignedStack>
                       </CardActionArea>
-                    </Card>
-                  </Box>
-                </RadioGroup>
-              </Box>
+                    </LibIuhCard>
+                  </LibIuhBox>
+                </LibIuhRadioGroup>
+              </LibIuhBox>
 
               {/* SEARCH & FILTER CONTROLS */}
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ justifyContent: "space-between", alignItems: "center" }}>
-                <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", alignItems: "center" }}>
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: "text.secondary", mr: 0.5 }}>
+              <LibIuhSpacedStack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+                <LibIuhWrappingStack direction="row" spacing={1}>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
                     Lọc bảng:
-                  </Typography>
-                  <Chip
+                  </LibIuhTypography>
+                  <LibIuhSemiboldChip
                     size="small"
                     label={`Tất cả (${previewData.preview.length})`}
                     color={statusFilter === "all" ? "primary" : "default"}
                     variant={statusFilter === "all" ? "filled" : "outlined"}
                     onClick={() => { setStatusFilter("all"); setPage(0); }}
-                    sx={{ fontWeight: 600 }}
                   />
-                  <Chip
+                  <LibIuhSemiboldChip
                     size="small"
                     label={`Mới: ${previewData.summary.new}`}
                     color={statusFilter === "new" ? "success" : "default"}
                     variant={statusFilter === "new" ? "filled" : "outlined"}
                     onClick={() => { setStatusFilter("new"); setPage(0); }}
-                    sx={{ fontWeight: 600 }}
                   />
-                  <Chip
+                  <LibIuhSemiboldChip
                     size="small"
                     label={`Đã có sẵn: ${previewData.summary.exists}`}
                     color={statusFilter === "exists" ? "warning" : "default"}
                     variant={statusFilter === "exists" ? "filled" : "outlined"}
                     onClick={() => { setStatusFilter("exists"); setPage(0); }}
-                    sx={{ fontWeight: 600 }}
                   />
-                  <Chip
+                  <LibIuhSemiboldChip
                     size="small"
                     label={`Lỗi: ${previewData.summary.error}`}
                     color={statusFilter === "error" ? "error" : "default"}
                     variant={statusFilter === "error" ? "filled" : "outlined"}
                     onClick={() => { setStatusFilter("error"); setPage(0); }}
-                    sx={{ fontWeight: 600 }}
                   />
-                </Stack>
+                </LibIuhWrappingStack>
 
-                <TextField
+                <LibIuhTextField
                   size="small"
                   placeholder="Tìm theo MSSV, Họ tên, Lớp..."
                   value={searchQuery}
@@ -731,73 +766,73 @@ export default function PatronImportWizard({
                   slotProps={{
                     input: {
                       startAdornment: (
-                        <InputAdornment position="start">
-                          <SearchIcon fontSize="small" sx={{ color: "text.secondary" }} />
-                        </InputAdornment>
+                        <LibIuhInputAdornment position="start">
+                          <SearchIcon fontSize="small" sx={iconButtonColorSx} />
+                        </LibIuhInputAdornment>
                       ),
                       endAdornment: searchQuery ? (
-                        <InputAdornment position="end">
-                          <IconButton size="small" onClick={() => setSearchQuery("")}>
+                        <LibIuhInputAdornment position="end">
+                          <LibIuhIconButton size="small" onClick={() => setSearchQuery("")}>
                             <ClearIcon fontSize="small" />
-                          </IconButton>
-                        </InputAdornment>
+                          </LibIuhIconButton>
+                        </LibIuhInputAdornment>
                       ) : undefined,
                     },
                   }}
-                  sx={{ width: { xs: "100%", sm: 280 } }}
+                  sx={textFieldWidthSx}
                 />
-              </Stack>
+              </LibIuhSpacedStack>
 
               {/* REVIEW DATA TABLE */}
-              <TableContainer
-                component={Paper}
+              <LibIuhTableContainer
+                component={LibIuhPaper}
                 variant="outlined"
                 sx={{
                   maxHeight: 380,
-                  borderRadius: 2.5,
+                  borderRadius: 1,
                   overflowY: "auto",
                   border: `1px solid ${theme.palette.divider}`,
                 }}
               >
-                <Table size="small" stickyHeader>
-                  <TableHead>
-                    <TableRow>
-                      <TableCell width={65} align="center" sx={{ fontWeight: 700, bgcolor: "background.paper" }}>
+                <LibIuhTable size="small" stickyHeader>
+                  <LibIuhTableHead>
+                    <LibIuhTableRow>
+                      <LibIuhTableCell width={65} align="center" sx={tableCellFontWeightBgcolorSx}>
                         Dòng
-                      </TableCell>
-                      <TableCell width={115} sx={{ fontWeight: 700, bgcolor: "background.paper" }}>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell width={115} sx={tableCellFontWeightBgcolorSx}>
                         MSSV
-                      </TableCell>
-                      <TableCell width={180} sx={{ fontWeight: 700, bgcolor: "background.paper" }}>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell width={180} sx={tableCellFontWeightBgcolorSx}>
                         Họ và tên
-                      </TableCell>
-                      <TableCell width={130} sx={{ fontWeight: 700, bgcolor: "background.paper" }}>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell width={130} sx={tableCellFontWeightBgcolorSx}>
                         Lớp / Khóa
-                      </TableCell>
-                      <TableCell width={190} sx={{ fontWeight: 700, bgcolor: "background.paper" }}>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell width={190} sx={tableCellFontWeightBgcolorSx}>
                         Email
-                      </TableCell>
-                      <TableCell width={115} sx={{ fontWeight: 700, bgcolor: "background.paper" }}>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell width={115} sx={tableCellFontWeightBgcolorSx}>
                         SĐT
-                      </TableCell>
-                      <TableCell width={130} sx={{ fontWeight: 700, bgcolor: "background.paper" }}>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell width={130} sx={tableCellFontWeightBgcolorSx}>
                         CCCD/CMND
-                      </TableCell>
-                      <TableCell width={110} sx={{ fontWeight: 700, bgcolor: "background.paper" }}>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell width={110} sx={tableCellFontWeightBgcolorSx}>
                         Hạn thẻ
-                      </TableCell>
-                      <TableCell width={110} align="center" sx={{ fontWeight: 700, bgcolor: "background.paper" }}>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell width={110} align="center" sx={tableCellFontWeightBgcolorSx}>
                         Trạng thái
-                      </TableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
+                      </LibIuhTableCell>
+                    </LibIuhTableRow>
+                  </LibIuhTableHead>
+                  <LibIuhTableBody>
                     {paginatedPreviewRows.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={9} align="center" sx={{ py: 5, color: "text.secondary" }}>
-                          <Typography variant="body2">Không tìm thấy bản ghi nào khớp với điều kiện lọc</Typography>
-                        </TableCell>
-                      </TableRow>
+                      <LibIuhTableRow>
+                        <LibIuhTableCell colSpan={9} align="center" sx={tableCellPyColorSx}>
+                          <LibIuhTypography variant="body2">Không tìm thấy bản ghi nào khớp với điều kiện lọc</LibIuhTypography>
+                        </LibIuhTableCell>
+                      </LibIuhTableRow>
                     ) : (
                       paginatedPreviewRows.map((r, idx) => {
                         const isError = r.status === "error";
@@ -807,7 +842,7 @@ export default function PatronImportWizard({
                         const hasEmailErr = r.errors?.some((e) => e.includes("email"));
 
                         return (
-                          <TableRow
+                          <LibIuhTableRow
                             key={`${r.row}-${idx}`}
                             hover
                             sx={{
@@ -819,29 +854,29 @@ export default function PatronImportWizard({
                               transition: "background-color 0.15s",
                             }}
                           >
-                            <TableCell align="center" sx={{ color: "text.secondary", fontWeight: 600 }}>
+                            <LibIuhTableCell align="center" sx={tableCellColorFontWeightSx}>
                               {r.row}
-                            </TableCell>
-                            <TableCell
+                            </LibIuhTableCell>
+                            <LibIuhTableCell
                               sx={{
                                 fontWeight: 700,
                                 color: hasCodeErr ? "error.main" : "text.primary",
                               }}
                             >
                               {r.student_code}
-                            </TableCell>
-                            <TableCell sx={{ fontWeight: 600 }}>{r.full_name}</TableCell>
-                            <TableCell>
+                            </LibIuhTableCell>
+                            <LibIuhSemiboldTableCell>{r.full_name}</LibIuhSemiboldTableCell>
+                            <LibIuhTableCell>
                               {r.class_name ? (
-                                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                                <LibIuhSemiboldText variant="body2">
                                   {r.class_name}
-                                </Typography>
+                                </LibIuhSemiboldText>
                               ) : null}
-                              <Typography variant="caption" color="text.secondary">
+                              <LibIuhTypography variant="caption" color="text.secondary">
                                 {r.course || "—"}
-                              </Typography>
-                            </TableCell>
-                            <TableCell
+                              </LibIuhTypography>
+                            </LibIuhTableCell>
+                            <LibIuhTableCell
                               sx={{
                                 color: hasEmailErr ? "error.main" : "text.primary",
                                 wordBreak: "break-all",
@@ -849,77 +884,77 @@ export default function PatronImportWizard({
                             >
                               {r.email}
                               {!r.email.includes("@student.iuh.edu.vn") && r.email.includes("@library.local") && (
-                                <Typography variant="caption" sx={{ color: "primary.main", display: "block" }}>
+                                <LibIuhTypography variant="caption" sx={typographyCaptionColorDisplaySx}>
                                   (tự sinh)
-                                </Typography>
+                                </LibIuhTypography>
                               )}
-                            </TableCell>
-                            <TableCell sx={{ color: hasPhoneErr ? "error.main" : "inherit" }}>
+                            </LibIuhTableCell>
+                            <LibIuhTableCell sx={{ color: hasPhoneErr ? "error.main" : "inherit" }}>
                               {r.phone || "—"}
-                            </TableCell>
-                            <TableCell>{r.identity_number || "—"}</TableCell>
-                            <TableCell>
-                              <Typography variant="body2">{r.membership_expiry}</Typography>
-                            </TableCell>
-                            <TableCell align="center">
+                            </LibIuhTableCell>
+                            <LibIuhTableCell>{r.identity_number || "—"}</LibIuhTableCell>
+                            <LibIuhTableCell>
+                              <LibIuhTypography variant="body2">{r.membership_expiry}</LibIuhTypography>
+                            </LibIuhTableCell>
+                            <LibIuhTableCell align="center">
                               {isError ? (
-                                <Tooltip
+                                <LibIuhTooltip
                                   title={
-                                    <Box sx={{ p: 0.5 }}>
-                                      <Typography variant="caption" sx={{ fontWeight: 700, display: "block" }}>
+                                    <LibIuhBox sx={boxPSx}>
+                                      <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightDisplaySx}>
                                         Lý do lỗi dòng {r.row}:
-                                      </Typography>
+                                      </LibIuhTypography>
                                       {r.errors.map((e, ei) => (
-                                        <Typography key={ei} variant="caption" sx={{ display: "block" }}>
+                                        <LibIuhBlockText key={ei} variant="caption">
                                           • {ERROR_LABELS[e] || e}
-                                        </Typography>
+                                        </LibIuhBlockText>
                                       ))}
-                                    </Box>
+                                    </LibIuhBox>
                                   }
                                   arrow
                                 >
-                                  <Chip
+                                  <LibIuhChip
                                     size="small"
                                     icon={<ErrorOutlineIcon />}
                                     label="Lỗi"
                                     color="error"
-                                    sx={{ fontWeight: 700, fontSize: "0.75rem", cursor: "help" }}
+                                    sx={chipFontWeightFontSizeSx}
                                   />
-                                </Tooltip>
+                                </LibIuhTooltip>
                               ) : isExists ? (
-                                <Tooltip title="Độc giả đã có sẵn trong cơ sở dữ liệu" arrow>
-                                  <Chip
+                                <LibIuhTooltip title="Độc giả đã có sẵn trong cơ sở dữ liệu" arrow>
+                                  <LibIuhChip
                                     size="small"
                                     icon={<WarningAmberIcon />}
                                     label="Đã có"
                                     color="warning"
-                                    sx={{ fontWeight: 700, fontSize: "0.75rem" }}
+                                    sx={chipFontWeightFontSizeSx2}
                                   />
-                                </Tooltip>
+                                </LibIuhTooltip>
                               ) : (
-                                <Chip
+                                <LibIuhChip
                                   size="small"
                                   icon={<CheckCircleRoundedIcon />}
                                   label="Mới"
                                   color="success"
-                                  sx={{ fontWeight: 700, fontSize: "0.75rem" }}
+                                  sx={chipFontWeightFontSizeSx2}
                                 />
                               )}
-                            </TableCell>
-                          </TableRow>
+                            </LibIuhTableCell>
+                          </LibIuhTableRow>
                         );
                       })
                     )}
-                  </TableBody>
-                </Table>
-              </TableContainer>
+                  </LibIuhTableBody>
+                </LibIuhTable>
+              </LibIuhTableContainer>
 
               {/* TABLE PAGINATION */}
-              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <Typography variant="caption" color="text.secondary">
+              <LibIuhBox sx={boxLayoutSx3}>
+                <LibIuhTypography variant="caption" color="text.secondary">
                   Hiển thị {filteredPreviewRows.length} trên tổng {previewData.preview.length} dòng xem trước
-                </Typography>
-                <TablePagination
+                </LibIuhTypography>
+                <LibIuhTablePagination
                   component="div"
                   count={filteredPreviewRows.length}
                   page={page}
@@ -932,30 +967,30 @@ export default function PatronImportWizard({
                   rowsPerPageOptions={[10, 25, 50, 100]}
                   labelRowsPerPage="Số dòng/trang:"
                   labelDisplayedRows={({ from, to, count }) => `${from}–${to} trên ${count}`}
-                  sx={{ border: "none" }}
+                  sx={tablePaginationBorderSx}
                 />
-              </Box>
+              </LibIuhBox>
 
               {/* Notice helper */}
               {previewData.summary.error > 0 && (
-                <Alert severity="warning" sx={{ borderRadius: 2 }}>
+                <LibIuhAlert severity="warning" sx={alertBorderRadiusSx2}>
                   Có <b>{previewData.summary.error}</b> dòng gặp lỗi định dạng hoặc trùng lặp. Các dòng này sẽ được{" "}
                   <b>tự động bỏ qua</b> khi thực hiện import để bảo đảm toàn vẹn dữ liệu hệ thống.
-                </Alert>
+                </LibIuhAlert>
               )}
-            </Stack>
+            </LibIuhStack>
           </Fade>
         )}
 
         {/* ── STEP 2: KẾT QUẢ IMPORT ─────────────────────────────────────────── */}
         {activeStep === 2 && result && (
           <Fade in timeout={300}>
-            <Stack spacing={3}>
+            <LibIuhStack spacing={3}>
               {/* Hero Status Alert */}
-              <Box
+              <LibIuhBox
                 sx={{
                   p: 3,
-                  borderRadius: 3,
+                  borderRadius: 1,
                   textAlign: "center",
                   background:
                     result.errors.length === 0
@@ -972,7 +1007,7 @@ export default function PatronImportWizard({
                   }`,
                 }}
               >
-                <Avatar
+                <LibIuhAvatar
                   sx={{
                     width: 56,
                     height: 56,
@@ -984,163 +1019,159 @@ export default function PatronImportWizard({
                         : result.imported > 0
                         ? "warning.main"
                         : "error.main",
-                    color: "#fff",
+                    color: LIB_IUH_LEGACY_COLORS["#FFF"],
                   }}
                 >
-                  <CheckCircleRoundedIcon sx={{ fontSize: 36 }} />
-                </Avatar>
-                <Typography variant="h6" sx={{ fontWeight: 800 }}>
+                  <CheckCircleRoundedIcon sx={cloudUploadIconFontSizeSx} />
+                </LibIuhAvatar>
+                <LibIuhBoldText variant="h6">
                   Hoàn tất quá trình import dữ liệu!
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
+                </LibIuhBoldText>
+                <LibIuhTypography variant="body2" color="text.secondary">
                   Dữ liệu đã được nạp và phân bổ tài khoản vào cơ sở dữ liệu thư viện thành công
-                </Typography>
-              </Box>
+                </LibIuhTypography>
+              </LibIuhBox>
 
               {/* 4 Summary Result Cards */}
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: { xs: "1fr 1fr", sm: "1fr 1fr 1fr 1fr" },
-                  gap: 1.5,
-                }}
+              <LibIuhBox
+                sx={boxLayoutSx4}
               >
-                <Card variant="outlined" sx={{ p: 2, textAlign: "center", borderRadius: 2.5 }}>
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                <LibIuhCard variant="outlined" sx={cardOutlinedPTextAlignSx}>
+                  <LibIuhSemiboldText variant="caption" color="text.secondary">
                     TỔNG DÒNG XỬ LÝ
-                  </Typography>
-                  <Typography variant="h4" sx={{ fontWeight: 800, mt: 0.5 }}>
+                  </LibIuhSemiboldText>
+                  <LibIuhTypography variant="h4" sx={typographyH4FontWeightMtSx}>
                     {result.total_rows}
-                  </Typography>
-                </Card>
+                  </LibIuhTypography>
+                </LibIuhCard>
 
-                <Card
+                <LibIuhCard
                   variant="outlined"
                   sx={{
                     p: 2,
                     textAlign: "center",
-                    borderRadius: 2.5,
+                    borderRadius: 1,
                     bgcolor: alpha(theme.palette.success.main, 0.06),
                     borderColor: alpha(theme.palette.success.main, 0.3),
                   }}
                 >
-                  <Typography variant="caption" sx={{ color: "success.dark", fontWeight: 700 }}>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionColorFontWeightSx}>
                     THÊM MỚI THÀNH CÔNG
-                  </Typography>
-                  <Typography variant="h4" sx={{ fontWeight: 800, color: "success.main", mt: 0.5 }}>
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="h4" sx={typographyH4FontWeightColorSx}>
                     {result.imported}
-                  </Typography>
-                </Card>
+                  </LibIuhTypography>
+                </LibIuhCard>
 
-                <Card
+                <LibIuhCard
                   variant="outlined"
                   sx={{
                     p: 2,
                     textAlign: "center",
-                    borderRadius: 2.5,
+                    borderRadius: 1,
                     bgcolor: alpha(theme.palette.primary.main, 0.06),
                     borderColor: alpha(theme.palette.primary.main, 0.3),
                   }}
                 >
-                  <Typography variant="caption" sx={{ color: "primary.dark", fontWeight: 700 }}>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionColorFontWeightSx4}>
                     ĐÃ CẬP NHẬT
-                  </Typography>
-                  <Typography variant="h4" sx={{ fontWeight: 800, color: "primary.main", mt: 0.5 }}>
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="h4" sx={typographyH4FontWeightColorSx2}>
                     {result.updated}
-                  </Typography>
-                </Card>
+                  </LibIuhTypography>
+                </LibIuhCard>
 
-                <Card
+                <LibIuhCard
                   variant="outlined"
                   sx={{
                     p: 2,
                     textAlign: "center",
-                    borderRadius: 2.5,
+                    borderRadius: 1,
                     bgcolor: result.errors.length > 0 ? alpha(theme.palette.error.main, 0.06) : undefined,
                     borderColor: result.errors.length > 0 ? alpha(theme.palette.error.main, 0.3) : undefined,
                   }}
                 >
-                  <Typography
+                  <LibIuhTypography
                     variant="caption"
                     sx={{ color: result.errors.length > 0 ? "error.dark" : "text.secondary", fontWeight: 700 }}
                   >
                     BỎ QUA / LỖI
-                  </Typography>
-                  <Typography
+                  </LibIuhTypography>
+                  <LibIuhTypography
                     variant="h4"
                     sx={{
-                      fontWeight: 800,
+                      fontWeight: 700,
                       color: result.errors.length > 0 ? "error.main" : "text.primary",
                       mt: 0.5,
                     }}
                   >
                     {result.skipped + result.errors.length}
-                  </Typography>
-                </Card>
-              </Box>
+                  </LibIuhTypography>
+                </LibIuhCard>
+              </LibIuhBox>
 
               {/* Errors Breakdown Table (if any) */}
               {result.errors.length > 0 && (
-                <Stack spacing={1.5}>
-                  <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "error.main" }}>
+                <LibIuhStack spacing={1.5}>
+                  <LibIuhSpacedStack direction="row">
+                    <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightColorSx}>
                       Chi tiết các dòng không thể nạp ({result.errors.length} dòng):
-                    </Typography>
-                    <Button
+                    </LibIuhTypography>
+                    <LibIuhButton
                       size="small"
                       variant="outlined"
                       color="inherit"
                       startIcon={copiedErrors ? <CheckIcon /> : <ContentCopyIcon />}
                       onClick={handleCopyErrors}
-                      sx={{ textTransform: "none", borderRadius: 1.5 }}
+                      sx={buttonOutlinedTextTransformBorderRadiusSx}
                     >
                       {copiedErrors ? "Đã chép vào clipboard" : "Sao chép danh sách lỗi"}
-                    </Button>
-                  </Stack>
+                    </LibIuhButton>
+                  </LibIuhSpacedStack>
 
-                  <TableContainer
-                    component={Paper}
+                  <LibIuhTableContainer
+                    component={LibIuhPaper}
                     variant="outlined"
                     sx={{ maxHeight: 220, borderRadius: 2, border: `1px solid ${theme.palette.divider}` }}
                   >
-                    <Table size="small">
-                      <TableHead>
-                        <TableRow>
-                          <TableCell width={80} align="center" sx={{ fontWeight: 700 }}>
+                    <LibIuhTable size="small">
+                      <LibIuhTableHead>
+                        <LibIuhTableRow>
+                          <LibIuhBoldTableCell width={80} align="center">
                             Dòng Excel
-                          </TableCell>
-                          <TableCell width={140} sx={{ fontWeight: 700 }}>
+                          </LibIuhBoldTableCell>
+                          <LibIuhBoldTableCell width={140}>
                             Mã Sinh Viên
-                          </TableCell>
-                          <TableCell sx={{ fontWeight: 700 }}>Nguyên nhân lỗi</TableCell>
-                        </TableRow>
-                      </TableHead>
-                      <TableBody>
+                          </LibIuhBoldTableCell>
+                          <LibIuhBoldTableCell>Nguyên nhân lỗi</LibIuhBoldTableCell>
+                        </LibIuhTableRow>
+                      </LibIuhTableHead>
+                      <LibIuhTableBody>
                         {result.errors.map((err, idx) => (
-                          <TableRow key={idx} hover>
-                            <TableCell align="center" sx={{ fontWeight: 600 }}>
+                          <LibIuhTableRow key={idx} hover>
+                            <LibIuhSemiboldTableCell align="center">
                               {err.row}
-                            </TableCell>
-                            <TableCell sx={{ fontWeight: 700, color: "text.primary" }}>
+                            </LibIuhSemiboldTableCell>
+                            <LibIuhTableCell sx={tableCellFontWeightColorSx}>
                               {err.student_code || "—"}
-                            </TableCell>
-                            <TableCell sx={{ color: "error.main" }}>
+                            </LibIuhTableCell>
+                            <LibIuhTableCell sx={tableCellColorSx}>
                               {ERROR_LABELS[err.code] || err.message}
-                            </TableCell>
-                          </TableRow>
+                            </LibIuhTableCell>
+                          </LibIuhTableRow>
                         ))}
-                      </TableBody>
-                    </Table>
-                  </TableContainer>
-                </Stack>
+                      </LibIuhTableBody>
+                    </LibIuhTable>
+                  </LibIuhTableContainer>
+                </LibIuhStack>
               )}
-            </Stack>
+            </LibIuhStack>
           </Fade>
         )}
-      </DialogContent>
+      </LibIuhDialogContent>
 
       {/* DIALOG FOOTER ACTIONS */}
-      <DialogActions
+      <LibIuhDialogActions
         sx={{
           px: 3,
           py: 2,
@@ -1150,73 +1181,54 @@ export default function PatronImportWizard({
       >
         {activeStep === 0 && (
           <>
-            <Button onClick={handleClose} color="inherit" sx={{ fontWeight: 600, px: 2.5 }}>
+            <LibIuhButton onClick={handleClose} color="inherit" sx={buttonFontWeightPxSx}>
               Hủy
-            </Button>
-            <Button
+            </LibIuhButton>
+            <LibIuhButtonContainedBorderRadiusPx
               variant="contained"
               disabled={!file || loading}
               onClick={handleProceedToPreview}
-              endIcon={loading ? <CircularProgress size={18} color="inherit" /> : <ArrowForwardIcon />}
-              sx={{
-                borderRadius: 2,
-                px: 3.5,
-                py: 1,
-                fontWeight: 700,
-                boxShadow: "0 2px 8px rgba(139,0,0,0.25)",
-              }}
+              endIcon={loading ? <LibIuhCircularProgress size={18} color="inherit" /> : <ArrowForwardIcon />}
             >
               {loading ? "Đang đọc file..." : "Xem trước dữ liệu"}
-            </Button>
+            </LibIuhButtonContainedBorderRadiusPx>
           </>
         )}
 
         {activeStep === 1 && (
           <>
-            <Button
+            <LibIuhButton
               startIcon={<ArrowBackIcon />}
               onClick={() => setActiveStep(0)}
               disabled={loading}
               color="inherit"
-              sx={{ fontWeight: 600, px: 2.5 }}
+              sx={buttonFontWeightPxSx}
             >
               Chọn lại file
-            </Button>
-            <Button
+            </LibIuhButton>
+            <LibIuhButtonContainedBorderRadiusPx
               variant="contained"
               disabled={loading || !previewData || previewData.summary.new + previewData.summary.exists === 0}
               onClick={handleExecuteImport}
-              endIcon={loading ? <CircularProgress size={18} color="inherit" /> : <CheckCircleRoundedIcon />}
-              sx={{
-                borderRadius: 2,
-                px: 3.5,
-                py: 1,
-                fontWeight: 700,
-                boxShadow: "0 2px 8px rgba(139,0,0,0.25)",
-              }}
+              endIcon={loading ? <LibIuhCircularProgress size={18} color="inherit" /> : <CheckCircleRoundedIcon />}
             >
               {loading
                 ? "Đang xử lý import..."
                 : `Xác nhận Import (${mode === "update" ? "Tạo mới & Cập nhật" : "Chỉ tạo mới"})`}
-            </Button>
+            </LibIuhButtonContainedBorderRadiusPx>
           </>
         )}
 
         {activeStep === 2 && (
-          <Button
+          <LibIuhButton
             variant="contained"
             onClick={handleClose}
-            sx={{
-              borderRadius: 2,
-              px: 4,
-              py: 1,
-              fontWeight: 700,
-            }}
+            sx={buttonContainedBorderRadiusPxSx2}
           >
             Đóng
-          </Button>
+          </LibIuhButton>
         )}
-      </DialogActions>
-    </Dialog>
+      </LibIuhDialogActions>
+    </LibIuhDialog>
   );
 }

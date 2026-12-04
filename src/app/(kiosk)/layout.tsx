@@ -1,9 +1,21 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhCircularProgress, LibIuhTypography } from "@/shared/primitives";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Box, CircularProgress, Typography } from "@mui/material";
+
 import { useAuth } from "@/lib/auth-context";
+
+const boxLayoutSx = {
+  minHeight: "100vh",
+  bgcolor: "grey.900",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+} as const;
+const boxLayoutSx2 = { display: "flex", flexDirection: "column", alignItems: "center", gap: 2 } as const;
+const circularProgressColorSx = { color: "primary.light" } as const;
 
 export default function KioskLayout({
   children,
@@ -27,22 +39,16 @@ export default function KioskLayout({
 
   if (!mounted || isLoading) {
     return (
-      <Box
-        sx={{
-          minHeight: "100vh",
-          bgcolor: "grey.900",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
+      <LibIuhBox
+        sx={boxLayoutSx}
       >
-        <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-          <CircularProgress size={40} sx={{ color: "primary.light" }} />
-          <Typography variant="body2" color="grey.400">
+        <LibIuhBox sx={boxLayoutSx2}>
+          <LibIuhCircularProgress size={40} sx={circularProgressColorSx} />
+          <LibIuhTypography variant="body2" color="grey.400">
             Đang tải...
-          </Typography>
-        </Box>
-      </Box>
+          </LibIuhTypography>
+        </LibIuhBox>
+      </LibIuhBox>
     );
   }
 

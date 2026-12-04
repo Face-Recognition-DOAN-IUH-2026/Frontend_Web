@@ -1,8 +1,15 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhLinearProgress, LibIuhStack, LibIuhTypography, LibIuhBoldText } from "@/shared/primitives";
 import React, { useEffect, useRef, useState } from "react";
-import { Alert, Box, Button, LinearProgress, Stack, Typography } from "@mui/material";
+
 import { api, getErrorMessage } from "@/lib/api-client";
+
+const stackMaxWidthMxSx = { maxWidth: 420, mx: "auto", textAlign: "center" } as const;
+const alertTextAlignSx = { textAlign: "left" } as const;
+const linearProgressDeterminateMtSx = { mt: 1 } as const;
+const buttonContainedMtSx = { mt: 2 } as const;
 
 export interface ChallengeStepProps {
   studentCode: string;
@@ -151,60 +158,60 @@ export default function ChallengeStep({
   };
 
   return (
-    <Stack spacing={2} sx={{ maxWidth: 420, mx: "auto", textAlign: "center" }}>
-      <Typography variant="h6" sx={{ fontWeight: 700 }}>
+    <LibIuhStack spacing={2} sx={stackMaxWidthMxSx}>
+      <LibIuhBoldText variant="h6">
         Kiểm tra khuôn mặt thật
-      </Typography>
-      <Alert severity="info" sx={{ textAlign: "left" }}>
+      </LibIuhBoldText>
+      <LibIuhAlert severity="info" sx={alertTextAlignSx}>
         Vui lòng thực hiện: <strong>{instruction}</strong>
-      </Alert>
+      </LibIuhAlert>
 
       {phase === "countdown" && (
-        <Box>
-          <Typography variant="body1">Bắt đầu sau: {countdown}s</Typography>
-          <LinearProgress
+        <LibIuhBox>
+          <LibIuhTypography variant="body1">Bắt đầu sau: {countdown}s</LibIuhTypography>
+          <LibIuhLinearProgress
             variant="determinate"
             value={((COUNTDOWN_SECONDS - countdown) / COUNTDOWN_SECONDS) * 100}
-            sx={{ mt: 1 }}
+            sx={linearProgressDeterminateMtSx}
           />
-        </Box>
+        </LibIuhBox>
       )}
 
       {phase === "capturing" && (
-        <Box>
-          <Typography variant="body1">
+        <LibIuhBox>
+          <LibIuhTypography variant="body1">
             Đang chụp {frameCount} ảnh… giữ nguyên tư thế
-          </Typography>
-          <LinearProgress sx={{ mt: 1 }} />
-        </Box>
+          </LibIuhTypography>
+          <LibIuhLinearProgress sx={linearProgressDeterminateMtSx} />
+        </LibIuhBox>
       )}
 
       {phase === "submitting" && (
-        <Box>
-          <Typography variant="body1">Đang kiểm tra…</Typography>
-          <LinearProgress sx={{ mt: 1 }} />
+        <LibIuhBox>
+          <LibIuhTypography variant="body1">Đang kiểm tra…</LibIuhTypography>
+          <LibIuhLinearProgress sx={linearProgressDeterminateMtSx} />
           {attempts > 1 && (
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            <LibIuhTypography variant="body2" color="text.secondary" sx={linearProgressDeterminateMtSx}>
               Lần thử {attempts}/{maxAttempts} — ảnh chưa rõ, vui lòng giữ yên
-            </Typography>
+            </LibIuhTypography>
           )}
-        </Box>
+        </LibIuhBox>
       )}
 
       {phase === "error" && (
-        <Box>
-          <Alert severity="error" sx={{ textAlign: "left" }}>
+        <LibIuhBox>
+          <LibIuhAlert severity="error" sx={alertTextAlignSx}>
             {errorMsg || "Có lỗi xảy ra."} Vui lòng thử lại.
-          </Alert>
-          <Button variant="contained" onClick={handleRetry} sx={{ mt: 2 }}>
+          </LibIuhAlert>
+          <LibIuhButton variant="contained" onClick={handleRetry} sx={buttonContainedMtSx}>
             Thử lại
-          </Button>
-        </Box>
+          </LibIuhButton>
+        </LibIuhBox>
       )}
 
-      <Button variant="text" color="inherit" onClick={handleCancel}>
+      <LibIuhButton variant="text" color="inherit" onClick={handleCancel}>
         Hủy
-      </Button>
-    </Stack>
+      </LibIuhButton>
+    </LibIuhStack>
   );
 }

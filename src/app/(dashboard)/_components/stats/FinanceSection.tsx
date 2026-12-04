@@ -1,16 +1,12 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import dynamic from "next/dynamic";
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  CircularProgress,
-  Stack,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { useTheme } from "@mui/material";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoneyOutlined";
 import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
 import QrCode2Icon from "@mui/icons-material/QrCode2Outlined";
@@ -18,10 +14,14 @@ import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import type { FinanceStats } from "@/lib/types";
-import DashboardCard from "../ui/DashboardCard";
-import EmptyState from "../ui/EmptyState";
-import MuiStatCard from "../ui/MuiStatCard";
-import StatSectionSkeleton from "../ui/StatSectionSkeleton";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
+import LibIuhStatCard from "@/shared/LibIuhStatCard";
+import LibIuhStatSectionSkeleton from "@/shared/LibIuhStatSectionSkeleton";
+
+const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 2 } as const;
+const boxPtSx = { pt: 2 } as const;
+const typographySubtitle2FontWeightMbSx = { fontWeight: 700, mb: 1.5, color: "text.primary" } as const;
 
 const BarChart = dynamic(() => import("recharts").then((m) => m.BarChart), { ssr: false });
 const Bar = dynamic(() => import("recharts").then((m) => m.Bar), { ssr: false });
@@ -59,23 +59,23 @@ export default function FinanceSection() {
   }, [fetchData]);
 
   if (loading) {
-    return <StatSectionSkeleton title="Thống kê tài chính & Tiền phạt" chartHeight={300} />;
+    return <LibIuhStatSectionSkeleton title="Thống kê tài chính & Tiền phạt" chartHeight={300} />;
   }
 
   if (error) {
     return (
-      <DashboardCard title="Thống kê tài chính & Tiền phạt">
-        <Alert
+      <LibIuhDashboardCard title="Thống kê tài chính & Tiền phạt">
+        <LibIuhAlert
           severity="error"
           action={
-            <Button color="inherit" size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
+            <LibIuhButton color="inherit" size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
               Thử lại
-            </Button>
+            </LibIuhButton>
           }
         >
           {error}
-        </Alert>
-      </DashboardCard>
+        </LibIuhAlert>
+      </LibIuhDashboardCard>
     );
   }
 
@@ -83,70 +83,70 @@ export default function FinanceSection() {
 
   if (isEmpty) {
     return (
-      <DashboardCard title="Thống kê tài chính & Tiền phạt">
-        <EmptyState
+      <LibIuhDashboardCard title="Thống kê tài chính & Tiền phạt">
+        <LibIuhEmptyState
           title="Chưa có dữ liệu tài chính"
           description="Hiện chưa có bản ghi thu tiền phạt hoặc nợ phạt nào trong hệ thống."
         />
-      </DashboardCard>
+      </LibIuhDashboardCard>
     );
   }
 
   return (
-    <DashboardCard
+    <LibIuhDashboardCard
       title="Thống kê tài chính & Tiền phạt"
       subtitle="Tổng hợp tiền phạt đã thu theo phương thức thanh toán và xu hướng tháng"
       actions={
-        <Button size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
+        <LibIuhButton size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
           Làm mới
-        </Button>
+        </LibIuhButton>
       }
     >
-      <Stack spacing={3}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 2 }}>
-          <MuiStatCard
+      <LibIuhStack spacing={3}>
+        <LibIuhBox sx={boxLayoutSx}>
+          <LibIuhStatCard
             label="Tổng tiền phạt đã thu"
             value={formatCurrency(data.collected_total)}
             icon={AttachMoneyIcon}
-            gradient="linear-gradient(135deg, #059669 0%, #047857 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`}
             delta={`${data.paid_count} lượt đã thanh toán`}
             deltaColor="success"
             index={0}
           />
-          <MuiStatCard
+          <LibIuhStatCard
             label="Tiền mặt (Cash)"
             value={formatCurrency(data.by_method.cash)}
             icon={AccountBalanceWalletIcon}
-            gradient="linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`}
             delta="Thu trực tiếp tại quầy"
             deltaColor="default"
             index={1}
           />
-          <MuiStatCard
+          <LibIuhStatCard
             label="Chuyển khoản QR"
             value={formatCurrency(data.by_method.qr ?? data.by_method.qr_code ?? 0)}
             icon={QrCode2Icon}
-            gradient="linear-gradient(135deg, #D4AF37 0%, #B89628 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.warning} 0%, ${LIB_IUH_COLORS.warning} 100%)`}
             delta="Cổng thanh toán điện tử"
             deltaColor="default"
             index={2}
           />
-          <MuiStatCard
+          <LibIuhStatCard
             label="Tiền phạt tồn đọng"
             value={formatCurrency(data.outstanding_total)}
             icon={WarningAmberIcon}
-            gradient="linear-gradient(135deg, #DC2626 0%, #B91C1C 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#DC2626"]} 0%, ${LIB_IUH_LEGACY_COLORS["#B91C1C"]} 100%)`}
             delta={`${data.unpaid_count} lượt chưa thanh toán`}
             deltaColor={data.outstanding_total > 0 ? "error" : "success"}
             index={3}
           />
-        </Box>
+        </LibIuhBox>
 
         {data.monthly && data.monthly.length > 0 && (
-          <Box sx={{ pt: 2 }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5, color: "text.primary" }}>
+          <LibIuhBox sx={boxPtSx}>
+            <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightMbSx}>
               Doanh thu tiền phạt theo tháng
-            </Typography>
+            </LibIuhTypography>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={data.monthly} margin={{ top: 10, right: 20, left: 10, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={theme.palette.divider} vertical={false} />
@@ -173,12 +173,12 @@ export default function FinanceSection() {
                   }}
                   formatter={(val: any) => [formatCurrency(Number(val) || 0), "Doanh thu"]}
                 />
-                <Bar dataKey="collected" name="Tiền phạt đã thu" fill={theme.palette.mode === "dark" ? "#34D399" : "#059669"} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="collected" name="Tiền phạt đã thu" fill={theme.palette.mode === "dark" ? LIB_IUH_LEGACY_COLORS["#34D399"] : LIB_IUH_LEGACY_COLORS["#059669"]} radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
-          </Box>
+          </LibIuhBox>
         )}
-      </Stack>
-    </DashboardCard>
+      </LibIuhStack>
+    </LibIuhDashboardCard>
   );
 }

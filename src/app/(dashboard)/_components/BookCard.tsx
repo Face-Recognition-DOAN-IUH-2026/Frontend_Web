@@ -1,16 +1,65 @@
 "use client";
 
-import {
-  Card,
-  CardContent,
-  CardMedia,
-  Typography,
-  Box,
-  Chip,
-  Divider,
-} from "@mui/material";
+
+import { LibIuhCard, LibIuhCardContent, LibIuhTypography, LibIuhBox, LibIuhChip, LibIuhDivider } from "@/shared/primitives";
+import { styled } from "@mui/material/styles";
+import { CardMedia } from "@mui/material";
 import { motion } from "framer-motion";
 import { SPRINGS } from "@/lib/motion";
+
+const LibIuhAnimatedBookCard = styled(motion.div)({ willChange: "transform" });
+
+const LibIuhBookCardSurface = styled(LibIuhCard)(({ theme }) =>
+  theme.unstable_sx({
+    maxWidth: 360,
+    border: "1px solid",
+    borderColor: "divider",
+    overflow: "hidden",
+    my: 1,
+    transition: "box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1)",
+    "&:hover": {
+      boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
+    },
+  }),
+);
+
+const LibIuhBookCover = styled(CardMedia)(({ theme }) =>
+  theme.unstable_sx({ objectFit: "contain", bgcolor: "grey.100", p: 1 }),
+) as typeof CardMedia;
+
+const LibIuhBookCardContent = styled(LibIuhCardContent)(({ theme }) =>
+  theme.unstable_sx({ p: 2 }),
+);
+
+const LibIuhBookTitle = styled(LibIuhTypography)(({ theme }) =>
+  theme.unstable_sx({ fontWeight: 600, mb: 0.5 }),
+) as typeof LibIuhTypography;
+
+const LibIuhBookAuthor = styled(LibIuhTypography)(({ theme }) =>
+  theme.unstable_sx({ mb: 1 }),
+) as typeof LibIuhTypography;
+
+const LibIuhBookTags = styled(LibIuhBox)(({ theme }) =>
+  theme.unstable_sx({ display: "flex", flexWrap: "wrap", gap: 0.5, mb: 1 }),
+);
+
+const LibIuhBookDescriptionDivider = styled(LibIuhDivider)(({ theme }) =>
+  theme.unstable_sx({ my: 1 }),
+);
+
+const LibIuhBookDescription = styled(LibIuhTypography)(({ theme }) =>
+  theme.unstable_sx({
+    display: "-webkit-box",
+    WebkitLineClamp: 3,
+    WebkitBoxOrient: "vertical",
+    overflow: "hidden",
+    lineHeight: 1.5,
+  }),
+) as typeof LibIuhTypography;
+
+const LibIuhBookMetadata = styled(LibIuhBox)(({ theme }) =>
+  theme.unstable_sx({ mt: 1, display: "flex", gap: 1, flexWrap: "wrap" }),
+);
 
 export interface BookCardData {
   title: string;
@@ -40,104 +89,82 @@ export default function BookCard({
   onCancel,
 }: BookCardProps) {
   return (
-    <motion.div
+    <LibIuhAnimatedBookCard
       whileHover={{ y: -4, scale: 1.01 }}
       whileTap={{ scale: 0.98 }}
       transition={SPRINGS.gentle}
-      style={{ willChange: "transform" }}
     >
-      <Card
-        sx={{
-          maxWidth: 360,
-          border: "1px solid",
-          borderColor: "divider",
-          borderRadius: 2,
-          overflow: "hidden",
-          my: 1,
-          transition: "box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1)",
-          "&:hover": {
-            boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
-          },
-        }}
-      >
-      {data.cover_url && (
-        <CardMedia
-          component="img"
-          height="200"
-          image={data.cover_url}
-          alt={data.title}
-          sx={{ objectFit: "contain", bgcolor: "grey.100", p: 1 }}
-          onError={(e: any) => {
-            e.target.style.display = "none";
-          }}
-        />
-      )}
-      <CardContent sx={{ p: 2 }}>
-        <Typography variant="h6" component="h3" sx={{ fontWeight: 600, mb: 0.5 }}>
-          {data.title}
-        </Typography>
-
-        {data.author && (
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-            Tác giả: {data.author}
-          </Typography>
+      <LibIuhBookCardSurface>
+        {data.cover_url && (
+          <LibIuhBookCover
+            component="img"
+            height="200"
+            image={data.cover_url}
+            alt={data.title}
+            onError={(e: any) => {
+              e.target.style.display = "none";
+            }}
+          />
         )}
+        <LibIuhBookCardContent>
+          <LibIuhBookTitle variant="h6" component="h3">
+            {data.title}
+          </LibIuhBookTitle>
 
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5, mb: 1 }}>
-          {data.isbn && (
-            <Chip label={`ISBN: ${data.isbn}`} size="small" variant="outlined" />
+          {data.author && (
+            <LibIuhBookAuthor variant="body2" color="text.secondary">
+              Tác giả: {data.author}
+            </LibIuhBookAuthor>
           )}
-          {data.categories && (
-            <Chip label={data.categories} size="small" color="primary" variant="outlined" />
-          )}
-          {data.source && (
-            <Chip
-              label={data.source === "database" ? "Trong thư viện" : "Google Books"}
-              size="small"
-              color={data.source === "database" ? "success" : "info"}
-            />
-          )}
-        </Box>
 
-        {data.description && (
-          <>
-            <Divider sx={{ my: 1 }} />
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              sx={{
-                display: "-webkit-box",
-                WebkitLineClamp: 3,
-                WebkitBoxOrient: "vertical",
-                overflow: "hidden",
-                lineHeight: 1.5,
-              }}
-            >
-              {data.description}
-            </Typography>
-          </>
-        )}
+          <LibIuhBookTags>
+            {data.isbn && (
+              <LibIuhChip label={`ISBN: ${data.isbn}`} size="small" variant="outlined" />
+            )}
+            {data.categories && (
+              <LibIuhChip label={data.categories} size="small" color="primary" variant="outlined" />
+            )}
+            {data.source && (
+              <LibIuhChip
+                label={data.source === "database" ? "Trong thư viện" : "Google Books"}
+                size="small"
+                color={data.source === "database" ? "success" : "info"}
+              />
+            )}
+          </LibIuhBookTags>
 
-        <Box sx={{ mt: 1, display: "flex", gap: 1, flexWrap: "wrap" }}>
-          {data.publisher && (
-            <Typography variant="caption" color="text.secondary">
-              NXB: {data.publisher}
-            </Typography>
+          {data.description && (
+            <>
+              <LibIuhBookDescriptionDivider />
+              <LibIuhBookDescription
+                variant="body2"
+                color="text.secondary"
+              >
+                {data.description}
+              </LibIuhBookDescription>
+            </>
           )}
-          {data.published_date && (
-            <Typography variant="caption" color="text.secondary">
-              Năm: {data.published_date}
-            </Typography>
-          )}
-          {data.page_count && (
-            <Typography variant="caption" color="text.secondary">
-              {data.page_count} trang
-            </Typography>
-          )}
-        </Box>
-      </CardContent>
-    </Card>
-    </motion.div>
+
+          <LibIuhBookMetadata>
+            {data.publisher && (
+              <LibIuhTypography variant="caption" color="text.secondary">
+                NXB: {data.publisher}
+              </LibIuhTypography>
+            )}
+            {data.published_date && (
+              <LibIuhTypography variant="caption" color="text.secondary">
+                Năm: {data.published_date}
+              </LibIuhTypography>
+            )}
+            {data.page_count && (
+              <LibIuhTypography variant="caption" color="text.secondary">
+                {data.page_count} trang
+              </LibIuhTypography>
+            )}
+          </LibIuhBookMetadata>
+        </LibIuhBookCardContent>
+      </LibIuhBookCardSurface>
+    </LibIuhAnimatedBookCard>
   );
 }
 

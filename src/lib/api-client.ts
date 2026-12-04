@@ -802,6 +802,7 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
     formData.append("file", file);
     const response = await this.client.post<PatronImportPreviewResponse>("/api/patrons/import/preview", formData, {
       headers: { "Content-Type": "multipart/form-data" },
+      timeout: 60000,
     });
     return response.data;
   }
@@ -812,6 +813,7 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
     formData.append("mode", mode);
     const response = await this.client.post<PatronImportResponse>("/api/patrons/import", formData, {
       headers: { "Content-Type": "multipart/form-data" },
+      timeout: 120000,
     });
     return response.data;
   }
@@ -1361,6 +1363,11 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
     categories: string | null;
     cover_url: string | null;
     shelf_location?: string | null;
+    description?: string | null;
+    average_rating?: number | null;
+    language?: string | null;
+    isbn10?: string | null;
+    isbn13?: string | null;
   }>): Promise<BookImportResponse> {
     const response = await this.client.post<BookImportResponse>("/api/borrow/books/import/filtered", { rows }, {
       timeout: 120000,

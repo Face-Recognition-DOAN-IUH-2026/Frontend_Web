@@ -129,8 +129,8 @@ describe('BookCopiesTable', () => {
       />
     );
 
-    const deleteButtons = screen.getAllByLabelText(/xóa bản sao/i);
-    fireEvent.click(deleteButtons[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: /thao tác bản sao/i })[0]);
+    fireEvent.click(screen.getByRole('menuitem', { name: /^xóa$/i }));
 
     expect(screen.getByText(/bạn có chắc muốn xóa bản sao/i)).toBeInTheDocument();
 

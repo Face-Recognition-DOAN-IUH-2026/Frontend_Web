@@ -1,51 +1,7 @@
-/**
- * Regression test cho bug phân trang DataTable (LIB-252 follow-up):
- * - Click sang trang 2 từng gọi đồng thời onRowsPerPageChange -> parent setPage(0),
- *   kéo bảng về lại trang 1 (tưởng như bị đứng).
- * - Đổi pageSize từng khiến callback chạy 2 lần (onChange + onShowSizeChange).
- *
- * Lưu ý: `antd/es/table` bị mock toàn cục trong jest.setup.js (không render
- * pagination thật), nên file này override mock để mô phỏng đúng hành vi antd:
- * chuyển trang chỉ bắn onChange, đổi size bắn cả onShowSizeChange lẫn onChange.
- */
+// Regression coverage for the real MUI pagination controls and callback contract.
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import DataTable from "@/app/(dashboard)/_components/ui/DataTable";
-
-jest.mock("antd/es/table", () => ({
-  __esModule: true,
-  default: function MockTableWithPagination(props: any) {
-    const pageSize = props.pagination?.pageSize ?? 10;
-    return (
-      <div>
-        <table>
-          <tbody>
-            {(props.dataSource || []).map((r: any, i: number) => (
-              <tr key={i}>
-                <td>{r.name}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <button
-          data-testid="goto-page-2"
-          onClick={() => props.pagination?.onChange?.(2, pageSize)}
-        >
-          Trang 2
-        </button>
-        <button
-          data-testid="change-size-20"
-          onClick={() => {
-            props.pagination?.onShowSizeChange?.(1, 20);
-            props.pagination?.onChange?.(1, 20);
-          }}
-        >
-          20/trang
-        </button>
-      </div>
-    );
-  },
-}));
+import DataTable from "@/shared/LibIuhDataTable";
 
 const COLUMNS = [{ key: "name", label: "Tên" }];
 
@@ -74,7 +30,7 @@ describe("DataTable pagination (regression)", () => {
     const onRowsPerPageChange = jest.fn();
     renderTable({ onPageChange, onRowsPerPageChange });
 
-    fireEvent.click(screen.getByTestId("goto-page-2"));
+    fireEvent.click(screen.getByRole("button", { name: /next page/i }));
 
     expect(onPageChange).toHaveBeenCalledTimes(1);
     expect(onPageChange).toHaveBeenCalledWith(1);
@@ -86,10 +42,40 @@ describe("DataTable pagination (regression)", () => {
     const onRowsPerPageChange = jest.fn();
     renderTable({ onPageChange, onRowsPerPageChange });
 
-    fireEvent.click(screen.getByTestId("change-size-20"));
+    fireEvent.mouseDown(screen.getByRole("combobox"));
+    fireEvent.click(screen.getByRole("option", { name: /^20$/ }));
 
     expect(onRowsPerPageChange).toHaveBeenCalledTimes(1);
     expect(onRowsPerPageChange).toHaveBeenCalledWith(20);
     expect(onPageChange).not.toHaveBeenCalled();
+  });
+});
+
+describe("DataTable MUI interactions", () => {
+  const rows = [{ id: "b", name: "Binh", status: "inactive" }, { id: "a", name: "An", status: "active" }];
+  it("sorts visible rows in both directions without changing source records", () => {
+    render(<DataTable columns={[{ key: "name", label: "Name", sortable: true }]} rows={rows} />);
+    const sort = screen.getByRole("button", { name: "Name" });
+    fireEvent.click(sort);
+    expect(screen.getAllByRole("row")[1]).toHaveTextContent("An");
+    fireEvent.click(sort);
+    expect(screen.getAllByRole("row")[1]).toHaveTextContent("Binh");
+    expect(rows[0].id).toBe("b");
+  });
+  it("keeps column filters working through the shared MUI select", () => {
+    render(<DataTable columns={[
+      { key: "name", label: "Name" },
+      { key: "status", label: "Status", filterOptions: [{ text: "Active", value: "active" }] },
+    ]} rows={rows} />);
+    fireEvent.mouseDown(screen.getByRole("combobox"));
+    fireEvent.click(screen.getByRole("option", { name: "Active" }));
+    expect(screen.getByText("An")).toBeInTheDocument();
+    expect(screen.queryByText("Binh")).not.toBeInTheDocument();
+  });
+  it("passes the original record to row actions", () => {
+    const onRowClick = jest.fn();
+    render(<DataTable columns={[{ key: "name", label: "Name" }]} rows={rows} onRowClick={onRowClick} />);
+    fireEvent.click(screen.getByText("Binh"));
+    expect(onRowClick).toHaveBeenCalledWith(rows[0]);
   });
 });

@@ -1,22 +1,42 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import React from "react";
-import {
-  Box,
-  Button,
-  Chip,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Divider,
-  Stack,
-  Typography,
-} from "@mui/material";
+
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import PrintIcon from "@mui/icons-material/Print";
 import { QRCodeSVG } from "qrcode.react";
 import type { BorrowRecord } from "@/lib/types";
+
+const dialogAppearanceSx = {
+  "@media print": {
+    "& .MuiBackdrop-root": { display: "none" },
+    "& .MuiDialog-container": { height: "auto" },
+    "& .MuiPaper-root": {
+      boxShadow: "none",
+      m: 0,
+      p: 0,
+      maxWidth: "100%",
+      width: "100%",
+    },
+  },
+} as const;
+const dialogTitleTextAlignPbSx = { textAlign: "center", pb: 0 } as const;
+const typographyCaptionTextTransformFontWeightSx = { textTransform: "uppercase", fontWeight: 700, color: "text.secondary" } as const;
+const typographySubtitle1FontWeightColorSx = { fontWeight: 700, color: "primary.main", mt: 0.25 } as const;
+const typographyBody2FontWeightMtSx = { fontWeight: 700, mt: 0.5, color: "text.primary" } as const;
+const boxMtDisplaySx = { mt: 1, display: "flex", justifyContent: "center" } as const;
+const chipFilledFontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.75rem" } as const;
+const dialogContentPtPbSx = { pt: 2, pb: 1 } as const;
+const dividerMyBorderStyleSx = { my: 1.5, borderStyle: "dashed" } as const;
+const stackJustifyContentAlignItemsSx = { justifyContent: "space-between", alignItems: "flex-start" } as const;
+const typographyCaptionMinWidthSx = { minWidth: 110 } as const;
+const stackAlignItemsMySx = { alignItems: "center", my: 1 } as const;
+const typographyCaptionFontFamilyFontSizeSx = { fontFamily: "monospace", fontSize: "0.7rem" } as const;
+const typographyBody2MySx = { my: 1 } as const;
+const typographyCaptionDisplayFontStyleSx = { display: "block", fontStyle: "italic", mt: 1 } as const;
+const dialogActionsJustifyContentPxSx = { justifyContent: "space-between", px: 3, pb: 2.5 } as const;
 
 export interface ReturnReceiptProps {
   record: BorrowRecord | null;
@@ -88,56 +108,44 @@ export default function ReturnReceipt({ record, patron, onClose }: ReturnReceipt
   ];
 
   return (
-    <Dialog
+    <LibIuhDialog
       open={!!record}
       onClose={onClose}
       maxWidth="xs"
       fullWidth
-      sx={{
-        "@media print": {
-          "& .MuiBackdrop-root": { display: "none" },
-          "& .MuiDialog-container": { height: "auto" },
-          "& .MuiPaper-root": {
-            boxShadow: "none",
-            m: 0,
-            p: 0,
-            maxWidth: "100%",
-            width: "100%",
-          },
-        },
-      }}
+      sx={dialogAppearanceSx}
     >
-      <DialogTitle component="div" sx={{ textAlign: "center", pb: 0 }}>
-        <Typography component="div" variant="caption" sx={{ textTransform: "uppercase", fontWeight: 700, color: "text.secondary" }}>
+      <LibIuhDialogTitle component="div" sx={dialogTitleTextAlignPbSx}>
+        <LibIuhTypography component="div" variant="caption" sx={typographyCaptionTextTransformFontWeightSx}>
           Trường Đại học Công nghiệp TP.HCM
-        </Typography>
-        <Typography component="div" variant="subtitle1" sx={{ fontWeight: 800, color: "primary.main", mt: 0.25 }}>
+        </LibIuhTypography>
+        <LibIuhTypography component="div" variant="subtitle1" sx={typographySubtitle1FontWeightColorSx}>
           THƯ VIỆN THÔNG MINH IUH
-        </Typography>
-        <Typography component="div" variant="body2" sx={{ fontWeight: 700, mt: 0.5, color: "text.primary" }}>
+        </LibIuhTypography>
+        <LibIuhTypography component="div" variant="body2" sx={typographyBody2FontWeightMtSx}>
           BIÊN LAI TRẢ SÁCH & THU PHÍ
-        </Typography>
-        <Box sx={{ mt: 1, display: "flex", justifyContent: "center" }}>
-          <Chip
+        </LibIuhTypography>
+        <LibIuhBox sx={boxMtDisplaySx}>
+          <LibIuhChip
             size="small"
             icon={<CheckCircleIcon />}
             label={isPaid ? "ĐÃ THANH TOÁN" : "CHƯA THANH TOÁN (SỔ NỢ)"}
             color={isPaid ? "success" : "warning"}
             variant="filled"
-            sx={{ fontWeight: 700, fontSize: "0.75rem" }}
+            sx={chipFilledFontWeightFontSizeSx}
           />
-        </Box>
-      </DialogTitle>
+        </LibIuhBox>
+      </LibIuhDialogTitle>
 
-      <DialogContent sx={{ pt: 2, pb: 1 }}>
-        <Divider sx={{ my: 1.5, borderStyle: "dashed" }} />
-        <Stack spacing={1.25}>
+      <LibIuhDialogContent sx={dialogContentPtPbSx}>
+        <LibIuhDivider sx={dividerMyBorderStyleSx} />
+        <LibIuhStack spacing={1.25}>
           {rows.map((r) => (
-            <Stack key={r.label} direction="row" sx={{ justifyContent: "space-between", alignItems: "flex-start" }}>
-              <Typography variant="caption" color="text.secondary" sx={{ minWidth: 110 }}>
+            <LibIuhStack key={r.label} direction="row" sx={stackJustifyContentAlignItemsSx}>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionMinWidthSx}>
                 {r.label}:
-              </Typography>
-              <Typography
+              </LibIuhTypography>
+              <LibIuhTypography
                 variant="body2"
                 align="right"
                 sx={{
@@ -149,45 +157,44 @@ export default function ReturnReceipt({ record, patron, onClose }: ReturnReceipt
                 }}
               >
                 {r.value}
-              </Typography>
-            </Stack>
+              </LibIuhTypography>
+            </LibIuhStack>
           ))}
-        </Stack>
+        </LibIuhStack>
 
-        <Divider sx={{ my: 1.5, borderStyle: "dashed" }} />
+        <LibIuhDivider sx={dividerMyBorderStyleSx} />
 
         {hasRealRef ? (
-        <Stack sx={{ alignItems: "center", my: 1 }} spacing={0.5}>
+        <LibIuhStack sx={stackAlignItemsMySx} spacing={0.5}>
           <QRCodeSVG value={refCode} size={96} />
-          <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace", fontSize: "0.7rem" }}>
+          <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontFamilyFontSizeSx}>
             {refCode}
-          </Typography>
-        </Stack>
+          </LibIuhTypography>
+        </LibIuhStack>
         ) : (
-        <Typography variant="body2" color="text.secondary" align="center" sx={{ my: 1 }}>
+        <LibIuhTypography variant="body2" color="text.secondary" align="center" sx={typographyBody2MySx}>
           Chưa thanh toán — vui lòng thanh toán sau tại quầy hoặc qua SePay ở sổ nợ.
-        </Typography>
+        </LibIuhTypography>
         )}
 
-        <Typography variant="caption" color="text.secondary" align="center" sx={{ display: "block", fontStyle: "italic", mt: 1 }}>
+        <LibIuhTypography variant="caption" color="text.secondary" align="center" sx={typographyCaptionDisplayFontStyleSx}>
           Cảm ơn bạn đã sử dụng dịch vụ Thư viện IUH!
-        </Typography>
-      </DialogContent>
+        </LibIuhTypography>
+      </LibIuhDialogContent>
 
-      <DialogActions className="no-print" sx={{ justifyContent: "space-between", px: 3, pb: 2.5 }}>
-        <Button onClick={onClose} variant="outlined" sx={{ borderRadius: 2 }}>
+      <LibIuhDialogActions className="no-print" sx={dialogActionsJustifyContentPxSx}>
+        <LibIuhButton onClick={onClose} variant="outlined">
           Đóng
-        </Button>
-        <Button
+        </LibIuhButton>
+        <LibIuhButton
           onClick={() => window.print()}
           variant="contained"
           startIcon={<PrintIcon />}
-          sx={{ borderRadius: 2, fontWeight: 700 }}
         >
           In biên lai
-        </Button>
-      </DialogActions>
-    </Dialog>
+        </LibIuhButton>
+      </LibIuhDialogActions>
+    </LibIuhDialog>
   );
 }
 

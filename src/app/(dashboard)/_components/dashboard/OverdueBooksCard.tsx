@@ -1,25 +1,19 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhBoldText, LibIuhMonospaceText, LibIuhBoldTableCell, LibIuhBoldChip } from "@/shared/primitives";
 import Link from "next/link";
 import { useMemo } from "react";
-import {
-  Box,
-  Button,
-  Chip,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from "@mui/material";
+
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import type { BorrowRecord } from "@/lib/types";
+
+const warningAmberIconFontSizeColorSx = { fontSize: 40, color: "text.disabled" } as const;
+const tableContainerMaxHeightOverflowYSx = { maxHeight: 320, overflowY: "auto" } as const;
+const tableCellFontFamilySx = { fontFamily: "monospace" } as const;
 
 const DAY_MS = 86400000;
 
@@ -48,53 +42,53 @@ export default function OverdueBooksCard({ borrows }: { borrows: BorrowRecord[] 
   }, [borrows]);
 
   return (
-    <DashboardCard
+    <LibIuhDashboardCard
       title="Sách quá hạn"
       subtitle={rows.length > 0 ? `${rows.length} cuốn cần thu hồi` : undefined}
       actions={
-        <Button component={Link} href="/return" endIcon={<ArrowForwardIcon />} size="small">
+        <LibIuhButton component={Link} href="/return" endIcon={<ArrowForwardIcon />} size="small">
           Đi đến trang trả sách
-        </Button>
+        </LibIuhButton>
       }
       noPadding
     >
       {rows.length === 0 ? (
-        <EmptyState
-          icon={<WarningAmberIcon sx={{ fontSize: 40, color: "text.disabled" }} />}
+        <LibIuhEmptyState
+          icon={<WarningAmberIcon sx={warningAmberIconFontSizeColorSx} />}
           title="Không có sách quá hạn"
           description="Tất cả sách đang mượn đều còn trong hạn"
         />
       ) : (
-        <TableContainer sx={{ maxHeight: 320, overflowY: "auto" }}>
-          <Table size="small">
-            <TableHead>
-              <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Sách</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Hạn trả</TableCell>
-                <TableCell align="right" sx={{ fontWeight: 700 }}>Trễ hạn</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
+        <LibIuhTableContainer sx={tableContainerMaxHeightOverflowYSx}>
+          <LibIuhTable size="small">
+            <LibIuhTableHead>
+              <LibIuhTableRow>
+                <LibIuhBoldTableCell>Sách</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell>Hạn trả</LibIuhBoldTableCell>
+                <LibIuhBoldTableCell align="right">Trễ hạn</LibIuhBoldTableCell>
+              </LibIuhTableRow>
+            </LibIuhTableHead>
+            <LibIuhTableBody>
               {rows.map((row) => (
-                <TableRow key={row.id} hover>
-                  <TableCell>
-                    <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap title={row.title}>
+                <LibIuhTableRow key={row.id} hover>
+                  <LibIuhTableCell>
+                    <LibIuhBoldText variant="body2" noWrap title={row.title}>
                       {row.title}
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+                    </LibIuhBoldText>
+                    <LibIuhMonospaceText variant="caption" color="text.secondary">
                       {row.barcode}
-                    </Typography>
-                  </TableCell>
-                  <TableCell sx={{ fontFamily: "monospace" }}>{row.dueDate}</TableCell>
-                  <TableCell align="right">
-                    <Chip size="small" color="error" label={`quá hạn ${row.daysOverdue} ngày`} sx={{ fontWeight: 700 }} />
-                  </TableCell>
-                </TableRow>
+                    </LibIuhMonospaceText>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell sx={tableCellFontFamilySx}>{row.dueDate}</LibIuhTableCell>
+                  <LibIuhTableCell align="right">
+                    <LibIuhBoldChip size="small" color="error" label={`quá hạn ${row.daysOverdue} ngày`} />
+                  </LibIuhTableCell>
+                </LibIuhTableRow>
               ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+            </LibIuhTableBody>
+          </LibIuhTable>
+        </LibIuhTableContainer>
       )}
-    </DashboardCard>
+    </LibIuhDashboardCard>
   );
 }

@@ -68,4 +68,26 @@ describe("api-client auth queue", () => {
     const responseInterceptor = api.client.interceptors.response.use;
     expect(responseInterceptor).toHaveBeenCalled();
   });
+
+  it("uses extended timeouts for patron Excel import requests", async () => {
+    const { api } = require("@/lib/api-client");
+    api.client.post.mockReset().mockResolvedValue({ data: {} });
+    const file = new File(["xlsx"], "patrons.xlsx");
+
+    await api.previewPatronImport(file);
+    await api.executePatronImport(file);
+
+    expect(api.client.post).toHaveBeenNthCalledWith(
+      1,
+      "/api/patrons/import/preview",
+      expect.any(FormData),
+      expect.objectContaining({ timeout: 60000 }),
+    );
+    expect(api.client.post).toHaveBeenNthCalledWith(
+      2,
+      "/api/patrons/import",
+      expect.any(FormData),
+      expect.objectContaining({ timeout: 120000 }),
+    );
+  });
 });

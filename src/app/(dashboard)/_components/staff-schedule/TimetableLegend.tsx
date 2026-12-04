@@ -1,23 +1,12 @@
 "use client";
 
-import React from "react";
-import { Box, Chip, Stack, Typography, alpha, useTheme } from "@mui/material";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import LibIuhStatusLegend, { type LibIuhLegendItem } from "@/shared/LibIuhStatusLegend";
 
-interface LegendItem {
-  label: string;
-  color: string;
-  bgLight: string;
-  bgDark: string;
-  borderLight: string;
-  borderDark: string;
-  description?: string;
-}
-
-const ITEMS: LegendItem[] = [
+const ITEMS: LibIuhLegendItem[] = [
   {
     label: "Đang trực",
-    color: "#10b981",
+    color: LIB_IUH_LEGACY_COLORS["#10B981"],
     bgLight: "rgba(16, 185, 129, 0.12)",
     bgDark: "rgba(16, 185, 129, 0.18)",
     borderLight: "rgba(16, 185, 129, 0.35)",
@@ -25,7 +14,7 @@ const ITEMS: LegendItem[] = [
   },
   {
     label: "Hôm nay",
-    color: "#f59e0b",
+    color: LIB_IUH_LEGACY_COLORS["#F59E0B"],
     bgLight: "rgba(245, 158, 11, 0.12)",
     bgDark: "rgba(245, 158, 11, 0.18)",
     borderLight: "rgba(245, 158, 11, 0.35)",
@@ -33,7 +22,7 @@ const ITEMS: LegendItem[] = [
   },
   {
     label: "Sắp tới",
-    color: "#3b82f6",
+    color: LIB_IUH_LEGACY_COLORS["#3B82F6"],
     bgLight: "rgba(59, 130, 246, 0.1)",
     bgDark: "rgba(59, 130, 246, 0.15)",
     borderLight: "rgba(59, 130, 246, 0.3)",
@@ -41,7 +30,7 @@ const ITEMS: LegendItem[] = [
   },
   {
     label: "Đã qua",
-    color: "#94a3b8",
+    color: LIB_IUH_LEGACY_COLORS["#94A3B8"],
     bgLight: "rgba(148, 163, 184, 0.1)",
     bgDark: "rgba(148, 163, 184, 0.12)",
     borderLight: "rgba(148, 163, 184, 0.25)",
@@ -49,7 +38,7 @@ const ITEMS: LegendItem[] = [
   },
   {
     label: "Thiếu người",
-    color: "#f97316",
+    color: LIB_IUH_LEGACY_COLORS["#F97316"],
     bgLight: "rgba(249, 115, 22, 0.12)",
     bgDark: "rgba(249, 115, 22, 0.18)",
     borderLight: "rgba(249, 115, 22, 0.35)",
@@ -57,7 +46,7 @@ const ITEMS: LegendItem[] = [
   },
   {
     label: "Đã hủy",
-    color: "#ef4444",
+    color: LIB_IUH_LEGACY_COLORS["#EF4444"],
     bgLight: "rgba(239, 68, 68, 0.12)",
     bgDark: "rgba(239, 68, 68, 0.18)",
     borderLight: "rgba(239, 68, 68, 0.35)",
@@ -66,68 +55,5 @@ const ITEMS: LegendItem[] = [
 ];
 
 export default function TimetableLegend() {
-  const theme = useTheme();
-  const isDark = theme.palette.mode === "dark";
-
-  return (
-    <Stack
-      direction="row"
-      spacing={1.5}
-      sx={{
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: 1,
-      }}
-    >
-      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mr: 0.5 }}>
-        <InfoOutlinedIcon sx={{ fontSize: 16, color: "text.secondary" }} />
-        <Typography
-          variant="caption"
-          sx={{
-            fontWeight: 800,
-            color: "text.secondary",
-            textTransform: "uppercase",
-            letterSpacing: 0.6,
-            fontSize: "0.72rem",
-          }}
-        >
-          CHÚ THÍCH TRẠNG THÁI:
-        </Typography>
-      </Stack>
-
-      {ITEMS.map((item) => (
-        <Chip
-          key={item.label}
-          size="small"
-          icon={
-            <Box
-              sx={{
-                width: 8,
-                height: 8,
-                borderRadius: "50%",
-                bgcolor: item.color,
-                boxShadow: `0 0 6px ${alpha(item.color, 0.6)}`,
-                ml: "4px !important",
-              }}
-            />
-          }
-          label={item.label}
-          sx={{
-            height: 24,
-            fontSize: "0.74rem",
-            fontWeight: 700,
-            bgcolor: isDark ? item.bgDark : item.bgLight,
-            color: isDark ? "#fff" : "text.primary",
-            border: `1px solid ${isDark ? item.borderDark : item.borderLight}`,
-            borderRadius: "6px",
-            transition: "all 0.2s ease",
-            "&:hover": {
-              bgcolor: isDark ? alpha(item.color, 0.25) : alpha(item.color, 0.18),
-              borderColor: item.color,
-            },
-          }}
-        />
-      ))}
-    </Stack>
-  );
+  return <LibIuhStatusLegend label="CH? TH?CH TR?NG TH?I:" items={ITEMS} />;
 }

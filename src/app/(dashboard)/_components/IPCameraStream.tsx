@@ -1,9 +1,22 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhIconButton, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Box, Button, CircularProgress, IconButton, Stack, Typography } from "@mui/material";
+
 import CameraAltIcon from "@mui/icons-material/CameraAltOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
+
+const boxPositionWidthSx = { position: "relative", width: "100%", aspectRatio: "4/3", bgcolor: "black", borderRadius: 1, overflow: "hidden" } as const;
+const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: "center", height: "100%", color: "grey.300", p: 3 } as const;
+const cameraAltIconFontSizeSx = { fontSize: 48 } as const;
+const typographyTextAlignSx = { textAlign: "center" } as const;
+const typographyCaptionColorSx = { color: "grey.500" } as const;
+const boxWidthHeightSx = { width: "100%", height: "100%", objectFit: "contain", display: "block" } as const;
+const stackPositionInsetSx = { position: "absolute", inset: 0, bgcolor: "rgba(0,0,0,.55)", color: "common.white", alignItems: "center", justifyContent: "center" } as const;
+const iconButtonPositionTopSx = { position: "absolute", top: 8, right: 8, bgcolor: "rgba(0,0,0,.55)", color: "common.white", "&:hover": { bgcolor: "rgba(0,0,0,.75)" } } as const;
+const boxPositionTopSx = { position: "absolute", top: 8, left: 8, px: 1, py: 0.5, bgcolor: "rgba(0,0,0,.6)", borderRadius: 0.5 } as const;
+const typographyCaptionColorFontSizeSx = { color: "common.white", fontSize: 11 } as const;
 
 interface Props {
   cameraUrl: string;
@@ -155,46 +168,46 @@ export default function IPCameraStream({ cameraUrl, onBarcodeDetected, onError }
   }, [loadNextFrame]);
 
   return (
-    <Box sx={{ position: "relative", width: "100%", aspectRatio: "4/3", bgcolor: "black", borderRadius: 1, overflow: "hidden" }}>
+    <LibIuhBox sx={boxPositionWidthSx}>
       {cameraError ? (
-        <Stack spacing={1.5} sx={{ alignItems: "center", justifyContent: "center", height: "100%", color: "grey.300", p: 3 }}>
-          <CameraAltIcon sx={{ fontSize: 48 }} />
-          <Typography sx={{ textAlign: "center" }}>{cameraError}</Typography>
-          <Typography variant="caption" sx={{ color: "grey.500" }}>URL: {cameraUrl}</Typography>
-          <Button variant="outlined" color="inherit" startIcon={<RefreshIcon />} onClick={handleReconnect}>
+        <LibIuhStack spacing={1.5} sx={stackAlignItemsJustifyContentSx}>
+          <CameraAltIcon sx={cameraAltIconFontSizeSx} />
+          <LibIuhTypography sx={typographyTextAlignSx}>{cameraError}</LibIuhTypography>
+          <LibIuhTypography variant="caption" sx={typographyCaptionColorSx}>URL: {cameraUrl}</LibIuhTypography>
+          <LibIuhButton variant="outlined" color="inherit" startIcon={<RefreshIcon />} onClick={handleReconnect}>
             Kết nối lại
-          </Button>
-        </Stack>
+          </LibIuhButton>
+        </LibIuhStack>
       ) : (
         <>
-          <Box
+          <LibIuhBox
             component="img"
             ref={imgRef}
             onLoad={handleImgLoad}
             onError={handleImgError}
             alt="IP Camera Stream"
-            sx={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+            sx={boxWidthHeightSx}
           />
           {!imgReady && (
-            <Stack sx={{ position: "absolute", inset: 0, bgcolor: "rgba(0,0,0,.55)", color: "common.white", alignItems: "center", justifyContent: "center" }} spacing={1}>
-              <CircularProgress size={28} color="inherit" />
-              <Typography variant="body2">Đang kết nối camera...</Typography>
-            </Stack>
+            <LibIuhStack sx={stackPositionInsetSx} spacing={1}>
+              <LibIuhCircularProgress size={28} color="inherit" />
+              <LibIuhTypography variant="body2">Đang kết nối camera...</LibIuhTypography>
+            </LibIuhStack>
           )}
           {imgReady && (
-            <IconButton
+            <LibIuhIconButton
               onClick={handleReconnect}
               size="small"
-              sx={{ position: "absolute", top: 8, right: 8, bgcolor: "rgba(0,0,0,.55)", color: "common.white", "&:hover": { bgcolor: "rgba(0,0,0,.75)" } }}
+              sx={iconButtonPositionTopSx}
             >
               <RefreshIcon fontSize="small" />
-            </IconButton>
+            </LibIuhIconButton>
           )}
-          <Box sx={{ position: "absolute", top: 8, left: 8, px: 1, py: 0.5, bgcolor: "rgba(0,0,0,.6)", borderRadius: 0.5 }}>
-            <Typography variant="caption" sx={{ color: "common.white", fontSize: 11 }}>IP Camera</Typography>
-          </Box>
+          <LibIuhBox sx={boxPositionTopSx}>
+            <LibIuhTypography variant="caption" sx={typographyCaptionColorFontSizeSx}>IP Camera</LibIuhTypography>
+          </LibIuhBox>
         </>
       )}
-    </Box>
+    </LibIuhBox>
   );
 }

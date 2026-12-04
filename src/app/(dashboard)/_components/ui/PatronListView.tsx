@@ -1,18 +1,44 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhIconButton, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhMonospaceText, LibIuhStartAlignedStack } from "@/shared/primitives";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Box, Button, Chip, IconButton, Stack, Tooltip, Typography } from "@mui/material";
+
 import FaceIcon from "@mui/icons-material/FaceRetouchingNaturalOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import AutorenewOutlinedIcon from "@mui/icons-material/AutorenewOutlined";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import RestoreFromTrashOutlinedIcon from "@mui/icons-material/RestoreFromTrashOutlined";
-import DataTable, { type DataTableColumn } from "./DataTable";
-import AvatarUser from "./AvatarUser";
+import LibIuhDataTable, { type DataTableColumn } from "@/shared/LibIuhDataTable";
+import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
 import { statusLabel, statusColor } from "@/lib/utils";
 import type { PatronPublic } from "@/lib/types";
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
+import { styled } from "@mui/material/styles";
+
+const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "text.primary" } as const;
+const typographyCaptionFontFamilyDisplaySx = { fontFamily: "monospace", display: "block" } as const;
+const typographyCaptionDisplayColorSx = { display: "block", color: "text.primary", fontWeight: 500 } as const;
+const chipOutlinedFontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.7rem", height: 24 } as const;
+const faceIconFontSizeSx = { fontSize: "14px !important" } as const;
+const chipOutlinedFontWeightFontSizeSx2 = {
+  fontWeight: 600,
+  fontSize: "0.7rem",
+  height: 24,
+  color: "text.secondary",
+  borderColor: "divider",
+} as const;
+const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: "error.main" } as const;
+const chipHeightFontSizeSx = { height: 18, fontSize: "0.65rem", fontWeight: 700 } as const;
+const typographyCaptionFontWeightColorSx2 = { fontWeight: 700, color: "warning.main" } as const;
+const typographyBody2FontSizeFontWeightSx = { fontSize: "0.82rem", fontWeight: 500 } as const;
+const stackJustifyContentSx = { justifyContent: "flex-end" } as const;
+const buttonOutlinedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 700, fontSize: "0.72rem", borderRadius: 1.5 } as const;
+const LibIuhButtonOutlinedTextTransformFontWeight = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonOutlinedTextTransformFontWeightSx)) as typeof LibIuhButton;
+const restoreFromTrashOutlinedIconFontSizeSx = { fontSize: 15 } as const;
+const buttonContainedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 600, fontSize: "0.72rem", borderRadius: 1.5 } as const;
+const LibIuhButtonContainedTextTransformFontWeight = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonContainedTextTransformFontWeightSx)) as typeof LibIuhButton;
 
 interface PatronListViewProps {
   patrons: PatronPublic[];
@@ -45,17 +71,17 @@ export default function PatronListView({ patrons, onEdit, onRenew, onDelete, onR
       label: "Độc giả",
       sortable: true,
       render: (_, row) => (
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-          <AvatarUser user={row} role="patron" size={38} />
-          <Box sx={{ minWidth: 0 }}>
-            <Typography variant="body2" sx={{ fontWeight: 700, color: "text.primary" }}>
+        <LibIuhCenteredStack direction="row" spacing={1.5}>
+          <LibIuhAvatarUser user={row} role="patron" size={38} />
+          <LibIuhBox>
+            <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>
               {row.full_name}
-            </Typography>
-            <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace", display: "block" }}>
+            </LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontFamilyDisplaySx}>
               {row.student_code}
-            </Typography>
-          </Box>
-        </Stack>
+            </LibIuhTypography>
+          </LibIuhBox>
+        </LibIuhCenteredStack>
       ),
     },
     {
@@ -63,32 +89,32 @@ export default function PatronListView({ patrons, onEdit, onRenew, onDelete, onR
       label: "Lớp & Khóa",
       sortable: true,
       render: (_, row) => (
-        <Box>
-          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+        <LibIuhBox>
+          <LibIuhSemiboldText variant="body2">
             {row.class_name || "—"}
-          </Typography>
+          </LibIuhSemiboldText>
           {row.course ? (
-            <Typography variant="caption" color="text.secondary">
+            <LibIuhTypography variant="caption" color="text.secondary">
               {row.course}
-            </Typography>
+            </LibIuhTypography>
           ) : null}
-        </Box>
+        </LibIuhBox>
       ),
     },
     {
       key: "contact",
       label: "Liên hệ",
       render: (_, row) => (
-        <Box>
-          <Typography variant="caption" sx={{ display: "block", color: "text.primary", fontWeight: 500 }}>
+        <LibIuhBox>
+          <LibIuhTypography variant="caption" sx={typographyCaptionDisplayColorSx}>
             {row.email || "—"}
-          </Typography>
+          </LibIuhTypography>
           {row.phone ? (
-            <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+            <LibIuhMonospaceText variant="caption" color="text.secondary">
               {row.phone}
-            </Typography>
+            </LibIuhMonospaceText>
           ) : null}
-        </Box>
+        </LibIuhBox>
       ),
     },
     {
@@ -97,26 +123,20 @@ export default function PatronListView({ patrons, onEdit, onRenew, onDelete, onR
       sortable: true,
       render: (_, row) =>
         row.has_face ? (
-          <Chip
+          <LibIuhChip
             size="small"
-            icon={<FaceIcon sx={{ fontSize: "14px !important" }} />}
+            icon={<FaceIcon sx={faceIconFontSizeSx} />}
             label="Đã đăng ký"
             color="success"
             variant="outlined"
-            sx={{ fontWeight: 700, fontSize: "0.7rem", height: 24 }}
+            sx={chipOutlinedFontWeightFontSizeSx}
           />
         ) : (
-          <Chip
+          <LibIuhChip
             size="small"
             label="Chưa có"
             variant="outlined"
-            sx={{
-              fontWeight: 600,
-              fontSize: "0.7rem",
-              height: 24,
-              color: "text.secondary",
-              borderColor: "divider",
-            }}
+            sx={chipOutlinedFontWeightFontSizeSx2}
           />
         ),
     },
@@ -137,38 +157,38 @@ export default function PatronListView({ patrons, onEdit, onRenew, onDelete, onR
 
         if (isExp) {
           return (
-            <Stack spacing={0.25} sx={{ alignItems: "flex-start" }}>
-              <Typography variant="caption" sx={{ fontWeight: 700, color: "error.main" }}>
+            <LibIuhStartAlignedStack spacing={0.25}>
+              <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
                 {formattedDate}
-              </Typography>
-              <Chip
+              </LibIuhTypography>
+              <LibIuhChip
                 size="small"
                 label={`Hết hạn ${Math.abs(diffDays)} ngày`}
                 color="error"
-                sx={{ height: 18, fontSize: "0.65rem", fontWeight: 700 }}
+                sx={chipHeightFontSizeSx}
               />
-            </Stack>
+            </LibIuhStartAlignedStack>
           );
         }
         if (isExpiringSoon) {
           return (
-            <Stack spacing={0.25} sx={{ alignItems: "flex-start" }}>
-              <Typography variant="caption" sx={{ fontWeight: 700, color: "warning.main" }}>
+            <LibIuhStartAlignedStack spacing={0.25}>
+              <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx2}>
                 {formattedDate}
-              </Typography>
-              <Chip
+              </LibIuhTypography>
+              <LibIuhChip
                 size="small"
                 label={`Còn ${diffDays} ngày`}
                 color="warning"
-                sx={{ height: 18, fontSize: "0.65rem", fontWeight: 700 }}
+                sx={chipHeightFontSizeSx}
               />
-            </Stack>
+            </LibIuhStartAlignedStack>
           );
         }
         return (
-          <Typography variant="body2" sx={{ fontSize: "0.82rem", fontWeight: 500 }}>
+          <LibIuhTypography variant="body2" sx={typographyBody2FontSizeFontWeightSx}>
             {formattedDate}
-          </Typography>
+          </LibIuhTypography>
         );
       },
     },
@@ -176,12 +196,12 @@ export default function PatronListView({ patrons, onEdit, onRenew, onDelete, onR
       key: "status",
       label: "Trạng thái",
       render: (_, row) => (
-        <Chip
+        <LibIuhChip
           label={statusLabel(row.status)}
           color={statusColor(row.status)}
           size="small"
           variant="filled"
-          sx={{ fontWeight: 700, fontSize: "0.7rem", height: 24 }}
+          sx={chipOutlinedFontWeightFontSizeSx}
         />
       ),
     },
@@ -190,111 +210,116 @@ export default function PatronListView({ patrons, onEdit, onRenew, onDelete, onR
       label: "Thao tác",
       align: "right",
       render: (_, row) => (
-        <Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end" }} onClick={(e) => e.stopPropagation()}>
+        <LibIuhStack direction="row" spacing={0.5} sx={stackJustifyContentSx} onClick={(e) => e.stopPropagation()}>
           {row.status === "deleted" ? (
             <>
-              <Tooltip title={!canUpdate ? getPermissionDeniedReason("patrons", "update") : "Khôi phục tài khoản"}>
+              <LibIuhTooltip title={!canUpdate ? getPermissionDeniedReason("patrons", "update") : "Khôi phục tài khoản"}>
                 <span>
-                  <Button
+                  <LibIuhButtonOutlinedTextTransformFontWeight
                     size="small"
                     variant="outlined"
                     color="success"
-                    startIcon={<RestoreFromTrashOutlinedIcon sx={{ fontSize: 15 }} />}
+                    startIcon={<RestoreFromTrashOutlinedIcon sx={restoreFromTrashOutlinedIconFontSizeSx} />}
                     disabled={!canUpdate}
                     onClick={() => {
                       if (!canUpdate) return;
                       onRestore(row);
                     }}
-                    sx={{ textTransform: "none", fontWeight: 700, fontSize: "0.72rem", borderRadius: 1.5 }}
                   >
                     Khôi phục
-                  </Button>
+                  </LibIuhButtonOutlinedTextTransformFontWeight>
                 </span>
-              </Tooltip>
-              <Tooltip title={!canDelete ? getPermissionDeniedReason("patrons", "delete") : "Xóa vĩnh viễn"}>
+              </LibIuhTooltip>
+              <LibIuhTooltip title={!canDelete ? getPermissionDeniedReason("patrons", "delete") : "Xóa vĩnh viễn"}>
                 <span>
-                  <Button
+                  <LibIuhButtonOutlinedTextTransformFontWeight
                     size="small"
                     variant="outlined"
                     color="error"
-                    startIcon={<DeleteOutlineOutlinedIcon sx={{ fontSize: 15 }} />}
+                    startIcon={<DeleteOutlineOutlinedIcon sx={restoreFromTrashOutlinedIconFontSizeSx} />}
                     disabled={!canDelete}
                     onClick={() => {
                       if (!canDelete) return;
                       onDelete(row);
                     }}
-                    sx={{ textTransform: "none", fontWeight: 700, fontSize: "0.72rem", borderRadius: 1.5 }}
                   >
                     Xóa
-                  </Button>
+                  </LibIuhButtonOutlinedTextTransformFontWeight>
                 </span>
-              </Tooltip>
+              </LibIuhTooltip>
             </>
           ) : (
             <>
-              <Tooltip title={!canUpdate ? getPermissionDeniedReason("patrons", "update") : "Chỉnh sửa thông tin"}>
+              <LibIuhTooltip title={!canUpdate ? getPermissionDeniedReason("patrons", "update") : "Chỉnh sửa thông tin"}>
                 <span>
-                  <Button
+                  <LibIuhButtonContainedTextTransformFontWeight
+                    variant="contained"
+                    color="warning"
+                    data-appearance="solid"
                     size="small"
-                    variant="outlined"
-                    startIcon={<EditOutlinedIcon sx={{ fontSize: 15 }} />}
+                    startIcon={<EditOutlinedIcon />}
                     disabled={!canUpdate}
                     onClick={() => {
                       if (!canUpdate) return;
                       onEdit(row);
                     }}
-                    sx={{ textTransform: "none", fontWeight: 600, fontSize: "0.72rem", borderRadius: 1.5 }}
-                  >
-                    Sửa
-                  </Button>
+                  >Ch?nh s?a th?ng tin</LibIuhButtonContainedTextTransformFontWeight>
                 </span>
-              </Tooltip>
-              <Tooltip title={!canApproveOrUpdate ? getPermissionDeniedReason("patrons", "approve") : "Gia hạn thẻ độc giả"}>
+              </LibIuhTooltip>
+              <LibIuhTooltip title={!canApproveOrUpdate ? getPermissionDeniedReason("patrons", "approve") : "Gia hạn thẻ độc giả"}>
                 <span>
-                  <Button
+                  <LibIuhButtonContainedTextTransformFontWeight
                     size="small"
                     variant="outlined"
                     color="warning"
-                    startIcon={<AutorenewOutlinedIcon sx={{ fontSize: 15 }} />}
+                    startIcon={<AutorenewOutlinedIcon sx={restoreFromTrashOutlinedIconFontSizeSx} />}
                     disabled={!canApproveOrUpdate}
                     onClick={() => {
                       if (!canApproveOrUpdate) return;
                       onRenew(row);
                     }}
-                    sx={{ textTransform: "none", fontWeight: 600, fontSize: "0.72rem", borderRadius: 1.5 }}
                   >
                     Gia hạn
-                  </Button>
+                  </LibIuhButtonContainedTextTransformFontWeight>
                 </span>
-              </Tooltip>
-              <Tooltip title={!canDelete ? getPermissionDeniedReason("patrons", "delete") : "Xóa độc giả"}>
+              </LibIuhTooltip>
+              <LibIuhTooltip title={!canDelete ? getPermissionDeniedReason("patrons", "delete") : "Xóa độc giả"}>
                 <span>
-                  <Button
+                  <LibIuhButtonContainedTextTransformFontWeight
                     size="small"
                     variant="outlined"
                     color="error"
-                    startIcon={<DeleteOutlineOutlinedIcon sx={{ fontSize: 15 }} />}
+                    startIcon={<DeleteOutlineOutlinedIcon sx={restoreFromTrashOutlinedIconFontSizeSx} />}
                     disabled={!canDelete}
                     onClick={() => {
                       if (!canDelete) return;
                       onDelete(row);
                     }}
-                    sx={{ textTransform: "none", fontWeight: 600, fontSize: "0.72rem", borderRadius: 1.5 }}
                   >
                     Xóa
-                  </Button>
+                  </LibIuhButtonContainedTextTransformFontWeight>
                 </span>
-              </Tooltip>
+              </LibIuhTooltip>
             </>
           )}
-        </Stack>
+        </LibIuhStack>
       ),
     },
   ];
 
   return (
-    <DataTable<PatronPublic>
+    <LibIuhDataTable<PatronPublic>
       columns={columns}
+      rowActions={row => [
+        { key: "view", label: "Xem chi tiết", onClick: () => router.push("/patrons/" + row.id) },
+        ...(row.status === "deleted" ? [
+          { key: "restore", label: "Khôi phục", disabled: !canUpdate, onClick: () => onRestore(row) },
+        ] : [
+          { key: "edit", label: "Chỉnh sửa thông tin", disabled: !canUpdate, onClick: () => onEdit(row) },
+          { key: "renew", label: "Gia hạn thẻ", disabled: !canApproveOrUpdate, onClick: () => onRenew(row) },
+        ]),
+        { key: "delete", label: "Xóa", danger: true, disabled: !canDelete, onClick: () => onDelete(row) },
+      ]}
       rows={patrons}
       getRowId={(row) => row.id}
       onRowClick={(row) => router.push(`/patrons/${row.id}`)}

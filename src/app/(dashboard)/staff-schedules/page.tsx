@@ -1,7 +1,12 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhDivider, LibIuhIconButton, LibIuhMenuItem, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import { useState, useMemo } from "react";
-import { Alert, Box, Button, Divider, IconButton, LinearProgress, MenuItem, Paper, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from "@mui/material";
+import { LibIuhAlert as Alert, LibIuhBox as Box, LibIuhButton as Button, LibIuhDivider as Divider, LibIuhIconButton as IconButton, LibIuhMenuItem as MenuItem, LibIuhPaper as Paper, LibIuhStack as Stack, LibIuhTextField as TextField, LibIuhToggleButton as ToggleButton, LibIuhToggleButtonGroup as ToggleButtonGroup, LibIuhTooltip as Tooltip, LibIuhTypography as Typography } from "@/shared/primitives";
 import PrevIcon from "@mui/icons-material/ArrowBack";
 import NextIcon from "@mui/icons-material/ArrowForward";
 import TodayIcon from "@mui/icons-material/TodayOutlined";
@@ -26,11 +31,11 @@ import { useScheduleFilters } from "@/hooks/useScheduleFilters";
 import { useAutoSchedule } from "@/hooks/useAutoSchedule";
 import api, { getErrorMessage } from "@/lib/api-client";
 import type { StaffScheduleAssignment } from "@/lib/types";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import MuiStatCard from "@/app/(dashboard)/_components/ui/MuiStatCard";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
-import LoadingOverlay from "@/app/(dashboard)/_components/ui/LoadingOverlay";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhStatCard from "@/shared/LibIuhStatCard";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
+import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import TimetableGrid from "@/app/(dashboard)/_components/staff-schedule/TimetableGrid";
 import TimetableLegend from "@/app/(dashboard)/_components/staff-schedule/TimetableLegend";
 import DayAgendaView from "@/app/(dashboard)/_components/staff-schedule/DayAgendaView";
@@ -48,11 +53,27 @@ import ScheduleFilterBar from "@/app/(dashboard)/_components/staff-schedule/Sche
 import UndoSnackbar from "@/app/_components/UndoSnackbar";
 import useUndo from "@/lib/hooks/useUndo";
 import { useToast } from "@/lib/toast-context";
+import { styled } from "@mui/material/styles";
+
+const iconButtonColorBorderSx = { color: LIB_IUH_COLORS.warning, border: "1px solid rgba(212,175,55,0.4)", "&:hover": { bgcolor: "rgba(212,175,55,0.1)" } } as const;
+const iconButtonColorBorderSx2 = { color: LIB_IUH_LEGACY_COLORS["#D97706"], border: "1px solid rgba(217,119,6,0.3)", "&:hover": { bgcolor: "rgba(217,119,6,0.1)" } } as const;
+const iconButtonColorBorderSx3 = { color: LIB_IUH_LEGACY_COLORS["#EF4444"], border: "1px solid rgba(239,68,68,0.35)", "&:hover": { bgcolor: "rgba(239,68,68,0.1)" } } as const;
+
+const scheduleOutlinedFontSizeSx = { fontSize: 32 } as const;
+const iconButtonBorderBorderColorSx = { border: "1px solid", borderColor: "divider", color: "text.secondary", "&:hover": { bgcolor: "action.hover", color: "primary.main" } } as const;
+const LibIuhIconButtonBorderBorderColor = styled(LibIuhIconButton)(({ theme }) => theme.unstable_sx(iconButtonBorderBorderColorSx)) as typeof LibIuhIconButton;
+const todayIconFontSizeSx = { fontSize: 16 } as const;
+const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 2 } as const;
+const alertBorderRadiusSx = { borderRadius: 2 } as const;
+const boxPxPtSx = { px: 2.5, pt: 2, pb: 1.5 } as const;
+const typographyH6FontWeightSx = { fontWeight: 800 } as const;
+const dividerBorderColorSx = { borderColor: "divider" } as const;
+const boxWidthSx = { width: "100%" } as const;
 
 const STAT_GRADIENT = {
-  total: "linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)",
-  active: "linear-gradient(135deg, #059669 0%, #047857 100%)",
-  staff: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
+  total: `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`,
+  active: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`,
+  staff: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#3B82F6"]} 0%, ${LIB_IUH_LEGACY_COLORS["#1D4ED8"]} 100%)`,
 };
 
 export default function StaffSchedulesPage() {
@@ -126,8 +147,8 @@ export default function StaffSchedulesPage() {
 
   if (!isStaff) {
     return (
-      <EmptyState
-        icon={<ScheduleOutlined sx={{ fontSize: 32 }} />}
+      <LibIuhEmptyState
+        icon={<ScheduleOutlined sx={scheduleOutlinedFontSizeSx} />}
         title="Không có quyền truy cập"
         description="Bạn không có quyền xem trang này."
       />
@@ -138,12 +159,12 @@ export default function StaffSchedulesPage() {
 
   const headerActions = (
     <>
-      <Tooltip title="Tuần trước">
-        <IconButton onClick={goPrevWeek} size="small" sx={{ border: "1px solid", borderColor: "divider", color: "text.secondary", "&:hover": { bgcolor: "action.hover", color: "primary.main" } }}>
+      <LibIuhTooltip title="Tuần trước">
+        <LibIuhIconButtonBorderBorderColor onClick={goPrevWeek} size="small">
           <PrevIcon fontSize="small" />
-        </IconButton>
-      </Tooltip>
-      <Button onClick={goToday} size="small" variant={isCurrentWeek ? "contained" : "outlined"} startIcon={<TodayIcon sx={{ fontSize: 16 }} />}
+        </LibIuhIconButtonBorderBorderColor>
+      </LibIuhTooltip>
+      <LibIuhButton onClick={goToday} size="small" variant={isCurrentWeek ? "contained" : "outlined"} startIcon={<TodayIcon sx={todayIconFontSizeSx} />}
         sx={{ borderRadius: 2, fontWeight: 700, fontSize: "0.75rem",
           ...(isCurrentWeek
             ? { bgcolor: "primary.main", "&:hover": { bgcolor: "primary.dark" } }
@@ -152,131 +173,78 @@ export default function StaffSchedulesPage() {
         }}
       >
         Hôm nay
-      </Button>
-      <Tooltip title="Chọn ngày để nhảy nhanh đến tuần đó">
-        <Box
-          component="label"
-          sx={{
-            position: "relative",
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            cursor: "pointer",
-            border: "1px solid",
-            borderColor: "divider",
-            borderRadius: 2,
-            width: 32,
-            height: 32,
-            color: "text.secondary",
-            "&:hover": { bgcolor: "action.hover", color: "primary.main", borderColor: "primary.main" },
-          }}
-        >
-          <CalendarMonthRoundedIcon sx={{ fontSize: 18 }} />
-          <input
-            type="date"
-            value={from}
-            onChange={(e) => {
-              if (e.target.value) {
-                jumpToDate(new Date(`${e.target.value}T00:00:00`));
-              }
-            }}
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: "100%",
-              height: "100%",
-              opacity: 0,
-              cursor: "pointer",
-            }}
-          />
-        </Box>
-      </Tooltip>
-      <Tooltip title="Tuần sau">
-        <IconButton onClick={goNextWeek} size="small" sx={{ border: "1px solid", borderColor: "divider", color: "text.secondary", "&:hover": { bgcolor: "action.hover", color: "primary.main" } }}>
+      </LibIuhButton>
+      <LibIuhTooltip title="Tuần sau">
+        <LibIuhIconButtonBorderBorderColor onClick={goNextWeek} size="small">
           <NextIcon fontSize="small" />
-        </IconButton>
-      </Tooltip>
+        </LibIuhIconButtonBorderBorderColor>
+      </LibIuhTooltip>
       {canCreate && (
-        <Tooltip title="Sao chép lịch tuần trước">
-          <IconButton
-            onClick={() => setShowCopyWeek(true)}
-            size="small"
-            sx={{
-              color: "#6366f1",
-              border: "1px solid rgba(99,102,241,0.35)",
-              "&:hover": { bgcolor: "rgba(99,102,241,0.1)" },
-            }}
-          >
-            <ContentCopyRoundedIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
-      )}
-      {canCreate && (
-        <Tooltip title="Gợi ý lịch tự động">
-          <IconButton onClick={() => auto.setShowAutoSchedule(true)} size="small" sx={{ color: "#D4AF37", border: "1px solid rgba(212,175,55,0.4)", "&:hover": { bgcolor: "rgba(212,175,55,0.1)" } }}>
+        <LibIuhTooltip title="Gợi ý lịch tự động">
+          <LibIuhIconButton onClick={() => auto.setShowAutoSchedule(true)} size="small" sx={iconButtonColorBorderSx}>
             <AutoAwesomeIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
+          </LibIuhIconButton>
+        </LibIuhTooltip>
       )}
       {(isAdmin || canUpdate) && (
-        <Tooltip title="Quản lý ca/khu vực">
-          <IconButton onClick={() => setShowManagement(true)} size="small" sx={{ border: "1px solid", borderColor: "divider", color: "text.secondary", "&:hover": { bgcolor: "action.hover", color: "primary.main" } }}>
+        <LibIuhTooltip title="Quản lý ca/khu vực">
+          <LibIuhIconButtonBorderBorderColor onClick={() => setShowManagement(true)} size="small">
             <SettingsIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
+          </LibIuhIconButtonBorderBorderColor>
+        </LibIuhTooltip>
       )}
       {(isAdmin || canCreate) && (
-        <Tooltip title="Mẫu lịch">
-          <IconButton onClick={() => setShowTemplates(true)} size="small" sx={{ border: "1px solid", borderColor: "divider", color: "text.secondary", "&:hover": { bgcolor: "action.hover", color: "primary.main" } }}>
+        <LibIuhTooltip title="Mẫu lịch">
+          <LibIuhIconButtonBorderBorderColor onClick={() => setShowTemplates(true)} size="small">
             <TotalIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
+          </LibIuhIconButtonBorderBorderColor>
+        </LibIuhTooltip>
       )}
       {(isAdmin || canUpdate) && (
-        <Tooltip title="Geofence">
-          <IconButton onClick={() => setShowGeofence(true)} size="small" sx={{ color: "#D97706", border: "1px solid rgba(217,119,6,0.3)", "&:hover": { bgcolor: "rgba(217,119,6,0.1)" } }}>
+        <LibIuhTooltip title="Geofence">
+          <LibIuhIconButton onClick={() => setShowGeofence(true)} size="small" sx={iconButtonColorBorderSx2}>
             <MapIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
+          </LibIuhIconButton>
+        </LibIuhTooltip>
       )}
       {canManage && (
-        <Tooltip title="Nhật ký">
-          <IconButton onClick={() => setShowAuditLogs(true)} size="small" sx={{ border: "1px solid", borderColor: "divider", color: "text.secondary", "&:hover": { bgcolor: "action.hover", color: "primary.main" } }}>
+        <LibIuhTooltip title="Nhật ký">
+          <LibIuhIconButtonBorderBorderColor onClick={() => setShowAuditLogs(true)} size="small">
             <HistoryIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
+          </LibIuhIconButtonBorderBorderColor>
+        </LibIuhTooltip>
       )}
       {canDelete && (
-        <Tooltip title="Xóa lịch tuần này">
-          <IconButton
+        <LibIuhTooltip title="Xóa lịch tuần này">
+          <LibIuhIconButton
             onClick={() => setShowDeleteWeek(true)}
             size="small"
-            sx={{ color: "#ef4444", border: "1px solid rgba(239,68,68,0.35)", "&:hover": { bgcolor: "rgba(239,68,68,0.1)" } }}
+            sx={iconButtonColorBorderSx3}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} style={{ width: 18, height: 18 }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={18} height={18}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
             </svg>
-          </IconButton>
-        </Tooltip>
+          </LibIuhIconButton>
+        </LibIuhTooltip>
       )}
-      <Tooltip title="In lịch">
-        <IconButton onClick={() => window.print()} size="small" sx={{ border: "1px solid", borderColor: "divider", color: "text.secondary", "&:hover": { bgcolor: "action.hover", color: "primary.main" } }}>
+      <LibIuhTooltip title="In lịch">
+        <LibIuhIconButtonBorderBorderColor onClick={() => window.print()} size="small">
           <PrintIcon fontSize="small" />
-        </IconButton>
-      </Tooltip>
+        </LibIuhIconButtonBorderBorderColor>
+      </LibIuhTooltip>
     </>
   );
 
   return (
-    <Stack spacing={3}>
-      <PageHeader
+    <LibIuhStack spacing={3}>
+      <LibIuhPageHeader
         title="Lịch trực theo tuần"
         subtitle={formatDateRange(days)}
         icon={ScheduleOutlined}
         onRefresh={loadData}
         actions={headerActions}
       />
+<LibIuhPageBody>
 
       <MyShiftPanel
         onChanged={canManage ? loadData : undefined}
@@ -291,15 +259,15 @@ export default function StaffSchedulesPage() {
         <CheckInMapModal open={showCheckInMap} onClose={() => setShowCheckInMap(false)} assignmentId={mapAssignmentId} zoneName={mapZoneName} onSuccess={loadData} />
       )}
 
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 2 }}>
+      <LibIuhBox sx={boxLayoutSx}>
         {[
           { key: "total", label: "Tổng ca tuần", value: weekStats.total, icon: TotalIcon, gradient: STAT_GRADIENT.total, pct: 100 },
           { key: "active", label: "Đang trực", value: weekStats.active, icon: ActiveIcon, gradient: STAT_GRADIENT.active, pct: weekStats.total ? (weekStats.active / weekStats.total) * 100 : 0 },
           { key: "staff", label: "Nhân viên", value: weekStats.staffCount, icon: StaffIcon, gradient: STAT_GRADIENT.staff, pct: 100 },
         ].map((s, idx) => (
-          <MuiStatCard key={s.key} label={s.label} value={s.value} icon={s.icon} gradient={s.gradient} pct={s.pct} index={idx} />
+          <LibIuhStatCard key={s.key} label={s.label} value={s.value} icon={s.icon} gradient={s.gradient} pct={s.pct} index={idx} />
         ))}
-      </Box>
+      </LibIuhBox>
 
       <ScheduleFilterBar
         filter={filter}
@@ -317,14 +285,14 @@ export default function StaffSchedulesPage() {
       />
 
       {error ? (
-        <Alert severity="error" onClose={() => setError(null)} sx={{ borderRadius: 2 }}>{error}</Alert>
+        <LibIuhAlert severity="error" onClose={() => setError(null)} sx={alertBorderRadiusSx}>{error}</LibIuhAlert>
       ) : null}
 
-      <LoadingOverlay loading={loading} message="Đang tải lịch trực...">
-        <Paper
+      <LibIuhLoadingOverlay loading={loading} message="Đang tải lịch trực...">
+        <LibIuhPaper
           variant="outlined"
           sx={{
-            borderRadius: 3,
+            borderRadius: 1,
             bgcolor: "background.paper",
             borderColor: "divider",
             overflow: "hidden",
@@ -336,87 +304,29 @@ export default function StaffSchedulesPage() {
                 : "0 2px 10px rgba(0, 0, 0, 0.03)",
           }}
         >
-          {assignmentsLoading && !loading && (
-            <LinearProgress sx={{ height: 3 }} />
-          )}
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={1.5}
-            sx={{
-              px: 2.5,
-              pt: 2,
-              pb: 1.5,
-              alignItems: { xs: "flex-start", sm: "center" },
-              justifyContent: "space-between",
-            }}
-          >
-            <Box>
-              <Typography variant="h6" sx={{ fontWeight: 800 }}>
-                {viewMode === "grid" ? "Bảng phân công trực theo tuần" : "Nhật ký phân công trực theo ngày"}
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
-                {formatDateRange(days)}
-              </Typography>
-            </Box>
-
-            <ToggleButtonGroup
-              value={viewMode}
-              exclusive
-              onChange={(_, val) => {
-                if (val) setViewMode(val);
-              }}
-              size="small"
-              sx={{
-                borderRadius: 2,
-                "& .MuiToggleButtonGroup-grouped": {
-                  textTransform: "none",
-                  fontWeight: 600,
-                  fontSize: "0.78rem",
-                  px: 1.5,
-                  py: 0.5,
-                  gap: 0.75,
-                },
-              }}
-            >
-              <ToggleButton value="grid">
-                <ViewModuleRoundedIcon sx={{ fontSize: 16 }} />
-                Lưới tuần
-              </ToggleButton>
-              <ToggleButton value="agenda">
-                <ViewAgendaRoundedIcon sx={{ fontSize: 16 }} />
-                Nhật ký ngày
-              </ToggleButton>
-            </ToggleButtonGroup>
-          </Stack>
-
-          <Divider sx={{ borderColor: "divider" }} />
-          <Box sx={{ width: "100%", p: viewMode === "agenda" ? 2.5 : 0 }}>
-            {viewMode === "grid" ? (
-              <TimetableGrid
-                days={days} shifts={filteredShifts} assignments={filteredAssignmentsWithUndo}
-                filter={filter} isAdmin={canManage}
-                onCellClick={canCreate ? handleCellClick : undefined}
-                onDeleteAssignment={canDelete ? handleDeleteAssignment : undefined}
-              />
-            ) : (
-              <DayAgendaView
-                days={days} shifts={filteredShifts} assignments={filteredAssignmentsWithUndo}
-                filter={filter} isAdmin={canManage}
-                onCellClick={canCreate ? handleCellClick : undefined}
-                onDeleteAssignment={canDelete ? handleDeleteAssignment : undefined}
-              />
-            )}
+          <Box sx={boxPxPtSx}>
+            <Typography variant="h6" sx={typographyH6FontWeightSx}>
+              Bảng phân công trực theo tuần
+            </Typography>
+            <Typography variant="caption" color="text.secondary">
+              {formatDateRange(days)}
+            </Typography>
           </Box>
-          {viewMode === "grid" && (
-            <>
-              <Divider sx={{ borderColor: "divider" }} />
-              <Box sx={{ p: { xs: 1.5, sm: 2 }, bgcolor: (theme) => theme.palette.mode === "dark" ? "rgba(15, 23, 42, 0.4)" : "rgba(248, 250, 252, 0.6)" }}>
-                <TimetableLegend />
-              </Box>
-            </>
-          )}
-        </Paper>
-      </LoadingOverlay>
+          <Divider sx={dividerBorderColorSx} />
+          <Box sx={boxWidthSx}>
+            <TimetableGrid
+              days={days} shifts={filteredShifts} assignments={filteredAssignmentsWithUndo}
+              filter={filter} isAdmin={canManage}
+              onCellClick={canCreate ? handleCellClick : undefined}
+              onDeleteAssignment={canDelete ? handleDeleteAssignment : undefined}
+            />
+          </Box>
+          <Divider sx={dividerBorderColorSx} />
+          <Box sx={{ p: { xs: 1.5, sm: 2 }, bgcolor: (theme) => theme.palette.mode === "dark" ? "rgba(15, 23, 42, 0.4)" : "rgba(248, 250, 252, 0.6)" }}>
+            <TimetableLegend />
+          </Box>
+        </LibIuhPaper>
+      </LibIuhLoadingOverlay>
 
       <AssignStaffDialog
         open={!!assignDialog} date={assignDialog?.date || ""} shiftId={assignDialog?.shiftId || ""} shiftName={assignDialog?.shiftName || ""}
@@ -460,22 +370,8 @@ export default function StaffSchedulesPage() {
         countdown={countdown}
         onUndo={undo}
       />
+      </LibIuhPageBody>
+    </LibIuhStack>
 
-      <Box
-        component="style"
-        dangerouslySetInnerHTML={{
-          __html: `
-            @media print {
-              @page { size: landscape; margin: 8mm; }
-              header, nav, aside, .MuiBreadcrumbs-root, button, .no-print {
-                display: none !important;
-              }
-              body { background: #fff !important; color: #000 !important; }
-              .MuiPaper-root { box-shadow: none !important; border: 1px solid #ccc !important; }
-            }
-          `,
-        }}
-      />
-    </Stack>
   );
 }

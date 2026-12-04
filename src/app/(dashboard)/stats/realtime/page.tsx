@@ -1,22 +1,11 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTypography, LibIuhBoldText, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhMonospaceText, LibIuhSpacedStack, LibIuhJustifiedStack } from "@/shared/primitives";
 import { useCallback, useEffect, useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { useTheme } from "@mui/material";
 import CameraIcon from "@mui/icons-material/PhotoCameraOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlined";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlineOutlined";
@@ -25,7 +14,36 @@ import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import SettingsInputAntennaIcon from "@mui/icons-material/SettingsInputAntennaOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import type { CameraStatus, ActivePatron } from "@/lib/types";
-import { StatCard, SectionLayout, TabNavigation, KpiGrid, type KpiCardProps } from "../_components";
+import LibIuhReportStatCard from "@/shared/LibIuhReportStatCard";
+import LibIuhSectionLayout from "@/shared/LibIuhSectionLayout";
+import LibIuhTabNavigation from "@/shared/LibIuhTabNavigation";
+import LibIuhKpiGrid from "@/shared/LibIuhKpiGrid";
+import type { KpiCardProps } from "@/shared/LibIuhKpiGrid";
+
+const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 3 } as const;
+const typographyH6FontWeightMbSx = { fontWeight: 700, mb: 2 } as const;
+const boxLayoutSx2 = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" }, gap: 2 } as const;
+const stackAlignItemsMbSx = { alignItems: "center", mb: 1.5 } as const;
+const cameraIconFontSizeColorSx = { fontSize: 22, color: "white" } as const;
+const boxFlexSx = { flex: 1 } as const;
+const checkCircleIconFontSizeColorSx = { fontSize: 14, color: "success.main" } as const;
+const errorOutlineIconFontSizeColorSx = { fontSize: 14, color: "error.main" } as const;
+const typographyCaptionFontWeightFontFamilySx = { fontWeight: 700, fontFamily: "monospace" } as const;
+const chipHeightFontSizeSx = { height: 20, fontSize: "0.7rem" } as const;
+const typographyCaptionMtLineHeightSx = { mt: 0.5, lineHeight: 1.3 } as const;
+const stackMaxHeightOverflowYSx = { maxHeight: 500, overflowY: "auto" } as const;
+const boxBorderRadiusBorderSx = {
+  borderRadius: 2,
+  border: "1px solid",
+  borderColor: "divider",
+  p: 1.5,
+  transition: "background 0.15s",
+  "&:hover": { bgcolor: "action.hover" },
+} as const;
+const stackAlignItemsMinWidthSx = { alignItems: "center", minWidth: 0 } as const;
+const typographyBody2FontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.85rem" } as const;
+const boxTextAlignMinWidthSx = { textAlign: "right", minWidth: 120 } as const;
+const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: "flex-end" } as const;
 
 const tabs = [
   { label: "Tổng quan", href: "/stats" },
@@ -74,10 +92,10 @@ export default function RealtimePage() {
       value: `${onlineCameras}/${totalCameras}`,
       icon: <CameraIcon />,
       gradient: onlineCameras === totalCameras
-        ? "linear-gradient(135deg, #059669 0%, #047857 100%)"
+        ? `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`
         : onlineCameras > 0
-        ? "linear-gradient(135deg, #D4AF37 0%, #B89628 100%)"
-        : "linear-gradient(135deg, #DC2626 0%, #B91C1C 100%)",
+        ? `linear-gradient(135deg, ${LIB_IUH_COLORS.warning} 0%, ${LIB_IUH_COLORS.warning} 100%)`
+        : `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#DC2626"]} 0%, ${LIB_IUH_LEGACY_COLORS["#B91C1C"]} 100%)`,
       delta: onlineCameras === totalCameras ? "Tất cả online" : `${totalCameras - onlineCameras} offline`,
       deltaColor: onlineCameras === totalCameras ? "success" : onlineCameras > 0 ? "warning" : "error",
     },
@@ -85,7 +103,7 @@ export default function RealtimePage() {
       label: "Độc giả đang có mặt",
       value: activePatrons.length,
       icon: <PeopleIcon />,
-      gradient: "linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)",
+      gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`,
       delta: "Đang trong thư viện",
       deltaColor: "default" as const,
     },
@@ -94,8 +112,8 @@ export default function RealtimePage() {
       value: onlineCameras === totalCameras ? "Ổn định" : "Có vấn đề",
       icon: <SettingsInputAntennaIcon />,
       gradient: onlineCameras === totalCameras
-        ? "linear-gradient(135deg, #059669 0%, #047857 100%)"
-        : "linear-gradient(135deg, #DC2626 0%, #B91C1C 100%)",
+        ? `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`
+        : `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#DC2626"]} 0%, ${LIB_IUH_LEGACY_COLORS["#B91C1C"]} 100%)`,
       delta: "Auto refresh 30s",
       deltaColor: onlineCameras === totalCameras ? "success" : "error",
     },
@@ -103,70 +121,71 @@ export default function RealtimePage() {
       label: "Cập nhật gần nhất",
       value: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }),
       icon: <RefreshIcon />,
-      gradient: "linear-gradient(135deg, #8B0000 0%, #700000 100%)",
+      gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`,
       delta: "Tự động làm mới",
       deltaColor: "default" as const,
     },
   ];
 
   return (
-    <Stack spacing={3} >
-      <TabNavigation tabs={tabs} />
+    <LibIuhStack spacing={3} >
 
-      <SectionLayout
+
+      <LibIuhSectionLayout
+        navigation={<LibIuhTabNavigation tabs={tabs} />}
         title="Real-time: Camera & Hiện diện"
         subtitle="Trạng thái camera, độc giả đang có mặt - Tự động cập nhật mỗi 30 giây"
         icon={<CameraIcon />}
         actions={
-          <Button size="small" startIcon={<RefreshIcon />} onClick={fetchData} disabled={loading}>
-            {loading ? <CircularProgress size={20} /> : "Làm mới ngay"}
-          </Button>
+          <LibIuhButton size="small" startIcon={<RefreshIcon />} onClick={fetchData} disabled={loading}>
+            {loading ? <LibIuhCircularProgress size={20} /> : "Làm mới ngay"}
+          </LibIuhButton>
         }
-        kpiCards={<KpiGrid cards={kpiCards} />}
+        kpiCards={<LibIuhKpiGrid cards={kpiCards} />}
       >
         {loading && (
-          <Chip variant="outlined" label="Đang tải dữ liệu..." icon={<CircularProgress size={16} />} color="info" />
+          <LibIuhChip variant="outlined" label="Đang tải dữ liệu..." icon={<LibIuhCircularProgress size={16} />} color="info" />
         )}
 
         {error && (
-          <Alert
+          <LibIuhAlert
             severity="error"
             action={
-              <Button color="inherit" size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
+              <LibIuhButton color="inherit" size="small" startIcon={<RefreshIcon />} onClick={fetchData}>
                 Thử lại
-              </Button>
+              </LibIuhButton>
             }
           >
             {error}
-          </Alert>
+          </LibIuhAlert>
         )}
 
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 3 }}>
-          <Box>
-            <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
+        <LibIuhBox sx={boxLayoutSx}>
+          <LibIuhBox>
+            <LibIuhTypography variant="h6" sx={typographyH6FontWeightMbSx}>
               Trạng thái Camera ({onlineCameras}/{totalCameras} online)
-            </Typography>
+            </LibIuhTypography>
             {cameraStatuses.length === 0 ? (
-              <Alert severity="info">Không có camera nào được cấu hình</Alert>
+              <LibIuhAlert severity="info">Không có camera nào được cấu hình</LibIuhAlert>
             ) : (
-              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" }, gap: 2 }}>
+              <LibIuhBox sx={boxLayoutSx2}>
                 {cameraStatuses.map((cam, idx) => {
                   const isOnline = cam.connected && cam.running;
                   const hasError = cam.last_error && !isOnline;
                   return (
-                    <Box
+                    <LibIuhBox
                       key={cam.camera_id}
                       sx={{
-                        borderRadius: 3,
+                        borderRadius: 1,
                         overflow: "hidden",
                         border: `2px solid ${isOnline ? "success.main" : "error.main"}`,
                         transition: "transform 0.2s, box-shadow 0.2s",
                         "&:hover": { transform: "translateY(-2px)", boxShadow: 4 },
                       }}
                     >
-                      <Box sx={{ p: 2, bgcolor: isOnline ? "success.50" : "error.50" }}>
-                        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 1.5 }}>
-                          <Box
+                      <LibIuhBox sx={{ p: 2, bgcolor: isOnline ? "success.50" : "error.50" }}>
+                        <LibIuhStack direction="row" spacing={1.5} sx={stackAlignItemsMbSx}>
+                          <LibIuhBox
                             sx={{
                               width: 40,
                               height: 40,
@@ -178,88 +197,81 @@ export default function RealtimePage() {
                               boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
                             }}
                           >
-                            <CameraIcon sx={{ fontSize: 22, color: "white" }} />
-                          </Box>
-                          <Box sx={{ flex: 1 }}>
-                            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                            <CameraIcon sx={cameraIconFontSizeColorSx} />
+                          </LibIuhBox>
+                          <LibIuhBox sx={boxFlexSx}>
+                            <LibIuhBoldText variant="subtitle2">
                               {cam.camera_id === "entry_gate" ? "Cổng vào" : cam.camera_id === "exit_gate" ? "Cổng ra" : "Kiosk"}
-                            </Typography>
-                            <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                            </LibIuhBoldText>
+                            <LibIuhCenteredStack direction="row" spacing={0.5}>
                               {isOnline ? (
-                                <CheckCircleIcon sx={{ fontSize: 14, color: "success.main" }} />
+                                <CheckCircleIcon sx={checkCircleIconFontSizeColorSx} />
                               ) : (
-                                <ErrorOutlineIcon sx={{ fontSize: 14, color: "error.main" }} />
+                                <ErrorOutlineIcon sx={errorOutlineIconFontSizeColorSx} />
                               )}
-                              <Typography variant="caption" color={isOnline ? "success.main" : "error.main"} sx={{ fontWeight: 600 }}>
+                              <LibIuhSemiboldText variant="caption" color={isOnline ? "success.main" : "error.main"}>
                                 {isOnline ? "Online" : "Offline"}
-                              </Typography>
-                            </Stack>
-                          </Box>
-                        </Stack>
+                              </LibIuhSemiboldText>
+                            </LibIuhCenteredStack>
+                          </LibIuhBox>
+                        </LibIuhStack>
 
-                        <Stack spacing={1}>
-                          <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-                            <Typography variant="caption" color="text.secondary">Khung hình xử lý</Typography>
-                            <Typography variant="caption" sx={{ fontWeight: 700, fontFamily: "monospace" }}>
+                        <LibIuhStack spacing={1}>
+                          <LibIuhJustifiedStack direction="row">
+                            <LibIuhTypography variant="caption" color="text.secondary">Khung hình xử lý</LibIuhTypography>
+                            <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightFontFamilySx}>
                               {cam.frames_processed.toLocaleString("vi-VN")}
-                            </Typography>
-                          </Stack>
+                            </LibIuhTypography>
+                          </LibIuhJustifiedStack>
                           {cam.last_frame_time ? (
-                            <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-                              <Typography variant="caption" color="text.secondary">Khung cuối</Typography>
-                              <Typography variant="caption" sx={{ fontFamily: "monospace" }}>
+                            <LibIuhJustifiedStack direction="row">
+                              <LibIuhTypography variant="caption" color="text.secondary">Khung cuối</LibIuhTypography>
+                              <LibIuhMonospaceText variant="caption">
                                 {new Date(cam.last_frame_time).toLocaleTimeString("vi-VN")}
-                              </Typography>
-                            </Stack>
+                              </LibIuhMonospaceText>
+                            </LibIuhJustifiedStack>
                           ) : null}
                           {cam.retry_count > 0 ? (
-                            <Stack direction="row" sx={{ justifyContent: "space-between" }}>
-                              <Typography variant="caption" color="text.secondary">Số lần retry</Typography>
-                              <Chip size="small" label={cam.retry_count} color="warning" sx={{ height: 20, fontSize: "0.7rem" }} />
-                            </Stack>
+                            <LibIuhJustifiedStack direction="row">
+                              <LibIuhTypography variant="caption" color="text.secondary">Số lần retry</LibIuhTypography>
+                              <LibIuhChip size="small" label={cam.retry_count} color="warning" sx={chipHeightFontSizeSx} />
+                            </LibIuhJustifiedStack>
                           ) : null}
                           {cam.last_error && !isOnline ? (
-                            <Typography variant="caption" color="error.main" sx={{ mt: 0.5, lineHeight: 1.3 }}>
+                            <LibIuhTypography variant="caption" color="error.main" sx={typographyCaptionMtLineHeightSx}>
                               {cam.last_error}
-                            </Typography>
+                            </LibIuhTypography>
                           ) : null}
-                        </Stack>
-                      </Box>
-                    </Box>
+                        </LibIuhStack>
+                      </LibIuhBox>
+                    </LibIuhBox>
                   );
                 })}
-              </Box>
+              </LibIuhBox>
             )}
-          </Box>
+          </LibIuhBox>
 
-          <Box>
-            <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
+          <LibIuhBox>
+            <LibIuhTypography variant="h6" sx={typographyH6FontWeightMbSx}>
               Độc giả đang có mặt ({activePatrons.length})
-            </Typography>
+            </LibIuhTypography>
             {activePatrons.length === 0 ? (
-              <Alert severity="info">Không có độc giả nào trong thư viện</Alert>
+              <LibIuhAlert severity="info">Không có độc giả nào trong thư viện</LibIuhAlert>
             ) : (
-              <Stack spacing={1} sx={{ maxHeight: 500, overflowY: "auto" }}>
+              <LibIuhStack spacing={1} sx={stackMaxHeightOverflowYSx}>
                 {activePatrons.slice(0, 30).map((p, idx) => (
-                  <Box
+                  <LibIuhBox
                     key={p.id}
-                    sx={{
-                      borderRadius: 2,
-                      border: "1px solid",
-                      borderColor: "divider",
-                      p: 1.5,
-                      transition: "background 0.15s",
-                      "&:hover": { bgcolor: "action.hover" },
-                    }}
+                    sx={boxBorderRadiusBorderSx}
                   >
-                    <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", justifyContent: "space-between" }}>
-                      <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", minWidth: 0 }}>
-                        <Box
+                    <LibIuhSpacedStack direction="row" spacing={1.5}>
+                      <LibIuhStack direction="row" spacing={1.25} sx={stackAlignItemsMinWidthSx}>
+                        <LibIuhBox
                           sx={{
                             width: 36,
                             height: 36,
                             borderRadius: "50%",
-                            background: "linear-gradient(135deg, #059669 0%, #047857 100%)",
+                            background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`,
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -270,34 +282,34 @@ export default function RealtimePage() {
                           }}
                         >
                           {p.full_name?.charAt(0) || "?"}
-                        </Box>
-                        <Box sx={{ minWidth: 0 }}>
-                          <Typography variant="body2" sx={{ fontWeight: 700, fontSize: "0.85rem" }} noWrap>
+                        </LibIuhBox>
+                        <LibIuhBox>
+                          <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx} noWrap>
                             {p.full_name || "Không rõ tên"}
-                          </Typography>
-                          <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+                          </LibIuhTypography>
+                          <LibIuhMonospaceText variant="caption" color="text.secondary">
                             {p.student_code || "---"}
-                          </Typography>
-                        </Box>
-                      </Stack>
-                      <Box sx={{ textAlign: "right", minWidth: 120 }}>
-                        <Typography variant="caption" sx={{ fontFamily: "monospace" }}>
+                          </LibIuhMonospaceText>
+                        </LibIuhBox>
+                      </LibIuhStack>
+                      <LibIuhBox sx={boxTextAlignMinWidthSx}>
+                        <LibIuhMonospaceText variant="caption">
                           {new Date(p.entered_at).toLocaleTimeString("vi-VN")}
-                        </Typography>
-                        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", justifyContent: "flex-end" }}>
-                          <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+                        </LibIuhMonospaceText>
+                        <LibIuhStack direction="row" spacing={0.5} sx={stackAlignItemsJustifyContentSx}>
+                          <LibIuhMonospaceText variant="caption" color="text.secondary">
                             {p.camera_id === "entry_gate" ? "Cổng vào" : p.camera_id === "exit_gate" ? "Cổng ra" : "Kiosk"}
-                          </Typography>
-                        </Stack>
-                      </Box>
-                    </Stack>
-                  </Box>
+                          </LibIuhMonospaceText>
+                        </LibIuhStack>
+                      </LibIuhBox>
+                    </LibIuhSpacedStack>
+                  </LibIuhBox>
                 ))}
-              </Stack>
+              </LibIuhStack>
             )}
-          </Box>
-        </Box>
-      </SectionLayout>
-    </Stack>
+          </LibIuhBox>
+        </LibIuhBox>
+      </LibIuhSectionLayout>
+    </LibIuhStack>
   );
 }

@@ -1,44 +1,18 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
+import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogTitle, LibIuhDialogContent, LibIuhDialogContentText, LibIuhDialogActions, LibIuhFormControlLabel, LibIuhIconButton, LibIuhInputAdornment, LibIuhLinearProgress, LibIuhPaper, LibIuhRadio, LibIuhRadioGroup, LibIuhStack, LibIuhTab, LibIuhTabs, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhBoldText, LibIuhBlockText } from "@/shared/primitives";
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogContentText,
-  DialogActions,
-  FormControlLabel,
-  IconButton,
-  InputAdornment,
-  LinearProgress,
-  Paper,
-  Radio,
-  RadioGroup,
-  Stack,
-  Tab,
-  Tabs,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  TextField,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import { useToast } from "@/lib/toast-context";
 import { useAuth } from "@/lib/auth-context";
 import api from "@/lib/api-client";
@@ -61,6 +35,59 @@ import SmartToyOutlinedIcon from "@mui/icons-material/SmartToyOutlined";
 import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import MemoryOutlinedIcon from "@mui/icons-material/MemoryOutlined";
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
+import { styled } from "@mui/material/styles";
+
+const pictureAsPdfOutlinedIconColorFontSizeSx = { color: LIB_IUH_LEGACY_COLORS["#DC2626"], fontSize: 26 } as const;
+const descriptionOutlinedIconColorFontSizeSx = { color: LIB_IUH_LEGACY_COLORS["#2563EB"], fontSize: 26 } as const;
+const articleOutlinedIconColorFontSizeSx = { color: LIB_IUH_LEGACY_COLORS["#D97706"], fontSize: 26 } as const;
+const buttonContainedTextTransformBorderRadiusSx = {
+  textTransform: "none",
+  borderRadius: 2,
+  bgcolor: LIB_IUH_COLORS.text,
+  "&:hover": { bgcolor: LIB_IUH_COLORS.textSecondary },
+} as const;
+const typographyH4FontWeightColorSx = { fontWeight: 700, color: LIB_IUH_COLORS.text } as const;
+const typographyH4FontWeightColorSx2 = { fontWeight: 700, color: LIB_IUH_COLORS.primary } as const;
+const buttonContainedTextTransformBorderRadiusSx2 = {
+  textTransform: "none",
+  borderRadius: 2,
+  py: 1,
+  px: 3,
+  fontWeight: 700,
+  bgcolor: LIB_IUH_COLORS.primary,
+  "&:hover": { bgcolor: LIB_IUH_COLORS.primaryDark },
+} as const;
+const LibIuhButtonContainedTextTransformBorderRadius2 = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonContainedTextTransformBorderRadiusSx2)) as typeof LibIuhButton;
+
+const boxMaxWidthMxSx = { maxWidth: 1400, mx: "auto", pb: 5 } as const;
+const buttonOutlinedTextTransformBorderRadiusSx = { textTransform: "none", borderRadius: 2 } as const;
+const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 2.5, mb: 3 } as const;
+const dashboardCardPSx = { p: 2.5 } as const;
+const autoStoriesOutlinedIconFontSizeSx = { fontSize: 28 } as const;
+const stackMtSx = { mt: 0.5 } as const;
+const publicOutlinedIconFontSizeSx = { fontSize: "14px !important" } as const;
+const typographyCaptionDisplayMtSx = { display: "block", mt: 0.5 } as const;
+const dashboardCardMbSx = { mb: 3 } as const;
+const boxBorderBottomBorderColorSx = { borderBottom: 1, borderColor: "divider", mb: 3 } as const;
+const tabTextTransformFontWeightSx = { textTransform: "none", fontWeight: 700 } as const;
+const cloudUploadOutlinedIconFontSizeSx = { fontSize: 32 } as const;
+const typographySubtitle1FontWeightMbSx = { fontWeight: 700, mb: 0.5 } as const;
+const boxMtPtSx = { mt: 3, pt: 2, borderTop: 1, borderColor: "divider" } as const;
+const stackAlignItemsJustifyContentSx = { alignItems: { sm: "center" }, justifyContent: "space-between" } as const;
+const typographyCaptionFontWeightDisplaySx = { fontWeight: 700, display: "block", mb: 0.5 } as const;
+const boxPtBorderTopSx = { pt: 1, borderTop: 1, borderColor: "divider" } as const;
+const tabsMinHeightSx = { minHeight: 36 } as const;
+const tabMinHeightPySx = { minHeight: 36, py: 0.5, textTransform: "none" } as const;
+const textFieldWidthSx = { width: 220 } as const;
+const searchOutlinedIconFontSizeColorSx = { fontSize: 18, color: "text.secondary" } as const;
+const linearProgressMbSx = { mb: 2 } as const;
+const tableCellFontWeightWidthSx = { fontWeight: 700, width: "35%" } as const;
+const tableCellFontWeightWidthSx2 = { fontWeight: 700, width: "20%" } as const;
+const tableCellFontWeightWidthSx3 = { fontWeight: 700, width: "15%" } as const;
+const typographyBody2FontWeightWordBreakSx = { fontWeight: 700, wordBreak: "break-word" } as const;
+const dialogTitleFontWeightColorSx = { fontWeight: 700, color: "error.main" } as const;
+const alertMtSx = { mt: 2 } as const;
+const dialogActionsPxPbSx = { px: 3, pb: 2.5 } as const;
 
 export default function KnowledgeBasePage() {
   const theme = useTheme();
@@ -247,201 +274,197 @@ export default function KnowledgeBasePage() {
   const renderFileIcon = (source: string) => {
     const s = source.toLowerCase();
     if (s.endsWith(".pdf")) {
-      return <PictureAsPdfOutlinedIcon sx={{ color: "#DC2626", fontSize: 26 }} />;
+      return <PictureAsPdfOutlinedIcon sx={pictureAsPdfOutlinedIconColorFontSizeSx} />;
     }
     if (s.endsWith(".docx") || s.endsWith(".doc")) {
-      return <DescriptionOutlinedIcon sx={{ color: "#2563EB", fontSize: 26 }} />;
+      return <DescriptionOutlinedIcon sx={descriptionOutlinedIconColorFontSizeSx} />;
     }
-    return <ArticleOutlinedIcon sx={{ color: "#D97706", fontSize: 26 }} />;
+    return <ArticleOutlinedIcon sx={articleOutlinedIconColorFontSizeSx} />;
   };
 
   return (
-    <Box sx={{ maxWidth: 1400, mx: "auto", pb: 5 }}>
+    <LibIuhBox sx={boxMaxWidthMxSx}>
       {/* Header */}
-      <PageHeader
-        title="Quản Lý Kho Tri Thức AI (RAG)"
+      <LibIuhPageHeader
+        title="Kho tri thức AI (RAG)"
         subtitle="Nạp tài liệu văn bản, phân đoạn và vector hóa vào ChromaDB để AI trả lời độc giả và thủ thư chính xác theo quy định"
         icon={AutoStoriesOutlinedIcon}
         actions={
-          <Stack direction="row" spacing={1.5}>
-            <Button
+          <LibIuhStack direction="row" spacing={1.5}>
+            <LibIuhButton
               variant="outlined"
               startIcon={<RefreshOutlinedIcon />}
               onClick={fetchDocuments}
               disabled={loading}
-              sx={{ textTransform: "none", borderRadius: 2 }}
+              sx={buttonOutlinedTextTransformBorderRadiusSx}
             >
               Làm mới
-            </Button>
-            <Button
+            </LibIuhButton>
+            <LibIuhButton
               variant="contained"
               startIcon={<SmartToyOutlinedIcon />}
               onClick={() => router.push("/ai-assistant")}
-              sx={{
-                textTransform: "none",
-                borderRadius: 2,
-                bgcolor: "#0A2540",
-                "&:hover": { bgcolor: "#0F3C5C" },
-              }}
+              sx={buttonContainedTextTransformBorderRadiusSx}
             >
               Trợ lý AI Chat
-            </Button>
-          </Stack>
+            </LibIuhButton>
+          </LibIuhStack>
         }
       />
+<LibIuhPageBody>
 
       {/* KPI Cards */}
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 2.5, mb: 3 }}>
-        <DashboardCard sx={{ p: 2.5 }}>
-          <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-            <Box
+      <LibIuhBox sx={boxLayoutSx}>
+        <LibIuhDashboardCard sx={dashboardCardPSx}>
+          <LibIuhCenteredStack direction="row" spacing={2}>
+            <LibIuhBox
               sx={{
                 width: 52,
                 height: 52,
-                borderRadius: 3,
-                bgcolor: alpha("#0A2540", 0.08),
-                color: "#0A2540",
+                borderRadius: 1,
+                bgcolor: alpha(LIB_IUH_COLORS.text, 0.08),
+                color: LIB_IUH_COLORS.text,
                 display: "grid",
                 placeItems: "center",
               }}
             >
-              <AutoStoriesOutlinedIcon sx={{ fontSize: 28 }} />
-            </Box>
-            <Box>
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+              <AutoStoriesOutlinedIcon sx={autoStoriesOutlinedIconFontSizeSx} />
+            </LibIuhBox>
+            <LibIuhBox>
+              <LibIuhSemiboldText variant="caption" color="text.secondary">
                 TỔNG SỐ TÀI LIỆU
-              </Typography>
-              <Typography variant="h4" sx={{ fontWeight: 800, color: "#0A2540" }}>
+              </LibIuhSemiboldText>
+              <LibIuhTypography variant="h4" sx={typographyH4FontWeightColorSx}>
                 {documents.length}
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
+              </LibIuhTypography>
+              <LibIuhTypography variant="caption" color="text.secondary">
                 Tài liệu tri thức đang hoạt động
-              </Typography>
-            </Box>
-          </Stack>
-        </DashboardCard>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhDashboardCard>
 
-        <DashboardCard sx={{ p: 2.5 }}>
-          <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-            <Box
+        <LibIuhDashboardCard sx={dashboardCardPSx}>
+          <LibIuhCenteredStack direction="row" spacing={2}>
+            <LibIuhBox
               sx={{
                 width: 52,
                 height: 52,
-                borderRadius: 3,
-                bgcolor: alpha("#8B0000", 0.08),
-                color: "#8B0000",
+                borderRadius: 1,
+                bgcolor: alpha(LIB_IUH_COLORS.primary, 0.08),
+                color: LIB_IUH_COLORS.primary,
                 display: "grid",
                 placeItems: "center",
               }}
             >
-              <MemoryOutlinedIcon sx={{ fontSize: 28 }} />
-            </Box>
-            <Box>
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+              <MemoryOutlinedIcon sx={autoStoriesOutlinedIconFontSizeSx} />
+            </LibIuhBox>
+            <LibIuhBox>
+              <LibIuhSemiboldText variant="caption" color="text.secondary">
                 TỔNG SỐ VECTOR CHUNKS
-              </Typography>
-              <Typography variant="h4" sx={{ fontWeight: 800, color: "#8B0000" }}>
+              </LibIuhSemiboldText>
+              <LibIuhTypography variant="h4" sx={typographyH4FontWeightColorSx2}>
                 {totalChunks}
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
+              </LibIuhTypography>
+              <LibIuhTypography variant="caption" color="text.secondary">
                 Đoạn nhúng ngữ nghĩa trong ChromaDB
-              </Typography>
-            </Box>
-          </Stack>
-        </DashboardCard>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhDashboardCard>
 
-        <DashboardCard sx={{ p: 2.5 }}>
-          <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-            <Box
+        <LibIuhDashboardCard sx={dashboardCardPSx}>
+          <LibIuhCenteredStack direction="row" spacing={2}>
+            <LibIuhBox
               sx={{
                 width: 52,
                 height: 52,
-                borderRadius: 3,
-                bgcolor: alpha("#059669", 0.08),
-                color: "#059669",
+                borderRadius: 1,
+                bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.08),
+                color: LIB_IUH_LEGACY_COLORS["#059669"],
                 display: "grid",
                 placeItems: "center",
               }}
             >
-              <PublicOutlinedIcon sx={{ fontSize: 28 }} />
-            </Box>
-            <Box>
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+              <PublicOutlinedIcon sx={autoStoriesOutlinedIconFontSizeSx} />
+            </LibIuhBox>
+            <LibIuhBox>
+              <LibIuhSemiboldText variant="caption" color="text.secondary">
                 PHÂN BỔ TRUY CẬP
-              </Typography>
-              <Stack direction="row" spacing={1} sx={{ mt: 0.5 }}>
-                <Chip
+              </LibIuhSemiboldText>
+              <LibIuhStack direction="row" spacing={1} sx={stackMtSx}>
+                <LibIuhChip
                   size="small"
-                  icon={<PublicOutlinedIcon sx={{ fontSize: "14px !important" }} />}
+                  icon={<PublicOutlinedIcon sx={publicOutlinedIconFontSizeSx} />}
                   label={`${publicDocsCount} Công khai`}
                   sx={{
-                    bgcolor: alpha("#059669", 0.12),
-                    color: "#059669",
+                    bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.12),
+                    color: LIB_IUH_LEGACY_COLORS["#059669"],
                     fontWeight: 700,
                   }}
                 />
-                <Chip
+                <LibIuhChip
                   size="small"
-                  icon={<ShieldOutlinedIcon sx={{ fontSize: "14px !important" }} />}
+                  icon={<ShieldOutlinedIcon sx={publicOutlinedIconFontSizeSx} />}
                   label={`${staffDocsCount} Nội bộ`}
                   sx={{
-                    bgcolor: alpha("#D97706", 0.12),
-                    color: "#D97706",
+                    bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#D97706"], 0.12),
+                    color: LIB_IUH_LEGACY_COLORS["#D97706"],
                     fontWeight: 700,
                   }}
                 />
-              </Stack>
-              <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+              </LibIuhStack>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMtSx}>
                 Bảo vệ dữ liệu nghiệp vụ
-              </Typography>
-            </Box>
-          </Stack>
-        </DashboardCard>
-      </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhDashboardCard>
+      </LibIuhBox>
 
       {/* Upload Section (Admin Only) */}
       {isAdmin && (
-        <DashboardCard
+        <LibIuhDashboardCard
           title="Nạp Tài Liệu Tri Thức Mới"
           subtitle="Hệ thống tự động trích xuất nội dung, phân đoạn (chunking 700 ký tự) và tạo vector embedding qua NVIDIA NIM"
-          sx={{ mb: 3 }}
+          sx={dashboardCardMbSx}
         >
           {/* Tabs */}
-          <Box sx={{ borderBottom: 1, borderColor: "divider", mb: 3 }}>
-            <Tabs
+          <LibIuhBox sx={boxBorderBottomBorderColorSx}>
+            <LibIuhTabs
               value={uploadTab}
               onChange={(_, val) => setUploadTab(val)}
               textColor="primary"
               indicatorColor="primary"
             >
-              <Tab
+              <LibIuhTab
                 icon={<UploadFileOutlinedIcon />}
                 iconPosition="start"
                 label="Tải lên tệp tin (PDF, DOCX, TXT)"
-                sx={{ textTransform: "none", fontWeight: 700 }}
+                sx={tabTextTransformFontWeightSx}
               />
-              <Tab
+              <LibIuhTab
                 icon={<EditNoteOutlinedIcon />}
                 iconPosition="start"
                 label="Nhập / Dán văn bản trực tiếp"
-                sx={{ textTransform: "none", fontWeight: 700 }}
+                sx={tabTextTransformFontWeightSx}
               />
-            </Tabs>
-          </Box>
+            </LibIuhTabs>
+          </LibIuhBox>
 
           {/* Tab 0: File Upload */}
           {uploadTab === 0 && (
-            <Box>
+            <LibIuhBox>
               <input
                 ref={fileInputRef}
                 type="file"
                 accept=".pdf,.docx,.doc,.txt,.md"
-                style={{ display: "none" }}
+                hidden
                 onChange={handleFileChange}
               />
 
               {!selectedFile ? (
-                <Paper
+                <LibIuhPaper
                   variant="outlined"
                   onDragOver={handleDragOver}
                   onDragLeave={handleDragLeave}
@@ -451,7 +474,7 @@ export default function KnowledgeBasePage() {
                     p: 4,
                     textAlign: "center",
                     cursor: "pointer",
-                    borderRadius: 3,
+                    borderRadius: 1,
                     borderStyle: "dashed",
                     borderWidth: 2,
                     borderColor: isDragOver ? "primary.main" : "divider",
@@ -463,7 +486,7 @@ export default function KnowledgeBasePage() {
                     },
                   }}
                 >
-                  <Box
+                  <LibIuhBox
                     sx={{
                       width: 56,
                       height: 56,
@@ -476,21 +499,21 @@ export default function KnowledgeBasePage() {
                       mb: 1.5,
                     }}
                   >
-                    <CloudUploadOutlinedIcon sx={{ fontSize: 32 }} />
-                  </Box>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 0.5 }}>
+                    <CloudUploadOutlinedIcon sx={cloudUploadOutlinedIconFontSizeSx} />
+                  </LibIuhBox>
+                  <LibIuhTypography variant="subtitle1" sx={typographySubtitle1FontWeightMbSx}>
                     Kéo thả file vào đây hoặc nhấn để chọn từ máy tính
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="body2" color="text.secondary">
                     Hỗ trợ định dạng PDF, Word (DOCX/DOC), TXT, Markdown (Tối đa 20MB)
-                  </Typography>
-                </Paper>
+                  </LibIuhTypography>
+                </LibIuhPaper>
               ) : (
-                <Paper
+                <LibIuhPaper
                   variant="outlined"
                   sx={{
                     p: 2.5,
-                    borderRadius: 3,
+                    borderRadius: 1,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
@@ -498,19 +521,19 @@ export default function KnowledgeBasePage() {
                     borderColor: alpha(theme.palette.success.main, 0.3),
                   }}
                 >
-                  <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
+                  <LibIuhCenteredStack direction="row" spacing={2}>
                     {renderFileIcon(selectedFile.name)}
-                    <Box>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                    <LibIuhBox>
+                      <LibIuhBoldText variant="subtitle2">
                         {selectedFile.name}
-                      </Typography>
-                      <Typography variant="caption" color="text.secondary">
+                      </LibIuhBoldText>
+                      <LibIuhTypography variant="caption" color="text.secondary">
                         Kích thước: {(selectedFile.size / 1024).toFixed(1)} KB • Định dạng:{" "}
                         {selectedFile.name.split(".").pop()?.toUpperCase()}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                  <IconButton
+                      </LibIuhTypography>
+                    </LibIuhBox>
+                  </LibIuhCenteredStack>
+                  <LibIuhIconButton
                     size="small"
                     onClick={() => {
                       setSelectedFile(null);
@@ -518,74 +541,65 @@ export default function KnowledgeBasePage() {
                     }}
                   >
                     <CloseOutlinedIcon fontSize="small" />
-                  </IconButton>
-                </Paper>
+                  </LibIuhIconButton>
+                </LibIuhPaper>
               )}
 
               {/* Audience & Action Row */}
-              <Box sx={{ mt: 3, pt: 2, borderTop: 1, borderColor: "divider" }}>
-                <Stack
+              <LibIuhBox sx={boxMtPtSx}>
+                <LibIuhStack
                   direction={{ xs: "column", sm: "row" }}
                   spacing={2}
-                  sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+                  sx={stackAlignItemsJustifyContentSx}
                 >
-                  <Box>
-                    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: "block", mb: 0.5 }}>
+                  <LibIuhBox>
+                    <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightDisplaySx}>
                       PHẠM VI TRUY CẬP (AUDIENCE):
-                    </Typography>
-                    <RadioGroup
+                    </LibIuhTypography>
+                    <LibIuhRadioGroup
                       row
                       value={audience}
                       onChange={(e) => setAudience(e.target.value as "public" | "staff_only")}
                     >
-                      <FormControlLabel
+                      <LibIuhFormControlLabel
                         value="public"
-                        control={<Radio size="small" color="success" />}
+                        control={<LibIuhRadio size="small" color="success" />}
                         label={
-                          <Typography variant="body2">
+                          <LibIuhTypography variant="body2">
                             <strong>🌐 Công khai</strong> (Độc giả, sinh viên và nhân viên)
-                          </Typography>
+                          </LibIuhTypography>
                         }
                       />
-                      <FormControlLabel
+                      <LibIuhFormControlLabel
                         value="staff_only"
-                        control={<Radio size="small" color="warning" />}
+                        control={<LibIuhRadio size="small" color="warning" />}
                         label={
-                          <Typography variant="body2">
+                          <LibIuhTypography variant="body2">
                             <strong>🔒 Nội bộ</strong> (Chỉ Thủ thư & Admin)
-                          </Typography>
+                          </LibIuhTypography>
                         }
                       />
-                    </RadioGroup>
-                  </Box>
+                    </LibIuhRadioGroup>
+                  </LibIuhBox>
 
-                  <Button
+                  <LibIuhButtonContainedTextTransformBorderRadius2
                     variant="contained"
-                    startIcon={uploading ? <CircularProgress size={18} color="inherit" /> : <CloudUploadOutlinedIcon />}
+                    startIcon={uploading ? <LibIuhCircularProgress size={18} color="inherit" /> : <CloudUploadOutlinedIcon />}
                     onClick={handleUploadFile}
                     disabled={!selectedFile || uploading}
-                    sx={{
-                      textTransform: "none",
-                      borderRadius: 2,
-                      py: 1,
-                      px: 3,
-                      fontWeight: 700,
-                      bgcolor: "#8B0000",
-                      "&:hover": { bgcolor: "#700000" },
-                    }}
                   >
                     {uploading ? "Đang xử lý & Vector hóa..." : "Nạp vào Knowledge Base"}
-                  </Button>
-                </Stack>
-              </Box>
-            </Box>
+                  </LibIuhButtonContainedTextTransformBorderRadius2>
+                </LibIuhStack>
+              </LibIuhBox>
+            </LibIuhBox>
           )}
 
           {/* Tab 1: Direct Text */}
           {uploadTab === 1 && (
-            <Box>
-              <Stack spacing={2.5}>
-                <TextField
+            <LibIuhBox>
+              <LibIuhStack spacing={2.5}>
+                <LibIuhTextField
                   fullWidth
                   size="small"
                   label="Tên tài liệu / Tiêu đề"
@@ -594,7 +608,7 @@ export default function KnowledgeBasePage() {
                   onChange={(e) => setDocTitle(e.target.value)}
                 />
 
-                <TextField
+                <LibIuhTextField
                   fullWidth
                   multiline
                   minRows={6}
@@ -606,88 +620,79 @@ export default function KnowledgeBasePage() {
                 />
 
                 {/* Audience & Action Row */}
-                <Box sx={{ pt: 1, borderTop: 1, borderColor: "divider" }}>
-                  <Stack
+                <LibIuhBox sx={boxPtBorderTopSx}>
+                  <LibIuhStack
                     direction={{ xs: "column", sm: "row" }}
                     spacing={2}
-                    sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+                    sx={stackAlignItemsJustifyContentSx}
                   >
-                    <Box>
-                      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, display: "block", mb: 0.5 }}>
+                    <LibIuhBox>
+                      <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightDisplaySx}>
                         PHẠM VI TRUY CẬP (AUDIENCE):
-                      </Typography>
-                      <RadioGroup
+                      </LibIuhTypography>
+                      <LibIuhRadioGroup
                         row
                         value={audience}
                         onChange={(e) => setAudience(e.target.value as "public" | "staff_only")}
                       >
-                        <FormControlLabel
+                        <LibIuhFormControlLabel
                           value="public"
-                          control={<Radio size="small" color="success" />}
+                          control={<LibIuhRadio size="small" color="success" />}
                           label={
-                            <Typography variant="body2">
+                            <LibIuhTypography variant="body2">
                               <strong>🌐 Công khai</strong> (Độc giả, sinh viên và nhân viên)
-                            </Typography>
+                            </LibIuhTypography>
                           }
                         />
-                        <FormControlLabel
+                        <LibIuhFormControlLabel
                           value="staff_only"
-                          control={<Radio size="small" color="warning" />}
+                          control={<LibIuhRadio size="small" color="warning" />}
                           label={
-                            <Typography variant="body2">
+                            <LibIuhTypography variant="body2">
                               <strong>🔒 Nội bộ</strong> (Chỉ Thủ thư & Admin)
-                            </Typography>
+                            </LibIuhTypography>
                           }
                         />
-                      </RadioGroup>
-                    </Box>
+                      </LibIuhRadioGroup>
+                    </LibIuhBox>
 
-                    <Button
+                    <LibIuhButtonContainedTextTransformBorderRadius2
                       variant="contained"
-                      startIcon={uploading ? <CircularProgress size={18} color="inherit" /> : <CheckCircleOutlineOutlinedIcon />}
+                      startIcon={uploading ? <LibIuhCircularProgress size={18} color="inherit" /> : <CheckCircleOutlineOutlinedIcon />}
                       onClick={handleUploadText}
                       disabled={!docTitle.trim() || !docContent.trim() || uploading}
-                      sx={{
-                        textTransform: "none",
-                        borderRadius: 2,
-                        py: 1,
-                        px: 3,
-                        fontWeight: 700,
-                        bgcolor: "#8B0000",
-                        "&:hover": { bgcolor: "#700000" },
-                      }}
                     >
                       {uploading ? "Đang phân đoạn & nạp..." : "Lưu vào Knowledge Base"}
-                    </Button>
-                  </Stack>
-                </Box>
-              </Stack>
-            </Box>
+                    </LibIuhButtonContainedTextTransformBorderRadius2>
+                  </LibIuhStack>
+                </LibIuhBox>
+              </LibIuhStack>
+            </LibIuhBox>
           )}
-        </DashboardCard>
+        </LibIuhDashboardCard>
       )}
 
       {/* Documents Table Section */}
-      <DashboardCard
+      <LibIuhDashboardCard
         title="Danh Sách Tri Thức Trong Hệ Thống"
         subtitle={`Hiển thị ${filteredDocuments.length} / ${documents.length} tài liệu đã vector hóa`}
         actions={
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
             {/* Audience filter tabs */}
-            <Tabs
+            <LibIuhTabs
               value={audienceFilter}
               onChange={(_, val) => setAudienceFilter(val)}
               textColor="primary"
               indicatorColor="primary"
-              sx={{ minHeight: 36 }}
+              sx={tabsMinHeightSx}
             >
-              <Tab value="all" label="Tất cả" sx={{ minHeight: 36, py: 0.5, textTransform: "none" }} />
-              <Tab value="public" label="Công khai" sx={{ minHeight: 36, py: 0.5, textTransform: "none" }} />
-              <Tab value="staff_only" label="Nội bộ" sx={{ minHeight: 36, py: 0.5, textTransform: "none" }} />
-            </Tabs>
+              <LibIuhTab value="all" label="Tất cả" sx={tabMinHeightPySx} />
+              <LibIuhTab value="public" label="Công khai" sx={tabMinHeightPySx} />
+              <LibIuhTab value="staff_only" label="Nội bộ" sx={tabMinHeightPySx} />
+            </LibIuhTabs>
 
             {/* Search Input */}
-            <TextField
+            <LibIuhTextField
               size="small"
               placeholder="Tìm tài liệu..."
               value={searchQuery}
@@ -695,21 +700,21 @@ export default function KnowledgeBasePage() {
               slotProps={{
                 input: {
                   startAdornment: (
-                    <InputAdornment position="start">
-                      <SearchOutlinedIcon sx={{ fontSize: 18, color: "text.secondary" }} />
-                    </InputAdornment>
+                    <LibIuhInputAdornment position="start">
+                      <SearchOutlinedIcon sx={searchOutlinedIconFontSizeColorSx} />
+                    </LibIuhInputAdornment>
                   ),
                 },
               }}
-              sx={{ width: 220 }}
+              sx={textFieldWidthSx}
             />
-          </Stack>
+          </LibIuhCenteredStack>
         }
       >
-        {loading && <LinearProgress sx={{ mb: 2 }} />}
+        {loading && <LibIuhLinearProgress sx={linearProgressMbSx} />}
 
         {filteredDocuments.length === 0 && !loading ? (
-          <EmptyState
+          <LibIuhEmptyState
             title="Chưa có tài liệu tri thức nào"
             description={
               searchQuery
@@ -718,139 +723,124 @@ export default function KnowledgeBasePage() {
             }
           />
         ) : (
-          <TableContainer>
-            <Table size="medium">
-              <TableHead sx={{ bgcolor: alpha(theme.palette.text.primary, 0.02) }}>
-                <TableRow>
-                  <TableCell sx={{ fontWeight: 700, width: "35%" }}>Tên tài liệu / Nguồn</TableCell>
-                  <TableCell sx={{ fontWeight: 700, width: "20%" }}>Phạm vi truy cập</TableCell>
-                  <TableCell sx={{ fontWeight: 700, width: "15%" }}>Số Chunks</TableCell>
-                  <TableCell sx={{ fontWeight: 700, width: "15%" }}>Dung lượng</TableCell>
-                  <TableCell align="right" sx={{ fontWeight: 700, width: "15%" }}>
+          <LibIuhTableContainer>
+            <LibIuhTable size="medium">
+              <LibIuhTableHead sx={{ bgcolor: alpha(theme.palette.text.primary, 0.02) }}>
+                <LibIuhTableRow>
+                  <LibIuhTableCell sx={tableCellFontWeightWidthSx}>Tên tài liệu / Nguồn</LibIuhTableCell>
+                  <LibIuhTableCell sx={tableCellFontWeightWidthSx2}>Phạm vi truy cập</LibIuhTableCell>
+                  <LibIuhTableCell sx={tableCellFontWeightWidthSx3}>Số Chunks</LibIuhTableCell>
+                  <LibIuhTableCell sx={tableCellFontWeightWidthSx3}>Dung lượng</LibIuhTableCell>
+                  <LibIuhTableCell align="right" sx={tableCellFontWeightWidthSx3}>
                     Thao tác
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
+                  </LibIuhTableCell>
+                </LibIuhTableRow>
+              </LibIuhTableHead>
+              <LibIuhTableBody>
                 {filteredDocuments.map((doc) => {
                   const isPublic = doc.audience === "public";
                   return (
-                    <TableRow key={doc.source} hover>
-                      <TableCell>
-                        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                    <LibIuhTableRow key={doc.source} hover>
+                      <LibIuhTableCell>
+                        <LibIuhCenteredStack direction="row" spacing={1.5}>
                           {renderFileIcon(doc.source)}
-                          <Box sx={{ minWidth: 0 }}>
-                            <Typography
+                          <LibIuhBox>
+                            <LibIuhTypography
                               variant="body2"
-                              sx={{ fontWeight: 700, wordBreak: "break-word" }}
+                              sx={typographyBody2FontWeightWordBreakSx}
                             >
                               {doc.docTitle || doc.source}
-                            </Typography>
+                            </LibIuhTypography>
                             {doc.docTitle && doc.docTitle !== doc.source && (
-                              <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                              <LibIuhBlockText variant="caption" color="text.secondary">
                                 {doc.source}
-                              </Typography>
+                              </LibIuhBlockText>
                             )}
-                          </Box>
-                        </Stack>
-                      </TableCell>
+                          </LibIuhBox>
+                        </LibIuhCenteredStack>
+                      </LibIuhTableCell>
 
-                      <TableCell>
-                        <Chip
+                      <LibIuhTableCell>
+                        <LibIuhChip
                           size="small"
                           icon={
                             isPublic ? (
-                              <PublicOutlinedIcon sx={{ fontSize: "14px !important" }} />
+                              <PublicOutlinedIcon sx={publicOutlinedIconFontSizeSx} />
                             ) : (
-                              <ShieldOutlinedIcon sx={{ fontSize: "14px !important" }} />
+                              <ShieldOutlinedIcon sx={publicOutlinedIconFontSizeSx} />
                             )
                           }
                           label={isPublic ? "🌐 Công khai" : "🔒 Nội bộ Staff"}
                           sx={{
                             fontWeight: 700,
-                            bgcolor: isPublic ? alpha("#059669", 0.1) : alpha("#D97706", 0.1),
-                            color: isPublic ? "#059669" : "#D97706",
-                            border: `1px solid ${isPublic ? alpha("#059669", 0.2) : alpha("#D97706", 0.2)}`,
+                            bgcolor: isPublic ? alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.1) : alpha(LIB_IUH_LEGACY_COLORS["#D97706"], 0.1),
+                            color: isPublic ? LIB_IUH_LEGACY_COLORS["#059669"] : LIB_IUH_LEGACY_COLORS["#D97706"],
+                            border: `1px solid ${isPublic ? alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.2) : alpha(LIB_IUH_LEGACY_COLORS["#D97706"], 0.2)}`,
                           }}
                         />
-                      </TableCell>
+                      </LibIuhTableCell>
 
-                      <TableCell>
-                        <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      <LibIuhTableCell>
+                        <LibIuhSemiboldText variant="body2">
                           {doc.chunksCount} đoạn
-                        </Typography>
-                      </TableCell>
+                        </LibIuhSemiboldText>
+                      </LibIuhTableCell>
 
-                      <TableCell>
-                        <Typography variant="caption" color="text.secondary">
+                      <LibIuhTableCell>
+                        <LibIuhTypography variant="caption" color="text.secondary">
                           {doc.fileSize || "—"}
-                        </Typography>
-                      </TableCell>
+                        </LibIuhTypography>
+                      </LibIuhTableCell>
 
-                      <TableCell align="right">
-                        {isAdmin ? (
-                          <Tooltip title="Xóa tài liệu khỏi ChromaDB">
-                            <IconButton
-                              size="small"
-                              color="error"
-                              onClick={() => setDeleteTarget(doc)}
-                            >
-                              <DeleteOutlineOutlinedIcon fontSize="small" />
-                            </IconButton>
-                          </Tooltip>
-                        ) : (
-                          <Typography variant="caption" color="text.secondary">
-                            Chỉ xem
-                          </Typography>
-                        )}
-                      </TableCell>
-                    </TableRow>
+                      <LibIuhTableCell align="right">
+                        <LibIuhMoreActions actions={[{ key: "delete", label: "Xóa tài liệu", disabled: !isAdmin, danger: true, icon: <DeleteOutlineOutlinedIcon />, onClick: () => setDeleteTarget(doc) }]} />
+                      </LibIuhTableCell>
+                    </LibIuhTableRow>
                   );
                 })}
-              </TableBody>
-            </Table>
-          </TableContainer>
+              </LibIuhTableBody>
+            </LibIuhTable>
+          </LibIuhTableContainer>
         )}
-      </DashboardCard>
+      </LibIuhDashboardCard>
 
       {/* Delete Confirmation Dialog */}
-      <Dialog
+      <LibIuhDialog
         open={Boolean(deleteTarget)}
         onClose={() => !deleting && setDeleteTarget(null)}
         maxWidth="xs"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 800, color: "error.main" }}>
+        <LibIuhDialogTitle sx={dialogTitleFontWeightColorSx}>
           Xác nhận xóa tài liệu tri thức
-        </DialogTitle>
-        <DialogContent>
-          <DialogContentText>
+        </LibIuhDialogTitle>
+        <LibIuhDialogContent>
+          <LibIuhDialogContentText>
             Bạn có chắc chắn muốn xóa tài liệu <strong>&quot;{deleteTarget?.source}&quot;</strong>?
-          </DialogContentText>
-          <Alert severity="warning" sx={{ mt: 2 }}>
+          </LibIuhDialogContentText>
+          <LibIuhAlert severity="warning" sx={alertMtSx}>
             Hệ thống sẽ xóa toàn bộ {deleteTarget?.chunksCount || 0} vector chunks liên quan trong ChromaDB. Trợ lý AI sẽ không còn nhớ kiến thức từ tệp này nữa.
-          </Alert>
-        </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 2.5 }}>
-          <Button
+          </LibIuhAlert>
+        </LibIuhDialogContent>
+        <LibIuhDialogActions sx={dialogActionsPxPbSx}>
+          <LibIuhButton
             onClick={() => setDeleteTarget(null)}
             disabled={deleting}
-            sx={{ textTransform: "none" }}
           >
             Hủy
-          </Button>
-          <Button
+          </LibIuhButton>
+          <LibIuhButton
             variant="contained"
             color="error"
             onClick={confirmDelete}
             disabled={deleting}
-            startIcon={deleting ? <CircularProgress size={16} color="inherit" /> : <DeleteOutlineOutlinedIcon />}
-            sx={{ textTransform: "none", fontWeight: 700 }}
+            startIcon={deleting ? <LibIuhCircularProgress size={16} color="inherit" /> : <DeleteOutlineOutlinedIcon />}
           >
             {deleting ? "Đang xóa..." : "Xóa vĩnh viễn"}
-          </Button>
-        </DialogActions>
-      </Dialog>
-    </Box>
+          </LibIuhButton>
+        </LibIuhDialogActions>
+      </LibIuhDialog>
+    </LibIuhPageBody>
+</LibIuhBox>
   );
 }

@@ -1,16 +1,14 @@
 "use client";
 
+
+import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import { LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhStack, LibIuhTextField } from "@/shared/primitives";
 import React from "react";
-import {
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Stack,
-  TextField,
-  useTheme,
-} from "@mui/material";
+import { useTheme } from "@mui/material";
+
+const dialogTitleFontFamilyFontWeightSx = { fontFamily: "'Wix Madefor Display', sans-serif", fontWeight: 700 } as const;
+const stackMtSx = { mt: 1 } as const;
+const dialogActionsPSx = { p: 2 } as const;
 
 export interface NewRoleDialogProps {
   open: boolean;
@@ -34,19 +32,19 @@ export function NewRoleDialog({
   const theme = useTheme();
 
   return (
-    <Dialog
+    <LibIuhDialog
       open={open}
       onClose={onClose}
       maxWidth="xs"
       fullWidth
       slotProps={{ paper: { sx: { borderRadius: "4px" } } }}
     >
-      <DialogTitle sx={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700 }}>
+      <LibIuhDialogTitle sx={dialogTitleFontFamilyFontWeightSx}>
         Thêm Nhóm Chức vụ Mới
-      </DialogTitle>
-      <DialogContent>
-        <Stack spacing={2} sx={{ mt: 1 }}>
-          <TextField
+      </LibIuhDialogTitle>
+      <LibIuhDialogContent>
+        <LibIuhStack spacing={2} sx={stackMtSx}>
+          <LibIuhTextField
             label="Mã chức vụ (Key)"
             placeholder="vd: tro_ly, thu_thu_kho, kiem_ke"
             value={newRoleName}
@@ -56,7 +54,7 @@ export function NewRoleDialog({
             helperText="Viết thường không dấu, dùng để nhận diện nội bộ hệ thống"
             slotProps={{ input: { sx: { fontFamily: "'JetBrains Mono', monospace" } } }}
           />
-          <TextField
+          <LibIuhTextField
             label="Tên gọi chức vụ / vị trí"
             placeholder="vd: Thủ thư quản lý kho, Trợ lý thư viện, Cán bộ kiểm kê"
             value={newRoleLabel}
@@ -65,26 +63,20 @@ export function NewRoleDialog({
             size="small"
             helperText="Tên gọi hiển thị thân thiện trên thẻ nhân viên và phân quyền"
           />
-        </Stack>
-      </DialogContent>
-      <DialogActions sx={{ p: 2 }}>
-        <Button onClick={onClose} sx={{ textTransform: "none" }}>
+        </LibIuhStack>
+      </LibIuhDialogContent>
+      <LibIuhDialogActions sx={dialogActionsPSx}>
+        <LibIuhButton onClick={onClose}>
           Hủy bỏ
-        </Button>
-        <Button
-          variant="contained"
-          onClick={onCreate}
-          disabled={!newRoleName.trim()}
-          sx={{
+        </LibIuhButton>
+        <LibIuhButton variant="contained" color="primary" data-appearance="solid" onClick={onCreate} disabled={!newRoleName.trim()} sx={{
             textTransform: "none",
             borderRadius: "4px",
             bgcolor: theme.palette.primary.main,
             "&:hover": { bgcolor: theme.palette.primary.dark },
-          }}
-        >
-          Tạo chức vụ
-        </Button>
-      </DialogActions>
-    </Dialog>
+          }} startIcon={<AddOutlinedIcon />}
+        >Th?m m?i chức vụ</LibIuhButton>
+      </LibIuhDialogActions>
+    </LibIuhDialog>
   );
 }

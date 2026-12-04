@@ -1,7 +1,20 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhBox } from "@/shared/primitives";
 import React, { useEffect, useRef } from "react";
-import { Box, useTheme } from "@mui/material";
+import { useTheme } from "@mui/material";
+
+const canvasPositionTopStyle = {
+  position: "absolute",
+  top: 0,
+  left: 0,
+  width: "100%",
+  height: "100%",
+  pointerEvents: "none",
+} as const;
 
 interface Particle {
   x: number;
@@ -57,8 +70,8 @@ export default function TechLibraryBackground() {
 
     // Palette: IUH Navy, Cyber Cyan, Golden Amber, Crisp White
     const palette = isDark
-      ? ["#38BDF8", "#818CF8", "#F59E0B", "#60A5FA", "#E2E8F0"]
-      : ["#1E6091", "#0284C7", "#D97706", "#2563EB", "#0A2540"];
+      ? [LIB_IUH_LEGACY_COLORS["#38BDF8"], LIB_IUH_LEGACY_COLORS["#818CF8"], LIB_IUH_LEGACY_COLORS["#F59E0B"], LIB_IUH_LEGACY_COLORS["#60A5FA"], LIB_IUH_LEGACY_COLORS["#E2E8F0"]]
+      : [LIB_IUH_LEGACY_COLORS["#1E6091"], LIB_IUH_LEGACY_COLORS["#0284C7"], LIB_IUH_LEGACY_COLORS["#D97706"], LIB_IUH_LEGACY_COLORS["#2563EB"], LIB_IUH_COLORS.text];
 
     // Initialize particles
     const particleCount = Math.min(Math.floor((width * height) / 18000), 75);
@@ -169,19 +182,19 @@ export default function TechLibraryBackground() {
   }, [isDark]);
 
   return (
-    <Box
+    <LibIuhBox
       sx={{
         position: "fixed",
         inset: 0,
         overflow: "hidden",
         pointerEvents: "none",
         zIndex: 0,
-        bgcolor: isDark ? "#071321" : "#F4F7FB",
+        bgcolor: isDark ? LIB_IUH_LEGACY_COLORS["#071321"] : LIB_IUH_LEGACY_COLORS["#F4F7FB"],
         transition: "background-color 0.4s ease",
       }}
     >
       {/* ── 1. Animated Gradient Mesh Blobs ──────────────────────────────── */}
-      <Box
+      <LibIuhBox
         sx={{
           position: "absolute",
           top: "-15%",
@@ -197,7 +210,7 @@ export default function TechLibraryBackground() {
         }}
       />
 
-      <Box
+      <LibIuhBox
         sx={{
           position: "absolute",
           top: "30%",
@@ -206,14 +219,14 @@ export default function TechLibraryBackground() {
           height: { xs: "320px", md: "580px" },
           borderRadius: "50%",
           background: isDark
-            ? "radial-gradient(circle, rgba(217, 119, 6, 0.18) 0%, rgba(139, 0, 0, 0.06) 50%, transparent 75%)"
+            ? "radial-gradient(circle, rgba(217, 119, 6, 0.18) 0%, rgba(48, 79, 254, 0.06) 50%, transparent 75%)"
             : "radial-gradient(circle, rgba(217, 119, 6, 0.12) 0%, rgba(245, 158, 11, 0.05) 50%, transparent 75%)",
           filter: "blur(70px)",
           animation: "meshFloat2 28s ease-in-out infinite alternate",
         }}
       />
 
-      <Box
+      <LibIuhBox
         sx={{
           position: "absolute",
           bottom: "-10%",
@@ -230,7 +243,7 @@ export default function TechLibraryBackground() {
       />
 
       {/* ── 2. Subtle Tech Blueprint Grid & Digital Flow ────────────────── */}
-      <Box
+      <LibIuhBox
         sx={{
           position: "absolute",
           inset: 0,
@@ -245,7 +258,7 @@ export default function TechLibraryBackground() {
       />
 
       {/* High-tech circuit / laser scan line accent */}
-      <Box
+      <LibIuhBox
         sx={{
           position: "absolute",
           top: 0,
@@ -264,14 +277,7 @@ export default function TechLibraryBackground() {
       {/* ── 3. High-Performance Knowledge Constellation Canvas ─────────── */}
       <canvas
         ref={canvasRef}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          pointerEvents: "none",
-        }}
+        style={canvasPositionTopStyle}
       />
 
       {/* ── 4. Keyframe Animations Style Tag ──────────────────────────── */}
@@ -310,6 +316,6 @@ export default function TechLibraryBackground() {
           }
         }
       `}</style>
-    </Box>
+    </LibIuhBox>
   );
 }

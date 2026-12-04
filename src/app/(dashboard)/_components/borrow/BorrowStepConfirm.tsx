@@ -1,27 +1,47 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhGrid, LibIuhPaper, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhBoldText, LibIuhFlexibleBox, LibIuhCenteredStack, LibIuhSemiboldChip } from "@/shared/primitives";
 import React from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Grid,
-  Paper,
-  Stack,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import LocalLibraryIcon from "@mui/icons-material/LocalLibraryOutlined";
 
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import { CONDITION_LABELS, getConditionColor, type CopyCondition } from "@/lib/constants/copy";
 import type { FineBracket } from "@/lib/fee-estimate";
 import type { BorrowCartItem } from "./types";
+
+const gridFlexMinHeightSx = { flex: 1, minHeight: 0 } as const;
+const gridDisplayFlexDirectionSx = { display: "flex", flexDirection: "column", gap: 2 } as const;
+const typographyBody2FontWeightFontFamilySx = { fontWeight: 700, fontFamily: "'JetBrains Mono', monospace" } as const;
+const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "primary.main" } as const;
+const typographyBody2FontWeightColorSx2 = { fontWeight: 700, color: "error.main" } as const;
+const stackMaxHeightOverflowYSx = { maxHeight: 260, overflowY: "auto" } as const;
+const boxLayoutSx = {
+  p: 1.2,
+  borderRadius: "4px",
+  border: "1px solid",
+  borderColor: "divider",
+  display: "flex",
+  alignItems: "center",
+  gap: 1.5,
+} as const;
+const typographyBody2FontWeightColorSx3 = { fontWeight: 700, color: "text.secondary", width: 24 } as const;
+const alertBorderRadiusSx = { borderRadius: "4px" } as const;
+const typographyCaptionDisplayMtSx = { display: "block", mt: 0.5 } as const;
+const spanDisplayPaddingLeftStyle = { display: "block", paddingLeft: 8 } as const;
+const spanWidthStyle = { width: "100%" } as const;
+const buttonContainedPyBorderRadiusSx = {
+  py: 1.6,
+  borderRadius: "4px",
+  fontWeight: 700,
+  fontSize: "1.05rem",
+  textTransform: "none",
+} as const;
+const buttonOutlinedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 700, borderRadius: "4px" } as const;
 
 export interface BorrowStepConfirmProps {
   patronName: string;
@@ -59,12 +79,12 @@ export function BorrowStepConfirm({
     to === null || to === undefined ? `${from}+ ngày` : `${from}–${to} ngày`;
 
   return (
-    <Grid container spacing={2} sx={{ flex: 1, minHeight: 0 }}>
+    <LibIuhGrid container spacing={2} sx={gridFlexMinHeightSx}>
       {/* Left Column: Summary of Patron & Books */}
-      <Grid size={{ xs: 12, md: 7 }} sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        <DashboardCard title="Chi tiết phiếu mượn sách" actions={<LocalLibraryIcon color="primary" />}>
-          <Stack spacing={2}>
-            <Paper
+      <LibIuhGrid size={{ xs: 12, md: 7 }} sx={gridDisplayFlexDirectionSx}>
+        <LibIuhDashboardCard title="Chi tiết phiếu mượn sách" actions={<LocalLibraryIcon color="primary" />}>
+          <LibIuhStack spacing={2}>
+            <LibIuhPaper
               variant="outlined"
               sx={{
                 p: 2,
@@ -72,93 +92,84 @@ export function BorrowStepConfirm({
                 bgcolor: (t) => (t.palette.mode === "dark" ? "rgba(255,255,255,0.02)" : "rgba(0,0,0,0.01)"),
               }}
             >
-              <Grid container spacing={2}>
-                <Grid size={{ xs: 6 }}>
-                  <Typography variant="caption" color="text.secondary">Họ tên độc giả:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 800 }}>{patronName}</Typography>
-                </Grid>
-                <Grid size={{ xs: 6 }}>
-                  <Typography variant="caption" color="text.secondary">Mã số sinh viên (MSSV):</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 800, fontFamily: "'JetBrains Mono', monospace" }}>
+              <LibIuhGrid container spacing={2}>
+                <LibIuhGrid size={{ xs: 6 }}>
+                  <LibIuhTypography variant="caption" color="text.secondary">Họ tên độc giả:</LibIuhTypography>
+                  <LibIuhBoldText variant="body2">{patronName}</LibIuhBoldText>
+                </LibIuhGrid>
+                <LibIuhGrid size={{ xs: 6 }}>
+                  <LibIuhTypography variant="caption" color="text.secondary">Mã số sinh viên (MSSV):</LibIuhTypography>
+                  <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontFamilySx}>
                     {patronCode}
-                  </Typography>
-                </Grid>
-                <Grid size={{ xs: 6 }}>
-                  <Typography variant="caption" color="text.secondary">Ngày mượn sách:</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 700, color: "primary.main" }}>
+                  </LibIuhTypography>
+                </LibIuhGrid>
+                <LibIuhGrid size={{ xs: 6 }}>
+                  <LibIuhTypography variant="caption" color="text.secondary">Ngày mượn sách:</LibIuhTypography>
+                  <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>
                     {borrowDateStr}
-                  </Typography>
-                </Grid>
-                <Grid size={{ xs: 6 }}>
-                  <Typography variant="caption" color="text.secondary">Hạn trả quy định (+{standardBorrowDays} ngày):</Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 800, color: "error.main" }}>
+                  </LibIuhTypography>
+                </LibIuhGrid>
+                <LibIuhGrid size={{ xs: 6 }}>
+                  <LibIuhTypography variant="caption" color="text.secondary">Hạn trả quy định (+{standardBorrowDays} ngày):</LibIuhTypography>
+                  <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx2}>
                     {dueDateStr}
-                  </Typography>
-                </Grid>
-              </Grid>
-            </Paper>
+                  </LibIuhTypography>
+                </LibIuhGrid>
+              </LibIuhGrid>
+            </LibIuhPaper>
 
-            <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+            <LibIuhBoldText variant="subtitle2">
               Danh sách {cartItems.length} cuốn sách sẽ mượn:
-            </Typography>
+            </LibIuhBoldText>
 
-            <Stack spacing={1} sx={{ maxHeight: 260, overflowY: "auto" }}>
+            <LibIuhStack spacing={1} sx={stackMaxHeightOverflowYSx}>
               {cartItems.map((item, idx) => (
-                <Box
+                <LibIuhBox
                   key={item.barcode || idx}
-                  sx={{
-                    p: 1.2,
-                    borderRadius: "4px",
-                    border: "1px solid",
-                    borderColor: "divider",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1.5,
-                  }}
+                  sx={boxLayoutSx}
                 >
-                  <Typography variant="body2" sx={{ fontWeight: 800, color: "text.secondary", width: 24 }}>
+                  <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx3}>
                     #{idx + 1}
-                  </Typography>
-                  <Box sx={{ flex: 1, minWidth: 0 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>
+                  </LibIuhTypography>
+                  <LibIuhFlexibleBox>
+                    <LibIuhBoldText variant="body2" noWrap>
                       {item.book?.title || item.isbn}
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    </LibIuhBoldText>
+                    <LibIuhTypography variant="caption" color="text.secondary">
                       Mã bản sao: {item.copy_barcode || item.barcode} • Kệ: {item.shelf_location || "Chung"}
-                    </Typography>
-                  </Box>
-                  <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                    </LibIuhTypography>
+                  </LibIuhFlexibleBox>
+                  <LibIuhCenteredStack direction="row" spacing={0.5}>
                     {item.condition ? (
-                      <Chip
+                      <LibIuhSemiboldChip
                         size="small"
                         label={CONDITION_LABELS[item.condition as CopyCondition] || item.condition}
                         color={getConditionColor(item.condition)}
                         variant="outlined"
-                        sx={{ fontWeight: 600 }}
                       />
                     ) : null}
-                    <Chip size="small" color="success" variant="outlined" label="Hợp lệ" sx={{ fontWeight: 600 }} />
-                  </Stack>
-                </Box>
+                    <LibIuhSemiboldChip size="small" color="success" variant="outlined" label="Hợp lệ" />
+                  </LibIuhCenteredStack>
+                </LibIuhBox>
               ))}
-            </Stack>
-          </Stack>
-        </DashboardCard>
-      </Grid>
+            </LibIuhStack>
+          </LibIuhStack>
+        </LibIuhDashboardCard>
+      </LibIuhGrid>
 
       {/* Right Column: Regulations & Confirm Action */}
-      <Grid size={{ xs: 12, md: 5 }} sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        <DashboardCard title="Quy định & Hoàn tất" actions={<CheckCircleIcon color="success" />}>
-          <Stack spacing={2.5}>
-            <Alert severity="info" sx={{ borderRadius: "4px" }}>
-              <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>Lưu ý mượn trả:</Typography>
-              <Typography variant="caption" sx={{ display: "block", mt: 0.5 }}>
+      <LibIuhGrid size={{ xs: 12, md: 5 }} sx={gridDisplayFlexDirectionSx}>
+        <LibIuhDashboardCard title="Quy định & Hoàn tất" actions={<CheckCircleIcon color="success" />}>
+          <LibIuhStack spacing={2.5}>
+            <LibIuhAlert severity="info" sx={alertBorderRadiusSx}>
+              <LibIuhBoldText variant="subtitle2">Lưu ý mượn trả:</LibIuhBoldText>
+              <LibIuhTypography variant="caption" sx={typographyCaptionDisplayMtSx}>
                 • Thời hạn mượn sách tiêu chuẩn: <strong>{standardBorrowDays} ngày</strong>.<br />
                 {fineBrackets && fineBrackets.length > 0 ? (
                   <>
                     • Phí phạt quá hạn theo bậc:<br />
                     {fineBrackets.map((b) => (
-                      <span key={`${b.from}-${b.to ?? "max"}`} style={{ display: "block", paddingLeft: 8 }}>
+                      <span key={`${b.from}-${b.to ?? "max"}`} style={spanDisplayPaddingLeftStyle}>
                         {formatBracketRange(Number(b.from), b.to)}: <strong>{Number(b.amount).toLocaleString("vi-VN")}đ</strong>
                       </span>
                     ))}
@@ -169,12 +180,12 @@ export function BorrowStepConfirm({
                   </>
                 )}
                 • Độc giả có trách nhiệm bảo quản sách nguyên vẹn khi hoàn trả.
-              </Typography>
-            </Alert>
+              </LibIuhTypography>
+            </LibIuhAlert>
 
-            <Tooltip title={!canCreateBorrow ? getPermissionDeniedReason("borrows", "create") : ""}>
-              <span style={{ width: "100%" }}>
-                <Button
+            <LibIuhTooltip title={!canCreateBorrow ? getPermissionDeniedReason("borrows", "create") : ""}>
+              <span style={spanWidthStyle}>
+                <LibIuhButton
                   variant="contained"
                   size="large"
                   fullWidth
@@ -183,39 +194,33 @@ export function BorrowStepConfirm({
                     if (!canCreateBorrow) return;
                     handleConfirmBorrowSlip();
                   }}
-                  sx={{
-                    py: 1.6,
-                    borderRadius: "4px",
-                    fontWeight: 800,
-                    fontSize: "1.05rem",
-                    textTransform: "none",
-                  }}
+                  sx={buttonContainedPyBorderRadiusSx}
                 >
                   {creatingSlip ? (
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                      <CircularProgress size={22} color="inherit" />
+                    <LibIuhCenteredStack direction="row" spacing={1}>
+                      <LibIuhCircularProgress size={22} color="inherit" />
                       <span>Đang tạo phiếu mượn...</span>
-                    </Stack>
+                    </LibIuhCenteredStack>
                   ) : (
                     `Xác nhận tạo phiếu (${cartItems.length} cuốn)`
                   )}
-                </Button>
+                </LibIuhButton>
               </span>
-            </Tooltip>
+            </LibIuhTooltip>
 
-            <Button
+            <LibIuhButton
               variant="outlined"
               fullWidth
               startIcon={<ArrowBackIcon />}
               onClick={() => setCurrentStep(1)}
               disabled={creatingSlip}
-              sx={{ textTransform: "none", fontWeight: 700, borderRadius: "4px" }}
+              sx={buttonOutlinedTextTransformFontWeightSx}
             >
               Quay lại chọn thêm sách
-            </Button>
-          </Stack>
-        </DashboardCard>
-      </Grid>
-    </Grid>
+            </LibIuhButton>
+          </LibIuhStack>
+        </LibIuhDashboardCard>
+      </LibIuhGrid>
+    </LibIuhGrid>
   );
 }

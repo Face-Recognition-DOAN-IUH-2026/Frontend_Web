@@ -1,5 +1,7 @@
 "use client";
 
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { useState, useMemo, useEffect } from "react";
 import Modal from "antd/es/modal";
 import Button from "antd/es/button";
@@ -9,6 +11,29 @@ import DatePicker from "antd/es/date-picker";
 import Tag from "antd/es/tag";
 import dayjs from "dayjs";
 import { useColorMode } from "@/lib/mui-theme";
+
+const buttonBackgroundBorderColorStyle = { background: LIB_IUH_LEGACY_COLORS["#F59E0B"], borderColor: LIB_IUH_LEGACY_COLORS["#F59E0B"] } as const;
+const buttonBackgroundBorderColorStyle2 = { background: LIB_IUH_LEGACY_COLORS["#10B981"], borderColor: LIB_IUH_LEGACY_COLORS["#10B981"] } as const;
+const spanColorFontWeightStyle = { color: LIB_IUH_LEGACY_COLORS["#10B981"], fontWeight: 600 } as const;
+const divFontWeightColorStyle = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#10B981"], fontSize: "1rem" } as const;
+const divFontWeightColorStyle2 = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#F59E0B"], fontSize: "1rem" } as const;
+const divLayoutStyle2 = {
+  width: 22, height: 22, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
+  fontSize: "0.6rem", fontWeight: 700, background: "rgba(16,185,129,0.15)", color: LIB_IUH_LEGACY_COLORS["#10B981"], flexShrink: 0,
+} as const;
+
+const divDisplayJustifyContentStyle = { display: "flex", justifyContent: "flex-end", gap: 8 } as const;
+const divMarginBottomStyle = { marginBottom: 12 } as const;
+const divLayoutStyle = { display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 } as const;
+const rangePickerFlexStyle = { flex: 1 } as const;
+const divFontSizeFontStyleStyle = { fontSize: "0.875rem", fontStyle: "italic" } as const;
+const divFontSizeMarginTopStyle = { fontSize: "0.7rem", marginTop: 4 } as const;
+const divDisplayGapStyle = { display: "flex", gap: 12, marginBottom: 12 } as const;
+const divFlexTextAlignStyle = { flex: 1, textAlign: "center", padding: 8, borderRadius: 6, background: "rgba(16,185,129,0.1)" } as const;
+const divFlexTextAlignStyle2 = { flex: 1, textAlign: "center", padding: 8, borderRadius: 6, background: "rgba(245,158,11,0.1)" } as const;
+const divMaxHeightOverflowYStyle = { maxHeight: 280, overflowY: "auto" } as const;
+const divFlexMinWidthStyle = { flex: 1, minWidth: 0 } as const;
+const tagFontSizeStyle = { fontSize: "0.55rem" } as const;
 
 const { RangePicker } = DatePicker;
 
@@ -176,7 +201,7 @@ export default function AutoScheduleDialog({ open, onClose, onConfirm, onConfirm
       width={step === "preview" ? 640 : 480}
       title={step === "select" ? "Gợi ý lịch tự động" : `Xác nhận tạo ${selectedCount} ca`}
       footer={
-        <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+        <div style={divDisplayJustifyContentStyle}>
           <Button onClick={onClose} disabled={loading}>
             {step === "preview" ? "Hủy" : "Đóng"}
           </Button>
@@ -185,7 +210,7 @@ export default function AutoScheduleDialog({ open, onClose, onConfirm, onConfirm
               type="primary"
               onClick={handleSelectConfirm}
               disabled={useCustom ? !customRange || !customRange[0] || !customRange[1] : selected === null}
-              style={{ background: "#f59e0b", borderColor: "#f59e0b" }}
+              style={buttonBackgroundBorderColorStyle}
             >
               Xem đề xuất
             </Button>
@@ -195,7 +220,7 @@ export default function AutoScheduleDialog({ open, onClose, onConfirm, onConfirm
               onClick={handleConfirmFinal}
               loading={loading}
               disabled={selectedCount === 0}
-              style={{ background: "#10b981", borderColor: "#10b981" }}
+              style={buttonBackgroundBorderColorStyle2}
             >
               {loading ? "Đang tạo..." : `Xác nhận tạo ${selectedCount} ca`}
             </Button>
@@ -206,24 +231,24 @@ export default function AutoScheduleDialog({ open, onClose, onConfirm, onConfirm
     >
       {step === "select" ? (
         <div>
-          <div style={{ marginBottom: 12 }}>
-            <div style={{ fontSize: "0.75rem", fontWeight: 600, color: isDark ? "#B8B0A4" : "#344054", marginBottom: 8 }}>Chọn nhanh:</div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
+          <div style={divMarginBottomStyle}>
+            <div style={{ fontSize: "0.75rem", fontWeight: 600, color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_COLORS.darkBorder, marginBottom: 8 }}>Chọn nhanh:</div>
+            <div style={divLayoutStyle}>
               {options.map((opt, i) => (
                 <div
                   key={i}
                   onClick={() => { setSelected(i); setUseCustom(false); }}
                   style={{
                     display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: 12, borderRadius: 8,
-                    border: `2px solid ${!useCustom && selected === i ? "#f59e0b" : isDark ? "#2E3345" : "#D0D7E2"}`,
-                    background: !useCustom && selected === i ? "rgba(245,158,11,0.08)" : isDark ? "rgba(255,255,255,0.03)" : "#F5F7FA",
+                    border: `2px solid ${!useCustom && selected === i ? LIB_IUH_LEGACY_COLORS["#F59E0B"] : isDark ? LIB_IUH_LEGACY_COLORS["#2E3345"] : LIB_IUH_LEGACY_COLORS["#D0D7E2"]}`,
+                    background: !useCustom && selected === i ? "rgba(245,158,11,0.08)" : isDark ? "rgba(255,255,255,0.03)" : LIB_IUH_LEGACY_COLORS["#F5F7FA"],
                     cursor: "pointer", transition: "all 0.15s",
                   }}
                 >
-                  <div style={{ fontWeight: 600, fontSize: "0.75rem", color: !useCustom && selected === i ? "#f59e0b" : isDark ? "#EDE2DF" : "#101828" }}>
+                  <div style={{ fontWeight: 600, fontSize: "0.75rem", color: !useCustom && selected === i ? LIB_IUH_LEGACY_COLORS["#F59E0B"] : isDark ? LIB_IUH_LEGACY_COLORS["#EDE2DF"] : LIB_IUH_COLORS.darkBackground }}>
                     {opt.label}
                   </div>
-                  <div style={{ fontSize: "0.65rem", color: isDark ? "#B8B0A4" : "#999" }}>
+                  <div style={{ fontSize: "0.65rem", color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"] }}>
                     {opt.sub}
                   </div>
                 </div>
@@ -232,13 +257,13 @@ export default function AutoScheduleDialog({ open, onClose, onConfirm, onConfirm
           </div>
 
           <div>
-            <div style={{ fontSize: "0.75rem", fontWeight: 600, color: isDark ? "#B8B0A4" : "#344054", marginBottom: 8 }}>Hoặc chọn khoảng ngày:</div>
+            <div style={{ fontSize: "0.75rem", fontWeight: 600, color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_COLORS.darkBorder, marginBottom: 8 }}>Hoặc chọn khoảng ngày:</div>
             <div
               onClick={() => { setUseCustom(true); setSelected(null); }}
               style={{
                 display: "flex", alignItems: "center", gap: 8, padding: 12, borderRadius: 8,
-                border: `2px solid ${useCustom ? "#f59e0b" : isDark ? "#2E3345" : "#D0D7E2"}`,
-                background: useCustom ? "rgba(245,158,11,0.08)" : isDark ? "rgba(255,255,255,0.03)" : "#F5F7FA",
+                border: `2px solid ${useCustom ? LIB_IUH_LEGACY_COLORS["#F59E0B"] : isDark ? LIB_IUH_LEGACY_COLORS["#2E3345"] : LIB_IUH_LEGACY_COLORS["#D0D7E2"]}`,
+                background: useCustom ? "rgba(245,158,11,0.08)" : isDark ? "rgba(255,255,255,0.03)" : LIB_IUH_LEGACY_COLORS["#F5F7FA"],
                 cursor: "pointer", transition: "all 0.15s",
               }}
             >
@@ -250,7 +275,7 @@ export default function AutoScheduleDialog({ open, onClose, onConfirm, onConfirm
                   setSelected(null);
                 }}
                 format="DD/MM/YYYY"
-                style={{ flex: 1 }}
+                style={rangePickerFlexStyle}
                 placeholder={["Từ ngày", "Đến ngày"]}
               />
             </div>
@@ -259,47 +284,47 @@ export default function AutoScheduleDialog({ open, onClose, onConfirm, onConfirm
       ) : (
         <div>
           {proposals.length === 0 ? (
-            <div style={{ textAlign: "center", padding: 24, color: isDark ? "#B8B0A4" : "#999" }}>
-              <div style={{ fontSize: "0.875rem", fontStyle: "italic" }}>Không có đề xuất lịch mới</div>
-              <div style={{ fontSize: "0.7rem", marginTop: 4 }}>Tất cả ca đã đủ nhân viên</div>
+            <div style={{ textAlign: "center", padding: 24, color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"] }}>
+              <div style={divFontSizeFontStyleStyle}>Không có đề xuất lịch mới</div>
+              <div style={divFontSizeMarginTopStyle}>Tất cả ca đã đủ nhân viên</div>
             </div>
           ) : (
             <>
               {actualRange && (
-                <div style={{ fontSize: "0.7rem", color: isDark ? "#B8B0A4" : "#999", textAlign: "center", padding: "6px 12px", borderRadius: 6, background: isDark ? "rgba(255,255,255,0.03)" : "#F5F7FA", border: `1px solid ${isDark ? "#2E3345" : "#D0D7E2"}`, marginBottom: 12 }}>
-                  Đề xuất từ <span style={{ color: "#10b981", fontWeight: 600 }}>{formatDisplayDate(actualRange.from)}</span> — <span style={{ color: "#10b981", fontWeight: 600 }}>{formatDisplayDate(actualRange.to)}</span>
+                <div style={{ fontSize: "0.7rem", color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"], textAlign: "center", padding: "6px 12px", borderRadius: 6, background: isDark ? "rgba(255,255,255,0.03)" : LIB_IUH_LEGACY_COLORS["#F5F7FA"], border: `1px solid ${isDark ? LIB_IUH_LEGACY_COLORS["#2E3345"] : LIB_IUH_LEGACY_COLORS["#D0D7E2"]}`, marginBottom: 12 }}>
+                  Đề xuất từ <span style={spanColorFontWeightStyle}>{formatDisplayDate(actualRange.from)}</span> — <span style={spanColorFontWeightStyle}>{formatDisplayDate(actualRange.to)}</span>
                 </div>
               )}
 
-              <div style={{ display: "flex", gap: 12, marginBottom: 12 }}>
-                <div style={{ flex: 1, textAlign: "center", padding: 8, borderRadius: 6, background: "rgba(16,185,129,0.1)" }}>
-                  <div style={{ fontWeight: 700, color: "#10b981", fontSize: "1rem" }}>{selectedCount}</div>
-                  <div style={{ fontSize: "0.6rem", color: isDark ? "#B8B0A4" : "#999" }}>Ca đã chọn</div>
+              <div style={divDisplayGapStyle}>
+                <div style={divFlexTextAlignStyle}>
+                  <div style={divFontWeightColorStyle}>{selectedCount}</div>
+                  <div style={{ fontSize: "0.6rem", color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"] }}>Ca đã chọn</div>
                 </div>
                 {proposals.length - selectedCount > 0 && (
-                  <div style={{ flex: 1, textAlign: "center", padding: 8, borderRadius: 6, background: "rgba(245,158,11,0.1)" }}>
-                    <div style={{ fontWeight: 700, color: "#f59e0b", fontSize: "1rem" }}>{proposals.length - selectedCount}</div>
-                    <div style={{ fontSize: "0.6rem", color: isDark ? "#B8B0A4" : "#999" }}>Bỏ chọn</div>
+                  <div style={divFlexTextAlignStyle2}>
+                    <div style={divFontWeightColorStyle2}>{proposals.length - selectedCount}</div>
+                    <div style={{ fontSize: "0.6rem", color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"] }}>Bỏ chọn</div>
                   </div>
                 )}
                 {skippedCount > 0 && (
-                  <div style={{ flex: 1, textAlign: "center", padding: 8, borderRadius: 6, background: "rgba(245,158,11,0.1)" }}>
-                    <div style={{ fontWeight: 700, color: "#f59e0b", fontSize: "1rem" }}>{skippedCount}</div>
-                    <div style={{ fontSize: "0.6rem", color: isDark ? "#B8B0A4" : "#999" }}>Bỏ qua</div>
+                  <div style={divFlexTextAlignStyle2}>
+                    <div style={divFontWeightColorStyle2}>{skippedCount}</div>
+                    <div style={{ fontSize: "0.6rem", color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"] }}>Bỏ qua</div>
                   </div>
                 )}
               </div>
 
-              <div style={{ maxHeight: 280, overflowY: "auto" }}>
+              <div style={divMaxHeightOverflowYStyle}>
                 <div
                   onClick={toggleAll}
                   style={{
                     display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", marginBottom: 4,
-                    borderRadius: 6, cursor: "pointer", background: isDark ? "rgba(255,255,255,0.03)" : "#F5F7FA", border: `1px solid ${isDark ? "#2E3345" : "#D0D7E2"}`,
+                    borderRadius: 6, cursor: "pointer", background: isDark ? "rgba(255,255,255,0.03)" : LIB_IUH_LEGACY_COLORS["#F5F7FA"], border: `1px solid ${isDark ? LIB_IUH_LEGACY_COLORS["#2E3345"] : LIB_IUH_LEGACY_COLORS["#D0D7E2"]}`,
                   }}
                 >
                   <Checkbox checked={allChecked} indeterminate={selectedCount > 0 && !allChecked} />
-                  <span style={{ fontWeight: 600, color: isDark ? "#B8B0A4" : "#344054", fontSize: "0.7rem" }}>
+                  <span style={{ fontWeight: 600, color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_COLORS.darkBorder, fontSize: "0.7rem" }}>
                     {allChecked ? "Bỏ chọn tất cả" : "Chọn tất cả"}
                   </span>
                 </div>
@@ -313,33 +338,30 @@ export default function AutoScheduleDialog({ open, onClose, onConfirm, onConfirm
                       style={{
                         display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", marginBottom: 4,
                         borderRadius: 6, cursor: "pointer", transition: "background 0.1s",
-                        background: checked ? "rgba(16,185,129,0.05)" : isDark ? "rgba(255,255,255,0.03)" : "#F5F7FA",
-                        border: `1px solid ${checked ? "rgba(16,185,129,0.2)" : isDark ? "#2E3345" : "#D0D7E2"}`,
+                        background: checked ? "rgba(16,185,129,0.05)" : isDark ? "rgba(255,255,255,0.03)" : LIB_IUH_LEGACY_COLORS["#F5F7FA"],
+                        border: `1px solid ${checked ? "rgba(16,185,129,0.2)" : isDark ? LIB_IUH_LEGACY_COLORS["#2E3345"] : LIB_IUH_LEGACY_COLORS["#D0D7E2"]}`,
                       }}
                     >
                       <Checkbox checked={checked} />
-                      <div style={{
-                        width: 22, height: 22, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
-                        fontSize: "0.6rem", fontWeight: 700, background: "rgba(16,185,129,0.15)", color: "#10b981", flexShrink: 0,
-                      }}>
+                      <div style={divLayoutStyle2}>
                         {i + 1}
                       </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 500, fontSize: "0.7rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: isDark ? "#EDE2DF" : "#101828" }}>
+                      <div style={divFlexMinWidthStyle}>
+                        <div style={{ fontWeight: 500, fontSize: "0.7rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: isDark ? LIB_IUH_LEGACY_COLORS["#EDE2DF"] : LIB_IUH_COLORS.darkBackground }}>
                           {p.staffName || p.staffId.slice(0, 8)}
                         </div>
-                        <div style={{ fontSize: "0.6rem", color: isDark ? "#B8B0A4" : "#999" }}>
+                        <div style={{ fontSize: "0.6rem", color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"] }}>
                           {p.shiftName || "Ca"} — {p.zoneName || "Zone"} — {p.workDate}
                         </div>
                       </div>
-                      <Tag color={p.note?.includes("template") ? "blue" : p.note?.includes("preference") ? "purple" : "default"} style={{ fontSize: "0.55rem" }}>
+                      <Tag color={p.note?.includes("template") ? "blue" : p.note?.includes("preference") ? "purple" : "default"} style={tagFontSizeStyle}>
                         {p.note?.includes("template") ? "template" : p.note?.includes("preference") ? "sở thích" : "auto"}
                       </Tag>
                     </div>
                   );
                 })}
                 {proposals.length > 50 && (
-                  <div style={{ textAlign: "center", fontSize: "0.6rem", color: isDark ? "#B8B0A4" : "#999", padding: "6px 0" }}>
+                  <div style={{ textAlign: "center", fontSize: "0.6rem", color: isDark ? LIB_IUH_LEGACY_COLORS["#B8B0A4"] : LIB_IUH_LEGACY_COLORS["#999"], padding: "6px 0" }}>
                     ... và {proposals.length - 50} ca nữa (tự động chọn)
                   </div>
                 )}

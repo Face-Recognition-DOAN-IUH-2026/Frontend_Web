@@ -1,32 +1,12 @@
 "use client";
+import LibIuhCreateButton from "@/shared/LibIuhCreateButton";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCheckbox, LibIuhChip, LibIuhIconButton, LibIuhInputAdornment, LibIuhMenuItem, LibIuhPaper, LibIuhSelect, LibIuhStack, LibIuhSwitch, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhCircularProgress, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
 import React, { useMemo } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Checkbox,
-  Chip,
-  IconButton,
-  InputAdornment,
-  MenuItem,
-  Paper,
-  Select,
-  Stack,
-  Switch,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  TextField,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-  CircularProgress,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
 import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import AddCircleOutlineOutlinedIcon from "@mui/icons-material/AddCircleOutlineOutlined";
@@ -57,6 +37,140 @@ import {
   type RouteCategory,
   type ALL_ROUTES,
 } from "@/lib/types";
+import { styled } from "@mui/material/styles";
+
+const autoAwesomeOutlinedIconColorFontSizeSx = { color: LIB_IUH_LEGACY_COLORS["#059669"], fontSize: 20 } as const;
+const tableCellFontWeightWidthSx7 = { fontWeight: 700, width: "8.5%", py: 1.25, color: LIB_IUH_LEGACY_COLORS["#16A34A"] } as const;
+const tableCellFontWeightWidthSx8 = { fontWeight: 700, width: "8.5%", py: 1.25, color: LIB_IUH_LEGACY_COLORS["#D97706"] } as const;
+const tableCellFontWeightWidthSx9 = { fontWeight: 700, width: "10%", py: 1.25, color: LIB_IUH_LEGACY_COLORS["#7C3AED"] } as const;
+const tableCellFontWeightWidthSx10 = { fontWeight: 700, width: "10%", py: 1.25, color: LIB_IUH_LEGACY_COLORS["#0284C7"] } as const;
+const tableCellFontWeightWidthSx11 = { fontWeight: 700, width: "8.5%", py: 1.25, color: LIB_IUH_LEGACY_COLORS["#DC2626"] } as const;
+
+const localLibraryOutlinedIconFontSizeSx = { fontSize: 18 } as const;
+const boxLayoutSx = {
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr", lg: "280px 1fr" },
+  gap: 2.5,
+  alignItems: "start",
+} as const;
+const paperOutlinedBorderRadiusBorderColorSx = {
+  borderRadius: 2,
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  overflow: "hidden",
+  position: { xs: "static", lg: "sticky" },
+  top: 84,
+  zIndex: 2,
+} as const;
+const typographySubtitle2FontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.85rem" } as const;
+const stackPSx = { p: 1.5 } as const;
+const stackAlignItemsMinWidthSx = { alignItems: "center", minWidth: 0 } as const;
+const typographyCaptionFontSizeDisplaySx = {
+  fontSize: "0.7rem",
+  display: "block",
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+} as const;
+const boxPPtSx = { p: 1.5, pt: 0 } as const;
+const createButtonOutlinedTextTransformFontWeightSx = {
+  textTransform: "none",
+  fontWeight: 600,
+  fontSize: "0.8rem",
+  borderRadius: 1.5,
+  borderColor: "divider",
+  color: "text.primary",
+  "&:hover": { borderColor: "primary.main", bgcolor: "action.hover" },
+} as const;
+const paperOutlinedLayoutSx = {
+  p: 2,
+  borderRadius: 2,
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  display: "flex",
+  flexDirection: { xs: "column", sm: "row" },
+  justifyContent: "space-between",
+  alignItems: { xs: "flex-start", sm: "center" },
+  gap: 1.5,
+} as const;
+const typographySubtitle1FontWeightFontFamilySx = { fontWeight: 700, fontFamily: "Wix Madefor Display, sans-serif" } as const;
+const chipHeightFontSizeSx = { height: 20, fontSize: "0.65rem", fontWeight: 700, borderRadius: 1 } as const;
+const typographyBody2FontSizeMtSx = { fontSize: "0.82rem", mt: 0.25 } as const;
+const chipOutlinedFontWeightHeightSx = { fontWeight: 700, height: 26 } as const;
+const stackAlignItemsJustifyContentSx = { alignItems: { xs: "flex-start", md: "center" }, justifyContent: "space-between", mb: 1.5 } as const;
+const boxLayoutSx2 = {
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
+  gap: 1.5,
+} as const;
+const stackAlignItemsMbSx = { alignItems: "center", mb: 0.75 } as const;
+const assignmentReturnOutlinedIconFontSizeSx = { fontSize: 16 } as const;
+const typographySubtitle2FontWeightFontSizeSx2 = { fontWeight: 700, fontSize: "0.82rem" } as const;
+const typographyCaptionColorFontSizeSx = { color: "text.secondary", fontSize: "0.74rem", display: "block", mb: 1.5 } as const;
+const paperOutlinedBorderRadiusBorderColorSx2 = {
+  borderRadius: 2,
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  overflow: "hidden",
+} as const;
+const LibIuhPaperOutlinedBorderRadiusBorderColor2 = styled(LibIuhPaper)(({ theme }) => theme.unstable_sx(paperOutlinedBorderRadiusBorderColorSx2)) as typeof LibIuhPaper;
+const typographySubtitle2FontWeightFontSizeSx3 = { fontWeight: 700, fontSize: "0.88rem" } as const;
+const tableCellFontWeightWidthSx = { fontWeight: 700, width: "30%", py: 1.25 } as const;
+const tableCellFontWeightWidthSx2 = { fontWeight: 700, width: "8.5%", py: 1.25 } as const;
+const tableCellFontWeightWidthSx3 = { fontWeight: 700, width: "16%", py: 1.25 } as const;
+const tableRowAppearanceSx = {
+  "&:last-child td, &:last-child th": { border: 0 },
+} as const;
+const tableCellPySx = { py: 1.25 } as const;
+const typographyBody2FontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.85rem", color: "text.primary" } as const;
+const typographyCaptionColorFontSizeSx2 = { color: "text.secondary", fontSize: "0.72rem", display: "block" } as const;
+const stackMtFlexWrapSx = { mt: 0.75, flexWrap: "wrap" } as const;
+const tableCellPySx2 = { py: 1 } as const;
+const chipHeightFontSizeSx2 = { height: 20, fontSize: "0.65rem", fontWeight: 700 } as const;
+const stackJustifyContentSx = { justifyContent: "flex-end" } as const;
+const chipOutlinedHeightFontSizeSx = {
+  height: 22,
+  fontSize: "0.72rem",
+  fontWeight: 600,
+  borderColor: "divider",
+  color: "text.secondary",
+  "&:hover": { bgcolor: "action.hover" },
+} as const;
+const stackWidthSx = { width: { xs: "100%", sm: "auto" } } as const;
+const searchIconFontSizeColorSx = { fontSize: 16, color: "text.secondary" } as const;
+const selectHeightFontSizeSx = {
+  height: 32,
+  fontSize: "0.78rem",
+  bgcolor: "background.paper",
+  borderRadius: 1.5,
+} as const;
+const buttonOutlinedFontSizeTextTransformSx = { fontSize: "0.72rem", textTransform: "none", borderRadius: 1.5, px: 1.25, height: 32, flexShrink: 0 } as const;
+const LibIuhButtonOutlinedFontSizeTextTransform = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonOutlinedFontSizeTextTransformSx)) as typeof LibIuhButton;
+const unfoldMoreIconFontSizeSx = { fontSize: 14 } as const;
+const tableContainerMaxHeightSx = { maxHeight: 520 } as const;
+const tableCellFontWeightWidthSx4 = { fontWeight: 700, width: "42%", py: 1.25 } as const;
+const tableCellFontWeightWidthSx5 = { fontWeight: 700, width: "36%", py: 1.25 } as const;
+const tableCellFontWeightWidthSx6 = { fontWeight: 700, width: "22%", py: 1.25 } as const;
+const boxLayoutSx3 = { color: "text.secondary", display: "flex", alignItems: "center" } as const;
+const boxLayoutSx4 = { color: "primary.main", display: "flex", alignItems: "center" } as const;
+const typographyCaptionColorFontSizeSx3 = { color: "text.secondary", fontSize: "0.72rem", fontStyle: "italic", ml: 1 } as const;
+const stackJustifyContentSx2 = { justifyContent: "center" } as const;
+const buttonTextFontSizePySx = { fontSize: "0.68rem", py: 0.1, px: 0.75, minWidth: 0, textTransform: "none", fontWeight: 700 } as const;
+const buttonTextFontSizePySx2 = { fontSize: "0.68rem", py: 0.1, px: 0.75, minWidth: 0, textTransform: "none", color: "text.secondary" } as const;
+const tableCellPyPlSx = { py: 1.1, pl: 3.5 } as const;
+const typographyBody2FontWeightFontSizeSx2 = { fontWeight: 600, fontSize: "0.84rem", color: "text.primary" } as const;
+const typographyCaptionColorFontSizeSx4 = { color: "text.secondary", fontSize: "0.7rem" } as const;
+const tableCellPySx3 = { py: 1.1 } as const;
+const typographyCaptionColorFontSizeSx5 = { color: "text.secondary", fontSize: "0.78rem" } as const;
+const stackAlignItemsJustifyContentSx2 = { alignItems: "center", justifyContent: "center" } as const;
+const buttonContainedBorderRadiusTextTransformSx = {
+  borderRadius: 1.5,
+  textTransform: "none",
+  fontWeight: 700,
+  px: 3,
+  whiteSpace: "nowrap",
+  boxShadow: "0 2px 8px rgba(48, 79, 254,0.3)",
+} as const;
 
 export interface RolePermissionsTabProps {
   roles: Record<string, RolePermissionConfig>;
@@ -89,11 +203,11 @@ const CATEGORY_ORDER: RouteCategory[] = [
 ];
 
 const CATEGORY_ICONS: Record<RouteCategory, React.ReactNode> = {
-  library: <LocalLibraryOutlinedIcon sx={{ fontSize: 18 }} />,
-  circulation: <AssignmentReturnOutlinedIcon sx={{ fontSize: 18 }} />,
-  personnel: <CalendarMonthOutlinedIcon sx={{ fontSize: 18 }} />,
-  ai_vision: <FaceRetouchingNaturalOutlinedIcon sx={{ fontSize: 18 }} />,
-  admin: <ShieldOutlinedIcon sx={{ fontSize: 18 }} />,
+  library: <LocalLibraryOutlinedIcon sx={localLibraryOutlinedIconFontSizeSx} />,
+  circulation: <AssignmentReturnOutlinedIcon sx={localLibraryOutlinedIconFontSizeSx} />,
+  personnel: <CalendarMonthOutlinedIcon sx={localLibraryOutlinedIconFontSizeSx} />,
+  ai_vision: <FaceRetouchingNaturalOutlinedIcon sx={localLibraryOutlinedIconFontSizeSx} />,
+  admin: <ShieldOutlinedIcon sx={localLibraryOutlinedIconFontSizeSx} />,
 };
 
 export const RESOURCE_RELATED_ROUTES: Record<SystemResource, { label: string; path: string }[]> = {
@@ -189,51 +303,38 @@ export function RolePermissionsTab({
   };
 
   return (
-    <Box
-      sx={{
-        display: "grid",
-        gridTemplateColumns: { xs: "1fr", lg: "280px 1fr" },
-        gap: 2.5,
-        alignItems: "start",
-      }}
+    <LibIuhBox
+      sx={boxLayoutSx}
     >
       {/* ── LEFT PANEL: Role Master Selector (Sticky on desktop) ────────────── */}
-      <Paper
+      <LibIuhPaper
         variant="outlined"
-        sx={{
-          borderRadius: 2,
-          borderColor: "divider",
-          bgcolor: "background.paper",
-          overflow: "hidden",
-          position: { xs: "static", lg: "sticky" },
-          top: 84,
-          zIndex: 2,
-        }}
+        sx={paperOutlinedBorderRadiusBorderColorSx}
       >
-        <Box
+        <LibIuhBox
           sx={{
             p: 2,
             borderBottom: 1,
             borderColor: "divider",
-            bgcolor: isDark ? "background.default" : "#F8FAFC",
+            bgcolor: isDark ? "background.default" : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
           }}
         >
-          <Typography variant="subtitle2" sx={{ fontWeight: 800, fontSize: "0.85rem" }}>
+          <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightFontSizeSx}>
             Danh sách chức vụ ({roleKeys.length})
-          </Typography>
-          <Typography variant="caption" color="text.secondary">
+          </LibIuhTypography>
+          <LibIuhTypography variant="caption" color="text.secondary">
             Chọn chức vụ để thiết lập cấu hình quyền mẫu
-          </Typography>
-        </Box>
+          </LibIuhTypography>
+        </LibIuhBox>
 
-        <Stack spacing={0.5} sx={{ p: 1.5 }}>
+        <LibIuhStack spacing={0.5} sx={stackPSx}>
           {roleKeys.map((rKey) => {
             const rConfig = roles[rKey];
             const isSelected = selectedRole === rKey;
             const isSystemRole = rKey === "admin" || rKey === "staff" || rKey === "patron";
 
             return (
-              <Box
+              <LibIuhBox
                 key={rKey}
                 onClick={() => setSelectedRole(rKey)}
                 sx={{
@@ -261,8 +362,8 @@ export function RolePermissionsTab({
                   },
                 }}
               >
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", minWidth: 0 }}>
-                  <Box
+                <LibIuhStack direction="row" spacing={1.5} sx={stackAlignItemsMinWidthSx}>
+                  <LibIuhBox
                     sx={{
                       width: 32,
                       height: 32,
@@ -270,20 +371,20 @@ export function RolePermissionsTab({
                       bgcolor: isSelected
                         ? primaryColor
                         : alpha(theme.palette.text.secondary, 0.1),
-                      color: isSelected ? "#FFFFFF" : "text.secondary",
+                      color: isSelected ? LIB_IUH_COLORS.white : "text.secondary",
                       display: "grid",
                       placeItems: "center",
                       flexShrink: 0,
                     }}
                   >
                     {rKey === "admin" ? (
-                      <AdminPanelSettingsOutlinedIcon sx={{ fontSize: 18 }} />
+                      <AdminPanelSettingsOutlinedIcon sx={localLibraryOutlinedIconFontSizeSx} />
                     ) : (
-                      <PersonOutlineOutlinedIcon sx={{ fontSize: 18 }} />
+                      <PersonOutlineOutlinedIcon sx={localLibraryOutlinedIconFontSizeSx} />
                     )}
-                  </Box>
-                  <Box sx={{ minWidth: 0 }}>
-                    <Typography
+                  </LibIuhBox>
+                  <LibIuhBox>
+                    <LibIuhTypography
                       variant="body2"
                       sx={{
                         fontWeight: isSelected ? 800 : 600,
@@ -295,24 +396,18 @@ export function RolePermissionsTab({
                       }}
                     >
                       {rConfig?.label || rKey}
-                    </Typography>
-                    <Typography
+                    </LibIuhTypography>
+                    <LibIuhTypography
                       variant="caption"
                       color="text.secondary"
-                      sx={{
-                        fontSize: "0.7rem",
-                        display: "block",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                      }}
+                      sx={typographyCaptionFontSizeDisplaySx}
                     >
                       Mã hệ thống: {rKey}
-                    </Typography>
-                  </Box>
-                </Stack>
+                    </LibIuhTypography>
+                  </LibIuhBox>
+                </LibIuhStack>
 
-                <Chip
+                <LibIuhChip
                   size="small"
                   label={isSystemRole ? "Hệ thống" : "Tùy biến"}
                   variant={isSystemRole ? "filled" : "outlined"}
@@ -328,189 +423,123 @@ export function RolePermissionsTab({
                     borderColor: "divider",
                   }}
                 />
-              </Box>
+              </LibIuhBox>
             );
           })}
-        </Stack>
+        </LibIuhStack>
 
-        <Box sx={{ p: 1.5, pt: 0 }}>
-          <Button
+        <LibIuhBox sx={boxPPtSx}>
+          <LibIuhCreateButton moduleName="chức vụ"
             fullWidth
             size="small"
             variant="outlined"
             startIcon={<AddCircleOutlineOutlinedIcon />}
             onClick={() => setOpenNewRoleModal(true)}
-            sx={{
-              textTransform: "none",
-              fontWeight: 600,
-              fontSize: "0.8rem",
-              borderRadius: 1.5,
-              borderColor: "divider",
-              color: "text.primary",
-              "&:hover": { borderColor: "primary.main", bgcolor: "action.hover" },
-            }}
-          >
-            Thêm chức vụ mới
-          </Button>
-        </Box>
-      </Paper>
+            sx={createButtonOutlinedTextTransformFontWeightSx}
+          ></LibIuhCreateButton>
+        </LibIuhBox>
+      </LibIuhPaper>
 
       {/* ── RIGHT PANEL: Permissions Matrix Detail ────────────────────────── */}
-      <Stack spacing={2.5}>
+      <LibIuhStack spacing={2.5}>
         {/* Active Role Notice / Description */}
-        <Paper
+        <LibIuhPaper
           variant="outlined"
-          sx={{
-            p: 2,
-            borderRadius: 2,
-            borderColor: "divider",
-            bgcolor: "background.paper",
-            display: "flex",
-            flexDirection: { xs: "column", sm: "row" },
-            justifyContent: "space-between",
-            alignItems: { xs: "flex-start", sm: "center" },
-            gap: 1.5,
-          }}
+          sx={paperOutlinedLayoutSx}
         >
-          <Box>
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800, fontFamily: "Space Grotesk, sans-serif" }}>
+          <LibIuhBox>
+            <LibIuhCenteredStack direction="row" spacing={1}>
+              <LibIuhTypography variant="subtitle1" sx={typographySubtitle1FontWeightFontFamilySx}>
                 {activeRoleConfig.label}
-              </Typography>
-              <Chip
+              </LibIuhTypography>
+              <LibIuhChip
                 size="small"
                 label={isAdmin ? "CHỨC VỤ HỆ THỐNG" : "NHÓM THỦ THƯ"}
                 color={isAdmin ? "primary" : "default"}
-                sx={{ height: 20, fontSize: "0.65rem", fontWeight: 700, borderRadius: 1 }}
+                sx={chipHeightFontSizeSx}
               />
-            </Stack>
-            <Typography variant="body2" color="text.secondary" sx={{ fontSize: "0.82rem", mt: 0.25 }}>
+            </LibIuhCenteredStack>
+            <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2FontSizeMtSx}>
               {activeRoleConfig.description || "Quyền hạn chuẩn áp dụng cho nhóm nhân sự này khi làm việc tại thư viện."}
-            </Typography>
-          </Box>
+            </LibIuhTypography>
+          </LibIuhBox>
 
           {isAdmin ? (
-            <Chip
+            <LibIuhChip
               icon={<CheckCircleOutlineOutlinedIcon />}
               label="Toàn quyền quản trị viên"
               color="success"
               variant="outlined"
               size="small"
-              sx={{ fontWeight: 700, height: 26 }}
+              sx={chipOutlinedFontWeightHeightSx}
             />
           ) : (
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-              <Typography variant="caption" color="text.secondary">
-                {(activeRoleConfig.allowedPages || []).length} màn hình thao tác • 7 phân hệ dữ liệu
-              </Typography>
-              {!isSystemRole && handleDeleteCustomRole && (
-                confirmDeleteRole === selectedRole ? (
-                  <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                    <Button
-                      size="small"
-                      variant="contained"
-                      color="error"
-                      disabled={saving}
-                      onClick={() => {
-                        setConfirmDeleteRole(null);
-                        handleDeleteCustomRole(selectedRole);
-                      }}
-                      sx={{ textTransform: "none", fontWeight: 700, fontSize: "0.75rem", py: 0.35, px: 1.25, borderRadius: 1.5 }}
-                    >
-                      Xác nhận xóa
-                    </Button>
-                    <Button
-                      size="small"
-                      variant="text"
-                      disabled={saving}
-                      onClick={() => setConfirmDeleteRole(null)}
-                      sx={{ textTransform: "none", fontWeight: 600, fontSize: "0.75rem", py: 0.35, px: 1 }}
-                    >
-                      Hủy
-                    </Button>
-                  </Stack>
-                ) : (
-                  <Button
-                    size="small"
-                    variant="outlined"
-                    color="error"
-                    startIcon={<DeleteOutlineOutlinedIcon sx={{ fontSize: 16 }} />}
-                    disabled={saving}
-                    onClick={() => setConfirmDeleteRole(selectedRole)}
-                    sx={{ textTransform: "none", fontWeight: 700, fontSize: "0.76rem", borderRadius: 1.5 }}
-                  >
-                    Xóa chức vụ
-                  </Button>
-                )
-              )}
-            </Stack>
+            <LibIuhTypography variant="caption" color="text.secondary">
+              {(activeRoleConfig.allowedPages || []).length} màn hình thao tác • 7 phân hệ dữ liệu
+            </LibIuhTypography>
           )}
-        </Paper>
+        </LibIuhPaper>
 
         {/* ── 1-CLICK ROLE PRESETS FOR IUH LIBRARY STAFF ──────────────────── */}
         {!isAdmin && handleApplyRoleTemplate && (
-          <Paper
+          <LibIuhPaper
             variant="outlined"
             sx={{
               p: 2,
               borderRadius: 2,
               borderColor: alpha(primaryColor, 0.3),
-              bgcolor: isDark ? alpha(primaryColor, 0.05) : "#F0FDF4",
+              bgcolor: isDark ? alpha(primaryColor, 0.05) : LIB_IUH_LEGACY_COLORS["#F0FDF4"],
               borderWidth: "1.5px",
             }}
           >
-            <Stack direction={{ xs: "column", md: "row" }} spacing={1} sx={{ alignItems: { xs: "flex-start", md: "center" }, justifyContent: "space-between", mb: 1.5 }}>
-              <Box>
-                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <AutoAwesomeOutlinedIcon sx={{ color: "#059669", fontSize: 20 }} />
-                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: isDark ? "text.primary" : "#065F46", fontSize: "0.9rem" }}>
+            <LibIuhStack direction={{ xs: "column", md: "row" }} spacing={1} sx={stackAlignItemsJustifyContentSx}>
+              <LibIuhBox>
+                <LibIuhCenteredStack direction="row" spacing={1}>
+                  <AutoAwesomeOutlinedIcon sx={autoAwesomeOutlinedIconColorFontSizeSx} />
+                  <LibIuhTypography variant="subtitle2" sx={{ fontWeight: 700, color: isDark ? "text.primary" : LIB_IUH_LEGACY_COLORS["#065F46"], fontSize: "0.9rem" }}>
                     Thiết lập nhanh theo vị trí thực tế (1-Click Presets)
-                  </Typography>
-                  <Chip label="Khuyên dùng cho Thư viện IUH" size="small" sx={{ height: 20, fontSize: "0.65rem", fontWeight: 700, bgcolor: alpha("#059669", 0.15), color: "#059669" }} />
-                </Stack>
-                <Typography variant="caption" sx={{ color: isDark ? "text.secondary" : "#047857", fontSize: "0.78rem" }}>
+                  </LibIuhTypography>
+                  <LibIuhChip label="Khuyên dùng cho Thư viện IUH" size="small" sx={{ height: 20, fontSize: "0.65rem", fontWeight: 700, bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.15), color: LIB_IUH_LEGACY_COLORS["#059669"] }} />
+                </LibIuhCenteredStack>
+                <LibIuhTypography variant="caption" sx={{ color: isDark ? "text.secondary" : LIB_IUH_LEGACY_COLORS["#047857"], fontSize: "0.78rem" }}>
                   Tự động thiết lập màn hình và 6 hành động nghiệp vụ theo quy chuẩn thực tế, không cần bấm từng ô thủ công.
-                </Typography>
-              </Box>
-            </Stack>
+                </LibIuhTypography>
+              </LibIuhBox>
+            </LibIuhStack>
 
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
-                gap: 1.5,
-              }}
+            <LibIuhBox
+              sx={boxLayoutSx2}
             >
               {/* Preset 1: Quầy lưu hành */}
-              <Paper
+              <LibIuhPaper
                 elevation={0}
                 sx={{
                   p: 1.5,
                   borderRadius: 1.5,
                   border: "1px solid",
-                  borderColor: isDark ? "divider" : alpha("#059669", 0.25),
-                  bgcolor: isDark ? "background.paper" : "#FFFFFF",
+                  borderColor: isDark ? "divider" : alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.25),
+                  bgcolor: isDark ? "background.paper" : LIB_IUH_COLORS.white,
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
                   transition: "all 0.2s ease",
-                  "&:hover": { borderColor: "#059669", boxShadow: 1 },
+                  "&:hover": { borderColor: LIB_IUH_LEGACY_COLORS["#059669"], boxShadow: 1 },
                 }}
               >
-                <Box>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.75 }}>
-                    <Box sx={{ width: 28, height: 28, borderRadius: 1, bgcolor: alpha("#059669", 0.12), color: "#059669", display: "grid", placeItems: "center" }}>
-                      <AssignmentReturnOutlinedIcon sx={{ fontSize: 16 }} />
-                    </Box>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: "0.82rem" }}>
+                <LibIuhBox>
+                  <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsMbSx}>
+                    <LibIuhBox sx={{ width: 28, height: 28, borderRadius: 1, bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.12), color: LIB_IUH_LEGACY_COLORS["#059669"], display: "grid", placeItems: "center" }}>
+                      <AssignmentReturnOutlinedIcon sx={assignmentReturnOutlinedIconFontSizeSx} />
+                    </LibIuhBox>
+                    <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightFontSizeSx2}>
                       Quầy Lưu hành
-                    </Typography>
-                  </Stack>
-                  <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.74rem", display: "block", mb: 1.5 }}>
+                    </LibIuhTypography>
+                  </LibIuhStack>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionColorFontSizeSx}>
                     Mượn/trả sách, quản lý độc giả, lập & in biên nhận mượn sách. Khóa quản trị & xóa sách.
-                  </Typography>
-                </Box>
-                <Button
+                  </LibIuhTypography>
+                </LibIuhBox>
+                <LibIuhButton
                   size="small"
                   variant="outlined"
                   onClick={() => handleApplyRoleTemplate("circulation")}
@@ -519,45 +548,45 @@ export function RolePermissionsTab({
                     textTransform: "none",
                     fontWeight: 700,
                     fontSize: "0.75rem",
-                    borderColor: "#059669",
-                    color: "#059669",
-                    "&:hover": { bgcolor: alpha("#059669", 0.08), borderColor: "#047857" },
+                    borderColor: LIB_IUH_LEGACY_COLORS["#059669"],
+                    color: LIB_IUH_LEGACY_COLORS["#059669"],
+                    "&:hover": { bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.08), borderColor: LIB_IUH_LEGACY_COLORS["#047857"] },
                   }}
                 >
                   Áp dụng mẫu này
-                </Button>
-              </Paper>
+                </LibIuhButton>
+              </LibIuhPaper>
 
               {/* Preset 2: Kho & Biên mục */}
-              <Paper
+              <LibIuhPaper
                 elevation={0}
                 sx={{
                   p: 1.5,
                   borderRadius: 1.5,
                   border: "1px solid",
-                  borderColor: isDark ? "divider" : alpha("#0284C7", 0.25),
-                  bgcolor: isDark ? "background.paper" : "#FFFFFF",
+                  borderColor: isDark ? "divider" : alpha(LIB_IUH_LEGACY_COLORS["#0284C7"], 0.25),
+                  bgcolor: isDark ? "background.paper" : LIB_IUH_COLORS.white,
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
                   transition: "all 0.2s ease",
-                  "&:hover": { borderColor: "#0284C7", boxShadow: 1 },
+                  "&:hover": { borderColor: LIB_IUH_LEGACY_COLORS["#0284C7"], boxShadow: 1 },
                 }}
               >
-                <Box>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.75 }}>
-                    <Box sx={{ width: 28, height: 28, borderRadius: 1, bgcolor: alpha("#0284C7", 0.12), color: "#0284C7", display: "grid", placeItems: "center" }}>
-                      <MenuBookOutlinedIcon sx={{ fontSize: 16 }} />
-                    </Box>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: "0.82rem" }}>
+                <LibIuhBox>
+                  <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsMbSx}>
+                    <LibIuhBox sx={{ width: 28, height: 28, borderRadius: 1, bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#0284C7"], 0.12), color: LIB_IUH_LEGACY_COLORS["#0284C7"], display: "grid", placeItems: "center" }}>
+                      <MenuBookOutlinedIcon sx={assignmentReturnOutlinedIconFontSizeSx} />
+                    </LibIuhBox>
+                    <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightFontSizeSx2}>
                       Kho & Biên mục
-                    </Typography>
-                  </Stack>
-                  <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.74rem", display: "block", mb: 1.5 }}>
+                    </LibIuhTypography>
+                  </LibIuhStack>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionColorFontSizeSx}>
                     Biên mục sách mới, in nhãn gáy barcode, kiểm kê kho & thống kê. Khóa phê duyệt mượn trả.
-                  </Typography>
-                </Box>
-                <Button
+                  </LibIuhTypography>
+                </LibIuhBox>
+                <LibIuhButton
                   size="small"
                   variant="outlined"
                   onClick={() => handleApplyRoleTemplate("cataloging")}
@@ -566,45 +595,45 @@ export function RolePermissionsTab({
                     textTransform: "none",
                     fontWeight: 700,
                     fontSize: "0.75rem",
-                    borderColor: "#0284C7",
-                    color: "#0284C7",
-                    "&:hover": { bgcolor: alpha("#0284C7", 0.08), borderColor: "#0369A1" },
+                    borderColor: LIB_IUH_LEGACY_COLORS["#0284C7"],
+                    color: LIB_IUH_LEGACY_COLORS["#0284C7"],
+                    "&:hover": { bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#0284C7"], 0.08), borderColor: LIB_IUH_LEGACY_COLORS["#0369A1"] },
                   }}
                 >
                   Áp dụng mẫu này
-                </Button>
-              </Paper>
+                </LibIuhButton>
+              </LibIuhPaper>
 
               {/* Preset 3: CTV Sinh viên */}
-              <Paper
+              <LibIuhPaper
                 elevation={0}
                 sx={{
                   p: 1.5,
                   borderRadius: 1.5,
                   border: "1px solid",
-                  borderColor: isDark ? "divider" : alpha("#D97706", 0.25),
-                  bgcolor: isDark ? "background.paper" : "#FFFFFF",
+                  borderColor: isDark ? "divider" : alpha(LIB_IUH_LEGACY_COLORS["#D97706"], 0.25),
+                  bgcolor: isDark ? "background.paper" : LIB_IUH_COLORS.white,
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
                   transition: "all 0.2s ease",
-                  "&:hover": { borderColor: "#D97706", boxShadow: 1 },
+                  "&:hover": { borderColor: LIB_IUH_LEGACY_COLORS["#D97706"], boxShadow: 1 },
                 }}
               >
-                <Box>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.75 }}>
-                    <Box sx={{ width: 28, height: 28, borderRadius: 1, bgcolor: alpha("#D97706", 0.12), color: "#D97706", display: "grid", placeItems: "center" }}>
-                      <SchoolOutlinedIcon sx={{ fontSize: 16 }} />
-                    </Box>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, fontSize: "0.82rem" }}>
+                <LibIuhBox>
+                  <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsMbSx}>
+                    <LibIuhBox sx={{ width: 28, height: 28, borderRadius: 1, bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#D97706"], 0.12), color: LIB_IUH_LEGACY_COLORS["#D97706"], display: "grid", placeItems: "center" }}>
+                      <SchoolOutlinedIcon sx={assignmentReturnOutlinedIconFontSizeSx} />
+                    </LibIuhBox>
+                    <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightFontSizeSx2}>
                       CTV Sinh viên
-                    </Typography>
-                  </Stack>
-                  <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.74rem", display: "block", mb: 1.5 }}>
+                    </LibIuhTypography>
+                  </LibIuhStack>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionColorFontSizeSx}>
                     Hỗ trợ kiểm đếm kho, chỉ xem và tra cứu dữ liệu sách. Không sửa xóa dữ liệu thư viện.
-                  </Typography>
-                </Box>
-                <Button
+                  </LibIuhTypography>
+                </LibIuhBox>
+                <LibIuhButton
                   size="small"
                   variant="outlined"
                   onClick={() => handleApplyRoleTemplate("assistant")}
@@ -613,75 +642,69 @@ export function RolePermissionsTab({
                     textTransform: "none",
                     fontWeight: 700,
                     fontSize: "0.75rem",
-                    borderColor: "#D97706",
-                    color: "#D97706",
-                    "&:hover": { bgcolor: alpha("#D97706", 0.08), borderColor: "#B45309" },
+                    borderColor: LIB_IUH_LEGACY_COLORS["#D97706"],
+                    color: LIB_IUH_LEGACY_COLORS["#D97706"],
+                    "&:hover": { bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#D97706"], 0.08), borderColor: LIB_IUH_LEGACY_COLORS["#B45309"] },
                   }}
                 >
                   Áp dụng mẫu này
-                </Button>
-              </Paper>
-            </Box>
-          </Paper>
+                </LibIuhButton>
+              </LibIuhPaper>
+            </LibIuhBox>
+          </LibIuhPaper>
         )}
 
         {/* 1. Quyền thao tác nghiệp vụ thư viện (Extended 6 actions) */}
-        <Paper
+        <LibIuhPaperOutlinedBorderRadiusBorderColor2
           variant="outlined"
-          sx={{
-            borderRadius: 2,
-            borderColor: "divider",
-            bgcolor: "background.paper",
-            overflow: "hidden",
-          }}
         >
-          <Box
+          <LibIuhBox
             sx={{
               px: 2.5,
               py: 1.75,
               borderBottom: 1,
               borderColor: "divider",
-              bgcolor: isDark ? "background.default" : "#F8FAFC",
+              bgcolor: isDark ? "background.default" : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
             }}
           >
-            <Box>
-              <Typography variant="subtitle2" sx={{ fontWeight: 800, fontSize: "0.88rem" }}>
+            <LibIuhBox>
+              <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightFontSizeSx3}>
                 1. Quyền thao tác nghiệp vụ theo 7 Phân hệ Dữ liệu (Chi tiết 6 hành động)
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
+              </LibIuhTypography>
+              <LibIuhTypography variant="caption" color="text.secondary">
                 Điều khiển 6 hành động (Xem, Thêm, Sửa, Duyệt, In, Xóa) cho 7 phân hệ dữ liệu lõi — chi phối toàn bộ 21 màn hình của thư viện.
-              </Typography>
-            </Box>
-          </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhBox>
 
-          <TableContainer>
-            <Table size="small">
-              <TableHead>
-                <TableRow sx={{ bgcolor: isDark ? alpha("#FFFFFF", 0.02) : "#F1F5F9" }}>
-                  <TableCell sx={{ fontWeight: 700, width: "30%", py: 1.25 }}>Phân hệ nghiệp vụ & Các màn hình liên quan</TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, width: "8.5%", py: 1.25 }}>Xem</TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, width: "8.5%", py: 1.25, color: "#16A34A" }}>
+          <LibIuhTableContainer>
+            <LibIuhTable size="small">
+              <LibIuhTableHead>
+                <LibIuhTableRow sx={{ bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.02) : LIB_IUH_LEGACY_COLORS["#F1F5F9"] }}>
+                  <LibIuhTableCell sx={tableCellFontWeightWidthSx}>Phân hệ nghiệp vụ & Các màn hình liên quan</LibIuhTableCell>
+                  <LibIuhTableCell align="center" sx={tableCellFontWeightWidthSx2}>Xem</LibIuhTableCell>
+                  <LibIuhTableCell align="center" sx={tableCellFontWeightWidthSx7}>
                     Thêm +
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, width: "8.5%", py: 1.25, color: "#D97706" }}>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="center" sx={tableCellFontWeightWidthSx8}>
                     Sửa ✎
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, width: "10%", py: 1.25, color: "#7C3AED" }}>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="center" sx={tableCellFontWeightWidthSx9}>
                     Duyệt ✦
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, width: "10%", py: 1.25, color: "#0284C7" }}>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="center" sx={tableCellFontWeightWidthSx10}>
                     In ấn 🖨️
-                  </TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, width: "8.5%", py: 1.25, color: "#DC2626" }}>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="center" sx={tableCellFontWeightWidthSx11}>
                     Xóa ✕
-                  </TableCell>
-                  <TableCell align="right" sx={{ fontWeight: 700, width: "16%", py: 1.25 }}>Cài đặt nhanh</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
+                  </LibIuhTableCell>
+                  <LibIuhTableCell align="right" sx={tableCellFontWeightWidthSx3}>Cài đặt nhanh</LibIuhTableCell>
+                </LibIuhTableRow>
+              </LibIuhTableHead>
+              <LibIuhTableBody>
                 {ALL_RESOURCES.map((res) => {
                   const crudPerms = activeRoleConfig.crud?.[res] || {
                     create: false,
@@ -695,20 +718,18 @@ export function RolePermissionsTab({
                   const relatedRoutes = RESOURCE_RELATED_ROUTES[res] || [];
 
                   return (
-                    <TableRow
+                    <LibIuhTableRow
                       key={res}
                       hover
-                      sx={{
-                        "&:last-child td, &:last-child th": { border: 0 },
-                      }}
+                      sx={tableRowAppearanceSx}
                     >
-                      <TableCell sx={{ py: 1.25 }}>
-                        <Typography variant="body2" sx={{ fontWeight: 700, fontSize: "0.85rem", color: "text.primary" }}>
+                      <LibIuhTableCell sx={tableCellPySx}>
+                        <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx}>
                           {RESOURCE_LABELS[res] || res}
-                        </Typography>
-                        <Typography
+                        </LibIuhTypography>
+                        <LibIuhTypography
                           variant="caption"
-                          sx={{ color: "text.secondary", fontSize: "0.72rem", display: "block" }}
+                          sx={typographyCaptionColorFontSizeSx2}
                         >
                           {res === "books" && "Kho sách, tài liệu, in tem nhãn gáy & mã vạch barcode"}
                           {res === "patrons" && "Hồ sơ độc giả sinh viên, in thẻ thư viện & xét duyệt"}
@@ -717,12 +738,12 @@ export function RolePermissionsTab({
                           {res === "ai_tools" && "Trợ lý AI, đăng ký khuôn mặt, nhận diện 1:1 và 1:N"}
                           {res === "settings" && "Cấu hình số ngày mượn, hạn ngạch, phân quyền"}
                           {res === "stats" && "Báo cáo thống kê số liệu, in ấn lưu lượng & ấn phẩm"}
-                        </Typography>
+                        </LibIuhTypography>
 
                         {/* Badges showing which screens are covered by this data resource */}
-                        <Stack direction="row" spacing={0.5} useFlexGap sx={{ mt: 0.75, flexWrap: "wrap" }}>
+                        <LibIuhStack direction="row" spacing={0.5} useFlexGap sx={stackMtFlexWrapSx}>
                           {relatedRoutes.map((r) => (
-                            <Chip
+                            <LibIuhChip
                               key={r.path}
                               label={r.label}
                               size="small"
@@ -732,94 +753,94 @@ export function RolePermissionsTab({
                                 fontSize: "0.62rem",
                                 fontWeight: 600,
                                 borderRadius: 0.75,
-                                bgcolor: isDark ? alpha("#FFFFFF", 0.04) : "#F1F5F9",
+                                bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.04) : LIB_IUH_LEGACY_COLORS["#F1F5F9"],
                                 borderColor: "divider",
                                 color: "text.secondary",
                               }}
                             />
                           ))}
-                        </Stack>
-                      </TableCell>
+                        </LibIuhStack>
+                      </LibIuhTableCell>
 
                       {/* Read */}
-                      <TableCell align="center" sx={{ py: 1 }}>
-                        <Checkbox
+                      <LibIuhTableCell align="center" sx={tableCellPySx2}>
+                        <LibIuhCheckbox
                           size="small"
                           checked={isAdmin ? true : Boolean(crudPerms.read)}
                           disabled={isAdmin}
                           onChange={() => handleToggleCrudForRole(res, "read")}
                           color="primary"
                         />
-                      </TableCell>
+                      </LibIuhTableCell>
 
                       {/* Create */}
-                      <TableCell align="center" sx={{ py: 1 }}>
-                        <Checkbox
+                      <LibIuhTableCell align="center" sx={tableCellPySx2}>
+                        <LibIuhCheckbox
                           size="small"
                           checked={isAdmin ? true : Boolean(crudPerms.create)}
                           disabled={isAdmin}
                           onChange={() => handleToggleCrudForRole(res, "create")}
                           color="success"
                         />
-                      </TableCell>
+                      </LibIuhTableCell>
 
                       {/* Update */}
-                      <TableCell align="center" sx={{ py: 1 }}>
-                        <Checkbox
+                      <LibIuhTableCell align="center" sx={tableCellPySx2}>
+                        <LibIuhCheckbox
                           size="small"
                           checked={isAdmin ? true : Boolean(crudPerms.update)}
                           disabled={isAdmin}
                           onChange={() => handleToggleCrudForRole(res, "update")}
                           color="warning"
                         />
-                      </TableCell>
+                      </LibIuhTableCell>
 
                       {/* Approve (Duyệt) */}
-                      <TableCell align="center" sx={{ py: 1 }}>
-                        <Checkbox
+                      <LibIuhTableCell align="center" sx={tableCellPySx2}>
+                        <LibIuhCheckbox
                           size="small"
                           checked={isAdmin ? true : Boolean(crudPerms.approve)}
                           disabled={isAdmin}
                           onChange={() => handleToggleCrudForRole(res, "approve")}
                           sx={{
-                            color: alpha("#7C3AED", 0.4),
-                            "&.Mui-checked": { color: "#7C3AED" },
+                            color: alpha(LIB_IUH_LEGACY_COLORS["#7C3AED"], 0.4),
+                            "&.Mui-checked": { color: LIB_IUH_LEGACY_COLORS["#7C3AED"] },
                           }}
                         />
-                      </TableCell>
+                      </LibIuhTableCell>
 
                       {/* Print (In ấn) */}
-                      <TableCell align="center" sx={{ py: 1 }}>
-                        <Checkbox
+                      <LibIuhTableCell align="center" sx={tableCellPySx2}>
+                        <LibIuhCheckbox
                           size="small"
                           checked={isAdmin ? true : Boolean(crudPerms.print)}
                           disabled={isAdmin}
                           onChange={() => handleToggleCrudForRole(res, "print")}
                           sx={{
-                            color: alpha("#0284C7", 0.4),
-                            "&.Mui-checked": { color: "#0284C7" },
+                            color: alpha(LIB_IUH_LEGACY_COLORS["#0284C7"], 0.4),
+                            "&.Mui-checked": { color: LIB_IUH_LEGACY_COLORS["#0284C7"] },
                           }}
                         />
-                      </TableCell>
+                      </LibIuhTableCell>
 
                       {/* Delete */}
-                      <TableCell align="center" sx={{ py: 1 }}>
-                        <Checkbox
+                      <LibIuhTableCell align="center" sx={tableCellPySx2}>
+                        <LibIuhCheckbox
                           size="small"
                           checked={isAdmin ? true : Boolean(crudPerms.delete)}
                           disabled={isAdmin}
                           onChange={() => handleToggleCrudForRole(res, "delete")}
                           color="error"
                         />
-                      </TableCell>
+                      </LibIuhTableCell>
 
                       {/* Quick Presets */}
-                      <TableCell align="right" sx={{ py: 1 }}>
+                      <LibIuhTableCell align="right" sx={tableCellPySx2}>
                         {isAdmin ? (
-                          <Chip size="small" label="Toàn quyền" color="primary" sx={{ height: 20, fontSize: "0.65rem", fontWeight: 700 }} />
+                          <LibIuhChip size="small" label="Toàn quyền" color="primary" sx={chipHeightFontSizeSx2} />
                         ) : (
-                          <Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end" }}>
-                            <Chip
+                          <LibIuhStack direction="row" spacing={0.5} sx={stackJustifyContentSx}>
+                            <LibIuhChip
                               label="Đầy đủ"
                               size="small"
                               clickable
@@ -833,48 +854,35 @@ export function RolePermissionsTab({
                                 "&:hover": { bgcolor: alpha(primaryColor, 0.16) },
                               }}
                             />
-                            <Chip
+                            <LibIuhChip
                               label="Chỉ xem"
                               size="small"
                               variant="outlined"
                               clickable
                               onClick={() => handleSetResourcePresetForRole(res, "readonly")}
-                              sx={{
-                                height: 22,
-                                fontSize: "0.72rem",
-                                fontWeight: 600,
-                                borderColor: "divider",
-                                color: "text.secondary",
-                                "&:hover": { bgcolor: "action.hover" },
-                              }}
+                              sx={chipOutlinedHeightFontSizeSx}
                             />
-                          </Stack>
+                          </LibIuhStack>
                         )}
-                      </TableCell>
-                    </TableRow>
+                      </LibIuhTableCell>
+                    </LibIuhTableRow>
                   );
                 })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </Paper>
+              </LibIuhTableBody>
+            </LibIuhTable>
+          </LibIuhTableContainer>
+        </LibIuhPaperOutlinedBorderRadiusBorderColor2>
 
         {/* 2. Page Access Table: Hierarchical Category Grouping & Bulk Actions */}
-        <Paper
+        <LibIuhPaperOutlinedBorderRadiusBorderColor2
           variant="outlined"
-          sx={{
-            borderRadius: 2,
-            borderColor: "divider",
-            bgcolor: "background.paper",
-            overflow: "hidden",
-          }}
         >
-          <Box
+          <LibIuhBox
             sx={{
               p: 2,
               borderBottom: 1,
               borderColor: "divider",
-              bgcolor: isDark ? "background.default" : "#F8FAFC",
+              bgcolor: isDark ? "background.default" : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
               display: "flex",
               flexDirection: { xs: "column", sm: "row" },
               justifyContent: "space-between",
@@ -882,18 +890,18 @@ export function RolePermissionsTab({
               gap: 1.5,
             }}
           >
-            <Box>
-              <Typography variant="subtitle2" sx={{ fontWeight: 800, fontSize: "0.88rem" }}>
+            <LibIuhBox>
+              <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightFontSizeSx3}>
                 2. Quyền mở màn hình chức năng (Phân nhóm theo 5 Phân hệ)
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
+              </LibIuhTypography>
+              <LibIuhTypography variant="caption" color="text.secondary">
                 Gom nhóm theo menu hệ thống • Hỗ trợ mở/khóa nhanh theo cả nhóm chức năng
-              </Typography>
-            </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
 
             {/* Filters & Actions */}
-            <Stack direction="row" spacing={1} sx={{ width: { xs: "100%", sm: "auto" } }}>
-              <TextField
+            <LibIuhStack direction="row" spacing={1} sx={stackWidthSx}>
+              <LibIuhTextField
                 size="small"
                 placeholder="Tìm màn hình..."
                 value={routeSearch}
@@ -901,9 +909,9 @@ export function RolePermissionsTab({
                 slotProps={{
                   input: {
                     startAdornment: (
-                      <InputAdornment position="start">
-                        <SearchIcon sx={{ fontSize: 16, color: "text.secondary" }} />
-                      </InputAdornment>
+                      <LibIuhInputAdornment position="start">
+                        <SearchIcon sx={searchIconFontSizeColorSx} />
+                      </LibIuhInputAdornment>
                     ),
                     sx: {
                       height: 32,
@@ -915,67 +923,59 @@ export function RolePermissionsTab({
                 }}
               />
 
-              <Select
+              <LibIuhSelect
                 size="small"
                 value={routeFilter}
                 onChange={(e: any) => setRouteFilter(e.target.value)}
-                sx={{
-                  height: 32,
-                  fontSize: "0.78rem",
-                  bgcolor: "background.paper",
-                  borderRadius: 1.5,
-                }}
+                sx={selectHeightFontSizeSx}
               >
-                <MenuItem value="all">Tất cả màn hình</MenuItem>
-                <MenuItem value="allowed">Được phép mở</MenuItem>
-                <MenuItem value="blocked">Đang khóa</MenuItem>
-              </Select>
+                <LibIuhMenuItem value="all">Tất cả màn hình</LibIuhMenuItem>
+                <LibIuhMenuItem value="allowed">Được phép mở</LibIuhMenuItem>
+                <LibIuhMenuItem value="blocked">Đang khóa</LibIuhMenuItem>
+              </LibIuhSelect>
 
               {!isAdmin && (
                 <>
-                  <Button
+                  <LibIuhButtonOutlinedFontSizeTextTransform
                     size="small"
                     variant="outlined"
                     onClick={() => handleToggleAllRoutesForRole(true)}
-                    sx={{ fontSize: "0.72rem", textTransform: "none", borderRadius: 1.5, px: 1.25, height: 32, flexShrink: 0 }}
                   >
                     Mở tất cả
-                  </Button>
-                  <Button
+                  </LibIuhButtonOutlinedFontSizeTextTransform>
+                  <LibIuhButtonOutlinedFontSizeTextTransform
                     size="small"
                     variant="outlined"
                     color="inherit"
                     onClick={() => handleToggleAllRoutesForRole(false)}
-                    sx={{ fontSize: "0.72rem", textTransform: "none", borderRadius: 1.5, px: 1.25, height: 32, flexShrink: 0 }}
                   >
                     Chỉ Tổng quan
-                  </Button>
+                  </LibIuhButtonOutlinedFontSizeTextTransform>
                 </>
               )}
 
-              <Button
+              <LibIuhButtonOutlinedFontSizeTextTransform
                 size="small"
                 variant="outlined"
                 color="inherit"
-                startIcon={areAllCollapsed ? <UnfoldMoreIcon sx={{ fontSize: 14 }} /> : <UnfoldLessIcon sx={{ fontSize: 14 }} />}
+                startIcon={areAllCollapsed ? <UnfoldMoreIcon sx={unfoldMoreIconFontSizeSx} /> : <UnfoldLessIcon sx={unfoldMoreIconFontSizeSx} />}
                 onClick={handleToggleAllCollapse}
-                sx={{ fontSize: "0.72rem", textTransform: "none", borderRadius: 1.5, px: 1.25, height: 32, flexShrink: 0 }}
               >
                 {areAllCollapsed ? "Mở rộng tất cả" : "Thu gọn tất cả"}
-              </Button>
-            </Stack>
-          </Box>
+              </LibIuhButtonOutlinedFontSizeTextTransform>
+            </LibIuhStack>
+          </LibIuhBox>
 
-          <TableContainer sx={{ maxHeight: 520 }}>
-            <Table size="small" stickyHeader>
-              <TableHead>
-                <TableRow sx={{ bgcolor: isDark ? alpha("#FFFFFF", 0.02) : "#F1F5F9" }}>
-                  <TableCell sx={{ fontWeight: 700, width: "42%", py: 1.25 }}>Màn hình chức năng</TableCell>
-                  <TableCell sx={{ fontWeight: 700, width: "36%", py: 1.25 }}>Khu vực & Nhiệm vụ nghiệp vụ</TableCell>
-                  <TableCell align="center" sx={{ fontWeight: 700, width: "22%", py: 1.25 }}>Trạng thái mở</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
+          <LibIuhTableContainer sx={tableContainerMaxHeightSx}>
+            <LibIuhTable size="small" stickyHeader>
+              <LibIuhTableHead>
+                <LibIuhTableRow sx={{ bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.02) : LIB_IUH_LEGACY_COLORS["#F1F5F9"] }}>
+                  <LibIuhTableCell sx={tableCellFontWeightWidthSx4}>Màn hình chức năng</LibIuhTableCell>
+                  <LibIuhTableCell sx={tableCellFontWeightWidthSx5}>Khu vực & Nhiệm vụ nghiệp vụ</LibIuhTableCell>
+                  <LibIuhTableCell align="center" sx={tableCellFontWeightWidthSx6}>Trạng thái mở</LibIuhTableCell>
+                </LibIuhTableRow>
+              </LibIuhTableHead>
+              <LibIuhTableBody>
                 {CATEGORY_ORDER.map((category) => {
                   const routesInCat = filteredRoutes.filter((r) => r.category === category);
                   if (routesInCat.length === 0) return null;
@@ -988,72 +988,72 @@ export function RolePermissionsTab({
                   return (
                     <React.Fragment key={category}>
                       {/* Category Header Row (Bulk Toggle Support & Accordion Collapse) */}
-                      <TableRow
+                      <LibIuhTableRow
                         sx={{
-                          bgcolor: isDark ? alpha("#FFFFFF", 0.04) : "#F1F5F9",
+                          bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.04) : LIB_IUH_LEGACY_COLORS["#F1F5F9"],
                           borderTop: 2,
                           borderColor: "divider",
                           userSelect: "none",
                         }}
                       >
-                        <TableCell
+                        <LibIuhTableCell
                           colSpan={2}
                           sx={{
                             py: 1,
                             cursor: "pointer",
                             "&:hover": {
-                              bgcolor: isDark ? alpha("#FFFFFF", 0.07) : "#E2E8F0",
+                              bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.07) : LIB_IUH_LEGACY_COLORS["#E2E8F0"],
                             },
                           }}
                           onClick={() => toggleCategoryCollapse(category)}
                         >
-                          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                            <Box sx={{ color: "text.secondary", display: "flex", alignItems: "center" }}>
+                          <LibIuhCenteredStack direction="row" spacing={1}>
+                            <LibIuhBox sx={boxLayoutSx3}>
                               {isCollapsed ? (
-                                <KeyboardArrowDownIcon sx={{ fontSize: 18 }} />
+                                <KeyboardArrowDownIcon sx={localLibraryOutlinedIconFontSizeSx} />
                               ) : (
-                                <KeyboardArrowUpIcon sx={{ fontSize: 18 }} />
+                                <KeyboardArrowUpIcon sx={localLibraryOutlinedIconFontSizeSx} />
                               )}
-                            </Box>
-                            <Box sx={{ color: "primary.main", display: "flex", alignItems: "center" }}>
+                            </LibIuhBox>
+                            <LibIuhBox sx={boxLayoutSx4}>
                               {CATEGORY_ICONS[category]}
-                            </Box>
-                            <Typography variant="subtitle2" sx={{ fontWeight: 800, fontSize: "0.82rem" }}>
+                            </LibIuhBox>
+                            <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightFontSizeSx2}>
                               {CATEGORY_LABELS[category]}
-                            </Typography>
-                            <Chip
+                            </LibIuhTypography>
+                            <LibIuhChip
                               size="small"
                               label={`${allowedInCat}/${routesInCat.length} màn hình`}
                               sx={{
                                 height: 18,
                                 fontSize: "0.65rem",
                                 fontWeight: 700,
-                                bgcolor: allowedInCat > 0 ? alpha("#059669", 0.12) : alpha("#64748B", 0.12),
-                                color: allowedInCat > 0 ? "#059669" : "text.secondary",
+                                bgcolor: allowedInCat > 0 ? alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.12) : alpha(LIB_IUH_LEGACY_COLORS["#64748B"], 0.12),
+                                color: allowedInCat > 0 ? LIB_IUH_LEGACY_COLORS["#059669"] : "text.secondary",
                               }}
                             />
                             {isCollapsed && (
-                              <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.72rem", fontStyle: "italic", ml: 1 }}>
+                              <LibIuhTypography variant="caption" sx={typographyCaptionColorFontSizeSx3}>
                                 (Đang thu gọn • Bấm để xem chi tiết)
-                              </Typography>
+                              </LibIuhTypography>
                             )}
-                          </Stack>
-                        </TableCell>
-                        <TableCell align="center" sx={{ py: 1 }}>
+                          </LibIuhCenteredStack>
+                        </LibIuhTableCell>
+                        <LibIuhTableCell align="center" sx={tableCellPySx2}>
                           {!isAdmin && handleToggleCategoryRoutesForRole && (
-                            <Stack direction="row" spacing={0.5} sx={{ justifyContent: "center" }}>
-                              <Button
+                            <LibIuhStack direction="row" spacing={0.5} sx={stackJustifyContentSx2}>
+                              <LibIuhButton
                                 size="small"
                                 variant="text"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleToggleCategoryRoutesForRole(category, true);
                                 }}
-                                sx={{ fontSize: "0.68rem", py: 0.1, px: 0.75, minWidth: 0, textTransform: "none", fontWeight: 700 }}
+                                sx={buttonTextFontSizePySx}
                               >
                                 Mở cả nhóm
-                              </Button>
-                              <Button
+                              </LibIuhButton>
+                              <LibIuhButton
                                 size="small"
                                 variant="text"
                                 color="inherit"
@@ -1061,14 +1061,14 @@ export function RolePermissionsTab({
                                   e.stopPropagation();
                                   handleToggleCategoryRoutesForRole(category, false);
                                 }}
-                                sx={{ fontSize: "0.68rem", py: 0.1, px: 0.75, minWidth: 0, textTransform: "none", color: "text.secondary" }}
+                                sx={buttonTextFontSizePySx2}
                               >
                                 Khóa nhóm
-                              </Button>
-                            </Stack>
+                              </LibIuhButton>
+                            </LibIuhStack>
                           )}
-                        </TableCell>
-                      </TableRow>
+                        </LibIuhTableCell>
+                      </LibIuhTableRow>
 
                       {/* Routes inside Category (shown if not collapsed) */}
                       {!isCollapsed && routesInCat.map((route) => {
@@ -1077,29 +1077,27 @@ export function RolePermissionsTab({
                         const isDashboard = route.path === "/dashboard";
 
                         return (
-                          <TableRow
+                          <LibIuhTableRow
                             key={route.path}
                             hover
-                            sx={{
-                              "&:last-child td, &:last-child th": { border: 0 },
-                            }}
+                            sx={tableRowAppearanceSx}
                           >
-                            <TableCell sx={{ py: 1.1, pl: 3.5 }}>
-                              <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.84rem", color: "text.primary" }}>
+                            <LibIuhTableCell sx={tableCellPyPlSx}>
+                              <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx2}>
                                 {route.label}
-                              </Typography>
-                              <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.7rem" }}>
+                              </LibIuhTypography>
+                              <LibIuhTypography variant="caption" sx={typographyCaptionColorFontSizeSx4}>
                                 {route.path}
-                              </Typography>
-                            </TableCell>
-                            <TableCell sx={{ py: 1.1 }}>
-                              <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.78rem" }}>
+                              </LibIuhTypography>
+                            </LibIuhTableCell>
+                            <LibIuhTableCell sx={tableCellPySx3}>
+                              <LibIuhTypography variant="caption" sx={typographyCaptionColorFontSizeSx5}>
                                 {route.area}
-                              </Typography>
-                            </TableCell>
-                            <TableCell align="center" sx={{ py: 1.1 }}>
-                              <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "center" }}>
-                                <Chip
+                              </LibIuhTypography>
+                            </LibIuhTableCell>
+                            <LibIuhTableCell align="center" sx={tableCellPySx3}>
+                              <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsJustifyContentSx2}>
+                                <LibIuhChip
                                   size="small"
                                   label={isAllowed ? "Đang mở" : "Đã khóa"}
                                   sx={{
@@ -1107,47 +1105,47 @@ export function RolePermissionsTab({
                                     fontSize: "0.68rem",
                                     fontWeight: 700,
                                     borderRadius: 1,
-                                    bgcolor: isAllowed ? alpha("#059669", 0.12) : alpha("#64748B", 0.1),
-                                    color: isAllowed ? "#059669" : "#64748B",
+                                    bgcolor: isAllowed ? alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.12) : alpha(LIB_IUH_LEGACY_COLORS["#64748B"], 0.1),
+                                    color: isAllowed ? LIB_IUH_LEGACY_COLORS["#059669"] : LIB_IUH_LEGACY_COLORS["#64748B"],
                                   }}
                                 />
-                                <Switch
+                                <LibIuhSwitch
                                   size="small"
                                   checked={isAllowed}
                                   disabled={isAdmin || isDashboard}
                                   onChange={() => handleToggleRouteForRole(route.path)}
                                   color="primary"
                                 />
-                              </Stack>
-                            </TableCell>
-                          </TableRow>
+                              </LibIuhStack>
+                            </LibIuhTableCell>
+                          </LibIuhTableRow>
                         );
                       })}
                     </React.Fragment>
                   );
                 })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </Paper>
+              </LibIuhTableBody>
+            </LibIuhTable>
+          </LibIuhTableContainer>
+        </LibIuhPaperOutlinedBorderRadiusBorderColor2>
 
         {/* ── STICKY FLOATING SAVE BAR FOR ROLE CONFIG ────────────────────────────── */}
         {!isAdmin && handleSaveRoleConfig && (
-          <Paper
+          <LibIuhPaper
             elevation={4}
             sx={{
               p: 2,
-              borderRadius: 2.5,
+              borderRadius: 1,
               border: "1px solid",
               borderColor: alpha(primaryColor, 0.25),
-              bgcolor: isDark ? alpha("#1E293B", 0.95) : alpha("#FFFFFF", 0.95),
+              bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#1E293B"], 0.95) : alpha(LIB_IUH_COLORS.white, 0.95),
               backdropFilter: "blur(12px)",
               position: "sticky",
               bottom: 16,
               zIndex: 10,
               boxShadow: isDark
                 ? "0 8px 32px rgba(0,0,0,0.6)"
-                : "0 8px 30px rgba(139,0,0,0.12)",
+                : "0 8px 30px rgba(48, 79, 254,0.12)",
               display: "flex",
               flexDirection: { xs: "column", sm: "row" },
               justifyContent: "space-between",
@@ -1155,36 +1153,29 @@ export function RolePermissionsTab({
               gap: 2,
             }}
           >
-            <Box>
-              <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+            <LibIuhBox>
+              <LibIuhBoldText variant="subtitle2">
                 Lưu cấu hình phân quyền cho chức vụ [{activeRoleConfig.label}]
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
+              </LibIuhBoldText>
+              <LibIuhTypography variant="caption" color="text.secondary">
                 Lưu ý: Quyền hạn được lưu ở đây sẽ áp dụng cho TẤT CẢ nhân viên mang chức vụ &quot;{activeRoleConfig.label}&quot; (trừ những cá nhân được cấp quyền riêng ở Tab 2).
-              </Typography>
-            </Box>
-            <Button
+              </LibIuhTypography>
+            </LibIuhBox>
+            <LibIuhButton
               variant="contained"
               color="primary"
               size="medium"
-              startIcon={saving ? <CircularProgress size={16} color="inherit" /> : <SaveOutlinedIcon />}
+              startIcon={saving ? <LibIuhCircularProgress size={16} color="inherit" /> : <SaveOutlinedIcon />}
               onClick={handleSaveRoleConfig}
               disabled={saving}
-              sx={{
-                borderRadius: 1.5,
-                textTransform: "none",
-                fontWeight: 700,
-                px: 3,
-                whiteSpace: "nowrap",
-                boxShadow: "0 2px 8px rgba(139,0,0,0.3)",
-              }}
+              sx={buttonContainedBorderRadiusTextTransformSx}
             >
               {saving ? "Đang lưu..." : `Lưu quyền [${activeRoleConfig.label}]`}
-            </Button>
-          </Paper>
+            </LibIuhButton>
+          </LibIuhPaper>
         )}
-      </Stack>
-    </Box>
+      </LibIuhStack>
+    </LibIuhBox>
   );
 }
 

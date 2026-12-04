@@ -1,33 +1,11 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhFormControl, LibIuhIconButton, LibIuhInputLabel, LibIuhMenuItem, LibIuhPaper, LibIuhSelect, LibIuhStack, LibIuhSwitch, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhWrappingStack, LibIuhSpacedStack, LibIuhStartAlignedStack } from "@/shared/primitives";
 import React, { useMemo } from "react";
-import {
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  FormControl,
-  IconButton,
-  InputLabel,
-  MenuItem,
-  Paper,
-  Select,
-  Stack,
-  Switch,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  ToggleButton,
-  ToggleButtonGroup,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import RestartAltOutlinedIcon from "@mui/icons-material/RestartAltOutlined";
 import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
@@ -59,6 +37,102 @@ import {
   type ScheduleStaff,
 } from "@/lib/types";
 import { roleLabel } from "@/lib/utils";
+import { styled } from "@mui/material/styles";
+
+const boxWidthHeightSx = { width: 8, height: 8, borderRadius: "50%", bgcolor: LIB_IUH_LEGACY_COLORS["#059669"] } as const;
+const typographyCaptionFontWeightColorSx2 = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#059669"], fontSize: "0.72rem" } as const;
+const boxWidthHeightSx2 = { width: 8, height: 8, borderRadius: "50%", bgcolor: LIB_IUH_LEGACY_COLORS["#DC2626"] } as const;
+const typographyCaptionFontWeightColorSx3 = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#DC2626"], fontSize: "0.72rem" } as const;
+
+const paperOutlinedLayoutSx = {
+  p: 2.5,
+  borderRadius: 2,
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  display: "flex",
+  flexDirection: { xs: "column", md: "row" },
+  justifyContent: "space-between",
+  alignItems: { xs: "flex-start", md: "center" },
+  gap: 2,
+} as const;
+const stackAlignItemsFlexSx = { alignItems: "center", flex: 1, minWidth: 0 } as const;
+const personOutlineOutlinedIconFontSizeSx = { fontSize: 24 } as const;
+const boxFlexMaxWidthSx = { flex: 1, maxWidth: 360 } as const;
+const selectBorderRadiusSx = { borderRadius: 1.5 } as const;
+const chipFontWeightBorderRadiusSx = {
+  fontWeight: 700,
+  borderRadius: 1,
+  bgcolor: "action.hover",
+} as const;
+const boxTextAlignSx = { textAlign: "right" } as const;
+const typographyBody2FontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.85rem" } as const;
+const buttonOutlinedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 600, borderRadius: 1.5 } as const;
+const paperOutlinedPBorderRadiusSx = {
+  p: 4,
+  borderRadius: 2,
+  textAlign: "center",
+  borderColor: "divider",
+  bgcolor: "background.paper",
+} as const;
+const typographyBody1FontWeightMbSx = { fontWeight: 700, mb: 0.5 } as const;
+const typographyBody2MaxWidthMxSx = { maxWidth: 600, mx: "auto", mb: 2 } as const;
+const buttonContainedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 700, borderRadius: 1.5 } as const;
+const paperOutlinedBorderRadiusBorderColorSx = {
+  borderRadius: 2,
+  borderColor: "divider",
+  bgcolor: "background.paper",
+  overflow: "hidden",
+} as const;
+const LibIuhPaperOutlinedBorderRadiusBorderColor = styled(LibIuhPaper)(({ theme }) => theme.unstable_sx(paperOutlinedBorderRadiusBorderColorSx)) as typeof LibIuhPaper;
+const stackJustifyContentAlignItemsSx = { justifyContent: "space-between", alignItems: { xs: "flex-start", md: "center" }, gap: 1.5 } as const;
+const typographyCaptionFontSizeSx = { fontSize: "0.72rem" } as const;
+const chipOutlinedHeightFontSizeSx = { height: 22, fontSize: "0.68rem", fontWeight: 600 } as const;
+const touchAppOutlinedIconFontSizeSx = { fontSize: 13 } as const;
+const tableCellFontWeightWidthSx = { fontWeight: 700, width: "26%" } as const;
+const tableCellPySx = { py: 1.25 } as const;
+const stackMtFlexWrapSx = { mt: 0.5, flexWrap: "wrap" } as const;
+const stackMtSx = { mt: 0.75 } as const;
+const checkCircleOutlineIconFontSizeSx = { fontSize: "14px !important" } as const;
+const checkOutlinedIconFontSizeSx = { fontSize: "13px !important" } as const;
+const tableCellPySx2 = { py: 1 } as const;
+const buttonOutlinedFontSizeTextTransformSx = { fontSize: "0.72rem", textTransform: "none", borderRadius: 1.5, px: 1.25, height: 32, flexShrink: 0 } as const;
+const unfoldMoreIconFontSizeSx = { fontSize: 14 } as const;
+const tableContainerMaxHeightSx = { maxHeight: 520 } as const;
+const tableCellFontWeightWidthSx2 = { fontWeight: 700, width: "42%" } as const;
+const tableCellFontWeightWidthSx3 = { fontWeight: 700, width: "32%" } as const;
+const boxLayoutSx = { color: "text.secondary", display: "flex", alignItems: "center" } as const;
+const keyboardArrowDownIconFontSizeSx = { fontSize: 18 } as const;
+const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: "primary.main", textTransform: "uppercase", letterSpacing: 0.6 } as const;
+const chipHeightFontSizeSx = { height: 20, fontSize: "0.68rem", fontWeight: 700 } as const;
+const typographyCaptionColorFontSizeSx = { color: "text.secondary", fontSize: "0.72rem", fontStyle: "italic", ml: 1 } as const;
+const buttonOutlinedFontSizePySx = { fontSize: "0.68rem", py: 0.25, px: 0.75, minWidth: 0, textTransform: "none", borderRadius: 1 } as const;
+const LibIuhButtonOutlinedFontSizePy = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonOutlinedFontSizePySx)) as typeof LibIuhButton;
+const tableCellPyPlSx = { py: 1.1, pl: 3.5 } as const;
+const typographyBody2FontWeightFontSizeSx2 = { fontWeight: 600, fontSize: "0.85rem", color: "text.primary" } as const;
+const typographyCaptionColorFontFamilySx = { color: "text.secondary", fontFamily: "monospace", fontSize: "0.72rem" } as const;
+const tableCellPySx3 = { py: 1.1 } as const;
+const toggleButtonGroupHeightSx = {
+  height: 26,
+  "& .MuiToggleButton-root": {
+    px: 1.25,
+    py: 0,
+    fontSize: "0.72rem",
+    fontWeight: 700,
+    textTransform: "none",
+  },
+} as const;
+const infoOutlinedIconColorMtSx = { color: "primary.main", mt: 0.2 } as const;
+const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "text.primary" } as const;
+const typographyCaptionColorDisplaySx = { color: "text.secondary", display: "block", mt: 0.5, lineHeight: 1.6 } as const;
+const buttonContainedTextTransformFontWeightSx2 = {
+  textTransform: "none",
+  fontWeight: 700,
+  borderRadius: 1.5,
+  px: 3,
+  flexShrink: 0,
+  boxShadow: "0 2px 8px rgba(48, 79, 254,0.3)",
+  whiteSpace: "nowrap",
+} as const;
 
 export interface UserOverridesTabProps {
   staffList: ScheduleStaff[];
@@ -145,24 +219,14 @@ export function UserOverridesTab({
   };
 
   return (
-    <Stack spacing={2.5}>
+    <LibIuhStack spacing={2.5}>
       {/* ── TOP USER SELECTION & MASTER OVERRIDE TOGGLE ────────────────────── */}
-      <Paper
+      <LibIuhPaper
         variant="outlined"
-        sx={{
-          p: 2.5,
-          borderRadius: 2,
-          borderColor: "divider",
-          bgcolor: "background.paper",
-          display: "flex",
-          flexDirection: { xs: "column", md: "row" },
-          justifyContent: "space-between",
-          alignItems: { xs: "flex-start", md: "center" },
-          gap: 2,
-        }}
+        sx={paperOutlinedLayoutSx}
       >
-        <Stack direction="row" spacing={2} sx={{ alignItems: "center", flex: 1, minWidth: 0 }}>
-          <Box
+        <LibIuhStack direction="row" spacing={2} sx={stackAlignItemsFlexSx}>
+          <LibIuhBox
             sx={{
               width: 42,
               height: 42,
@@ -174,165 +238,149 @@ export function UserOverridesTab({
               flexShrink: 0,
             }}
           >
-            <PersonOutlineOutlinedIcon sx={{ fontSize: 24 }} />
-          </Box>
-          <Box sx={{ flex: 1, maxWidth: 360 }}>
-            <FormControl fullWidth size="small">
-              <InputLabel id="staff-select-label">Chọn nhân viên thư viện</InputLabel>
-              <Select
+            <PersonOutlineOutlinedIcon sx={personOutlineOutlinedIconFontSizeSx} />
+          </LibIuhBox>
+          <LibIuhBox sx={boxFlexMaxWidthSx}>
+            <LibIuhFormControl fullWidth size="small">
+              <LibIuhInputLabel id="staff-select-label">Chọn nhân viên thư viện</LibIuhInputLabel>
+              <LibIuhSelect
                 labelId="staff-select-label"
                 value={selectedUserId}
                 label="Chọn nhân viên thư viện"
                 onChange={(e) => setSelectedUserId(e.target.value)}
-                sx={{ borderRadius: 1.5 }}
+                sx={selectBorderRadiusSx}
               >
                 {staffList.map((st) => (
-                  <MenuItem key={st.id} value={st.id}>
-                    {st.fullName || st.email} ({roles[st.role]?.label || roleLabel(st.role)})
-                  </MenuItem>
+                  <LibIuhMenuItem key={st.id} value={st.id}>
+                    {st.fullName || st.email} ({st.role === "admin" ? "Quản trị viên" : "Thủ thư"})
+                  </LibIuhMenuItem>
                 ))}
-              </Select>
-            </FormControl>
-          </Box>
+              </LibIuhSelect>
+            </LibIuhFormControl>
+          </LibIuhBox>
 
           {selectedStaffMember && (
-            <Chip
+            <LibIuhChip
               size="small"
               label={`Chức vụ: ${roles[selectedStaffMember.role]?.label || roleLabel(selectedStaffMember.role)}`}
-              sx={{
-                fontWeight: 700,
-                borderRadius: 1,
-                bgcolor: "action.hover",
-              }}
+              sx={chipFontWeightBorderRadiusSx}
             />
           )}
-        </Stack>
+        </LibIuhStack>
 
         {/* Master Override Toggle */}
-        <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-          <Box sx={{ textAlign: "right" }}>
-            <Typography variant="body2" sx={{ fontWeight: 700, fontSize: "0.85rem" }}>
+        <LibIuhCenteredStack direction="row" spacing={2}>
+          <LibIuhBox sx={boxTextAlignSx}>
+            <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx}>
               Cấp quyền riêng cho nhân viên này
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
+            </LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.secondary">
               {userOverride.enabled ? "Đang áp dụng đặc quyền riêng" : "Đang áp dụng theo chức vụ"}
-            </Typography>
-          </Box>
-          <Switch
+            </LibIuhTypography>
+          </LibIuhBox>
+          <LibIuhSwitch
             checked={Boolean(userOverride.enabled)}
             onChange={(e) => handleToggleUserOverrideEnabled(e.target.checked)}
             color="primary"
           />
           {userOverride.enabled && (
-            <Button
+            <LibIuhButton
               size="small"
               variant="outlined"
               color="error"
               startIcon={<RestartAltOutlinedIcon />}
               onClick={handleResetUserOverride}
               disabled={saving}
-              sx={{ textTransform: "none", fontWeight: 600, borderRadius: 1.5 }}
+              sx={buttonOutlinedTextTransformFontWeightSx}
             >
               Khôi phục quyền mặc định
-            </Button>
+            </LibIuhButton>
           )}
-        </Stack>
-      </Paper>
+        </LibIuhCenteredStack>
+      </LibIuhPaper>
 
       {!userOverride.enabled ? (
-        <Paper
+        <LibIuhPaper
           variant="outlined"
-          sx={{
-            p: 4,
-            borderRadius: 2,
-            textAlign: "center",
-            borderColor: "divider",
-            bgcolor: "background.paper",
-          }}
+          sx={paperOutlinedPBorderRadiusSx}
         >
-          <Typography variant="body1" sx={{ fontWeight: 700, mb: 0.5 }}>
+          <LibIuhTypography variant="body1" sx={typographyBody1FontWeightMbSx}>
             Nhân viên này đang dùng bộ quyền chuẩn của nhóm [{baseConfig?.label || baseRole}]
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 600, mx: "auto", mb: 2 }}>
+          </LibIuhTypography>
+          <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MaxWidthMxSx}>
             Nếu bạn muốn cấp thêm quyền đặc biệt (ví dụ: giao thêm việc kiểm kê, sửa sách, duyệt phiếu, in thẻ) hoặc tạm khóa một số tính năng riêng cho nhân viên này, hãy nhấn nút bên dưới.
-          </Typography>
-          <Button
+          </LibIuhTypography>
+          <LibIuhButton
             variant="contained"
             size="small"
             onClick={() => handleToggleUserOverrideEnabled(true)}
-            sx={{ textTransform: "none", fontWeight: 700, borderRadius: 1.5 }}
+            sx={buttonContainedTextTransformFontWeightSx}
           >
             Bật thiết lập quyền riêng cho nhân viên
-          </Button>
-        </Paper>
+          </LibIuhButton>
+        </LibIuhPaper>
       ) : (
-        <Stack spacing={2.5}>
+        <LibIuhStack spacing={2.5}>
           {/* CRUD Overrides Table (6 Actions) */}
-          <Paper
+          <LibIuhPaperOutlinedBorderRadiusBorderColor
             variant="outlined"
-            sx={{
-              borderRadius: 2,
-              borderColor: "divider",
-              bgcolor: "background.paper",
-              overflow: "hidden",
-            }}
           >
-            <Box
+            <LibIuhBox
               sx={{
                 px: 2.5,
                 py: 2,
                 borderBottom: 1,
                 borderColor: "divider",
-                bgcolor: isDark ? "background.default" : "#F8FAFC",
+                bgcolor: isDark ? "background.default" : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
               }}
             >
-              <Stack direction={{ xs: "column", md: "row" }} sx={{ justifyContent: "space-between", alignItems: { xs: "flex-start", md: "center" }, gap: 1.5 }}>
-                <Box>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+              <LibIuhStack direction={{ xs: "column", md: "row" }} sx={stackJustifyContentAlignItemsSx}>
+                <LibIuhBox>
+                  <LibIuhBoldText variant="subtitle2">
                     1. Tùy chỉnh thao tác dữ liệu riêng biệt theo 7 Phân hệ (6 Hành động CRUD)
-                  </Typography>
-                  <Typography variant="caption" color="text.secondary">
+                  </LibIuhBoldText>
+                  <LibIuhTypography variant="caption" color="text.secondary">
                     Nhân viên mặc định dùng quyền theo vai trò. Nhấp chuột vào bất kỳ ô nào để cấp thêm (+) hoặc thu hồi (-) quyền riêng.
-                  </Typography>
-                </Box>
+                  </LibIuhTypography>
+                </LibIuhBox>
                 {/* Visual Legend / Guide */}
-                <Stack direction="row" spacing={1.5} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                  <Stack direction="row" spacing={0.6} sx={{ alignItems: "center" }}>
-                    <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "#059669" }} />
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: "#059669", fontSize: "0.72rem" }}>
+                <LibIuhWrappingStack direction="row" spacing={1.5} useFlexGap>
+                  <LibIuhCenteredStack direction="row" spacing={0.6}>
+                    <LibIuhBox sx={boxWidthHeightSx} />
+                    <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx2}>
                       + Cấp riêng
-                    </Typography>
-                  </Stack>
-                  <Stack direction="row" spacing={0.6} sx={{ alignItems: "center" }}>
-                    <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "#DC2626" }} />
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: "#DC2626", fontSize: "0.72rem" }}>
+                    </LibIuhTypography>
+                  </LibIuhCenteredStack>
+                  <LibIuhCenteredStack direction="row" spacing={0.6}>
+                    <LibIuhBox sx={boxWidthHeightSx2} />
+                    <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx3}>
                       - Thu hồi
-                    </Typography>
-                  </Stack>
-                  <Stack direction="row" spacing={0.6} sx={{ alignItems: "center" }}>
-                    <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: isDark ? "#64748B" : "#94A3B8" }} />
-                    <Typography variant="caption" color="text.secondary" sx={{ fontSize: "0.72rem" }}>
+                    </LibIuhTypography>
+                  </LibIuhCenteredStack>
+                  <LibIuhCenteredStack direction="row" spacing={0.6}>
+                    <LibIuhBox sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: isDark ? LIB_IUH_LEGACY_COLORS["#64748B"] : LIB_IUH_LEGACY_COLORS["#94A3B8"] }} />
+                    <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontSizeSx}>
                       Theo vai trò
-                    </Typography>
-                  </Stack>
-                  <Chip
+                    </LibIuhTypography>
+                  </LibIuhCenteredStack>
+                  <LibIuhChip
                     size="small"
-                    icon={<TouchAppOutlinedIcon sx={{ fontSize: 13 }} />}
+                    icon={<TouchAppOutlinedIcon sx={touchAppOutlinedIconFontSizeSx} />}
                     label="Bấm 1 chạm để đổi trạng thái"
                     variant="outlined"
-                    sx={{ height: 22, fontSize: "0.68rem", fontWeight: 600 }}
+                    sx={chipOutlinedHeightFontSizeSx}
                   />
-                </Stack>
-              </Stack>
-            </Box>
+                </LibIuhWrappingStack>
+              </LibIuhStack>
+            </LibIuhBox>
 
-            <TableContainer>
-              <Table size="small">
-                <TableHead>
-                  <TableRow sx={{ bgcolor: isDark ? alpha("#FFFFFF", 0.02) : "#F1F5F9" }}>
-                    <TableCell sx={{ fontWeight: 700, width: "26%" }}>Phân hệ nghiệp vụ & Các màn hình</TableCell>
+            <LibIuhTableContainer>
+              <LibIuhTable size="small">
+                <LibIuhTableHead>
+                  <LibIuhTableRow sx={{ bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.02) : LIB_IUH_LEGACY_COLORS["#F1F5F9"] }}>
+                    <LibIuhTableCell sx={tableCellFontWeightWidthSx}>Phân hệ nghiệp vụ & Các màn hình</LibIuhTableCell>
                     {ALL_ACTIONS.map((act) => (
-                      <TableCell
+                      <LibIuhTableCell
                         key={act}
                         align="center"
                         sx={{
@@ -340,38 +388,38 @@ export function UserOverridesTab({
                           width: "12.3%",
                           color:
                             act === "approve"
-                              ? "#7C3AED"
+                              ? LIB_IUH_LEGACY_COLORS["#7C3AED"]
                               : act === "print"
-                              ? "#0284C7"
+                              ? LIB_IUH_LEGACY_COLORS["#0284C7"]
                               : act === "create"
-                              ? "#16A34A"
+                              ? LIB_IUH_LEGACY_COLORS["#16A34A"]
                               : act === "update"
-                              ? "#D97706"
+                              ? LIB_IUH_LEGACY_COLORS["#D97706"]
                               : act === "delete"
-                              ? "#DC2626"
+                              ? LIB_IUH_LEGACY_COLORS["#DC2626"]
                               : "text.primary",
                         }}
                       >
                         {ACTION_LABELS[act] || act}
                         {act === "approve" && " ✦"}
                         {act === "print" && " 🖨️"}
-                      </TableCell>
+                      </LibIuhTableCell>
                     ))}
-                  </TableRow>
-                </TableHead>
-                <TableBody>
+                  </LibIuhTableRow>
+                </LibIuhTableHead>
+                <LibIuhTableBody>
                   {ALL_RESOURCES.map((res) => {
                     const relatedRoutes = RESOURCE_RELATED_ROUTES[res] || [];
 
                     return (
-                      <TableRow key={res} hover>
-                        <TableCell sx={{ py: 1.25 }}>
-                          <Typography variant="body2" sx={{ fontWeight: 700, fontSize: "0.85rem" }}>
+                      <LibIuhTableRow key={res} hover>
+                        <LibIuhTableCell sx={tableCellPySx}>
+                          <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx}>
                             {RESOURCE_LABELS[res] || res}
-                          </Typography>
-                          <Stack direction="row" spacing={0.5} useFlexGap sx={{ mt: 0.5, flexWrap: "wrap" }}>
+                          </LibIuhTypography>
+                          <LibIuhStack direction="row" spacing={0.5} useFlexGap sx={stackMtFlexWrapSx}>
                             {relatedRoutes.map((r) => (
-                              <Chip
+                              <LibIuhChip
                                 key={r.path}
                                 label={r.label}
                                 size="small"
@@ -381,16 +429,16 @@ export function UserOverridesTab({
                                   fontSize: "0.62rem",
                                   fontWeight: 600,
                                   borderRadius: 0.75,
-                                  bgcolor: isDark ? alpha("#FFFFFF", 0.04) : "#F1F5F9",
+                                  bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.04) : LIB_IUH_LEGACY_COLORS["#F1F5F9"],
                                   borderColor: "divider",
                                   color: "text.secondary",
                                 }}
                               />
                             ))}
-                          </Stack>
+                          </LibIuhStack>
                           {/* Quick row actions */}
-                          <Stack direction="row" spacing={0.5} sx={{ mt: 0.75 }}>
-                            <Button
+                          <LibIuhStack direction="row" spacing={0.5} sx={stackMtSx}>
+                            <LibIuhButton
                               size="small"
                               variant="text"
                               onClick={() => {
@@ -402,16 +450,16 @@ export function UserOverridesTab({
                                 px: 0.5,
                                 minWidth: 0,
                                 textTransform: "none",
-                                color: "#059669",
+                                color: LIB_IUH_LEGACY_COLORS["#059669"],
                                 fontWeight: 700,
-                                bgcolor: alpha("#059669", 0.08),
+                                bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.08),
                                 borderRadius: 1,
-                                "&:hover": { bgcolor: alpha("#059669", 0.16) },
+                                "&:hover": { bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.16) },
                               }}
                             >
                               + Cấp đủ 6 quyền
-                            </Button>
-                            <Button
+                            </LibIuhButton>
+                            <LibIuhButton
                               size="small"
                               variant="text"
                               onClick={() => {
@@ -424,15 +472,15 @@ export function UserOverridesTab({
                                 minWidth: 0,
                                 textTransform: "none",
                                 color: "text.secondary",
-                                bgcolor: isDark ? alpha("#FFFFFF", 0.05) : "#F1F5F9",
+                                bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.05) : LIB_IUH_LEGACY_COLORS["#F1F5F9"],
                                 borderRadius: 1,
                                 "&:hover": { bgcolor: "action.hover" },
                               }}
                             >
                               Về mặc định
-                            </Button>
-                          </Stack>
-                        </TableCell>
+                            </LibIuhButton>
+                          </LibIuhStack>
+                        </LibIuhTableCell>
                       {ALL_ACTIONS.map((act) => {
                         const isGranted = userOverride.grantedCrud?.[res]?.[act] === true;
                         const isRevoked = userOverride.revokedCrud?.[res]?.[act] === true;
@@ -461,31 +509,31 @@ export function UserOverridesTab({
 
                         if (currentVal === "grant") {
                           chipLabel = "+ Cấp quyền";
-                          chipIcon = <CheckCircleOutlineIcon sx={{ fontSize: "14px !important" }} />;
+                          chipIcon = <CheckCircleOutlineIcon sx={checkCircleOutlineIconFontSizeSx} />;
                           tooltipText = `[Đặc quyền riêng]: Đã cấp thêm quyền "${ACTION_LABELS[act]}" cho phân hệ này. Bấm để chuyển sang Thu hồi (-)`;
                           chipSx = {
-                            bgcolor: isDark ? alpha("#059669", 0.3) : alpha("#059669", 0.16),
+                            bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.3) : alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.16),
                             border: `1.5px solid #059669`,
-                            color: isDark ? "#6EE7B7" : "#047857",
-                            fontWeight: 800,
-                            boxShadow: `0 1px 3px ${alpha("#059669", 0.25)}`,
+                            color: isDark ? LIB_IUH_LEGACY_COLORS["#6EE7B7"] : LIB_IUH_LEGACY_COLORS["#047857"],
+                            fontWeight: 700,
+                            boxShadow: `0 1px 3px ${alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.25)}`,
                             "&:hover": {
-                              bgcolor: isDark ? alpha("#059669", 0.45) : alpha("#059669", 0.26),
+                              bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.45) : alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.26),
                               transform: "translateY(-1px)",
                             },
                           };
                         } else if (currentVal === "revoke") {
                           chipLabel = "- Thu hồi";
-                          chipIcon = <BlockOutlinedIcon sx={{ fontSize: "14px !important" }} />;
+                          chipIcon = <BlockOutlinedIcon sx={checkCircleOutlineIconFontSizeSx} />;
                           tooltipText = `[Chặn quyền]: Đã thu hồi quyền "${ACTION_LABELS[act]}" của nhân viên này. Bấm để trở về Mặc định`;
                           chipSx = {
-                            bgcolor: isDark ? alpha("#DC2626", 0.3) : alpha("#DC2626", 0.16),
+                            bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#DC2626"], 0.3) : alpha(LIB_IUH_LEGACY_COLORS["#DC2626"], 0.16),
                             border: `1.5px solid #DC2626`,
-                            color: isDark ? "#FCA5A5" : "#B91C1C",
-                            fontWeight: 800,
-                            boxShadow: `0 1px 3px ${alpha("#DC2626", 0.25)}`,
+                            color: isDark ? LIB_IUH_LEGACY_COLORS["#FCA5A5"] : LIB_IUH_LEGACY_COLORS["#B91C1C"],
+                            fontWeight: 700,
+                            boxShadow: `0 1px 3px ${alpha(LIB_IUH_LEGACY_COLORS["#DC2626"], 0.25)}`,
                             "&:hover": {
-                              bgcolor: isDark ? alpha("#DC2626", 0.45) : alpha("#DC2626", 0.26),
+                              bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#DC2626"], 0.45) : alpha(LIB_IUH_LEGACY_COLORS["#DC2626"], 0.26),
                               transform: "translateY(-1px)",
                             },
                           };
@@ -493,33 +541,33 @@ export function UserOverridesTab({
                           // Inherit from role baseline
                           if (baseVal) {
                             chipLabel = "Mặc định (Có)";
-                            chipIcon = <CheckOutlinedIcon sx={{ fontSize: "13px !important" }} />;
+                            chipIcon = <CheckOutlinedIcon sx={checkOutlinedIconFontSizeSx} />;
                             tooltipText = `Mặc định theo chức vụ [${baseConfig?.label || baseRole}]: ĐƯỢC PHÉP. Bấm để Cấp riêng (+)`;
                             chipSx = {
-                              bgcolor: isDark ? alpha("#10B981", 0.08) : alpha("#10B981", 0.06),
-                              border: `1px solid ${isDark ? alpha("#10B981", 0.25) : alpha("#10B981", 0.35)}`,
-                              color: isDark ? "#34D399" : "#059669",
+                              bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.08) : alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.06),
+                              border: `1px solid ${isDark ? alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.25) : alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.35)}`,
+                              color: isDark ? LIB_IUH_LEGACY_COLORS["#34D399"] : LIB_IUH_LEGACY_COLORS["#059669"],
                               fontWeight: 600,
                               opacity: 0.85,
                               "&:hover": {
                                 opacity: 1,
-                                bgcolor: isDark ? alpha("#10B981", 0.16) : alpha("#10B981", 0.12),
+                                bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.16) : alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.12),
                                 transform: "translateY(-1px)",
                               },
                             };
                           } else {
                             chipLabel = "Mặc định (—)";
-                            chipIcon = <RemoveOutlinedIcon sx={{ fontSize: "13px !important" }} />;
+                            chipIcon = <RemoveOutlinedIcon sx={checkOutlinedIconFontSizeSx} />;
                             tooltipText = `Mặc định theo chức vụ [${baseConfig?.label || baseRole}]: CHƯA CÓ. Bấm để Cấp riêng (+)`;
                             chipSx = {
-                              bgcolor: isDark ? alpha("#64748B", 0.08) : alpha("#64748B", 0.06),
-                              border: `1px solid ${isDark ? alpha("#64748B", 0.2) : alpha("#64748B", 0.25)}`,
+                              bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#64748B"], 0.08) : alpha(LIB_IUH_LEGACY_COLORS["#64748B"], 0.06),
+                              border: `1px solid ${isDark ? alpha(LIB_IUH_LEGACY_COLORS["#64748B"], 0.2) : alpha(LIB_IUH_LEGACY_COLORS["#64748B"], 0.25)}`,
                               color: "text.secondary",
                               fontWeight: 500,
                               opacity: 0.75,
                               "&:hover": {
                                 opacity: 1,
-                                bgcolor: isDark ? alpha("#64748B", 0.16) : alpha("#64748B", 0.12),
+                                bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#64748B"], 0.16) : alpha(LIB_IUH_LEGACY_COLORS["#64748B"], 0.12),
                                 transform: "translateY(-1px)",
                               },
                             };
@@ -527,9 +575,9 @@ export function UserOverridesTab({
                         }
 
                         return (
-                          <TableCell key={act} align="center" sx={{ py: 1 }}>
-                            <Tooltip title={tooltipText} arrow placement="top">
-                              <Chip
+                          <LibIuhTableCell key={act} align="center" sx={tableCellPySx2}>
+                            <LibIuhTooltip title={tooltipText} arrow placement="top">
+                              <LibIuhChip
                                 icon={chipIcon}
                                 label={chipLabel}
                                 size="small"
@@ -545,35 +593,29 @@ export function UserOverridesTab({
                                   ...chipSx,
                                 }}
                               />
-                            </Tooltip>
-                          </TableCell>
+                            </LibIuhTooltip>
+                          </LibIuhTableCell>
                         );
                       })}
-                    </TableRow>
+                    </LibIuhTableRow>
                   );
                 })}
-              </TableBody>
-              </Table>
-            </TableContainer>
-          </Paper>
+              </LibIuhTableBody>
+              </LibIuhTable>
+            </LibIuhTableContainer>
+          </LibIuhPaperOutlinedBorderRadiusBorderColor>
 
           {/* Route Overrides Table (Categorized with Batch Actions) */}
-          <Paper
+          <LibIuhPaperOutlinedBorderRadiusBorderColor
             variant="outlined"
-            sx={{
-              borderRadius: 2,
-              borderColor: "divider",
-              bgcolor: "background.paper",
-              overflow: "hidden",
-            }}
           >
-            <Box
+            <LibIuhBox
               sx={{
                 px: 2.5,
                 py: 1.75,
                 borderBottom: 1,
                 borderColor: "divider",
-                bgcolor: isDark ? "background.default" : "#F8FAFC",
+                bgcolor: isDark ? "background.default" : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
                 display: "flex",
                 flexDirection: { xs: "column", sm: "row" },
                 justifyContent: "space-between",
@@ -581,37 +623,37 @@ export function UserOverridesTab({
                 gap: 1.5,
               }}
             >
-              <Box>
-                <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+              <LibIuhBox>
+                <LibIuhBoldText variant="subtitle2">
                   2. Tùy chỉnh quyền mở màn hình chức năng (Theo 5 nhóm hệ thống)
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
+                </LibIuhBoldText>
+                <LibIuhTypography variant="caption" color="text.secondary">
                   Mở thêm hoặc tạm ẩn các mục trên menu làm việc riêng của nhân viên này
-                </Typography>
-              </Box>
+                </LibIuhTypography>
+              </LibIuhBox>
 
-              <Button
+              <LibIuhButton
                 size="small"
                 variant="outlined"
                 color="inherit"
-                startIcon={areAllCollapsed ? <UnfoldMoreIcon sx={{ fontSize: 14 }} /> : <UnfoldLessIcon sx={{ fontSize: 14 }} />}
+                startIcon={areAllCollapsed ? <UnfoldMoreIcon sx={unfoldMoreIconFontSizeSx} /> : <UnfoldLessIcon sx={unfoldMoreIconFontSizeSx} />}
                 onClick={handleToggleAllCollapse}
-                sx={{ fontSize: "0.72rem", textTransform: "none", borderRadius: 1.5, px: 1.25, height: 32, flexShrink: 0 }}
+                sx={buttonOutlinedFontSizeTextTransformSx}
               >
                 {areAllCollapsed ? "Mở rộng tất cả" : "Thu gọn tất cả"}
-              </Button>
-            </Box>
+              </LibIuhButton>
+            </LibIuhBox>
 
-            <TableContainer sx={{ maxHeight: 520 }}>
-              <Table size="small" stickyHeader>
-                <TableHead>
-                  <TableRow sx={{ bgcolor: isDark ? alpha("#FFFFFF", 0.02) : "#F1F5F9" }}>
-                    <TableCell sx={{ fontWeight: 700, width: "42%" }}>Màn hình chức năng</TableCell>
-                    <TableCell sx={{ fontWeight: 700, width: "26%" }}>Mặc định theo chức vụ</TableCell>
-                    <TableCell align="center" sx={{ fontWeight: 700, width: "32%" }}>Thiết lập riêng cho nhân viên</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
+            <LibIuhTableContainer sx={tableContainerMaxHeightSx}>
+              <LibIuhTable size="small" stickyHeader>
+                <LibIuhTableHead>
+                  <LibIuhTableRow sx={{ bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.02) : LIB_IUH_LEGACY_COLORS["#F1F5F9"] }}>
+                    <LibIuhTableCell sx={tableCellFontWeightWidthSx2}>Màn hình chức năng</LibIuhTableCell>
+                    <LibIuhTableCell sx={tableCellFontWeightWidthSx}>Mặc định theo chức vụ</LibIuhTableCell>
+                    <LibIuhTableCell align="center" sx={tableCellFontWeightWidthSx3}>Thiết lập riêng cho nhân viên</LibIuhTableCell>
+                  </LibIuhTableRow>
+                </LibIuhTableHead>
+                <LibIuhTableBody>
                   {(Object.keys(routesByCategory) as RouteCategory[]).map((categoryKey) => {
                     const categoryRoutes = routesByCategory[categoryKey] || [];
                     if (categoryRoutes.length === 0) return null;
@@ -620,84 +662,81 @@ export function UserOverridesTab({
                     return (
                       <React.Fragment key={categoryKey}>
                         {/* Category Group Header */}
-                        <TableRow
+                        <LibIuhTableRow
                           sx={{
-                            bgcolor: isDark ? alpha("#38BDF8", 0.08) : alpha("#0284C7", 0.05),
+                            bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#38BDF8"], 0.08) : alpha(LIB_IUH_LEGACY_COLORS["#0284C7"], 0.05),
                             userSelect: "none",
                           }}
                         >
-                          <TableCell
+                          <LibIuhTableCell
                             colSpan={3}
                             sx={{
                               py: 1,
                               px: 2.5,
                               cursor: "pointer",
                               "&:hover": {
-                                bgcolor: isDark ? alpha("#38BDF8", 0.12) : alpha("#0284C7", 0.09),
+                                bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#38BDF8"], 0.12) : alpha(LIB_IUH_LEGACY_COLORS["#0284C7"], 0.09),
                               },
                             }}
                             onClick={() => toggleCategoryCollapse(categoryKey)}
                           >
-                            <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
-                              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                                <Box sx={{ color: "text.secondary", display: "flex", alignItems: "center" }}>
+                            <LibIuhSpacedStack direction="row">
+                              <LibIuhCenteredStack direction="row" spacing={1}>
+                                <LibIuhBox sx={boxLayoutSx}>
                                   {isCollapsed ? (
-                                    <KeyboardArrowDownIcon sx={{ fontSize: 18 }} />
+                                    <KeyboardArrowDownIcon sx={keyboardArrowDownIconFontSizeSx} />
                                   ) : (
-                                    <KeyboardArrowUpIcon sx={{ fontSize: 18 }} />
+                                    <KeyboardArrowUpIcon sx={keyboardArrowDownIconFontSizeSx} />
                                   )}
-                                </Box>
-                                <Typography variant="caption" sx={{ fontWeight: 800, color: "primary.main", textTransform: "uppercase", letterSpacing: 0.6 }}>
+                                </LibIuhBox>
+                                <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
                                   {CATEGORY_LABELS[categoryKey]}
-                                </Typography>
-                                <Chip
+                                </LibIuhTypography>
+                                <LibIuhChip
                                   size="small"
                                   label={`${categoryRoutes.length} màn hình`}
-                                  sx={{ height: 20, fontSize: "0.68rem", fontWeight: 700 }}
+                                  sx={chipHeightFontSizeSx}
                                 />
                                 {isCollapsed && (
-                                  <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.72rem", fontStyle: "italic", ml: 1 }}>
+                                  <LibIuhTypography variant="caption" sx={typographyCaptionColorFontSizeSx}>
                                     (Bấm để xem chi tiết)
-                                  </Typography>
+                                  </LibIuhTypography>
                                 )}
-                              </Stack>
+                              </LibIuhCenteredStack>
 
                               {/* Batch Actions for Category */}
-                              <Stack
+                              <LibIuhStack
                                 direction="row"
                                 spacing={0.75}
                                 onClick={(e) => e.stopPropagation()}
                               >
-                                <Button
+                                <LibIuhButtonOutlinedFontSizePy
                                   size="small"
                                   variant="outlined"
                                   onClick={() => handleSetCategoryRouteState(categoryKey, "inherit")}
-                                  sx={{ fontSize: "0.68rem", py: 0.25, px: 0.75, minWidth: 0, textTransform: "none", borderRadius: 1 }}
                                 >
                                   Theo vai trò cả nhóm
-                                </Button>
-                                <Button
+                                </LibIuhButtonOutlinedFontSizePy>
+                                <LibIuhButtonOutlinedFontSizePy
                                   size="small"
                                   variant="outlined"
                                   color="success"
                                   onClick={() => handleSetCategoryRouteState(categoryKey, "grant")}
-                                  sx={{ fontSize: "0.68rem", py: 0.25, px: 0.75, minWidth: 0, textTransform: "none", borderRadius: 1 }}
                                 >
                                   Cấp quyền cả nhóm (+)
-                                </Button>
-                                <Button
+                                </LibIuhButtonOutlinedFontSizePy>
+                                <LibIuhButtonOutlinedFontSizePy
                                   size="small"
                                   variant="outlined"
                                   color="error"
                                   onClick={() => handleSetCategoryRouteState(categoryKey, "revoke")}
-                                  sx={{ fontSize: "0.68rem", py: 0.25, px: 0.75, minWidth: 0, textTransform: "none", borderRadius: 1 }}
                                 >
                                   Thu hồi cả nhóm (-)
-                                </Button>
-                              </Stack>
-                            </Stack>
-                          </TableCell>
-                        </TableRow>
+                                </LibIuhButtonOutlinedFontSizePy>
+                              </LibIuhStack>
+                            </LibIuhSpacedStack>
+                          </LibIuhTableCell>
+                        </LibIuhTableRow>
 
                         {/* Individual Route Rows */}
                         {!isCollapsed &&
@@ -713,17 +752,17 @@ export function UserOverridesTab({
                           const isBaseAllowed = (baseConfig?.allowedPages || []).includes(route.path);
 
                           return (
-                            <TableRow key={route.path} hover>
-                              <TableCell sx={{ py: 1.1, pl: 3.5 }}>
-                                <Typography variant="body2" sx={{ fontWeight: 600, fontSize: "0.85rem", color: "text.primary" }}>
+                            <LibIuhTableRow key={route.path} hover>
+                              <LibIuhTableCell sx={tableCellPyPlSx}>
+                                <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx2}>
                                   {route.label}
-                                </Typography>
-                                <Typography variant="caption" sx={{ color: "text.secondary", fontFamily: "monospace", fontSize: "0.72rem" }}>
+                                </LibIuhTypography>
+                                <LibIuhTypography variant="caption" sx={typographyCaptionColorFontFamilySx}>
                                   {route.path}
-                                </Typography>
-                              </TableCell>
-                              <TableCell sx={{ py: 1.1 }}>
-                                <Chip
+                                </LibIuhTypography>
+                              </LibIuhTableCell>
+                              <LibIuhTableCell sx={tableCellPySx3}>
+                                <LibIuhChip
                                   size="small"
                                   label={isBaseAllowed ? "Được mở" : "Không được mở"}
                                   sx={{
@@ -731,82 +770,73 @@ export function UserOverridesTab({
                                     fontSize: "0.68rem",
                                     fontWeight: 700,
                                     borderRadius: 1,
-                                    bgcolor: isBaseAllowed ? alpha("#059669", 0.1) : alpha("#64748B", 0.1),
-                                    color: isBaseAllowed ? "#059669" : "#64748B",
+                                    bgcolor: isBaseAllowed ? alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.1) : alpha(LIB_IUH_LEGACY_COLORS["#64748B"], 0.1),
+                                    color: isBaseAllowed ? LIB_IUH_LEGACY_COLORS["#059669"] : LIB_IUH_LEGACY_COLORS["#64748B"],
                                   }}
                                 />
-                              </TableCell>
-                              <TableCell align="center" sx={{ py: 1.1 }}>
-                                <ToggleButtonGroup
+                              </LibIuhTableCell>
+                              <LibIuhTableCell align="center" sx={tableCellPySx3}>
+                                <LibIuhToggleButtonGroup
                                   size="small"
                                   exclusive
                                   value={currentVal}
                                   onChange={(_, val) => val && handleSetUserRouteState(route.path, val)}
-                                  sx={{
-                                    height: 26,
-                                    "& .MuiToggleButton-root": {
-                                      px: 1.25,
-                                      py: 0,
-                                      fontSize: "0.72rem",
-                                      fontWeight: 700,
-                                      textTransform: "none",
-                                    },
-                                  }}
+                                  sx={toggleButtonGroupHeightSx}
                                 >
-                                  <ToggleButton value="inherit">
+                                  <LibIuhToggleButton value="inherit">
                                     Theo chức vụ
-                                  </ToggleButton>
-                                  <ToggleButton
+                                  </LibIuhToggleButton>
+                                  <LibIuhToggleButton
                                     value="grant"
                                     sx={{
                                       "&.Mui-selected": {
-                                        bgcolor: alpha("#059669", 0.15),
-                                        color: "#059669",
+                                        bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.15),
+                                        color: LIB_IUH_LEGACY_COLORS["#059669"],
                                       },
                                     }}
                                   >
                                     Cho phép (+)
-                                  </ToggleButton>
-                                  <ToggleButton
+                                  </LibIuhToggleButton>
+                                  <LibIuhToggleButton
                                     value="revoke"
                                     sx={{
                                       "&.Mui-selected": {
-                                        bgcolor: alpha("#DC2626", 0.15),
-                                        color: "#DC2626",
+                                        bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#DC2626"], 0.15),
+                                        color: LIB_IUH_LEGACY_COLORS["#DC2626"],
                                       },
                                     }}
                                   >
                                     Tạm khóa (-)
-                                  </ToggleButton>
-                                </ToggleButtonGroup>
-                              </TableCell>
-                            </TableRow>
+                                  </LibIuhToggleButton>
+                                </LibIuhToggleButtonGroup>
+                              </LibIuhTableCell>
+                            </LibIuhTableRow>
                           );
                         })}
                       </React.Fragment>
                     );
                   })}
-                </TableBody>
-              </Table>
-            </TableContainer>
-          </Paper>
+                </LibIuhTableBody>
+              </LibIuhTable>
+            </LibIuhTableContainer>
+          </LibIuhPaperOutlinedBorderRadiusBorderColor>
 
           {/* Guide & Sticky Floating Save Bar */}
-          <Paper
+          <LibIuhPaper
             elevation={4}
             sx={{
               p: 2,
-              borderRadius: 2.5,
+              borderRadius: 1,
               border: "1px solid",
               borderColor: alpha(primaryColor, 0.25),
-              bgcolor: isDark ? alpha("#1E293B", 0.95) : alpha("#FFFFFF", 0.95),
+              bgcolor: isDark ? alpha(LIB_IUH_LEGACY_COLORS["#1E293B"], 0.95) : alpha(LIB_IUH_COLORS.white, 0.95),
               backdropFilter: "blur(12px)",
               position: "sticky",
               bottom: 16,
               zIndex: 10,
               boxShadow: isDark
                 ? "0 8px 32px rgba(0,0,0,0.6)"
-                : "0 8px 30px rgba(139,0,0,0.12)",
+                : "0 8px 30px rgba(48, 79, 254,0.12)",
               display: "flex",
               flexDirection: { xs: "column", sm: "row" },
               justifyContent: "space-between",
@@ -814,42 +844,34 @@ export function UserOverridesTab({
               gap: 2,
             }}
           >
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
-              <InfoOutlinedIcon sx={{ color: "primary.main", mt: 0.2 }} />
-              <Box>
-                <Typography variant="body2" sx={{ fontWeight: 700, color: "text.primary" }}>
+            <LibIuhStartAlignedStack direction="row" spacing={1.5}>
+              <InfoOutlinedIcon sx={infoOutlinedIconColorMtSx} />
+              <LibIuhBox>
+                <LibIuhTypography variant="body2" sx={typographyBody2FontWeightColorSx}>
                   Phân biệt Quyền Chức vụ (Tab 1) và Quyền Riêng Nhân viên (Tab 2):
-                </Typography>
-                <Typography variant="caption" sx={{ color: "text.secondary", display: "block", mt: 0.5, lineHeight: 1.6 }}>
+                </LibIuhTypography>
+                <LibIuhTypography variant="caption" sx={typographyCaptionColorDisplaySx}>
                   • <strong>Tab 1 (Chức vụ):</strong> Thay đổi ở Tab 1 sẽ áp dụng cho <strong>tất cả nhân viên</strong> thuộc chức vụ đó (cả Staff A, Staff B,...).<br />
                   • <strong>Tab 2 (Nhân viên):</strong> Chỉ áp dụng đặc quyền riêng cho <strong>{selectedStaffMember?.fullName || "nhân viên này"}</strong>. Các nhân viên khác vẫn áp dụng theo chức vụ gốc.
-                </Typography>
-              </Box>
-            </Stack>
+                </LibIuhTypography>
+              </LibIuhBox>
+            </LibIuhStartAlignedStack>
 
-            <Button
+            <LibIuhButton
               size="medium"
               variant="contained"
               color="primary"
-              startIcon={saving ? <CircularProgress size={16} color="inherit" /> : <SaveOutlinedIcon />}
+              startIcon={saving ? <LibIuhCircularProgress size={16} color="inherit" /> : <SaveOutlinedIcon />}
               onClick={handleSaveUserOverride}
               disabled={saving}
-              sx={{
-                textTransform: "none",
-                fontWeight: 700,
-                borderRadius: 1.5,
-                px: 3,
-                flexShrink: 0,
-                boxShadow: "0 2px 8px rgba(139,0,0,0.3)",
-                whiteSpace: "nowrap",
-              }}
+              sx={buttonContainedTextTransformFontWeightSx2}
             >
               {saving ? "Đang lưu..." : `Lưu quyền riêng [${selectedStaffMember?.fullName || "nhân viên"}]`}
-            </Button>
-          </Paper>
-        </Stack>
+            </LibIuhButton>
+          </LibIuhPaper>
+        </LibIuhStack>
       )}
-    </Stack>
+    </LibIuhStack>
   );
 }
 

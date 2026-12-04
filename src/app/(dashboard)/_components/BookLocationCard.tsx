@@ -1,18 +1,11 @@
 "use client";
 
+
+
+import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhButton, LibIuhCard, LibIuhCardContent, LibIuhChip, LibIuhDialog, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhTypography, LibIuhBoldText, LibIuhInlineRow } from "@/shared/primitives";
 import { useState } from "react";
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Chip,
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  IconButton,
-  Typography,
-} from "@mui/material";
+
 import CloseIcon from "@mui/icons-material/Close";
 import LocationOnIcon from "@mui/icons-material/LocationOnOutlined";
 import MapIcon from "@mui/icons-material/MapOutlined";
@@ -20,8 +13,43 @@ import ViewInArIcon from "@mui/icons-material/ViewInArOutlined";
 import dynamic from "next/dynamic";
 import type { BookCardData } from "./BookCard";
 
-const VRViewer = dynamic(
-  () => import("@/app/library/vr-tour/_components/VRViewer"),
+const dialogTitleLayoutSx2 = { m: 0, p: 2, display: "flex", justifyContent: "space-between", alignItems: "center", bgcolor: LIB_IUH_LEGACY_COLORS["#0F172A"], color: "white" } as const;
+
+const cardMaxWidthBorderSx = {
+  maxWidth: 360,
+  border: "1px solid",
+  borderColor: "divider",
+  borderRadius: 2,
+  overflow: "hidden",
+  my: 1,
+} as const;
+const cardContentPSx = { p: 2 } as const;
+const typographyH6FontWeightMbSx = { fontWeight: 600, mb: 0.5 } as const;
+const typographyBody2MbSx = { mb: 1 } as const;
+const boxDisplayFlexWrapSx = { display: "flex", flexWrap: "wrap", gap: 0.5, mb: 1 } as const;
+const boxLayoutSx = {
+  display: "flex",
+  alignItems: "center",
+  gap: 0.5,
+  mt: 1,
+  p: 1,
+  bgcolor: "action.hover",
+  borderRadius: 1,
+} as const;
+const chipOutlinedMlSx = { ml: "auto" } as const;
+const buttonOutlinedMtSx = { mt: 1.5 } as const;
+const dialogTitleLayoutSx = { display: "flex", alignItems: "center", justifyContent: "space-between" } as const;
+const boxPTextAlignSx = {
+  p: 4,
+  textAlign: "center",
+  color: "text.secondary",
+} as const;
+const mapIconFontSizeMbSx = { fontSize: 48, mb: 1, opacity: 0.4 } as const;
+const iconButtonColorSx = { color: "white" } as const;
+const dialogContentPOverflowSx = { p: 0, overflow: "hidden" } as const;
+
+const LibIuhVRViewer = dynamic(
+  () => import("@/shared/LibIuhVRViewer"),
   { ssr: false }
 );
 
@@ -38,92 +66,77 @@ export default function BookLocationCard({ data }: BookLocationCardProps) {
 
   return (
     <>
-      <Card
-        sx={{
-          maxWidth: 360,
-          border: "1px solid",
-          borderColor: "divider",
-          borderRadius: 2,
-          overflow: "hidden",
-          my: 1,
-        }}
+      <LibIuhCard
+        sx={cardMaxWidthBorderSx}
       >
-        <CardContent sx={{ p: 2 }}>
-          <Typography variant="h6" component="h3" sx={{ fontWeight: 600, mb: 0.5 }}>
+        <LibIuhCardContent sx={cardContentPSx}>
+          <LibIuhTypography variant="h6" component="h3" sx={typographyH6FontWeightMbSx}>
             {data.title}
-          </Typography>
+          </LibIuhTypography>
 
           {data.author && (
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+            <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MbSx}>
               Tác giả: {data.author}
-            </Typography>
+            </LibIuhTypography>
           )}
 
-          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5, mb: 1 }}>
+          <LibIuhBox sx={boxDisplayFlexWrapSx}>
             {data.isbn && (
-              <Chip label={`ISBN: ${data.isbn}`} size="small" variant="outlined" />
+              <LibIuhChip label={`ISBN: ${data.isbn}`} size="small" variant="outlined" />
             )}
             {data.categories && (
-              <Chip label={data.categories} size="small" color="primary" variant="outlined" />
+              <LibIuhChip label={data.categories} size="small" color="primary" variant="outlined" />
             )}
             {data.source && (
-              <Chip
+              <LibIuhChip
                 label={data.source === "database" ? "Trong thư viện" : "Google Books"}
                 size="small"
                 color={data.source === "database" ? "success" : "info"}
               />
             )}
-          </Box>
+          </LibIuhBox>
 
           {data.shelf_location && (
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 0.5,
-                mt: 1,
-                p: 1,
-                bgcolor: "action.hover",
-                borderRadius: 1,
-              }}
+            <LibIuhBox
+              sx={boxLayoutSx}
             >
               <LocationOnIcon fontSize="small" color="primary" />
-              <Typography variant="body2" color="text.secondary">
+              <LibIuhTypography variant="body2" color="text.secondary">
                 Vị trí: <strong>{data.shelf_location}</strong>
-              </Typography>
+              </LibIuhTypography>
               {floorLabel && (
-                <Chip label={floorLabel} size="small" variant="outlined" sx={{ ml: "auto" }} />
+                <LibIuhChip label={floorLabel} size="small" variant="outlined" sx={chipOutlinedMlSx} />
               )}
-            </Box>
+            </LibIuhBox>
           )}
 
-          <Button
+          <LibIuhButton
             variant="outlined"
             size="small"
             startIcon={<MapIcon />}
             onClick={() => setMapOpen(true)}
             fullWidth
-            sx={{ mt: 1.5 }}
+            sx={buttonOutlinedMtSx}
             disabled={!floorLabel}
           >
             Xem trên bản đồ
-          </Button>
+          </LibIuhButton>
           {data.shelf_location ? (
-            <Button
+            <LibIuhButton
               variant="contained"
               size="small"
               startIcon={<ViewInArIcon />}
               onClick={() => setVrOpen(true)}
               fullWidth
-              sx={{ mt: 1, background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", "&:hover": { background: "linear-gradient(135deg, #059669 0%, #047857 100%)" } }}
+              sx={{ mt: 1, background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#10B981"]} 0%, ${LIB_IUH_LEGACY_COLORS["#059669"]} 100%)`, "&:hover": { background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)` } }}
             >
               Chỉ đường 3D
-            </Button>
+            </LibIuhButton>
           ) : null}
-        </CardContent>
-      </Card>
+        </LibIuhCardContent>
+      </LibIuhCard>
 
-      <Dialog
+      <LibIuhDialog
         open={mapOpen}
         onClose={() => setMapOpen(false)}
         maxWidth="md"
@@ -131,49 +144,45 @@ export default function BookLocationCard({ data }: BookLocationCardProps) {
         slotProps={{ paper: { sx: { borderRadius: 2 } } }}
       >
         <>
-          <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <LibIuhDialogTitle sx={dialogTitleLayoutSx}>
+            <LibIuhInlineRow>
               <MapIcon color="primary" />
-              <Typography variant="h6" sx={{ fontWeight: 700 }}>
+              <LibIuhBoldText variant="h6">
                 {data.title} — {floorLabel || "Bản đồ thư viện"}
-              </Typography>
-            </Box>
-            <IconButton onClick={() => setMapOpen(false)} size="small">
+              </LibIuhBoldText>
+            </LibIuhInlineRow>
+            <LibIuhIconButton onClick={() => setMapOpen(false)} size="small">
               <CloseIcon />
-            </IconButton>
-          </DialogTitle>
-          <DialogContent>
-            <Box
-              sx={{
-                p: 4,
-                textAlign: "center",
-                color: "text.secondary",
-              }}
+            </LibIuhIconButton>
+          </LibIuhDialogTitle>
+          <LibIuhDialogContent>
+            <LibIuhBox
+              sx={boxPTextAlignSx}
             >
-              <MapIcon sx={{ fontSize: 48, mb: 1, opacity: 0.4 }} />
-              <Typography variant="body1" sx={{ mb: 1 }}>
+              <MapIcon sx={mapIconFontSizeMbSx} />
+              <LibIuhTypography variant="body1" sx={typographyBody2MbSx}>
                 Bản đồ tầng đang được tải
-              </Typography>
-              <Typography variant="body2">
+              </LibIuhTypography>
+              <LibIuhTypography variant="body2">
                 Sách nằm tại vị trí <strong>{data.shelf_location}</strong>
                 {floorLabel ? ` (${floorLabel})` : ""}
-              </Typography>
-            </Box>
-          </DialogContent>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhDialogContent>
         </>
-      </Dialog>
+      </LibIuhDialog>
 
-      <Dialog open={vrOpen} onClose={() => setVrOpen(false)} maxWidth="lg" fullWidth fullScreen>
-        <DialogTitle sx={{ m: 0, p: 2, display: "flex", justifyContent: "space-between", alignItems: "center", bgcolor: "#0f172a", color: "white" }}>
-          <Typography variant="h6">Chỉ đường đến kệ — {data.shelf_location}</Typography>
-          <IconButton onClick={() => setVrOpen(false)} sx={{ color: "white" }}>
+      <LibIuhDialog open={vrOpen} onClose={() => setVrOpen(false)} maxWidth="lg" fullWidth fullScreen>
+        <LibIuhDialogTitle sx={dialogTitleLayoutSx2}>
+          <LibIuhTypography variant="h6">Chỉ đường đến kệ — {data.shelf_location}</LibIuhTypography>
+          <LibIuhIconButton onClick={() => setVrOpen(false)} sx={iconButtonColorSx}>
             <CloseIcon />
-          </IconButton>
-        </DialogTitle>
-        <DialogContent dividers sx={{ p: 0, overflow: "hidden" }}>
-          {vrOpen ? <VRViewer /> : null}
-        </DialogContent>
-      </Dialog>
+          </LibIuhIconButton>
+        </LibIuhDialogTitle>
+        <LibIuhDialogContent dividers sx={dialogContentPOverflowSx}>
+          {vrOpen ? <LibIuhVRViewer /> : null}
+        </LibIuhDialogContent>
+      </LibIuhDialog>
     </>
   );
 }

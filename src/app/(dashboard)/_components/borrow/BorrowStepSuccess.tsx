@@ -1,16 +1,40 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhStack, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import React from "react";
-import { Box, Button, Stack, Tooltip, Typography, alpha, useTheme } from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import PrintIcon from "@mui/icons-material/PrintOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import BookRecommendations from "@/app/(dashboard)/_components/BookRecommendations";
 import { fadeInUp } from "@/lib/animations";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
+
+const stackFlexMinHeightSx = { flex: 1, minHeight: 0, overflowY: "auto" } as const;
+const stackAlignItemsTextAlignSx = { alignItems: "center", textAlign: "center", py: 4, px: 2 } as const;
+const checkCircleOutlineOutlinedIconFontSizeSx = { fontSize: 44 } as const;
+const typographyH5FontWeightMbSx = { fontWeight: 700, mb: 1, fontFamily: "Wix Madefor Display, sans-serif" } as const;
+const typographyBody1MaxWidthMxSx = { maxWidth: 540, mx: "auto", lineHeight: 1.6 } as const;
+const stackPtSx = { pt: 1 } as const;
+const buttonContainedBorderRadiusFontWeightSx = {
+  borderRadius: 1,
+  fontWeight: 700,
+  textTransform: "none",
+  px: 3.5,
+  py: 1.2,
+  boxShadow: "0 4px 14px rgba(48, 79, 254, 0.25)",
+} as const;
+const buttonOutlinedBorderRadiusFontWeightSx = {
+  borderRadius: 1,
+  fontWeight: 700,
+  textTransform: "none",
+  px: 3,
+  borderColor: "divider",
+} as const;
 
 export interface BorrowStepSuccessProps {
   slipSuccess: { message: string; count: number };
@@ -34,10 +58,10 @@ export function BorrowStepSuccess({
   const canPrintBorrow = can("borrows", "print");
 
   return (
-    <Stack spacing={3} sx={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
-      <DashboardCard>
-        <Stack spacing={2.5} sx={{ alignItems: "center", textAlign: "center", py: 4, px: 2 }}>
-          <Box
+    <LibIuhStack spacing={3} sx={stackFlexMinHeightSx}>
+      <LibIuhDashboardCard>
+        <LibIuhStack spacing={2.5} sx={stackAlignItemsTextAlignSx}>
+          <LibIuhBox
             sx={{
               width: 76,
               height: 76,
@@ -49,40 +73,33 @@ export function BorrowStepSuccess({
               boxShadow: `0 0 0 8px ${alpha(theme.palette.success.main, 0.05)}`,
             }}
           >
-            <CheckCircleOutlineOutlinedIcon sx={{ fontSize: 44 }} />
-          </Box>
+            <CheckCircleOutlineOutlinedIcon sx={checkCircleOutlineOutlinedIconFontSizeSx} />
+          </LibIuhBox>
 
-          <Box>
-            <Typography variant="h5" sx={{ fontWeight: 800, mb: 1, fontFamily: "Space Grotesk, sans-serif" }}>
+          <LibIuhBox>
+            <LibIuhTypography variant="h5" sx={typographyH5FontWeightMbSx}>
               Lập phiếu mượn sách thành công!
-            </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 540, mx: "auto", lineHeight: 1.6 }}>
+            </LibIuhTypography>
+            <LibIuhTypography variant="body1" color="text.secondary" sx={typographyBody1MaxWidthMxSx}>
               Đã mượn thành công <strong>{slipSuccess.count}</strong> cuốn sách cho độc giả{" "}
               <strong>{patronName}</strong> (MSSV: {patronCode}). Hạn trả sách: <strong>{dueDateStr}</strong>.
-            </Typography>
-          </Box>
+            </LibIuhTypography>
+          </LibIuhBox>
 
-          <Stack direction="row" spacing={2} sx={{ pt: 1 }}>
-            <Button
+          <LibIuhStack direction="row" spacing={2} sx={stackPtSx}>
+            <LibIuhButton
               variant="contained"
               size="large"
               startIcon={<RefreshIcon />}
               onClick={handleClearSession}
-              sx={{
-                borderRadius: 2.5,
-                fontWeight: 700,
-                textTransform: "none",
-                px: 3.5,
-                py: 1.2,
-                boxShadow: "0 4px 14px rgba(139, 0, 0, 0.25)",
-              }}
+              sx={buttonContainedBorderRadiusFontWeightSx}
             >
               Tạo lượt mượn mới
-            </Button>
+            </LibIuhButton>
 
-            <Tooltip title={!canPrintBorrow ? getPermissionDeniedReason("borrows", "print") : ""}>
+            <LibIuhTooltip title={!canPrintBorrow ? getPermissionDeniedReason("borrows", "print") : ""}>
               <span>
-                <Button
+                <LibIuhButton
                   variant="outlined"
                   size="large"
                   disabled={!canPrintBorrow}
@@ -91,28 +108,22 @@ export function BorrowStepSuccess({
                     if (!canPrintBorrow) return;
                     onPrintReceipt();
                   }}
-                  sx={{
-                    borderRadius: 2.5,
-                    fontWeight: 700,
-                    textTransform: "none",
-                    px: 3,
-                    borderColor: "divider",
-                  }}
+                  sx={buttonOutlinedBorderRadiusFontWeightSx}
                 >
                   In biên nhận
-                </Button>
+                </LibIuhButton>
               </span>
-            </Tooltip>
-          </Stack>
-        </Stack>
-      </DashboardCard>
+            </LibIuhTooltip>
+          </LibIuhStack>
+        </LibIuhStack>
+      </LibIuhDashboardCard>
 
       {/* AI Book Recommendations for this Patron */}
       {patronCode.trim() && (
-        <Box sx={{ ...staggerSx(2), animation: `${fadeInUp} 0.4s ease-out` }}>
+        <LibIuhBox sx={{ ...staggerSx(2), animation: `${fadeInUp} 0.4s ease-out` }}>
           <BookRecommendations studentCode={patronCode.trim()} />
-        </Box>
+        </LibIuhBox>
       )}
-    </Stack>
+    </LibIuhStack>
   );
 }

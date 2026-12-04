@@ -1,20 +1,12 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhAlertTitle, LibIuhBadge, LibIuhBox, LibIuhButton, LibIuhGrid, LibIuhPaper, LibIuhStack, LibIuhTab, LibIuhTabs, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  Alert,
-  AlertTitle,
-  Badge,
-  Box,
-  Button,
-  Grid,
-  Paper,
-  Slide,
-  Stack,
-  Tab,
-  Tabs,
-  Typography,
-} from "@mui/material";
+import { LibIuhSlide as Slide } from "@/shared/primitives";
 import ReturnIcon from "@mui/icons-material/AssignmentReturnOutlined";
 import AssignmentReturnIcon from "@mui/icons-material/AssignmentReturnOutlined";
 import ReceiptLongIcon from "@mui/icons-material/ReceiptLongOutlined";
@@ -25,8 +17,8 @@ import { slideInRight } from "@/lib/animations";
 import { getAlertSeverity, getAlertTitle } from "@/lib/alert-utils";
 import { usePermission } from "@/lib/permission-context";
 import { useToast } from "@/lib/toast-context";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import OverdueGuideModal from "@/app/(dashboard)/_components/OverdueGuideModal";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhOverdueGuideModal from "@/shared/LibIuhOverdueGuideModal";
 import type { BorrowRecord, StaffActiveBorrowerSummary, StaffPatronActiveBorrowsResponse } from "@/lib/types";
 import type { PaymentOrderResponse } from "@/lib/types/borrow";
 import type { PendingPaymentOrder } from "@/lib/types/borrow";
@@ -43,6 +35,104 @@ import {
   FinesLedger,
   PendingPaymentOrders,
 } from "@/app/(dashboard)/_components/return";
+
+const tabsPxMinHeightSx = {
+  px: 2,
+  minHeight: 52,
+  overflow: "visible",
+  "& .MuiTabs-scroller": {
+    overflow: "visible !important",
+  },
+  "& .MuiTabs-indicator": {
+    bgcolor: LIB_IUH_COLORS.primary,
+    height: 3,
+    borderRadius: "3px 3px 0 0",
+  },
+  "& .MuiTab-root": {
+    textTransform: "none",
+    fontWeight: 700,
+    fontSize: "0.95rem",
+    minHeight: 52,
+    py: 1.25,
+    px: 2.5,
+    overflow: "visible",
+    color: "text.secondary",
+    transition: "all 0.2s ease-in-out",
+    "&:hover": {
+      color: LIB_IUH_COLORS.primary,
+      bgcolor: "rgba(48, 79, 254, 0.04)",
+    },
+    "&.Mui-selected": {
+      color: LIB_IUH_COLORS.primary,
+      fontWeight: 700,
+      "& .MuiSvgIcon-root": {
+        color: LIB_IUH_COLORS.primary,
+      },
+    },
+  },
+} as const;
+const boxLayoutSx2 = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  bgcolor: LIB_IUH_COLORS.primary,
+  color: LIB_IUH_COLORS.white,
+  fontSize: "0.72rem",
+  fontWeight: 700,
+  height: 18,
+  minWidth: 18,
+  px: 0.6,
+  borderRadius: "9px",
+  boxShadow: "0 2px 4px rgba(48, 79, 254, 0.25)",
+} as const;
+const boxLayoutSx3 = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  bgcolor: LIB_IUH_LEGACY_COLORS["#E65100"],
+  color: LIB_IUH_COLORS.white,
+  fontSize: "0.72rem",
+  fontWeight: 700,
+  height: 18,
+  minWidth: 18,
+  px: 0.6,
+  borderRadius: "9px",
+  boxShadow: "0 2px 4px rgba(230, 81, 0, 0.25)",
+} as const;
+const buttonContainedColorFontWeightSx = {
+  color: "error.main",
+  fontWeight: 700,
+  textTransform: "none",
+  bgcolor: "white",
+  "&:hover": { bgcolor: LIB_IUH_COLORS.grey },
+} as const;
+
+const buttonOutlinedColorBorderColorSx = {
+  color: "text.primary",
+  borderColor: "divider",
+  "&:hover": { borderColor: "primary.main", bgcolor: "action.hover" },
+} as const;
+const paperOutlinedBorderRadiusBgcolorSx = {
+  borderRadius: 2,
+  bgcolor: "background.paper",
+  overflow: "visible",
+} as const;
+const assignmentReturnIconFontSizeSx = { fontSize: 20 } as const;
+const boxLayoutSx = { display: "inline-flex", alignItems: "center", gap: 0.75 } as const;
+const alertFilledBorderRadiusAlignItemsSx = {
+  borderRadius: 2,
+  alignItems: "center",
+  boxShadow: "0 4px 12px rgba(211,47,47,0.25)",
+  "& .MuiAlert-message": { flex: 1 },
+} as const;
+const buttonOutlinedColorFontWeightSx = {
+  color: "white",
+  fontWeight: 700,
+  textTransform: "none",
+  borderColor: "rgba(255,255,255,0.7)",
+  "&:hover": { borderColor: "white", bgcolor: "rgba(255,255,255,0.1)" },
+} as const;
+const typographyCaptionOpacityDisplaySx = { opacity: 0.9, display: "block" } as const;
 
 export default function ReturnPage() {
   const { toast } = useToast();
@@ -329,166 +419,99 @@ export default function ReturnPage() {
   const statBadges = `${totals.borrowers} độc giả | ${totals.books} sách đang mượn | ${totals.overdue} quá hạn`;
 
   const headerActions = selectedStudentCode ? (
-    <Button
+    <LibIuhButton
       variant="outlined"
       size="small"
       onClick={() => { setSelectedStudentCode(null); setDetail(null); }}
-      sx={{
-        color: "text.primary",
-        borderColor: "divider",
-        "&:hover": { borderColor: "primary.main", bgcolor: "action.hover" },
-      }}
+      sx={buttonOutlinedColorBorderColorSx}
     >
       Hủy chọn
-    </Button>
+    </LibIuhButton>
   ) : null;
 
   return (
-    <Stack spacing={3}>
-      <PageHeader
+    <LibIuhStack spacing={3}>
+      <LibIuhPageHeader
         title="Trả sách"
         icon={ReturnIcon}
         statBadges={statBadges}
         onRefresh={loadBorrowers}
         actions={headerActions}
       />
+<LibIuhPageBody>
 
       <ReturnMetricsBar totals={totals} />
 
       {error ? (
         <Slide direction="down" in={!!error} timeout={250}>
-          <Alert
+          <LibIuhAlert
             severity={getAlertSeverity(error)}
             onClose={() => setError("")}
             sx={{ animation: `${slideInRight} 0.25s ease-out`, borderRadius: 2 }}
           >
-            <AlertTitle>{getAlertTitle(error)}</AlertTitle>
+            <LibIuhAlertTitle>{getAlertTitle(error)}</LibIuhAlertTitle>
             {error}
-          </Alert>
+          </LibIuhAlert>
         </Slide>
       ) : null}
 
       {/* Thanh Tabs phân chia chức năng: Quầy trả sách | Sổ nợ | Đơn SePay */}
-      <Paper
+      <LibIuhPaper
         elevation={0}
         variant="outlined"
-        sx={{
-          borderRadius: 2,
-          bgcolor: "background.paper",
-          overflow: "visible",
-        }}
+        sx={paperOutlinedBorderRadiusBgcolorSx}
       >
-        <Tabs
+        <LibIuhTabs
           value={activeTab}
           onChange={(_, val) => setActiveTab(val)}
-          sx={{
-            px: 2,
-            minHeight: 52,
-            overflow: "visible",
-            "& .MuiTabs-scroller": {
-              overflow: "visible !important",
-            },
-            "& .MuiTabs-indicator": {
-              bgcolor: "#8B0000",
-              height: 3,
-              borderRadius: "3px 3px 0 0",
-            },
-            "& .MuiTab-root": {
-              textTransform: "none",
-              fontWeight: 700,
-              fontSize: "0.95rem",
-              minHeight: 52,
-              py: 1.25,
-              px: 2.5,
-              overflow: "visible",
-              color: "text.secondary",
-              transition: "all 0.2s ease-in-out",
-              "&:hover": {
-                color: "#8B0000",
-                bgcolor: "rgba(139, 0, 0, 0.04)",
-              },
-              "&.Mui-selected": {
-                color: "#8B0000",
-                fontWeight: 800,
-                "& .MuiSvgIcon-root": {
-                  color: "#8B0000",
-                },
-              },
-            },
-          }}
+          sx={tabsPxMinHeightSx}
         >
-          <Tab
-            icon={<AssignmentReturnIcon sx={{ fontSize: 20 }} />}
+          <LibIuhTab
+            icon={<AssignmentReturnIcon sx={assignmentReturnIconFontSizeSx} />}
             iconPosition="start"
             label="Quầy trả sách"
           />
-          <Tab
-            icon={<ReceiptLongIcon sx={{ fontSize: 20 }} />}
+          <LibIuhTab
+            icon={<ReceiptLongIcon sx={assignmentReturnIconFontSizeSx} />}
             iconPosition="start"
             label={
-              <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.75 }}>
+              <LibIuhBox sx={boxLayoutSx}>
                 <span>Sổ nợ phí phạt</span>
                 {unpaidFines.length > 0 && (
-                  <Box
+                  <LibIuhBox
                     component="span"
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      bgcolor: "#8B0000",
-                      color: "#ffffff",
-                      fontSize: "0.72rem",
-                      fontWeight: 800,
-                      height: 18,
-                      minWidth: 18,
-                      px: 0.6,
-                      borderRadius: "9px",
-                      boxShadow: "0 2px 4px rgba(139, 0, 0, 0.25)",
-                    }}
+                    sx={boxLayoutSx2}
                   >
                     {unpaidFines.length > 99 ? "99+" : unpaidFines.length}
-                  </Box>
+                  </LibIuhBox>
                 )}
-              </Box>
+              </LibIuhBox>
             }
           />
-          <Tab
-            icon={<QrCode2Icon sx={{ fontSize: 20 }} />}
+          <LibIuhTab
+            icon={<QrCode2Icon sx={assignmentReturnIconFontSizeSx} />}
             iconPosition="start"
             label={
-              <Box sx={{ display: "inline-flex", alignItems: "center", gap: 0.75 }}>
+              <LibIuhBox sx={boxLayoutSx}>
                 <span>Đơn SePay chờ đối soát</span>
                 {pendingOrders.length > 0 && (
-                  <Box
+                  <LibIuhBox
                     component="span"
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      bgcolor: "#E65100",
-                      color: "#ffffff",
-                      fontSize: "0.72rem",
-                      fontWeight: 800,
-                      height: 18,
-                      minWidth: 18,
-                      px: 0.6,
-                      borderRadius: "9px",
-                      boxShadow: "0 2px 4px rgba(230, 81, 0, 0.25)",
-                    }}
+                    sx={boxLayoutSx3}
                   >
                     {pendingOrders.length > 99 ? "99+" : pendingOrders.length}
-                  </Box>
+                  </LibIuhBox>
                 )}
-              </Box>
+              </LibIuhBox>
             }
           />
-        </Tabs>
-      </Paper>
+        </LibIuhTabs>
+      </LibIuhPaper>
 
       {/* TAB 0: QUẦY TRẢ SÁCH (Check-in) */}
       {activeTab === 0 && (
-        <Grid container spacing={2}>
-          <Grid size={{ xs: 12, md: 5, lg: 4 }}>
+        <LibIuhGrid container spacing={2}>
+          <LibIuhGrid size={{ xs: 12, md: 5, lg: 4 }}>
             <ReturnBorrowerList
               filteredBorrowers={filteredBorrowers}
               selectedStudentCode={selectedStudentCode}
@@ -502,64 +525,47 @@ export default function ReturnPage() {
               onOpenScanner={() => setScannerOpen(true)}
               onOpenOverdueGuide={() => setOverdueGuideOpen(true)}
             />
-          </Grid>
+          </LibIuhGrid>
 
-          <Grid size={{ xs: 12, md: 7, lg: 8 }}>
-            <Stack spacing={2}>
+          <LibIuhGrid size={{ xs: 12, md: 7, lg: 8 }}>
+            <LibIuhStack spacing={2}>
               {/* Cảnh báo nợ nếu độc giả đang chọn có phí phạt chưa nộp */}
               {selectedPatronDebts.length > 0 && (
-                <Alert
+                <LibIuhAlert
                   severity="error"
                   variant="filled"
                   icon={<WarningAmberIcon />}
-                  sx={{
-                    borderRadius: 2,
-                    alignItems: "center",
-                    boxShadow: "0 4px 12px rgba(211,47,47,0.25)",
-                    "& .MuiAlert-message": { flex: 1 },
-                  }}
+                  sx={alertFilledBorderRadiusAlignItemsSx}
                   action={
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                      <Button
+                    <LibIuhCenteredStack direction="row" spacing={1}>
+                      <LibIuhButton
                         size="small"
                         variant="contained"
                         onClick={() => void handlePayFine(selectedPatronDebts[0].record_id || selectedPatronDebts[0].id, "cash")}
                         disabled={!canUpdateBorrow || !!payingFineId}
-                        sx={{
-                          color: "error.main",
-                          fontWeight: 800,
-                          textTransform: "none",
-                          bgcolor: "white",
-                          "&:hover": { bgcolor: "#f5f5f5" },
-                        }}
+                        sx={buttonContainedColorFontWeightSx}
                       >
                         Thu tiền mặt ({totalPatronDebt.toLocaleString("vi-VN")} đ)
-                      </Button>
-                      <Button
+                      </LibIuhButton>
+                      <LibIuhButton
                         size="small"
                         variant="outlined"
                         onClick={() => void handleOpenQrPayment(selectedPatronDebts[0])}
                         disabled={!canUpdateBorrow}
-                        sx={{
-                          color: "white",
-                          fontWeight: 700,
-                          textTransform: "none",
-                          borderColor: "rgba(255,255,255,0.7)",
-                          "&:hover": { borderColor: "white", bgcolor: "rgba(255,255,255,0.1)" },
-                        }}
+                        sx={buttonOutlinedColorFontWeightSx}
                       >
                         Tạo mã SePay
-                      </Button>
-                    </Stack>
+                      </LibIuhButton>
+                    </LibIuhCenteredStack>
                   }
                 >
-                  <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+                  <LibIuhBoldText variant="subtitle2">
                     Độc giả đang có {selectedPatronDebts.length} khoản nợ chưa thanh toán (Tổng: {totalPatronDebt.toLocaleString("vi-VN")} đ)
-                  </Typography>
-                  <Typography variant="caption" sx={{ opacity: 0.9, display: "block" }}>
+                  </LibIuhBoldText>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionOpacityDisplaySx}>
                     Chính sách: Độc giả phải thanh toán 100% nợ trước khi có thể mượn sách mới.
-                  </Typography>
-                </Alert>
+                  </LibIuhTypography>
+                </LibIuhAlert>
               )}
 
               <ReturnActiveBorrows
@@ -573,9 +579,9 @@ export default function ReturnPage() {
                   setNote("");
                 }}
               />
-            </Stack>
-          </Grid>
-        </Grid>
+            </LibIuhStack>
+          </LibIuhGrid>
+        </LibIuhGrid>
       )}
 
       {/* TAB 1: SỔ NỢ PHÍ PHẠT TOÀN THƯ VIỆN */}
@@ -643,11 +649,12 @@ export default function ReturnPage() {
         }}
       />
 
-      <OverdueGuideModal
+      <LibIuhOverdueGuideModal
         open={overdueGuideOpen}
         onClose={() => setOverdueGuideOpen(false)}
       />
 
-    </Stack>
+    </LibIuhPageBody>
+</LibIuhStack>
   );
 }

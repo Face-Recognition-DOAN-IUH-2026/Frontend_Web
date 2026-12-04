@@ -1,38 +1,21 @@
 "use client";
-
+import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import { LIB_IUH_COLORS } from "@/constants/colors";
+import { LibIuhBookManagement, LibIuhOutlinedActionButton } from "@/shared/LibIuhBookManagement";
+import LibIuhPageErrorState from "@/shared/LibIuhPageErrorState";
+import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
+import { collectTablePages } from "@/lib/table-collections";
+import { LibIuhTablePrimaryText, LibIuhBox, LibIuhButton, LibIuhCheckbox, LibIuhChip, LibIuhIconButton, LibIuhPaper, LibIuhSkeleton, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTablePagination, LibIuhTableRow, LibIuhTableSortLabel, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Box,
-  Button,
-  Checkbox,
-  Chip,
-  Fade,
-  IconButton,
-  Paper,
-  Skeleton,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TablePagination,
-  TableRow,
-  TableSortLabel,
-  Tooltip,
-  Typography,
-  useTheme,
-} from "@mui/material";
-import AssignmentIcon from "@mui/icons-material/AssignmentOutlined";
+import { LibIuhFade } from "@/shared/primitives";
+import InventoryIcon from "@mui/icons-material/Inventory2Outlined";
+import LibIuhStatCard from "@/shared/LibIuhStatCard";
 import BookIcon from "@mui/icons-material/MenuBookOutlined";
-import CheckIcon from "@mui/icons-material/CheckCircleOutlined";
 import DeleteIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import DescriptionIcon from "@mui/icons-material/DescriptionOutlined";
 import TableChartIcon from "@mui/icons-material/TableChartOutlined";
-import InventoryIcon from "@mui/icons-material/Inventory2Outlined";
-import LibraryIcon from "@mui/icons-material/LocalLibraryOutlined";
-import PrintIcon from "@mui/icons-material/PrintOutlined";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScannerOutlined";
 import UploadIcon from "@mui/icons-material/UploadFileOutlined";
 import EditNoteOutlinedIcon from "@mui/icons-material/EditNoteOutlined";
@@ -42,12 +25,10 @@ import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import { useToast } from "@/lib/toast-context";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import MuiStatCard from "@/app/(dashboard)/_components/ui/MuiStatCard";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
-import PageErrorState from "@/app/(dashboard)/_components/ui/PageErrorState";
-import SearchField from "@/app/(dashboard)/_components/ui/SearchField";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
+import LibIuhSearchField from "@/shared/LibIuhSearchField";
 import IsbnScannerDialog from "@/app/(dashboard)/_components/IsbnScannerDialog";
 import type { BookImportPreviewRow, BookImportResultRow, BookWithStats } from "@/lib/types";
 
@@ -61,7 +42,6 @@ import {
 } from "../_components/books";
 
 export default function BooksPage() {
-  const theme = useTheme();
   const { can } = usePermission();
   const { toast } = useToast();
   const canCreateBook = can("books", "create");
@@ -100,6 +80,7 @@ export default function BooksPage() {
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [deleteInput, setDeleteInput] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [singleDeleteBook, setSingleDeleteBook] = useState<BookWithStats | null>(null);
   const deleteConfirmed = deleteInput === "XÓA";
   const [bulkPriceOpen, setBulkPriceOpen] = useState(false);
   const [singlePriceBook, setSinglePriceBook] = useState<BookWithStats | null>(null);
@@ -124,13 +105,14 @@ export default function BooksPage() {
     setLoading(true);
     setFetchError(null);
     try {
-      const res = await api.listBooks({
-        skip: page * rowsPerPage,
-        limit: rowsPerPage,
+      const collection = await collectTablePages((skip, limit) => api.listBooks({
+        skip,
+        limit,
         search: debouncedSearch || undefined,
         signal,
-      });
-      setBooks(res.items);
+      }), signal);
+      const res = collection.first;
+      setBooks(collection.items);
       setTotal(res.total);
       if (res.aggregateStats) {
         setAggregateStats({
@@ -150,7 +132,7 @@ export default function BooksPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, rowsPerPage, debouncedSearch]);
+  }, [debouncedSearch]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -188,7 +170,7 @@ export default function BooksPage() {
     setShowResults(false);
     try {
       let result;
-      if (previewData && previewData.length > 0) {
+      if (previewData && previewData.length> 0) {
         result = await api.importBooksFiltered(previewData.map((row) => ({
           isbn: row.isbn,
           quantity: row.quantity,
@@ -289,11 +271,13 @@ export default function BooksPage() {
   };
 
   const handleBulkDelete = async () => {
-    if (selectedIds.size === 0) return;
+    const deleteIds = singleDeleteBook ? [singleDeleteBook.id] : Array.from(selectedIds);
+    if (!canDeleteBook || !deleteConfirmed || !deleteIds.length) return;
     setDeleting(true);
     try {
-      const result = await api.bulkDeleteBooks(Array.from(selectedIds));
-      setSelectedIds(new Set());
+      const result = await api.bulkDeleteBooks(deleteIds);
+      setSelectedIds(current => new Set([...current].filter(id => !deleteIds.includes(id))));
+      setSingleDeleteBook(null);
       setDeleteConfirmOpen(false);
       setDeleteInput("");
       setPage(0);
@@ -310,20 +294,12 @@ export default function BooksPage() {
     }
   };
 
-  const stats = aggregateStats
-    ? {
-        totalBooks: total,
-        totalCopies: aggregateStats.totalCopies,
-        availableCopies: aggregateStats.availableCopies,
-        borrowedCopies: aggregateStats.borrowedCopies,
-      }
-    : {
-        totalBooks: total,
-        totalCopies: books.reduce((sum, book) => sum + book.total_copies, 0),
-        availableCopies: books.reduce((sum, book) => sum + book.available_copies, 0),
-        borrowedCopies: books.reduce((sum, book) => sum + (book.total_copies - book.available_copies), 0),
-      };
-  const displayBooks = books;
+  const outOfStockCount = aggregateStats?.outOfStockBooks ?? books.filter((book) => book.available_copies === 0).length;
+  const [bookFilter, setBookFilter] = useState("all");
+  const matchesBookFilter = (book: BookWithStats, filter: string) => filter === "available" ? book.available_copies> 0 : filter === "borrowed" ? book.total_copies> book.available_copies : filter === "empty" ? book.available_copies === 0 : true;
+  const filteredBooks = books.filter(book => matchesBookFilter(book, bookFilter));
+  const displayBooks = filteredBooks;
+
 
   const [orderBy, setOrderBy] = useState<string>("title");
   const [order, setOrder] = useState<"asc" | "desc">("asc");
@@ -365,10 +341,10 @@ export default function BooksPage() {
         ? String(valA).localeCompare(String(valB))
         : String(valB).localeCompare(String(valA));
     });
-    return list;
-  }, [displayBooks, orderBy, order]);
+    return list.slice(page * rowsPerPage, (page + 1) * rowsPerPage);
+  }, [displayBooks, orderBy, order, page, rowsPerPage]);
 
-  const isAllSelected = displayBooks.length > 0 && displayBooks.every((b) => selectedIds.has(b.id));
+  const isAllSelected = displayBooks.length> 0 && displayBooks.every((b) => selectedIds.has(b.id));
   const isSomeSelected = displayBooks.some((b) => selectedIds.has(b.id)) && !isAllSelected;
 
   const handleSelectAll = (checked: boolean) => {
@@ -394,95 +370,48 @@ export default function BooksPage() {
     setSelectedIds(next);
   };
 
-  const outOfStockCount = aggregateStats?.outOfStockBooks ?? books.filter((b) => b.available_copies === 0).length;
-
-  const statItems = [
-    {
-      label: "SẴN SÀNG PHỤC VỤ",
-      value: stats.availableCopies,
-      gradient: "linear-gradient(135deg, #059669 0%, #047857 100%)",
-      icon: CheckIcon,
-      pct: stats.totalCopies > 0 ? Math.round((stats.availableCopies / stats.totalCopies) * 100) : 0,
-      delta: stats.totalCopies > 0 ? `${Math.round((stats.availableCopies / stats.totalCopies) * 100)}% tổng số ${stats.totalCopies.toLocaleString("vi-VN")} bản sao` : undefined,
-      deltaColor: "success" as const,
-    },
-    {
-      label: "ĐANG ĐƯỢC MƯỢN",
-      value: stats.borrowedCopies,
-      gradient: "linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)",
-      icon: AssignmentIcon,
-      pct: stats.totalCopies > 0 ? Math.round((stats.borrowedCopies / stats.totalCopies) * 100) : 0,
-      delta: stats.totalCopies > 0 ? `${Math.round((stats.borrowedCopies / stats.totalCopies) * 100)}% tổng kho` : undefined,
-      deltaColor: "warning" as const,
-    },
-    {
-      label: "HẾT BẢN SAO SẴN CÓ",
-      value: outOfStockCount,
-      gradient: "linear-gradient(135deg, #8B0000 0%, #700000 100%)",
-      icon: InventoryIcon,
-      delta: outOfStockCount > 0 ? `${outOfStockCount} đầu sách cần bổ sung` : "Tất cả sách đều sẵn có",
-      deltaColor: outOfStockCount > 0 ? ("error" as const) : ("success" as const),
-    },
-    {
-      label: "TỔNG ĐẦU SÁCH",
-      value: stats.totalBooks,
-      gradient: "linear-gradient(135deg, #D4AF37 0%, #B89628 100%)",
-      icon: LibraryIcon,
-      delta: `${stats.totalCopies.toLocaleString("vi-VN")} tổng số bản sao`,
-      deltaColor: "default" as const,
-    },
-  ];
-
   return (
-    <Stack spacing={2.5}>
-      <PageHeader
-        title="Quản lý Kho Sách"
+    <LibIuhStack spacing={2.5}>
+      <LibIuhPageHeader
+        title="Danh sách đầu sách"
         subtitle="Quản lý thông tin sách, bản sao và nhập kho tự động bằng Excel"
         icon={BookIcon}
         statBadges={`${total} đầu sách trong hệ thống`}
         onRefresh={() => { setPage(0); setSearchQuery(""); loadBooks(); }}
         actions={
           <>
-            <Tooltip title="Tải mẫu">
-              <IconButton
+            <LibIuhButton variant="contained" color="primary" data-appearance="solid" disabled={!canCreateBook} onClick={() => router.push("/books/new")} startIcon={<AddOutlinedIcon />}>Thêm mới đầu sách</LibIuhButton>
+            <LibIuhTooltip title="Tải mẫu">
+              <LibIuhOutlinedActionButton
                 onClick={() => api.downloadBookTemplate()}
                 size="small"
-                sx={{ border: "1px solid", borderColor: "divider" }}
-              >
+>
                 <DescriptionIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title={!canReadBook ? getPermissionDeniedReason("books", "read") : "Xuất Excel"}>
+              </LibIuhOutlinedActionButton>
+            </LibIuhTooltip>
+            <LibIuhTooltip title={!canReadBook ? getPermissionDeniedReason("books", "read") : "Xuất Excel"}>
               <span>
-                <IconButton
+                <LibIuhOutlinedActionButton
                   disabled={!canReadBook}
                   onClick={() => api.exportBooks()}
                   size="small"
-                  sx={{ border: "1px solid", borderColor: "divider" }}
-                >
+>
                   <TableChartIcon fontSize="small" />
-                </IconButton>
+                </LibIuhOutlinedActionButton>
               </span>
-            </Tooltip>
+            </LibIuhTooltip>
           </>
         }
       />
-
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }, gap: 2 }}>
-        {statItems.map((item, idx) => (
-          <MuiStatCard
-            key={item.label}
-            label={item.label}
-            value={item.value}
-            icon={item.icon}
-            gradient={item.gradient}
-            pct={item.pct}
-            delta={item.delta}
-            deltaColor={item.deltaColor}
-            index={idx}
-          />
-        ))}
-      </Box>
+    <LibIuhBookManagement>
+      <LibIuhStatCard
+        label="HẾT BẢN SAO SẴN CÓ"
+        value={outOfStockCount}
+        icon={InventoryIcon}
+        gradient={LIB_IUH_COLORS.primary}
+        delta={outOfStockCount > 0 ? `${outOfStockCount} đầu sách cần bổ sung` : "Tất cả sách đều sẵn có"}
+        deltaColor={outOfStockCount > 0 ? "error" : "success"}
+      />
 
       {/* Book Import Preview Component */}
       <BookImportPreviewSection
@@ -510,44 +439,39 @@ export default function BooksPage() {
         onClose={() => setShowResults(false)}
       />
 
-      {recentlyPrinted.length > 0 ? (
-        <DashboardCard title={`Mã vạch sẵn sàng in (${recentlyPrinted.length})`}>
-          <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
+      {recentlyPrinted.length> 0 ? (
+        <LibIuhDashboardCard title={`Mã vạch sẵn sàng in (${recentlyPrinted.length})`}>
+          <LibIuhStack direction="row" spacing={1} data-book-slot="barcodeList">
             {recentlyPrinted.map((barcode) => (
-              <Chip key={barcode} label={barcode} sx={{ fontFamily: "'JetBrains Mono', monospace" }} />
+              <LibIuhChip key={barcode} label={barcode} data-book-slot="barcode" />
             ))}
-          </Stack>
-        </DashboardCard>
+          </LibIuhStack>
+        </LibIuhDashboardCard>
       ) : null}
 
-      <DashboardCard noPadding>
         {/* Search & Actions Toolbar */}
-        <Box sx={{ p: { xs: 1.5, sm: 2 }, borderBottom: 1, borderColor: "divider" }}>
-          <Stack
+          <LibIuhFilterTabs value={bookFilter} onChange={value => { setBookFilter(value); setPage(0); }} options={[
+            { value: "all", label: "Tất cả", count: books.length },
+            { value: "available", label: "Có sẵn", tone: "success", count: books.filter(b => matchesBookFilter(b, "available")).length },
+            { value: "borrowed", label: "Đang được mượn", tone: "warning", count: books.filter(b => matchesBookFilter(b, "borrowed")).length },
+            { value: "empty", label: "Hết bản sao sẵn có", tone: "error", count: books.filter(b => matchesBookFilter(b, "empty")).length },
+          ]} />
+          <LibIuhStack
             direction={{ xs: "column", sm: "row" }}
             spacing={1.5}
-            sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
-          >
-            <SearchField
+            data-book-slot="filterLayout"
+>
+            <LibIuhSearchField
               value={searchQuery}
               onChange={setSearchQuery}
               placeholder="Tìm kiếm sách theo ISBN, tên, tác giả..."
-              sx={{
-                flexGrow: 1,
-                minWidth: { xs: "100%", sm: 260 },
-                maxWidth: { sm: 460 },
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: "4px",
-                  bgcolor: "background.paper",
-                  "&:hover": { "& fieldset": { borderColor: "primary.main" } },
-                },
-              }}
+              className="LibIuhBookManagement-search"
             />
-            <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", gap: 1 }}>
+            <LibIuhStack direction="row" spacing={1} data-book-slot="toolbar">
               <input ref={fileInputRef} type="file" accept=".xlsx,.xls" hidden onChange={handleFileChange} />
-              <Tooltip title={!canCreateBook ? getPermissionDeniedReason("books", "create") : ""}>
+              <LibIuhTooltip title={!canCreateBook ? getPermissionDeniedReason("books", "create") : ""}>
                 <span>
-                  <Button
+                  <LibIuhButton
                     variant="contained"
                     disabled={!canCreateBook}
                     startIcon={<UploadIcon />}
@@ -555,15 +479,15 @@ export default function BooksPage() {
                       if (!canCreateBook) return;
                       setImportChoiceOpen(true);
                     }}
-                    sx={{ borderRadius: "4px", fontWeight: 700, textTransform: "none" }}
-                  >
+                    data-book-slot="fullWidthButton"
+>
                     Nhập Excel
-                  </Button>
+                  </LibIuhButton>
                 </span>
-              </Tooltip>
-              <Tooltip title={!canCreateBook ? getPermissionDeniedReason("books", "create") : ""}>
+              </LibIuhTooltip>
+              <LibIuhTooltip title={!canCreateBook ? getPermissionDeniedReason("books", "create") : ""}>
                 <span>
-                  <Button
+                  <LibIuhButton
                     variant="outlined"
                     disabled={!canCreateBook}
                     startIcon={<QrCodeScannerIcon />}
@@ -571,165 +495,149 @@ export default function BooksPage() {
                       if (!canCreateBook) return;
                       setIsbnScannerOpen(true);
                     }}
-                    sx={{ borderRadius: "4px", fontWeight: 700, textTransform: "none" }}
-                  >
+>
                     Quét ISBN
-                  </Button>
+                  </LibIuhButton>
                 </span>
-              </Tooltip>
-            </Stack>
-          </Stack>
-        </Box>
+              </LibIuhTooltip>
+            </LibIuhStack>
+          </LibIuhStack>
 
-        <TableContainer sx={{ overflowX: "auto", maxHeight: 720 }}>
-          <Table size="small" stickyHeader sx={{ minWidth: 800 }}>
-            <TableHead>
-              <TableRow sx={{ bgcolor: "background.neutral" }}>
-                <TableCell padding="checkbox">
-                  <Checkbox
+
+        <LibIuhTableContainer data-book-slot="tableContainer">
+          <LibIuhTable size="small" stickyHeader data-book-slot="table">
+            <LibIuhTableHead>
+              <LibIuhTableRow>
+                <LibIuhTableCell padding="checkbox">
+                  <LibIuhCheckbox
                     indeterminate={isSomeSelected}
                     checked={isAllSelected}
                     onChange={(e) => handleSelectAll(e.target.checked)}
                     size="small"
                   />
-                </TableCell>
-                <TableCell sx={{ fontWeight: 700, minWidth: 260 }}>
-                  <TableSortLabel
+                </LibIuhTableCell>
+                <LibIuhTableCell data-book-slot="titleHeader">
+                  <LibIuhTableSortLabel
                     active={orderBy === "title"}
                     direction={orderBy === "title" ? order : "asc"}
                     onClick={() => handleRequestSort("title")}
-                  >
+>
                     Tiêu đề sách
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell sx={{ fontWeight: 700, minWidth: 150 }}>
-                  <TableSortLabel
+                  </LibIuhTableSortLabel>
+                </LibIuhTableCell>
+                <LibIuhTableCell data-book-slot="authorHeader">
+                  <LibIuhTableSortLabel
                     active={orderBy === "author"}
                     direction={orderBy === "author" ? order : "asc"}
                     onClick={() => handleRequestSort("author")}
-                  >
+>
                     Tác giả
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell sx={{ fontWeight: 700, minWidth: 130 }}>
+                  </LibIuhTableSortLabel>
+                </LibIuhTableCell>
+                <LibIuhTableCell data-book-slot="wideHeader">
                   Nhà xuất bản
-                </TableCell>
-                <TableCell align="right" sx={{ fontWeight: 700, minWidth: 130 }}>
-                  <TableSortLabel
+                </LibIuhTableCell>
+                <LibIuhTableCell align="right" data-book-slot="wideHeader">
+                  <LibIuhTableSortLabel
                     active={orderBy === "price"}
                     direction={orderBy === "price" ? order : "asc"}
                     onClick={() => handleRequestSort("price")}
-                  >
+>
                     Đơn giá
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell align="center" sx={{ fontWeight: 700, minWidth: 80 }}>
-                  <TableSortLabel
+                  </LibIuhTableSortLabel>
+                </LibIuhTableCell>
+                <LibIuhTableCell align="center" data-book-slot="compactHeader">
+                  <LibIuhTableSortLabel
                     active={orderBy === "total_copies"}
                     direction={orderBy === "total_copies" ? order : "asc"}
                     onClick={() => handleRequestSort("total_copies")}
-                  >
+>
                     Tổng
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell align="center" sx={{ fontWeight: 700, minWidth: 100 }}>
-                  <TableSortLabel
+                  </LibIuhTableSortLabel>
+                </LibIuhTableCell>
+                <LibIuhTableCell align="center" data-book-slot="statusHeader">
+                  <LibIuhTableSortLabel
                     active={orderBy === "available_copies"}
                     direction={orderBy === "available_copies" ? order : "asc"}
                     onClick={() => handleRequestSort("available_copies")}
-                  >
+>
                     Sẵn sàng
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell align="center" sx={{ fontWeight: 700, minWidth: 80 }}>
-                  <TableSortLabel
+                  </LibIuhTableSortLabel>
+                </LibIuhTableCell>
+                <LibIuhTableCell align="center" data-book-slot="compactHeader">
+                  <LibIuhTableSortLabel
                     active={orderBy === "borrowed"}
                     direction={orderBy === "borrowed" ? order : "asc"}
                     onClick={() => handleRequestSort("borrowed")}
-                  >
+>
                     Mượn
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell
+                  </LibIuhTableSortLabel>
+                </LibIuhTableCell>
+                <LibIuhTableCell
                   align="right"
-                  sx={{
-                    fontWeight: 700,
-                    minWidth: 100,
-                    position: "sticky",
-                    right: 0,
-                    bgcolor: "background.paper",
-                    boxShadow: "-3px 0 6px -2px rgba(0,0,0,0.06)",
-                    zIndex: 3,
-                  }}
-                >
-                  Thao tác
-                </TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
+                  data-book-slot="stickyHeader"
+>
+                </LibIuhTableCell>
+              </LibIuhTableRow>
+            </LibIuhTableHead>
+            <LibIuhTableBody>
               {loading ? (
                 Array.from({ length: 5 }).map((_, idx) => (
-                  <TableRow key={`skeleton-${idx}`}>
-                    <TableCell padding="checkbox">
-                      <Skeleton variant="rectangular" width={18} height={18} sx={{ borderRadius: "4px" }} />
-                    </TableCell>
-                    <TableCell>
-                      <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                        <Skeleton variant="rectangular" width={34} height={46} sx={{ borderRadius: "4px", flexShrink: 0 }} />
-                        <Box sx={{ width: "100%", maxWidth: 200 }}>
-                          <Skeleton variant="text" width="90%" height={20} />
-                          <Skeleton variant="text" width="60%" height={16} />
-                        </Box>
-                      </Stack>
-                    </TableCell>
-                    <TableCell><Skeleton variant="text" width={110} /></TableCell>
-                    <TableCell><Skeleton variant="text" width={90} /></TableCell>
-                    <TableCell align="right"><Skeleton variant="text" width={70} sx={{ ml: "auto" }} /></TableCell>
-                    <TableCell align="center"><Skeleton variant="text" width={30} sx={{ mx: "auto" }} /></TableCell>
-                    <TableCell align="center"><Skeleton variant="rounded" width={36} height={22} sx={{ mx: "auto" }} /></TableCell>
-                    <TableCell align="center"><Skeleton variant="text" width={30} sx={{ mx: "auto" }} /></TableCell>
-                    <TableCell
+                  <LibIuhTableRow key={`skeleton-${idx}`}>
+                    <LibIuhTableCell padding="checkbox">
+                      <LibIuhSkeleton variant="rectangular" width={18} height={18} data-book-slot="skeletonButton" />
+                    </LibIuhTableCell>
+                    <LibIuhTableCell>
+                      <LibIuhStack direction="row" spacing={1.5} data-book-slot="centered">
+                        <LibIuhSkeleton variant="rectangular" width={28} height={28} data-book-slot="coverSkeleton" />
+                        <LibIuhBox data-book-slot="titleSkeleton">
+                          <LibIuhSkeleton variant="text" width="90%" height={20} />
+                          <LibIuhSkeleton variant="text" width="60%" height={16} />
+                        </LibIuhBox>
+                      </LibIuhStack>
+                    </LibIuhTableCell>
+                    <LibIuhTableCell><LibIuhSkeleton variant="text" width={110} /></LibIuhTableCell>
+                    <LibIuhTableCell><LibIuhSkeleton variant="text" width={90} /></LibIuhTableCell>
+                    <LibIuhTableCell align="right"><LibIuhSkeleton variant="text" width={70} data-book-slot="endSkeleton" /></LibIuhTableCell>
+                    <LibIuhTableCell align="center"><LibIuhSkeleton variant="text" width={30} data-book-slot="centerSkeleton" /></LibIuhTableCell>
+                    <LibIuhTableCell align="center"><LibIuhSkeleton variant="rounded" width={36} height={22} data-book-slot="centerSkeleton" /></LibIuhTableCell>
+                    <LibIuhTableCell align="center"><LibIuhSkeleton variant="text" width={30} data-book-slot="centerSkeleton" /></LibIuhTableCell>
+                    <LibIuhTableCell
                       align="right"
-                      sx={{
-                        position: "sticky",
-                        right: 0,
-                        bgcolor: "background.paper",
-                        boxShadow: "-3px 0 6px -2px rgba(0,0,0,0.06)",
-                        zIndex: 1,
-                      }}
-                    >
-                      <Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end" }}>
-                        <Skeleton variant="circular" width={28} height={28} />
-                        <Skeleton variant="circular" width={28} height={28} />
-                      </Stack>
-                    </TableCell>
-                  </TableRow>
+                      data-book-slot="stickyCell"
+>
+                      <LibIuhStack direction="row" spacing={0.5} data-book-slot="rightActions">
+                        <LibIuhSkeleton variant="circular" width={28} height={28} />
+                        <LibIuhSkeleton variant="circular" width={28} height={28} />
+                      </LibIuhStack>
+                    </LibIuhTableCell>
+                  </LibIuhTableRow>
                 ))
               ) : fetchError && sortedBooks.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={9} sx={{ py: 4, textAlign: "center" }}>
-                    <PageErrorState
+                <LibIuhTableRow>
+                  <LibIuhTableCell colSpan={9} data-book-slot="errorCell">
+                    <LibIuhPageErrorState
                       title="Không thể tải danh sách sách"
                       message={fetchError}
                       onRetry={() => loadBooks()}
                     />
-                  </TableCell>
-                </TableRow>
+                  </LibIuhTableCell>
+                </LibIuhTableRow>
               ) : sortedBooks.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={9} sx={{ py: 6, textAlign: "center" }}>
-                    <EmptyState
+                <LibIuhTableRow>
+                  <LibIuhTableCell colSpan={9} data-book-slot="emptyCell">
+                    <LibIuhEmptyState
                       icon={<BookIcon fontSize="large" />}
                       title={debouncedSearch ? "Không tìm thấy sách phù hợp" : "Chưa có sách nào trong hệ thống"}
                     />
-                  </TableCell>
-                </TableRow>
+                  </LibIuhTableCell>
+                </LibIuhTableRow>
               ) : (
                 sortedBooks.map((record: BookWithStats) => {
                   const isSelected = selectedIds.has(record.id);
                   const borrowed = record.total_copies - record.available_copies;
                   return (
-                    <TableRow
+                    <LibIuhTableRow
                       key={record.id}
                       hover
                       selected={isSelected}
@@ -740,80 +648,53 @@ export default function BooksPage() {
                           router.push(`/books/${record.id}`);
                         }
                       }}
-                      sx={{
-                        cursor: "pointer",
-                        "&:hover": { bgcolor: "action.hover" },
-                        transition: "background-color 0.15s ease",
-                      }}
-                    >
-                      <TableCell padding="checkbox" onClick={(e) => handleSelectOne(record.id, e)}>
-                        <Checkbox checked={isSelected} size="small" />
-                      </TableCell>
-                      <TableCell>
-                        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+                      data-book-slot="bookRow"
+>
+                      <LibIuhTableCell padding="checkbox" onClick={(e) => handleSelectOne(record.id, e)}>
+                        <LibIuhCheckbox checked={isSelected} size="small" />
+                      </LibIuhTableCell>
+                      <LibIuhTableCell>
+                        <LibIuhStack direction="row" spacing={1.5} data-book-slot="centered">
                           {record.cover_url ? (
-                            <Box
+                            <LibIuhBox
                               component="img"
                               src={record.cover_url}
                               alt={record.title}
-                              sx={{
-                                width: 34,
-                                height: 46,
-                                objectFit: "cover",
-                                borderRadius: "4px",
-                                border: "1px solid",
-                                borderColor: "divider",
-                                flexShrink: 0,
-                              }}
+                              data-book-slot="coverImage"
                             />
                           ) : (
-                            <Paper
+                            <LibIuhPaper
                               variant="outlined"
-                              sx={{
-                                width: 34,
-                                height: 46,
-                                display: "grid",
-                                placeItems: "center",
-                                bgcolor: "background.default",
-                                borderRadius: "4px",
-                                flexShrink: 0,
-                              }}
-                            >
-                              <BookIcon fontSize="small" sx={{ color: "text.secondary" }} />
-                            </Paper>
+                              data-book-slot="coverPlaceholder"
+>
+                              <BookIcon fontSize="small" data-book-slot="coverIcon" />
+                            </LibIuhPaper>
                           )}
-                          <Box sx={{ minWidth: 0 }}>
-                            <Typography
-                              variant="body2"
-                              sx={{
-                                fontWeight: 700,
-                                overflow: "hidden",
-                                textOverflow: "ellipsis",
-                                display: "-webkit-box",
-                                WebkitLineClamp: 2,
-                                WebkitBoxOrient: "vertical",
-                              }}
-                            >
+                          <LibIuhBox>
+                            <LibIuhTablePrimaryText variant="body2" title={record.title}>
                               {record.title}
-                            </Typography>
-                          </Box>
-                        </Stack>
-                      </TableCell>
-                      <TableCell>
-                        <Typography variant="body2" color="text.secondary">
+                            </LibIuhTablePrimaryText>
+                            <LibIuhTypography variant="caption" data-book-slot="titleBlock" noWrap>
+                              ISBN: {record.isbn || "—"}
+                            </LibIuhTypography>
+                          </LibIuhBox>
+                        </LibIuhStack>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell>
+                        <LibIuhTypography variant="body2" color="inherit">
                           {record.author || "-"}
-                        </Typography>
-                      </TableCell>
-                      <TableCell>
-                        <Typography variant="body2" color="text.secondary">
+                        </LibIuhTypography>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell>
+                        <LibIuhTypography variant="body2" color="inherit">
                           {record.publisher || "-"}
-                        </Typography>
-                      </TableCell>
-                      <TableCell align="right" onClick={(e) => e.stopPropagation()}>
-                        {record.price != null && Number(record.price) > 0 ? (
-                          <Chip
+                        </LibIuhTypography>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell align="right" onClick={(e) => e.stopPropagation()}>
+                        {record.price != null && Number(record.price)> 0 ? (
+                          <LibIuhChip
                             size="small"
-                            icon={<PaidOutlinedIcon style={{ fontSize: 14 }} />}
+                            icon={<PaidOutlinedIcon data-book-slot="priceIcon" />}
                             label={`${Number(record.price).toLocaleString("vi-VN")} đ`}
                             onClick={() => {
                               if (!canUpdateBook) return;
@@ -821,16 +702,10 @@ export default function BooksPage() {
                             }}
                             variant="outlined"
                             clickable={canUpdateBook}
-                            sx={{
-                              fontWeight: 600,
-                              fontFamily: "'JetBrains Mono', monospace",
-                              borderColor: "success.main",
-                              color: "success.main",
-                              "&:hover": { bgcolor: "success.lighter" },
-                            }}
+                            data-book-slot="priceChip"
                           />
                         ) : (
-                          <Chip
+                          <LibIuhChip
                             size="small"
                             label="Chưa có giá"
                             variant="outlined"
@@ -840,82 +715,51 @@ export default function BooksPage() {
                               if (!canUpdateBook) return;
                               setSinglePriceBook(record);
                             }}
-                            sx={{
-                              fontSize: "0.75rem",
-                              fontStyle: "italic",
-                              "&:hover": { bgcolor: "warning.lighter" },
-                            }}
+                            data-book-slot="missingPrice"
                           />
                         )}
-                      </TableCell>
-                      <TableCell align="center">
-                        <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell align="center">
+                        <LibIuhTypography variant="body2" data-book-slot="secondaryValue">
                           {record.total_copies}
-                        </Typography>
-                      </TableCell>
-                      <TableCell align="center">
-                        <Chip
+                        </LibIuhTypography>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell align="center">
+                        <LibIuhChip
                           size="small"
-                          color={record.available_copies > 0 ? "success" : "error"}
-                          variant={record.available_copies > 0 ? "filled" : "outlined"}
+                          color={record.available_copies> 0 ? "success" : "error"}
+                          variant={record.available_copies> 0 ? "filled" : "outlined"}
                           label={record.available_copies}
-                          sx={{ fontWeight: 700, minWidth: 36 }}
+                          data-book-slot="stockChip"
                         />
-                      </TableCell>
-                      <TableCell align="center">
-                        <Typography variant="body2" color={borrowed > 0 ? "warning.main" : "text.secondary"} sx={{ fontWeight: 600 }}>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell align="center">
+                        <LibIuhTypography variant="body2" color={borrowed> 0 ? "warning.main" : "text.secondary"} data-book-slot="secondaryValue">
                           {borrowed}
-                        </Typography>
-                      </TableCell>
-                      <TableCell
+                        </LibIuhTypography>
+                      </LibIuhTableCell>
+                      <LibIuhTableCell
                         align="right"
                         onClick={(e) => e.stopPropagation()}
-                        sx={{
-                          position: "sticky",
-                          right: 0,
-                          bgcolor: isSelected ? "action.selected" : "background.paper",
-                          boxShadow: "-3px 0 6px -2px rgba(0,0,0,0.06)",
-                          zIndex: 1,
-                        }}
-                      >
-                        <Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end" }}>
-                          <Tooltip title={!canUpdateBook ? getPermissionDeniedReason("books", "update") : "Chỉnh số lượng"}>
-                            <span>
-                              <IconButton
-                                size="small"
-                                disabled={!canUpdateBook}
-                                onClick={() => {
-                                  if (!canUpdateBook) return;
-                                  openQuantityDialog(record);
-                                }}
-                                sx={{ color: "text.secondary", "&:hover": { color: "primary.main" } }}
-                              >
-                                <EditNoteOutlinedIcon fontSize="small" />
-                              </IconButton>
-                            </span>
-                          </Tooltip>
-                          <Tooltip title="Chi tiết sách">
-                            <IconButton
-                              size="small"
-                              onClick={() => router.push(`/books/${record.id}`)}
-                              sx={{ color: "text.secondary", "&:hover": { color: "primary.main" } }}
-                            >
-                              <VisibilityOutlinedIcon fontSize="small" />
-                            </IconButton>
-                          </Tooltip>
-                        </Stack>
-                      </TableCell>
-                    </TableRow>
+                        data-book-slot="bookActions"
+>
+                        <LibIuhMoreActions actions={[
+                          { key: "view", label: "Xem chi tiết", icon: <VisibilityOutlinedIcon />, onClick: () => router.push("/books/" + record.id) },
+                          { key: "edit", label: "Chỉnh sửa", icon: <EditNoteOutlinedIcon />, disabled: !canUpdateBook, onClick: () => router.push("/books/" + record.id + "?mode=edit") },
+                          { key: "delete", label: "Xóa", icon: <DeleteIcon />, danger: true, disabled: !canDeleteBook, onClick: () => { setSingleDeleteBook(record); setDeleteInput(""); setDeleteConfirmOpen(true); } },
+                        ]} />
+                      </LibIuhTableCell>
+                    </LibIuhTableRow>
                   );
                 })
               )}
-            </TableBody>
-          </Table>
-        </TableContainer>
+            </LibIuhTableBody>
+          </LibIuhTable>
+        </LibIuhTableContainer>
 
-        <TablePagination
+        <LibIuhTablePagination
           component="div"
-          count={total}
+          count={filteredBooks.length}
           page={page}
           onPageChange={(_, newPage) => setPage(newPage)}
           rowsPerPage={rowsPerPage}
@@ -926,9 +770,8 @@ export default function BooksPage() {
           rowsPerPageOptions={[10, 20, 50, 100]}
           labelRowsPerPage="Số dòng mỗi trang:"
           labelDisplayedRows={({ from, to, count }) => `${from}–${to} trên ${count !== -1 ? count : `hơn ${to}`} đầu sách`}
-          sx={{ borderTop: 1, borderColor: "divider" }}
+          data-book-slot="pagination"
         />
-      </DashboardCard>
 
       {/* Book Quantity Dialog Component */}
       <BookQuantityDialog
@@ -949,65 +792,46 @@ export default function BooksPage() {
       />
 
       {/* Floating Selection Bar */}
-      <Fade in={selectedIds.size > 0}>
-        <Paper
+      <LibIuhFade in={selectedIds.size> 0}>
+        <LibIuhPaper
           elevation={4}
-          sx={{
-            position: "fixed",
-            bottom: { xs: 12, sm: 24 },
-            left: "50%",
-            transform: "translateX(-50%)",
-            zIndex: 1300,
-            maxWidth: "calc(100vw - 32px)",
-            width: "auto",
-            display: "flex",
-            alignItems: "center",
-            gap: 1.5,
-            px: { xs: 1.5, sm: 3 },
-            py: 1.5,
-            borderRadius: "4px",
-            bgcolor: "background.paper",
-            border: "1px solid",
-            borderColor: "warning.main",
-            boxShadow: "0 4px 16px rgba(0, 0, 0, 0.15)",
-          }}
-        >
-          <Chip
+          data-book-slot="bulkBar"
+>
+          <LibIuhChip
             label={`${selectedIds.size} đã chọn`}
             color="warning"
             size="small"
-            sx={{ fontWeight: 700 }}
+            data-book-slot="bulkCount"
           />
-          <Button
+          <LibIuhButton
             size="small"
             variant="text"
             color="inherit"
             onClick={() => setSelectedIds(new Set())}
-            sx={{ textTransform: "none" }}
-          >
+>
             Bỏ chọn
-          </Button>
-          <Tooltip title={!canUpdateBook ? getPermissionDeniedReason("books", "update") : ""}>
+          </LibIuhButton>
+          <LibIuhTooltip title={!canUpdateBook ? getPermissionDeniedReason("books", "update") : ""}>
             <span>
-              <Button
-                size="small"
+              <LibIuhButton
                 variant="contained"
-                color="primary"
+                color="warning"
+                data-appearance="solid"
+                size="small"
                 disabled={!canUpdateBook}
                 startIcon={<PaidOutlinedIcon />}
                 onClick={() => {
                   if (!canUpdateBook) return;
                   setBulkPriceOpen(true);
                 }}
-                sx={{ textTransform: "none", fontWeight: 700 }}
-              >
+>
                 Sửa giá ({selectedIds.size})
-              </Button>
+              </LibIuhButton>
             </span>
-          </Tooltip>
-          <Tooltip title={!canDeleteBook ? getPermissionDeniedReason("books", "delete") : ""}>
+          </LibIuhTooltip>
+          <LibIuhTooltip title={!canDeleteBook ? getPermissionDeniedReason("books", "delete") : ""}>
             <span>
-              <Button
+              <LibIuhButton
                 size="small"
                 variant="contained"
                 color="error"
@@ -1018,24 +842,24 @@ export default function BooksPage() {
                   setDeleteInput("");
                   setDeleteConfirmOpen(true);
                 }}
-                sx={{ textTransform: "none", fontWeight: 700 }}
-              >
+>
                 Xóa
-              </Button>
+              </LibIuhButton>
             </span>
-          </Tooltip>
-        </Paper>
-      </Fade>
+          </LibIuhTooltip>
+        </LibIuhPaper>
+      </LibIuhFade>
 
       {/* Book Bulk Delete Dialog Component */}
       <BookBulkDeleteDialog
         open={deleteConfirmOpen}
         onClose={() => {
+          setSingleDeleteBook(null);
           setDeleteConfirmOpen(false);
           setDeleteInput("");
         }}
-        selectedIds={selectedIds}
-        displayBooks={displayBooks}
+        selectedIds={singleDeleteBook ? new Set([singleDeleteBook.id]) : selectedIds}
+        displayBooks={singleDeleteBook ? [singleDeleteBook] : books}
         deleteInput={deleteInput}
         setDeleteInput={setDeleteInput}
         deleteConfirmed={deleteConfirmed}
@@ -1076,6 +900,7 @@ export default function BooksPage() {
         onClose={() => setImportChoiceOpen(false)}
         onSelectFile={handleFileSelect}
       />
-    </Stack>
+    </LibIuhBookManagement>
+    </LibIuhStack>
   );
 }

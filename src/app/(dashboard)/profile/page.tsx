@@ -1,25 +1,12 @@
 "use client";
+import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhGrid, LibIuhIconButton, LibIuhInputAdornment, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhLinearProgress, LibIuhBoldText, LibIuhCenteredStack, LibIuhMonospaceText, LibIuhFlexibleBox } from "@/shared/primitives";
 import React, { useState, useEffect, useRef } from "react";
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Grid,
-  IconButton,
-  InputAdornment,
-  Stack,
-  TextField,
-  Typography,
-  LinearProgress,
-} from "@mui/material";
+
 import { useToast } from "@/lib/toast-context";
 import EmailIcon from "@mui/icons-material/EmailOutlined";
 import PhoneIcon from "@mui/icons-material/PhoneOutlined";
@@ -41,15 +28,109 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import VisibilityIcon from "@mui/icons-material/VisibilityOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOffOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlined";
-import OtpPinInput from "@/app/(dashboard)/_components/ui/OtpPinInput";
+import LibIuhOtpPinInput from "@/shared/LibIuhOtpPinInput";
 import api, { getErrorMessage } from "@/lib/api-client";
 import type { UserPublic } from "@/lib/types";
-import PageHeader from "@/app/(dashboard)/_components/ui/PageHeader";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import LoadingOverlay from "@/app/(dashboard)/_components/ui/LoadingOverlay";
+import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import { useAuth } from "@/lib/auth-context";
-import AvatarUser from "@/app/(dashboard)/_components/ui/AvatarUser";
+import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
 import PatronDebtSection from "@/app/(dashboard)/_components/profile/PatronDebtSection";
+import { styled } from "@mui/material/styles";
+
+const circularProgressColorSx = { color: LIB_IUH_LEGACY_COLORS["#FFF"] } as const;
+const cameraAltIconColorFontSizeSx = { color: LIB_IUH_LEGACY_COLORS["#FFF"], fontSize: 28 } as const;
+
+const stackAlignItemsTextAlignSx = { alignItems: "center", textAlign: "center", py: 1 } as const;
+const boxPositionCursorSx = { position: "relative", cursor: "pointer", "&:hover .avatar-overlay": { opacity: 1 } } as const;
+const avatarUserFontSizeSx = { fontSize: "2.4rem" } as const;
+const boxPositionInsetSx = {
+  position: "absolute", inset: 0, borderRadius: "50%",
+  bgcolor: "rgba(0,0,0,0.5)", display: "grid", placeItems: "center",
+  opacity: 0, transition: "opacity 0.2s",
+} as const;
+const stackWidthPtSx = { width: "100%", pt: 2, borderTop: 1, borderColor: "divider" } as const;
+const stackAlignItemsOverflowSx = { alignItems: "center", overflow: "hidden" } as const;
+const emailIconFontSizeColorSx = { fontSize: 16, color: "text.secondary", flexShrink: 0 } as const;
+const typographyCaptionFlexShrinkSx = { flexShrink: 0 } as const;
+const buttonOutlinedJustifyContentBorderRadiusSx = { justifyContent: "flex-start", borderRadius: 2, textTransform: "none" } as const;
+const LibIuhButtonOutlinedJustifyContentBorderRadius = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonOutlinedJustifyContentBorderRadiusSx)) as typeof LibIuhButton;
+const stackJustifyContentPtSx = { justifyContent: "flex-end", pt: 2, borderTop: 1, borderColor: "divider" } as const;
+const buttonContainedBorderRadiusFontWeightSx = { borderRadius: 2, fontWeight: 700, textTransform: "none" } as const;
+const boxLayoutSx = {
+  px: 3,
+  pt: 3,
+  pb: 2,
+  position: "relative",
+  display: "flex",
+  alignItems: "flex-start",
+  gap: 2,
+  borderBottom: "1px solid",
+  borderColor: "divider",
+} as const;
+const keyIconFontSizeSx = { fontSize: 26 } as const;
+const boxFlexPrSx = { flex: 1, pr: 3 } as const;
+const typographyH6FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.25 } as const;
+const typographyCaptionDisplayMtSx = { display: "block", mt: 0.5 } as const;
+const iconButtonPositionRightSx = {
+  position: "absolute",
+  right: 14,
+  top: 14,
+  color: "text.secondary",
+} as const;
+const LibIuhIconButtonPositionRight = styled(LibIuhIconButton)(({ theme }) => theme.unstable_sx(iconButtonPositionRightSx)) as typeof LibIuhIconButton;
+const boxPxPtSx = { px: 3, pt: 2 } as const;
+const boxFlexHeightSx = {
+  flex: 1,
+  height: 4,
+  borderRadius: 2,
+  bgcolor: "primary.main",
+} as const;
+const stackJustifyContentMtSx = { justifyContent: "space-between", mt: 0.75 } as const;
+const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: "primary.main", fontSize: "0.7rem" } as const;
+const dialogContentPxPtSx = { px: 3, pt: 2, pb: 3 } as const;
+const lockIconColorSx = { color: "text.secondary" } as const;
+const boxMtSx = { mt: -1 } as const;
+const stackJustifyContentMbSx = { justifyContent: "space-between", mb: 0.5 } as const;
+const linearProgressDeterminateHeightBorderRadiusSx = { height: 6, borderRadius: 3 } as const;
+const stackFlexWrapMtSx = { flexWrap: "wrap", mt: 1, gap: 0.6 } as const;
+const chipFontSizeHeightSx = { fontSize: "0.68rem", height: 22 } as const;
+const checkCircleIconFontSizeSx = { fontSize: "14px !important" } as const;
+const stackJustifyContentPtSx2 = { justifyContent: "flex-end", pt: 1 } as const;
+const buttonContainedBorderRadiusPxSx = { borderRadius: 2, px: 2.5, fontWeight: 700 } as const;
+const typographyCaptionDisplayFontSizeSx = { display: "block", fontSize: "0.72rem" } as const;
+const typographyBody2FontWeightWhiteSpaceSx = {
+  fontWeight: 700,
+  whiteSpace: "nowrap",
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+} as const;
+const boxTextAlignPySx = { textAlign: "center", py: 0.5 } as const;
+const typographyBody2MbFontSizeSx = { mb: 1.5, fontSize: "0.85rem" } as const;
+const boxLayoutSx2 = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: 0.5,
+} as const;
+const chipOutlinedFontWeightFontSizeSx = {
+  fontWeight: 600,
+  fontSize: "0.75rem",
+  borderColor: "divider",
+} as const;
+const accessTimeIconFontSizeSx = { fontSize: "16px !important" } as const;
+const buttonTextTextTransformFontWeightSx = { textTransform: "none", fontWeight: 700, fontSize: "0.8rem" } as const;
+const refreshIconFontSizeSx = { fontSize: 16 } as const;
+const stackJustifyContentPtSx3 = { justifyContent: "flex-end", pt: 0.5 } as const;
+const buttonContainedBorderRadiusPxSx2 = {
+  borderRadius: 2,
+  px: 2.5,
+  fontWeight: 700,
+} as const;
+const LibIuhButtonContainedBorderRadiusPx2 = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonContainedBorderRadiusPxSx2)) as typeof LibIuhButton;
+const typographyCaptionFontWeightDisplaySx = { fontWeight: 600, display: "block", mb: 0.5 } as const;
+const buttonTextTextTransformFontSizeSx = { textTransform: "none", fontSize: "0.78rem", minWidth: "auto", flexShrink: 0 } as const;
 
 export default function ProfilePage() {
   const { updateUser } = useAuth();
@@ -315,57 +396,54 @@ export default function ProfilePage() {
   };
 
   const roleMeta = (role?: string) => {
-    if (role === "admin") return { label: "Quản trị viên", color: "#D4AF37", bg: "rgba(212,175,55,0.12)" };
-    if (role === "staff") return { label: "Nhân viên", color: "#0A2540", bg: "rgba(10,37,64,0.08)" };
-    return { label: "Độc giả", color: "#8B0000", bg: "rgba(139,0,0,0.08)" };
+    if (role === "admin") return { label: "Quản trị viên", color: LIB_IUH_COLORS.warning, bg: "rgba(212,175,55,0.12)" };
+    if (role === "staff") return { label: "Nhân viên", color: LIB_IUH_COLORS.text, bg: "rgba(10,37,64,0.08)" };
+    return { label: "Độc giả", color: LIB_IUH_COLORS.primary, bg: "rgba(48, 79, 254,0.08)" };
   };
 
   if (loading) {
-    return <LoadingOverlay message="Đang tải hồ sơ..." />;
+    return <LibIuhLoadingOverlay message="Đang tải hồ sơ..." />;
   }
 
   const role = roleMeta(user?.role);
 
   return (
-    <Stack spacing={3}>
-      <PageHeader
-        title="Hồ Sơ Cá Nhân"
+    <LibIuhStack spacing={3}>
+      <LibIuhPageHeader
+        title="Hồ sơ cá nhân"
         subtitle="Quản lý thông tin cá nhân và bảo mật tài khoản"
         icon={PersonIcon}
       />
+<LibIuhPageBody>
 
-      <Grid container spacing={3}>
-        <Grid size={{ xs: 12, md: 4 }}>
-          <Stack spacing={3}>
-            <DashboardCard>
-              <Stack spacing={2} sx={{ alignItems: "center", textAlign: "center", py: 1 }}>
-                <Box
+      <LibIuhGrid container spacing={3}>
+        <LibIuhGrid size={{ xs: 12, md: 4 }}>
+          <LibIuhStack spacing={3}>
+            <LibIuhDashboardCard>
+              <LibIuhStack spacing={2} sx={stackAlignItemsTextAlignSx}>
+                <LibIuhBox
                   onClick={() => avatarInputRef.current?.click()}
-                  sx={{ position: "relative", cursor: "pointer", "&:hover .avatar-overlay": { opacity: 1 } }}
+                  sx={boxPositionCursorSx}
                 >
                   <input ref={avatarInputRef} type="file" accept="image/*" hidden onChange={handleAvatarUpload} />
-                  <AvatarUser
+                  <LibIuhAvatarUser
                     user={user}
                     size={112}
                     border="4px solid rgba(255,255,255,0.85)"
-                    sx={{ fontSize: "2.4rem" }}
+                    sx={avatarUserFontSizeSx}
                   />
-                  <Box
+                  <LibIuhBox
                     className="avatar-overlay"
-                    sx={{
-                      position: "absolute", inset: 0, borderRadius: "50%",
-                      bgcolor: "rgba(0,0,0,0.5)", display: "grid", placeItems: "center",
-                      opacity: 0, transition: "opacity 0.2s",
-                    }}
+                    sx={boxPositionInsetSx}
                   >
-                    {uploadingAvatar ? <CircularProgress size={28} sx={{ color: "#fff" }} /> : <CameraAltIcon sx={{ color: "#fff", fontSize: 28 }} />}
-                  </Box>
-                </Box>
+                    {uploadingAvatar ? <LibIuhCircularProgress size={28} sx={circularProgressColorSx} /> : <CameraAltIcon sx={cameraAltIconColorFontSizeSx} />}
+                  </LibIuhBox>
+                </LibIuhBox>
 
-                <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                <LibIuhBoldText variant="h6">
                   {user?.full_name || "Chưa cập nhật"}
-                </Typography>
-                <Chip
+                </LibIuhBoldText>
+                <LibIuhChip
                   label={role.label}
                   size="small"
                   sx={{
@@ -377,99 +455,97 @@ export default function ProfilePage() {
                   }}
                 />
 
-                <Stack spacing={1} sx={{ width: "100%", pt: 2, borderTop: 1, borderColor: "divider" }}>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", overflow: "hidden" }}>
-                    <EmailIcon sx={{ fontSize: 16, color: "text.secondary", flexShrink: 0 }} />
-                    <Typography variant="body2" color="text.secondary" noWrap>{user?.email}</Typography>
-                  </Stack>
+                <LibIuhStack spacing={1} sx={stackWidthPtSx}>
+                  <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsOverflowSx}>
+                    <EmailIcon sx={emailIconFontSizeColorSx} />
+                    <LibIuhTypography variant="body2" color="text.secondary" noWrap>{user?.email}</LibIuhTypography>
+                  </LibIuhStack>
                   {(user as any)?.phone ? (
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                      <PhoneIcon sx={{ fontSize: 16, color: "text.secondary", flexShrink: 0 }} />
-                      <Typography variant="body2" color="text.secondary">{(user as any).phone}</Typography>
-                    </Stack>
+                    <LibIuhCenteredStack direction="row" spacing={1}>
+                      <PhoneIcon sx={emailIconFontSizeColorSx} />
+                      <LibIuhTypography variant="body2" color="text.secondary">{(user as any).phone}</LibIuhTypography>
+                    </LibIuhCenteredStack>
                   ) : null}
                   {(user as any)?.studentCode ? (
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                      <Typography variant="caption" color="text.secondary" sx={{ flexShrink: 0 }}>MSSV:</Typography>
-                      <Typography variant="body2" sx={{ fontFamily: "monospace" }}>{(user as any).studentCode}</Typography>
-                    </Stack>
+                    <LibIuhCenteredStack direction="row" spacing={1}>
+                      <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFlexShrinkSx}>MSSV:</LibIuhTypography>
+                      <LibIuhMonospaceText variant="body2">{(user as any).studentCode}</LibIuhMonospaceText>
+                    </LibIuhCenteredStack>
                   ) : null}
-                </Stack>
-              </Stack>
-            </DashboardCard>
+                </LibIuhStack>
+              </LibIuhStack>
+            </LibIuhDashboardCard>
 
-            <DashboardCard title="Bảo mật tài khoản">
-              <Stack spacing={1}>
-                <Button
+            <LibIuhDashboardCard title="Bảo mật tài khoản">
+              <LibIuhStack spacing={1}>
+                <LibIuhButtonOutlinedJustifyContentBorderRadius
                   fullWidth variant="outlined" startIcon={<AtSignIcon />}
                   onClick={() => setShowEmailModal(true)}
-                  sx={{ justifyContent: "flex-start", borderRadius: 2, textTransform: "none" }}
                 >
                   Đổi Email
-                </Button>
-                <Button
+                </LibIuhButtonOutlinedJustifyContentBorderRadius>
+                <LibIuhButtonOutlinedJustifyContentBorderRadius
                   fullWidth variant="outlined" startIcon={<KeyIcon />}
                   onClick={() => setShowPasswordModal(true)}
-                  sx={{ justifyContent: "flex-start", borderRadius: 2, textTransform: "none" }}
                 >
                   Đổi Mật Khẩu
-                </Button>
-              </Stack>
-            </DashboardCard>
-          </Stack>
-        </Grid>
+                </LibIuhButtonOutlinedJustifyContentBorderRadius>
+              </LibIuhStack>
+            </LibIuhDashboardCard>
+          </LibIuhStack>
+        </LibIuhGrid>
 
-        <Grid size={{ xs: 12, md: 8 }}>
-          <Stack spacing={3}>
+        <LibIuhGrid size={{ xs: 12, md: 8 }}>
+          <LibIuhStack spacing={3}>
             <PatronDebtSection
               patronName={user?.full_name || ""}
               studentCode={(user as any)?.studentCode || (user as any)?.student_code || ""}
               onNotice={(type, msg) => showNotice(type, msg)}
             />
 
-            <DashboardCard title="Thông tin cơ bản">
+            <LibIuhDashboardCard title="Thông tin cơ bản">
               <form onSubmit={handleProfileUpdate}>
-                <Stack spacing={2.5}>
-                  <Grid container spacing={2.5}>
-                    <Grid size={{ xs: 12, sm: 6 }}>
-                      <TextField
+                <LibIuhStack spacing={2.5}>
+                  <LibIuhGrid container spacing={2.5}>
+                    <LibIuhGrid size={{ xs: 12, sm: 6 }}>
+                      <LibIuhTextField
                         label="Họ và tên" fullWidth value={formData.full_name}
                         onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
                         placeholder="Nguyễn Văn A"
                       />
-                    </Grid>
-                    <Grid size={{ xs: 12, sm: 6 }}>
-                      <TextField label="Email" fullWidth value={user?.email || ""} disabled helperText='Dùng nút "Đổi Email" để thay đổi' />
-                    </Grid>
-                    <Grid size={{ xs: 12 }}>
-                      <TextField
+                    </LibIuhGrid>
+                    <LibIuhGrid size={{ xs: 12, sm: 6 }}>
+                      <LibIuhTextField label="Email" fullWidth value={user?.email || ""} disabled helperText='Dùng nút "Đổi Email" để thay đổi' />
+                    </LibIuhGrid>
+                    <LibIuhGrid size={{ xs: 12 }}>
+                      <LibIuhTextField
                         label="Số điện thoại" fullWidth value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="0912 345 678"
                       />
-                    </Grid>
-                    <Grid size={{ xs: 12 }}>
-                      <TextField
+                    </LibIuhGrid>
+                    <LibIuhGrid size={{ xs: 12 }}>
+                      <LibIuhTextField
                         label="Địa chỉ thường trú" fullWidth value={formData.permanent_address}
                         onChange={(e) => setFormData({ ...formData, permanent_address: e.target.value })}
                         placeholder="12 Nguyễn Văn Bảo, Gò Vấp, TP.HCM"
                       />
-                    </Grid>
-                  </Grid>
-                  <Stack direction="row" sx={{ justifyContent: "flex-end", pt: 2, borderTop: 1, borderColor: "divider" }}>
-                    <Button type="submit" variant="contained" disabled={savingProfile} startIcon={savingProfile ? <CircularProgress size={16} color="inherit" /> : <CheckIcon />} sx={{ borderRadius: 2, fontWeight: 700, textTransform: "none" }}>
+                    </LibIuhGrid>
+                  </LibIuhGrid>
+                  <LibIuhStack direction="row" sx={stackJustifyContentPtSx}>
+                    <LibIuhButton type="submit" variant="contained" disabled={savingProfile} startIcon={savingProfile ? <LibIuhCircularProgress size={16} color="inherit" /> : <CheckIcon />} sx={buttonContainedBorderRadiusFontWeightSx}>
                       {savingProfile ? "Đang lưu..." : "Lưu thay đổi"}
-                    </Button>
-                  </Stack>
-                </Stack>
+                    </LibIuhButton>
+                  </LibIuhStack>
+                </LibIuhStack>
               </form>
-            </DashboardCard>
-          </Stack>
-        </Grid>
-      </Grid>
+            </LibIuhDashboardCard>
+          </LibIuhStack>
+        </LibIuhGrid>
+      </LibIuhGrid>
 
       {/* Secure Password Change Modal (2-Step Verification) */}
-      <Dialog
+      <LibIuhDialog
         open={showPasswordModal}
         onClose={() => {
           if (!changingPass) {
@@ -495,24 +571,14 @@ export default function ProfilePage() {
         }}
       >
         {/* Modal Header */}
-        <Box
-          sx={{
-            px: 3,
-            pt: 3,
-            pb: 2,
-            position: "relative",
-            display: "flex",
-            alignItems: "flex-start",
-            gap: 2,
-            borderBottom: "1px solid",
-            borderColor: "divider",
-          }}
+        <LibIuhBox
+          sx={boxLayoutSx}
         >
-          <Box
+          <LibIuhBox
             sx={{
               width: 48,
               height: 48,
-              borderRadius: 2.5,
+              borderRadius: 1,
               display: "grid",
               placeItems: "center",
               bgcolor: (th) =>
@@ -520,29 +586,29 @@ export default function ProfilePage() {
                   ? "rgba(212, 175, 55, 0.15)"
                   : "rgba(10, 37, 64, 0.08)",
               color: (th) =>
-                th.palette.mode === "dark" ? "#F59E0B" : "primary.main",
+                th.palette.mode === "dark" ? LIB_IUH_LEGACY_COLORS["#F59E0B"] : "primary.main",
               flexShrink: 0,
             }}
           >
             {passStep === "form" ? (
-              <KeyIcon sx={{ fontSize: 26 }} />
+              <KeyIcon sx={keyIconFontSizeSx} />
             ) : (
-              <ShieldIcon sx={{ fontSize: 26 }} />
+              <ShieldIcon sx={keyIconFontSizeSx} />
             )}
-          </Box>
+          </LibIuhBox>
 
-          <Box sx={{ flex: 1, pr: 3 }}>
-            <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.25 }}>
+          <LibIuhBox sx={boxFlexPrSx}>
+            <LibIuhTypography variant="h6" sx={typographyH6FontWeightLineHeightSx}>
               {passStep === "form" ? "Đổi Mật Khẩu" : "Xác Thực Mã OTP"}
-            </Typography>
-            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+            </LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMtSx}>
               {passStep === "form"
                 ? "Bảo mật tài khoản 2 lớp qua mã xác nhận gửi về email"
                 : "Nhập mã gồm 6 số đã được gửi qua email"}
-            </Typography>
-          </Box>
+            </LibIuhTypography>
+          </LibIuhBox>
 
-          <IconButton
+          <LibIuhIconButtonPositionRight
             size="small"
             disabled={changingPass}
             onClick={() => {
@@ -551,29 +617,18 @@ export default function ProfilePage() {
               setPassData({ old_password: "", new_password: "", confirm_password: "", code: "" });
               setPassResendCooldown(0);
             }}
-            sx={{
-              position: "absolute",
-              right: 14,
-              top: 14,
-              color: "text.secondary",
-            }}
           >
             <CloseIcon fontSize="small" />
-          </IconButton>
-        </Box>
+          </LibIuhIconButtonPositionRight>
+        </LibIuhBox>
 
         {/* 2-Step Progress Indicator */}
-        <Box sx={{ px: 3, pt: 2 }}>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-            <Box
-              sx={{
-                flex: 1,
-                height: 4,
-                borderRadius: 2,
-                bgcolor: "primary.main",
-              }}
+        <LibIuhBox sx={boxPxPtSx}>
+          <LibIuhCenteredStack direction="row" spacing={1}>
+            <LibIuhBox
+              sx={boxFlexHeightSx}
             />
-            <Box
+            <LibIuhBox
               sx={{
                 flex: 1,
                 height: 4,
@@ -582,12 +637,12 @@ export default function ProfilePage() {
                 transition: "background-color 0.3s ease",
               }}
             />
-          </Stack>
-          <Stack direction="row" sx={{ justifyContent: "space-between", mt: 0.75 }}>
-            <Typography variant="caption" sx={{ fontWeight: 700, color: "primary.main", fontSize: "0.7rem" }}>
+          </LibIuhCenteredStack>
+          <LibIuhStack direction="row" sx={stackJustifyContentMtSx}>
+            <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
               1. Mật khẩu mới
-            </Typography>
-            <Typography
+            </LibIuhTypography>
+            <LibIuhTypography
               variant="caption"
               sx={{
                 fontWeight: passStep === "otp" ? 700 : 500,
@@ -596,15 +651,15 @@ export default function ProfilePage() {
               }}
             >
               2. Xác thực OTP
-            </Typography>
-          </Stack>
-        </Box>
+            </LibIuhTypography>
+          </LibIuhStack>
+        </LibIuhBox>
 
-        <DialogContent sx={{ px: 3, pt: 2, pb: 3 }}>
+        <LibIuhDialogContent sx={dialogContentPxPtSx}>
           {passStep === "form" ? (
             <form onSubmit={handleRequestPasswordOtp}>
-              <Stack spacing={2.2}>
-                <TextField
+              <LibIuhStack spacing={2.2}>
+                <LibIuhTextField
                   label="Mật khẩu hiện tại"
                   type={showOldPass ? "text" : "password"}
                   fullWidth
@@ -615,23 +670,23 @@ export default function ProfilePage() {
                   slotProps={{
                     input: {
                       startAdornment: (
-                        <InputAdornment position="start">
-                          <LockIcon fontSize="small" sx={{ color: "text.secondary" }} />
-                        </InputAdornment>
+                        <LibIuhInputAdornment position="start">
+                          <LockIcon fontSize="small" sx={lockIconColorSx} />
+                        </LibIuhInputAdornment>
                       ),
                       endAdornment: (
-                        <InputAdornment position="end">
-                          <IconButton size="small" onClick={() => setShowOldPass(!showOldPass)} edge="end">
+                        <LibIuhInputAdornment position="end">
+                          <LibIuhIconButton size="small" onClick={() => setShowOldPass(!showOldPass)} edge="end">
                             {showOldPass ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
-                          </IconButton>
-                        </InputAdornment>
+                          </LibIuhIconButton>
+                        </LibIuhInputAdornment>
                       ),
                       sx: { borderRadius: 2.5 },
                     },
                   }}
                 />
 
-                <TextField
+                <LibIuhTextField
                   label="Mật khẩu mới"
                   type={showNewPass ? "text" : "password"}
                   fullWidth
@@ -641,16 +696,16 @@ export default function ProfilePage() {
                   slotProps={{
                     input: {
                       startAdornment: (
-                        <InputAdornment position="start">
-                          <KeyIcon fontSize="small" sx={{ color: "text.secondary" }} />
-                        </InputAdornment>
+                        <LibIuhInputAdornment position="start">
+                          <KeyIcon fontSize="small" sx={lockIconColorSx} />
+                        </LibIuhInputAdornment>
                       ),
                       endAdornment: (
-                        <InputAdornment position="end">
-                          <IconButton size="small" onClick={() => setShowNewPass(!showNewPass)} edge="end">
+                        <LibIuhInputAdornment position="end">
+                          <LibIuhIconButton size="small" onClick={() => setShowNewPass(!showNewPass)} edge="end">
                             {showNewPass ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
-                          </IconButton>
-                        </InputAdornment>
+                          </LibIuhIconButton>
+                        </LibIuhInputAdornment>
                       ),
                       sx: { borderRadius: 2.5 },
                     },
@@ -659,59 +714,59 @@ export default function ProfilePage() {
 
                 {/* Password Strength Indicator */}
                 {passData.new_password && (
-                  <Box sx={{ mt: -1 }}>
+                  <LibIuhBox sx={boxMtSx}>
                     {(() => {
                       const strength = calculatePasswordStrength(passData.new_password);
                       const meta = getPasswordStrengthLabel(strength);
                       return (
-                        <Box>
-                          <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5 }}>
-                            <Typography variant="caption" color="text.secondary">Độ an toàn mật khẩu:</Typography>
-                            <Typography variant="caption" color={`${meta.color}.main`} sx={{ fontWeight: 700 }}>
+                        <LibIuhBox>
+                          <LibIuhStack direction="row" sx={stackJustifyContentMbSx}>
+                            <LibIuhTypography variant="caption" color="text.secondary">Độ an toàn mật khẩu:</LibIuhTypography>
+                            <LibIuhBoldText variant="caption" color={`${meta.color}.main`}>
                               {meta.label}
-                            </Typography>
-                          </Stack>
-                          <LinearProgress
+                            </LibIuhBoldText>
+                          </LibIuhStack>
+                          <LibIuhLinearProgress
                             variant="determinate"
                             value={strength}
                             color={meta.color}
-                            sx={{ height: 6, borderRadius: 3 }}
+                            sx={linearProgressDeterminateHeightBorderRadiusSx}
                           />
-                        </Box>
+                        </LibIuhBox>
                       );
                     })()}
 
                     {/* Requirements checklist */}
-                    <Stack direction="row" spacing={0.8} sx={{ flexWrap: "wrap", mt: 1, gap: 0.6 }}>
-                      <Chip
+                    <LibIuhStack direction="row" spacing={0.8} sx={stackFlexWrapMtSx}>
+                      <LibIuhChip
                         size="small"
-                        icon={<CheckCircleIcon sx={{ fontSize: "14px !important" }} />}
+                        icon={<CheckCircleIcon sx={checkCircleIconFontSizeSx} />}
                         label="≥ 8 ký tự"
                         color={passData.new_password.length >= 8 ? "success" : "default"}
                         variant={passData.new_password.length >= 8 ? "filled" : "outlined"}
-                        sx={{ fontSize: "0.68rem", height: 22 }}
+                        sx={chipFontSizeHeightSx}
                       />
-                      <Chip
+                      <LibIuhChip
                         size="small"
-                        icon={<CheckCircleIcon sx={{ fontSize: "14px !important" }} />}
+                        icon={<CheckCircleIcon sx={checkCircleIconFontSizeSx} />}
                         label="Chữ hoa & thường"
                         color={/[A-Z]/.test(passData.new_password) && /[a-z]/.test(passData.new_password) ? "success" : "default"}
                         variant={/[A-Z]/.test(passData.new_password) && /[a-z]/.test(passData.new_password) ? "filled" : "outlined"}
-                        sx={{ fontSize: "0.68rem", height: 22 }}
+                        sx={chipFontSizeHeightSx}
                       />
-                      <Chip
+                      <LibIuhChip
                         size="small"
-                        icon={<CheckCircleIcon sx={{ fontSize: "14px !important" }} />}
+                        icon={<CheckCircleIcon sx={checkCircleIconFontSizeSx} />}
                         label="Số (0-9)"
                         color={/[0-9]/.test(passData.new_password) ? "success" : "default"}
                         variant={/[0-9]/.test(passData.new_password) ? "filled" : "outlined"}
-                        sx={{ fontSize: "0.68rem", height: 22 }}
+                        sx={chipFontSizeHeightSx}
                       />
-                    </Stack>
-                  </Box>
+                    </LibIuhStack>
+                  </LibIuhBox>
                 )}
 
-                <TextField
+                <LibIuhTextField
                   label="Xác nhận mật khẩu mới"
                   type={showConfirmPass ? "text" : "password"}
                   fullWidth
@@ -727,32 +782,31 @@ export default function ProfilePage() {
                   slotProps={{
                     input: {
                       startAdornment: (
-                        <InputAdornment position="start">
-                          <CheckIcon fontSize="small" sx={{ color: "text.secondary" }} />
-                        </InputAdornment>
+                        <LibIuhInputAdornment position="start">
+                          <CheckIcon fontSize="small" sx={lockIconColorSx} />
+                        </LibIuhInputAdornment>
                       ),
                       endAdornment: (
-                        <InputAdornment position="end">
-                          <IconButton size="small" onClick={() => setShowConfirmPass(!showConfirmPass)} edge="end">
+                        <LibIuhInputAdornment position="end">
+                          <LibIuhIconButton size="small" onClick={() => setShowConfirmPass(!showConfirmPass)} edge="end">
                             {showConfirmPass ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
-                          </IconButton>
-                        </InputAdornment>
+                          </LibIuhIconButton>
+                        </LibIuhInputAdornment>
                       ),
                       sx: { borderRadius: 2.5 },
                     },
                   }}
                 />
 
-                <Stack direction="row" spacing={1.5} sx={{ justifyContent: "flex-end", pt: 1 }}>
-                  <Button
+                <LibIuhStack direction="row" spacing={1.5} sx={stackJustifyContentPtSx2}>
+                  <LibIuhButton
                     variant="outlined"
                     onClick={() => setShowPasswordModal(false)}
                     disabled={changingPass}
-                    sx={{ borderRadius: 2 }}
                   >
                     Hủy
-                  </Button>
-                  <Button
+                  </LibIuhButton>
+                  <LibIuhButton
                     type="submit"
                     variant="contained"
                     disabled={
@@ -762,22 +816,22 @@ export default function ProfilePage() {
                       passData.new_password !== passData.confirm_password ||
                       passData.new_password.length < 8
                     }
-                    endIcon={changingPass ? <CircularProgress size={16} color="inherit" /> : <ArrowForwardIcon fontSize="small" />}
-                    sx={{ borderRadius: 2, px: 2.5, fontWeight: 700 }}
+                    endIcon={changingPass ? <LibIuhCircularProgress size={16} color="inherit" /> : <ArrowForwardIcon fontSize="small" />}
+                    sx={buttonContainedBorderRadiusPxSx}
                   >
                     {changingPass ? "Đang xử lý..." : "Tiếp tục"}
-                  </Button>
-                </Stack>
-              </Stack>
+                  </LibIuhButton>
+                </LibIuhStack>
+              </LibIuhStack>
             </form>
           ) : (
             <form onSubmit={handleConfirmPasswordChange}>
-              <Stack spacing={2.5}>
+              <LibIuhStack spacing={2.5}>
                 {/* Email info card */}
-                <Box
+                <LibIuhBox
                   sx={{
                     p: 1.5,
-                    borderRadius: 2.5,
+                    borderRadius: 1,
                     bgcolor: (th) =>
                       th.palette.mode === "dark"
                         ? "rgba(56, 189, 248, 0.08)"
@@ -793,113 +847,93 @@ export default function ProfilePage() {
                   }}
                 >
                   <EmailIcon color="primary" />
-                  <Box sx={{ minWidth: 0, flex: 1 }}>
-                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontSize: "0.72rem" }}>
+                  <LibIuhFlexibleBox>
+                    <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayFontSizeSx}>
                       Mã OTP xác thực đã được gửi đến email:
-                    </Typography>
-                    <Typography
+                    </LibIuhTypography>
+                    <LibIuhTypography
                       variant="body2"
-                      sx={{
-                        fontWeight: 700,
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                      }}
+                      sx={typographyBody2FontWeightWhiteSpaceSx}
                     >
                       {user?.email || "Email của bạn"}
-                    </Typography>
-                  </Box>
-                </Box>
+                    </LibIuhTypography>
+                  </LibIuhFlexibleBox>
+                </LibIuhBox>
 
                 {/* 6-slot OTP Input */}
-                <Box sx={{ textAlign: "center", py: 0.5 }}>
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5, fontSize: "0.85rem" }}>
+                <LibIuhBox sx={boxTextAlignPySx}>
+                  <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MbFontSizeSx}>
                     Nhập mã PIN 6 số để xác thực đổi mật khẩu:
-                  </Typography>
+                  </LibIuhTypography>
 
-                  <OtpPinInput
+                  <LibIuhOtpPinInput
                     length={6}
                     value={passData.code}
                     onChange={(code) => setPassData((prev) => ({ ...prev, code }))}
                     disabled={changingPass}
                     autoFocus
                   />
-                </Box>
+                </LibIuhBox>
 
                 {/* Resend Cooldown Section */}
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 0.5,
-                  }}
+                <LibIuhBox
+                  sx={boxLayoutSx2}
                 >
                   {passResendCooldown > 0 ? (
-                    <Chip
-                      icon={<AccessTimeIcon sx={{ fontSize: "16px !important" }} />}
+                    <LibIuhChip
+                      icon={<AccessTimeIcon sx={accessTimeIconFontSizeSx} />}
                       label={`Gửi lại mã sau ${passResendCooldown}s`}
                       size="small"
                       variant="outlined"
-                      sx={{
-                        fontWeight: 600,
-                        fontSize: "0.75rem",
-                        borderColor: "divider",
-                      }}
+                      sx={chipOutlinedFontWeightFontSizeSx}
                     />
                   ) : (
-                    <Button
+                    <LibIuhButton
                       size="small"
                       variant="text"
-                      startIcon={<RefreshIcon sx={{ fontSize: 16 }} />}
+                      startIcon={<RefreshIcon sx={refreshIconFontSizeSx} />}
                       onClick={handleResendPasswordOtp}
                       disabled={changingPass}
-                      sx={{ textTransform: "none", fontWeight: 700, fontSize: "0.8rem" }}
+                      sx={buttonTextTextTransformFontWeightSx}
                     >
                       Chưa nhận được mã? Gửi lại
-                    </Button>
+                    </LibIuhButton>
                   )}
-                </Box>
+                </LibIuhBox>
 
                 {/* Actions */}
-                <Stack direction="row" spacing={1.5} sx={{ justifyContent: "flex-end", pt: 0.5 }}>
-                  <Button
+                <LibIuhStack direction="row" spacing={1.5} sx={stackJustifyContentPtSx3}>
+                  <LibIuhButton
                     variant="outlined"
                     startIcon={<ArrowBackIcon fontSize="small" />}
                     onClick={() => setPassStep("form")}
                     disabled={changingPass}
-                    sx={{ borderRadius: 2 }}
                   >
                     Quay lại
-                  </Button>
-                  <Button
+                  </LibIuhButton>
+                  <LibIuhButtonContainedBorderRadiusPx2
                     type="submit"
                     variant="contained"
                     disabled={changingPass || passData.code.length !== 6}
                     startIcon={
                       changingPass ? (
-                        <CircularProgress size={16} color="inherit" />
+                        <LibIuhCircularProgress size={16} color="inherit" />
                       ) : (
                         <CheckIcon fontSize="small" />
                       )
                     }
-                    sx={{
-                      borderRadius: 2,
-                      px: 2.5,
-                      fontWeight: 700,
-                    }}
                   >
                     {changingPass ? "Đang xác thực..." : "Xác thực & Đổi"}
-                  </Button>
-                </Stack>
-              </Stack>
+                  </LibIuhButtonContainedBorderRadiusPx2>
+                </LibIuhStack>
+              </LibIuhStack>
             </form>
           )}
-        </DialogContent>
-      </Dialog>
+        </LibIuhDialogContent>
+      </LibIuhDialog>
 
       {/* Email Change Modal */}
-      <Dialog
+      <LibIuhDialog
         open={showEmailModal}
         onClose={() => {
           if (!emailLoading) {
@@ -925,54 +959,44 @@ export default function ProfilePage() {
         }}
       >
         {/* Modal Header */}
-        <Box
-          sx={{
-            px: 3,
-            pt: 3,
-            pb: 2,
-            position: "relative",
-            display: "flex",
-            alignItems: "flex-start",
-            gap: 2,
-            borderBottom: "1px solid",
-            borderColor: "divider",
-          }}
+        <LibIuhBox
+          sx={boxLayoutSx}
         >
-          <Box
+          <LibIuhBox
             sx={{
               width: 48,
               height: 48,
-              borderRadius: 2.5,
+              borderRadius: 1,
               display: "grid",
               placeItems: "center",
               bgcolor: (th) =>
                 th.palette.mode === "dark"
                   ? "rgba(56, 189, 248, 0.12)"
-                  : "rgba(139, 0, 0, 0.08)",
+                  : "rgba(48, 79, 254, 0.08)",
               color: (th) =>
-                th.palette.mode === "dark" ? "#38BDF8" : "primary.main",
+                th.palette.mode === "dark" ? LIB_IUH_LEGACY_COLORS["#38BDF8"] : "primary.main",
               flexShrink: 0,
             }}
           >
             {emailStep === "request" ? (
-              <AtSignIcon sx={{ fontSize: 26 }} />
+              <AtSignIcon sx={keyIconFontSizeSx} />
             ) : (
-              <MarkEmailReadIcon sx={{ fontSize: 26 }} />
+              <MarkEmailReadIcon sx={keyIconFontSizeSx} />
             )}
-          </Box>
+          </LibIuhBox>
 
-          <Box sx={{ flex: 1, pr: 3 }}>
-            <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.25 }}>
+          <LibIuhBox sx={boxFlexPrSx}>
+            <LibIuhTypography variant="h6" sx={typographyH6FontWeightLineHeightSx}>
               {emailStep === "request" ? "Đổi Địa Chỉ Email" : "Xác Thực Mã OTP"}
-            </Typography>
-            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+            </LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMtSx}>
               {emailStep === "request"
                 ? "Bảo mật tài khoản qua mã OTP gửi về hòm thư mới"
                 : "Nhập mã gồm 6 số đã được gửi qua email"}
-            </Typography>
-          </Box>
+            </LibIuhTypography>
+          </LibIuhBox>
 
-          <IconButton
+          <LibIuhIconButtonPositionRight
             size="small"
             disabled={emailLoading}
             onClick={() => {
@@ -981,29 +1005,18 @@ export default function ProfilePage() {
               setEmailData({ new_email: "", code: "" });
               setResendCooldown(0);
             }}
-            sx={{
-              position: "absolute",
-              right: 14,
-              top: 14,
-              color: "text.secondary",
-            }}
           >
             <CloseIcon fontSize="small" />
-          </IconButton>
-        </Box>
+          </LibIuhIconButtonPositionRight>
+        </LibIuhBox>
 
         {/* Step Progress Bar */}
-        <Box sx={{ px: 3, pt: 2 }}>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-            <Box
-              sx={{
-                flex: 1,
-                height: 4,
-                borderRadius: 2,
-                bgcolor: "primary.main",
-              }}
+        <LibIuhBox sx={boxPxPtSx}>
+          <LibIuhCenteredStack direction="row" spacing={1}>
+            <LibIuhBox
+              sx={boxFlexHeightSx}
             />
-            <Box
+            <LibIuhBox
               sx={{
                 flex: 1,
                 height: 4,
@@ -1012,12 +1025,12 @@ export default function ProfilePage() {
                 transition: "background-color 0.3s ease",
               }}
             />
-          </Stack>
-          <Stack direction="row" sx={{ justifyContent: "space-between", mt: 0.75 }}>
-            <Typography variant="caption" sx={{ fontWeight: 700, color: "primary.main", fontSize: "0.7rem" }}>
+          </LibIuhCenteredStack>
+          <LibIuhStack direction="row" sx={stackJustifyContentMtSx}>
+            <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
               1. Địa chỉ email
-            </Typography>
-            <Typography
+            </LibIuhTypography>
+            <LibIuhTypography
               variant="caption"
               sx={{
                 fontWeight: emailStep === "verify" ? 700 : 500,
@@ -1026,18 +1039,18 @@ export default function ProfilePage() {
               }}
             >
               2. Xác thực OTP
-            </Typography>
-          </Stack>
-        </Box>
+            </LibIuhTypography>
+          </LibIuhStack>
+        </LibIuhBox>
 
-        <DialogContent sx={{ px: 3, pt: 2, pb: 3 }}>
+        <LibIuhDialogContent sx={dialogContentPxPtSx}>
           {emailStep === "request" ? (
             <form onSubmit={requestEmailOtp}>
-              <Stack spacing={2.5}>
-                <Box
+              <LibIuhStack spacing={2.5}>
+                <LibIuhBox
                   sx={{
                     p: 2,
-                    borderRadius: 2.5,
+                    borderRadius: 1,
                     bgcolor: (th) =>
                       th.palette.mode === "dark"
                         ? "rgba(255, 255, 255, 0.03)"
@@ -1046,15 +1059,15 @@ export default function ProfilePage() {
                     borderColor: "divider",
                   }}
                 >
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: "block", mb: 0.5 }}>
+                  <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightDisplaySx}>
                     Email hiện tại:
-                  </Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                  </LibIuhTypography>
+                  <LibIuhBoldText variant="body2">
                     {user?.email || "Chưa thiết lập"}
-                  </Typography>
-                </Box>
+                  </LibIuhBoldText>
+                </LibIuhBox>
 
-                <TextField
+                <LibIuhTextField
                   label="Email mới"
                   type="email"
                   fullWidth
@@ -1066,9 +1079,9 @@ export default function ProfilePage() {
                   slotProps={{
                     input: {
                       startAdornment: (
-                        <InputAdornment position="start">
-                          <EmailIcon fontSize="small" sx={{ color: "text.secondary" }} />
-                        </InputAdornment>
+                        <LibIuhInputAdornment position="start">
+                          <EmailIcon fontSize="small" sx={lockIconColorSx} />
+                        </LibIuhInputAdornment>
                       ),
                       sx: { borderRadius: 2.5 },
                     },
@@ -1076,170 +1089,145 @@ export default function ProfilePage() {
                   helperText="Mã OTP gồm 6 chữ số sẽ được gửi vào hòm thư này để xác minh"
                 />
 
-                <Stack direction="row" spacing={1.5} sx={{ justifyContent: "flex-end", pt: 1 }}>
-                  <Button
+                <LibIuhStack direction="row" spacing={1.5} sx={stackJustifyContentPtSx2}>
+                  <LibIuhButton
                     variant="outlined"
                     onClick={() => setShowEmailModal(false)}
                     disabled={emailLoading}
-                    sx={{ borderRadius: 2 }}
                   >
                     Hủy
-                  </Button>
-                  <Button
+                  </LibIuhButton>
+                  <LibIuhButtonContainedBorderRadiusPx2
                     type="submit"
                     variant="contained"
                     disabled={emailLoading || !emailData.new_email}
-                    endIcon={emailLoading ? <CircularProgress size={16} color="inherit" /> : <ArrowForwardIcon fontSize="small" />}
-                    sx={{
-                      borderRadius: 2,
-                      px: 2.5,
-                      fontWeight: 700,
-                    }}
+                    endIcon={emailLoading ? <LibIuhCircularProgress size={16} color="inherit" /> : <ArrowForwardIcon fontSize="small" />}
                   >
                     {emailLoading ? "Đang gửi..." : "Gửi mã OTP"}
-                  </Button>
-                </Stack>
-              </Stack>
+                  </LibIuhButtonContainedBorderRadiusPx2>
+                </LibIuhStack>
+              </LibIuhStack>
             </form>
           ) : (
             <form onSubmit={verifyEmailOtp}>
-              <Stack spacing={2.5}>
+              <LibIuhStack spacing={2.5}>
                 {/* Destination Email Info Card */}
-                <Box
+                <LibIuhBox
                   sx={{
                     p: 1.5,
-                    borderRadius: 2.5,
+                    borderRadius: 1,
                     bgcolor: (th) =>
                       th.palette.mode === "dark"
                         ? "rgba(56, 189, 248, 0.08)"
-                        : "rgba(139, 0, 0, 0.04)",
+                        : "rgba(48, 79, 254, 0.04)",
                     border: "1px solid",
                     borderColor: (th) =>
                       th.palette.mode === "dark"
                         ? "rgba(56, 189, 248, 0.2)"
-                        : "rgba(139, 0, 0, 0.15)",
+                        : "rgba(48, 79, 254, 0.15)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
                     gap: 1,
                   }}
                 >
-                  <Box sx={{ minWidth: 0 }}>
-                    <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontSize: "0.72rem" }}>
+                  <LibIuhBox>
+                    <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayFontSizeSx}>
                       Mã xác nhận đã gửi đến:
-                    </Typography>
-                    <Typography
+                    </LibIuhTypography>
+                    <LibIuhTypography
                       variant="body2"
-                      sx={{
-                        fontWeight: 700,
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                      }}
+                      sx={typographyBody2FontWeightWhiteSpaceSx}
                     >
                       {emailData.new_email}
-                    </Typography>
-                  </Box>
-                  <Button
+                    </LibIuhTypography>
+                  </LibIuhBox>
+                  <LibIuhButton
                     size="small"
                     variant="text"
-                    startIcon={<EditIcon sx={{ fontSize: 16 }} />}
+                    startIcon={<EditIcon sx={refreshIconFontSizeSx} />}
                     onClick={() => {
                       setEmailStep("request");
                       setEmailData((prev) => ({ ...prev, code: "" }));
                     }}
-                    sx={{ textTransform: "none", fontSize: "0.78rem", minWidth: "auto", flexShrink: 0 }}
+                    sx={buttonTextTextTransformFontSizeSx}
                   >
                     Đổi
-                  </Button>
-                </Box>
+                  </LibIuhButton>
+                </LibIuhBox>
 
                 {/* 6-slot OTP Input Component */}
-                <Box sx={{ textAlign: "center", py: 0.5 }}>
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5, fontSize: "0.85rem" }}>
+                <LibIuhBox sx={boxTextAlignPySx}>
+                  <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MbFontSizeSx}>
                     Nhập mã PIN 6 số để xác thực:
-                  </Typography>
+                  </LibIuhTypography>
 
-                  <OtpPinInput
+                  <LibIuhOtpPinInput
                     length={6}
                     value={emailData.code}
                     onChange={(code) => setEmailData((prev) => ({ ...prev, code }))}
                     disabled={emailLoading}
                     autoFocus
                   />
-                </Box>
+                </LibIuhBox>
 
                 {/* Resend Cooldown Section */}
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 0.5,
-                  }}
+                <LibIuhBox
+                  sx={boxLayoutSx2}
                 >
                   {resendCooldown > 0 ? (
-                    <Chip
-                      icon={<AccessTimeIcon sx={{ fontSize: "16px !important" }} />}
+                    <LibIuhChip
+                      icon={<AccessTimeIcon sx={accessTimeIconFontSizeSx} />}
                       label={`Gửi lại mã sau ${resendCooldown}s`}
                       size="small"
                       variant="outlined"
-                      sx={{
-                        fontWeight: 600,
-                        fontSize: "0.75rem",
-                        borderColor: "divider",
-                      }}
+                      sx={chipOutlinedFontWeightFontSizeSx}
                     />
                   ) : (
-                    <Button
+                    <LibIuhButton
                       size="small"
                       variant="text"
-                      startIcon={<RefreshIcon sx={{ fontSize: 16 }} />}
+                      startIcon={<RefreshIcon sx={refreshIconFontSizeSx} />}
                       onClick={handleResendOtp}
                       disabled={emailLoading}
-                      sx={{ textTransform: "none", fontWeight: 700, fontSize: "0.8rem" }}
+                      sx={buttonTextTextTransformFontWeightSx}
                     >
                       Chưa nhận được mã? Gửi lại
-                    </Button>
+                    </LibIuhButton>
                   )}
-                </Box>
+                </LibIuhBox>
 
                 {/* Action Buttons */}
-                <Stack direction="row" spacing={1.5} sx={{ justifyContent: "flex-end", pt: 0.5 }}>
-                  <Button
+                <LibIuhStack direction="row" spacing={1.5} sx={stackJustifyContentPtSx3}>
+                  <LibIuhButton
                     variant="outlined"
                     startIcon={<ArrowBackIcon fontSize="small" />}
                     onClick={() => setEmailStep("request")}
                     disabled={emailLoading}
-                    sx={{ borderRadius: 2 }}
                   >
                     Quay lại
-                  </Button>
-                  <Button
+                  </LibIuhButton>
+                  <LibIuhButtonContainedBorderRadiusPx2
                     type="submit"
                     variant="contained"
                     disabled={emailLoading || emailData.code.length !== 6}
                     startIcon={
                       emailLoading ? (
-                        <CircularProgress size={16} color="inherit" />
+                        <LibIuhCircularProgress size={16} color="inherit" />
                       ) : (
                         <CheckIcon fontSize="small" />
                       )
                     }
-                    sx={{
-                      borderRadius: 2,
-                      px: 2.5,
-                      fontWeight: 700,
-                    }}
                   >
                     {emailLoading ? "Đang xác thực..." : "Xác thực & Lưu"}
-                  </Button>
-                </Stack>
-              </Stack>
+                  </LibIuhButtonContainedBorderRadiusPx2>
+                </LibIuhStack>
+              </LibIuhStack>
             </form>
           )}
-        </DialogContent>
-      </Dialog>
-    </Stack>
+        </LibIuhDialogContent>
+      </LibIuhDialog>
+    </LibIuhPageBody>
+</LibIuhStack>
   );
 }

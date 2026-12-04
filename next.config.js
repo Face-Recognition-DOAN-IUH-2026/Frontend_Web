@@ -13,6 +13,7 @@ const nextConfig = {
     ],
     formats: ["image/avif", "image/webp"],
   },
+  allowedDevOrigins: ['192.168.1.24'],
   experimental: {
     optimizePackageImports: [
       '@mui/icons-material',
@@ -20,6 +21,12 @@ const nextConfig = {
       'lucide-react',
       'recharts',
     ],
+  },
+  async redirects() {
+    return [
+      { source: '/books/create', destination: '/books/new', permanent: false },
+      { source: '/books/:id/edit', destination: '/books/:id?mode=edit', permanent: false },
+    ];
   },
   async rewrites() {
     return {

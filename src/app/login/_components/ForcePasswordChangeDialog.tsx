@@ -1,26 +1,34 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhDialog, LibIuhDialogTitle, LibIuhDialogContent, LibIuhDialogActions, LibIuhTextField, LibIuhButton, LibIuhTypography, LibIuhAlert, LibIuhStack, LibIuhBox, LibIuhInputAdornment, LibIuhIconButton, LibIuhCircularProgress, LibIuhCenteredStack } from "@/shared/primitives";
 import React, { useState } from "react";
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField,
-  Button,
-  Typography,
-  Alert,
-  Stack,
-  Box,
-  InputAdornment,
-  IconButton,
-  CircularProgress,
-} from "@mui/material";
+
 import LockResetIcon from "@mui/icons-material/LockReset";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import SecurityIcon from "@mui/icons-material/Security";
 import api, { getErrorMessage } from "@/lib/api-client";
+
+const dialogTitlePbSx = { pb: 1 } as const;
+const boxLayoutSx = {
+  width: 44,
+  height: 44,
+  borderRadius: 2,
+  bgcolor: "warning.lighter",
+  color: "warning.main",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+} as const;
+const lockResetIconFontSizeSx = { fontSize: 28 } as const;
+const typographyH6FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.2 } as const;
+const dialogContentPtSx = { pt: 1.5 } as const;
+const alertMbBorderRadiusSx = { mb: 2.5, borderRadius: 2 } as const;
+const alertMbBorderRadiusSx2 = { mb: 2, borderRadius: 2 } as const;
+const dialogActionsPxPbSx = { px: 3, pb: 2.5, pt: 1 } as const;
 
 interface ForcePasswordChangeDialogProps {
   open: boolean;
@@ -91,7 +99,7 @@ export default function ForcePasswordChangeDialog({
   };
 
   return (
-    <Dialog
+    <LibIuhDialog
       open={open}
       maxWidth="xs"
       fullWidth
@@ -101,7 +109,7 @@ export default function ForcePasswordChangeDialog({
         },
         paper: {
           sx: {
-            borderRadius: 3,
+            borderRadius: 1,
             p: 1,
             boxShadow: "0 20px 40px rgba(0,0,0,0.25)",
           },
@@ -109,46 +117,37 @@ export default function ForcePasswordChangeDialog({
       }}
     >
       <form onSubmit={handleSubmit}>
-        <DialogTitle sx={{ pb: 1 }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-            <Box
-              sx={{
-                width: 44,
-                height: 44,
-                borderRadius: 2,
-                bgcolor: "warning.lighter",
-                color: "warning.main",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
+        <LibIuhDialogTitle sx={dialogTitlePbSx}>
+          <LibIuhCenteredStack direction="row" spacing={1.5}>
+            <LibIuhBox
+              sx={boxLayoutSx}
             >
-              <LockResetIcon sx={{ fontSize: 28 }} />
-            </Box>
-            <Box>
-              <Typography variant="h6" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
+              <LockResetIcon sx={lockResetIconFontSizeSx} />
+            </LibIuhBox>
+            <LibIuhBox>
+              <LibIuhTypography variant="h6" sx={typographyH6FontWeightLineHeightSx}>
                 Đổi mật khẩu lần đầu
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
+              </LibIuhTypography>
+              <LibIuhTypography variant="caption" color="text.secondary">
                 Bắt buộc để kích hoạt và bảo mật tài khoản
-              </Typography>
-            </Box>
-          </Stack>
-        </DialogTitle>
+              </LibIuhTypography>
+            </LibIuhBox>
+          </LibIuhCenteredStack>
+        </LibIuhDialogTitle>
 
-        <DialogContent sx={{ pt: 1.5 }}>
-          <Alert severity="warning" icon={<SecurityIcon />} sx={{ mb: 2.5, borderRadius: 2 }}>
+        <LibIuhDialogContent sx={dialogContentPtSx}>
+          <LibIuhAlert severity="warning" icon={<SecurityIcon />} sx={alertMbBorderRadiusSx}>
             Tài khoản của bạn được khởi tạo với mật khẩu tự động mặc định. Vui lòng thiết lập mật khẩu mới trước khi tiếp tục.
-          </Alert>
+          </LibIuhAlert>
 
           {error && (
-            <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>
+            <LibIuhAlert severity="error" sx={alertMbBorderRadiusSx2}>
               {error}
-            </Alert>
+            </LibIuhAlert>
           )}
 
-          <Stack spacing={2}>
-            <TextField
+          <LibIuhStack spacing={2}>
+            <LibIuhTextField
               label="Mật khẩu hiện tại"
               type={showOld ? "text" : "password"}
               fullWidth
@@ -159,17 +158,17 @@ export default function ForcePasswordChangeDialog({
               slotProps={{
                 input: {
                   endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton size="small" onClick={() => setShowOld(!showOld)} edge="end">
+                    <LibIuhInputAdornment position="end">
+                      <LibIuhIconButton size="small" onClick={() => setShowOld(!showOld)} edge="end">
                         {showOld ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
-                      </IconButton>
-                    </InputAdornment>
+                      </LibIuhIconButton>
+                    </LibIuhInputAdornment>
                   ),
                 },
               }}
             />
 
-            <TextField
+            <LibIuhTextField
               label="Mật khẩu mới"
               type={showNew ? "text" : "password"}
               fullWidth
@@ -181,17 +180,17 @@ export default function ForcePasswordChangeDialog({
               slotProps={{
                 input: {
                   endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton size="small" onClick={() => setShowNew(!showNew)} edge="end">
+                    <LibIuhInputAdornment position="end">
+                      <LibIuhIconButton size="small" onClick={() => setShowNew(!showNew)} edge="end">
                         {showNew ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
-                      </IconButton>
-                    </InputAdornment>
+                      </LibIuhIconButton>
+                    </LibIuhInputAdornment>
                   ),
                 },
               }}
             />
 
-            <TextField
+            <LibIuhTextField
               label="Xác nhận mật khẩu mới"
               type={showNew ? "text" : "password"}
               fullWidth
@@ -200,28 +199,28 @@ export default function ForcePasswordChangeDialog({
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
             />
-          </Stack>
-        </DialogContent>
+          </LibIuhStack>
+        </LibIuhDialogContent>
 
-        <DialogActions sx={{ px: 3, pb: 2.5, pt: 1 }}>
-          <Button
+        <LibIuhDialogActions sx={dialogActionsPxPbSx}>
+          <LibIuhButton
             type="submit"
             variant="contained"
             fullWidth
             disabled={submitting}
-            startIcon={submitting ? <CircularProgress size={18} color="inherit" /> : <LockResetIcon />}
+            startIcon={submitting ? <LibIuhCircularProgress size={18} color="inherit" /> : <LockResetIcon />}
             sx={{
               py: 1.2,
               fontWeight: 700,
               textTransform: "none",
               borderRadius: 2,
-              background: "linear-gradient(135deg, #0B4378 0%, #0F3C5C 100%)",
+              background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#0B4378"]} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`,
             }}
           >
             {submitting ? "Đang cập nhật..." : "Cập nhật mật khẩu & Tiếp tục"}
-          </Button>
-        </DialogActions>
+          </LibIuhButton>
+        </LibIuhDialogActions>
       </form>
-    </Dialog>
+    </LibIuhDialog>
   );
 }

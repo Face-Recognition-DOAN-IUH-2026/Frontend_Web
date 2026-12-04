@@ -1,17 +1,9 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogContent, LibIuhIconButton, LibIuhInputAdornment, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSemiboldText, LibIuhBoldText } from "@/shared/primitives";
 import { useEffect, useState } from "react";
-import {
-  Box,
-  Button,
-  Dialog,
-  DialogContent,
-  IconButton,
-  InputAdornment,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
@@ -21,6 +13,70 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import api, { getErrorMessage } from "@/lib/api-client";
+import { styled } from "@mui/material/styles";
+
+const dialogContentPPtSx = { p: 3, pt: "20px !important" } as const;
+const boxLayoutSx = { display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1 } as const;
+const typographyH6FontWeightFontFamilySx = { fontWeight: 700, fontFamily: "Wix Madefor Display, sans-serif" } as const;
+const iconButtonColorSx = { color: "text.secondary" } as const;
+const boxLayoutSx2 = { display: "flex", justifyContent: "center", alignItems: "center", mb: 3, mt: 1.5 } as const;
+const boxLayoutSx3 = { display: "flex", alignItems: "center" } as const;
+const boxLayoutSx4 = {
+  display: "flex",
+  alignItems: "center",
+  gap: 1,
+  p: 1.5,
+  borderRadius: 2,
+  mb: 2,
+  bgcolor: "error.light",
+  color: "error.contrastText",
+} as const;
+const checkCircleOutlineOutlinedIconFontSizeColorSx = { fontSize: 20, color: "error.main" } as const;
+const boxTextAlignMbSx = { textAlign: "center", mb: 0.5 } as const;
+const boxWidthHeightSx = {
+  width: 64,
+  height: 64,
+  borderRadius: "50%",
+  mx: "auto",
+  mb: 2,
+  bgcolor: "action.hover",
+  display: "grid",
+  placeItems: "center",
+} as const;
+const emailOutlinedIconFontSizeColorSx = { fontSize: 32, color: "primary.main" } as const;
+const emailOutlinedIconFontSizeColorSx2 = { fontSize: 20, color: "text.secondary" } as const;
+const buttonContainedPyFontWeightSx = {
+  py: 1.35,
+  fontWeight: 700,
+  borderRadius: 1,
+  boxShadow: "0 4px 14px rgba(48, 79, 254, 0.25)",
+} as const;
+const LibIuhButtonContainedPyFontWeight = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonContainedPyFontWeightSx)) as typeof LibIuhButton;
+const boxTextAlignMbSx2 = { textAlign: "center", mb: 1 } as const;
+const typographyBody2FontWeightMtSx = { fontWeight: 700, mt: 0.5 } as const;
+const boxDisplayGapSx = { display: "flex", gap: 1.5, justifyContent: "center" } as const;
+const boxLayoutSx5 = { display: "flex", justifyContent: "space-between", alignItems: "center" } as const;
+const buttonTextTextTransformFontWeightSx = { textTransform: "none", fontWeight: 600, color: "text.secondary" } as const;
+const LibIuhButtonTextTextTransformFontWeight = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonTextTextTransformFontWeightSx)) as typeof LibIuhButton;
+const buttonTextTextTransformFontWeightSx2 = { textTransform: "none", fontWeight: 600 } as const;
+const visibilityOffIconFontSizeSx = { fontSize: 20 } as const;
+const stackAlignItemsPySx = { alignItems: "center", py: 3 } as const;
+const boxWidthHeightSx2 = {
+  width: 80,
+  height: 80,
+  borderRadius: "50%",
+  bgcolor: "success.light",
+  display: "grid",
+  placeItems: "center",
+  animation: "scaleIn 0.3s ease-out",
+  "@keyframes scaleIn": {
+    "0%": { transform: "scale(0)", opacity: 0 },
+    "100%": { transform: "scale(1)", opacity: 1 },
+  },
+} as const;
+const checkCircleOutlineOutlinedIconFontSizeColorSx2 = { fontSize: 48, color: "success.main" } as const;
+const typographyBody2TextAlignSx = { textAlign: "center" } as const;
+const buttonContainedMtPySx = { mt: 1, py: 1.5, fontWeight: 700 } as const;
 
 interface ForgotPasswordDialogProps {
   open: boolean;
@@ -123,40 +179,40 @@ export default function ForgotPasswordDialog({
   };
 
   return (
-    <Dialog
+    <LibIuhDialog
       open={open}
       onClose={handleClose}
       maxWidth="xs"
       fullWidth
       slotProps={{ paper: { sx: { borderRadius: 3.5, p: 0.5 } } }}
     >
-      <DialogContent sx={{ p: 3, pt: "20px !important" }}>
+      <LibIuhDialogContent sx={dialogContentPPtSx}>
         {/* Header */}
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1 }}>
-          <Typography variant="h6" sx={{ fontWeight: 800, fontFamily: "Space Grotesk, sans-serif" }}>
+        <LibIuhBox sx={boxLayoutSx}>
+          <LibIuhTypography variant="h6" sx={typographyH6FontWeightFontFamilySx}>
             {forgotStep === 4 ? "Thành công" : "Quên mật khẩu"}
-          </Typography>
-          <IconButton onClick={handleClose} size="small" sx={{ color: "text.secondary" }}>
+          </LibIuhTypography>
+          <LibIuhIconButton onClick={handleClose} size="small" sx={iconButtonColorSx}>
             <CloseIcon />
-          </IconButton>
-        </Box>
+          </LibIuhIconButton>
+        </LibIuhBox>
 
         {/* Step Indicator - Dot style */}
         {forgotStep < 4 && (
-          <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", mb: 3, mt: 1.5 }}>
+          <LibIuhBox sx={boxLayoutSx2}>
             {[1, 2, 3].map((s) => (
-              <Box key={s} sx={{ display: "flex", alignItems: "center" }}>
-                <Box
+              <LibIuhBox key={s} sx={boxLayoutSx3}>
+                <LibIuhBox
                   sx={{
                     width: forgotStep === s ? 32 : 10,
                     height: 8,
-                    borderRadius: 4,
+                    borderRadius: 1,
                     bgcolor: forgotStep >= s ? "primary.main" : "action.hover",
                     transition: "all 0.3s ease",
                   }}
                 />
                 {s < 3 && (
-                  <Box
+                  <LibIuhBox
                     sx={{
                       width: 24,
                       height: 2,
@@ -166,52 +222,34 @@ export default function ForgotPasswordDialog({
                     }}
                   />
                 )}
-              </Box>
+              </LibIuhBox>
             ))}
-          </Box>
+          </LibIuhBox>
         )}
 
         {/* Error Message */}
         {forgotError && (
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
-              p: 1.5,
-              borderRadius: 2,
-              mb: 2,
-              bgcolor: "error.light",
-              color: "error.contrastText",
-            }}
+          <LibIuhBox
+            sx={boxLayoutSx4}
           >
-            <CheckCircleOutlineOutlinedIcon sx={{ fontSize: 20, color: "error.main" }} />
-            <Typography variant="body2" sx={{ fontWeight: 600 }}>{forgotError}</Typography>
-          </Box>
+            <CheckCircleOutlineOutlinedIcon sx={checkCircleOutlineOutlinedIconFontSizeColorSx} />
+            <LibIuhSemiboldText variant="body2">{forgotError}</LibIuhSemiboldText>
+          </LibIuhBox>
         )}
 
         {forgotStep === 1 && (
-          <Stack spacing={2.5}>
-            <Box sx={{ textAlign: "center", mb: 0.5 }}>
-              <Box
-                sx={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: "50%",
-                  mx: "auto",
-                  mb: 2,
-                  bgcolor: "action.hover",
-                  display: "grid",
-                  placeItems: "center",
-                }}
+          <LibIuhStack spacing={2.5}>
+            <LibIuhBox sx={boxTextAlignMbSx}>
+              <LibIuhBox
+                sx={boxWidthHeightSx}
               >
-                <EmailOutlinedIcon sx={{ fontSize: 32, color: "primary.main" }} />
-              </Box>
-              <Typography variant="body2" color="text.secondary">
+                <EmailOutlinedIcon sx={emailOutlinedIconFontSizeColorSx} />
+              </LibIuhBox>
+              <LibIuhTypography variant="body2" color="text.secondary">
                 Nhập email đã đăng ký để nhận mã xác minh.
-              </Typography>
-            </Box>
-            <TextField
+              </LibIuhTypography>
+            </LibIuhBox>
+            <LibIuhTextField
               label="Email"
               type="email"
               value={forgotEmail}
@@ -221,55 +259,40 @@ export default function ForgotPasswordDialog({
               slotProps={{
                 input: {
                   startAdornment: (
-                    <InputAdornment position="start">
-                      <EmailOutlinedIcon sx={{ fontSize: 20, color: "text.secondary" }} />
-                    </InputAdornment>
+                    <LibIuhInputAdornment position="start">
+                      <EmailOutlinedIcon sx={emailOutlinedIconFontSizeColorSx2} />
+                    </LibIuhInputAdornment>
                   ),
                   sx: { borderRadius: 2.5 },
                 },
               }}
             />
-            <Button
+            <LibIuhButtonContainedPyFontWeight
               variant="contained"
               onClick={handleForgotSendCode}
               disabled={forgotLoading || !forgotEmail}
               fullWidth
               size="large"
-              sx={{
-                py: 1.35,
-                fontWeight: 700,
-                borderRadius: 2.5,
-                boxShadow: "0 4px 14px rgba(139, 0, 0, 0.25)",
-              }}
             >
               {forgotLoading ? "Đang gửi..." : "Gửi mã xác minh"}
-            </Button>
-          </Stack>
+            </LibIuhButtonContainedPyFontWeight>
+          </LibIuhStack>
         )}
 
         {forgotStep === 2 && (
-          <Stack spacing={2}>
-            <Box sx={{ textAlign: "center", mb: 1 }}>
-              <Box
-                sx={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: "50%",
-                  mx: "auto",
-                  mb: 2,
-                  bgcolor: "action.hover",
-                  display: "grid",
-                  placeItems: "center",
-                }}
+          <LibIuhStack spacing={2}>
+            <LibIuhBox sx={boxTextAlignMbSx2}>
+              <LibIuhBox
+                sx={boxWidthHeightSx}
               >
-                <ShieldOutlinedIcon sx={{ fontSize: 32, color: "primary.main" }} />
-              </Box>
-              <Typography variant="body2" color="text.secondary">Nhập mã 6 chữ số đã gửi đến</Typography>
-              <Typography variant="body2" sx={{ fontWeight: 700, mt: 0.5 }}>{forgotEmail}</Typography>
-            </Box>
-            <Box sx={{ display: "flex", gap: 1.5, justifyContent: "center" }}>
+                <ShieldOutlinedIcon sx={emailOutlinedIconFontSizeColorSx} />
+              </LibIuhBox>
+              <LibIuhTypography variant="body2" color="text.secondary">Nhập mã 6 chữ số đã gửi đến</LibIuhTypography>
+              <LibIuhTypography variant="body2" sx={typographyBody2FontWeightMtSx}>{forgotEmail}</LibIuhTypography>
+            </LibIuhBox>
+            <LibIuhBox sx={boxDisplayGapSx}>
               {[0, 1, 2, 3, 4, 5].map((i) => (
-                <TextField
+                <LibIuhTextField
                   key={i}
                   id={`code-${i}`}
                   value={forgotCode[i] || ""}
@@ -306,65 +329,49 @@ export default function ForgotPasswordDialog({
                   }}
                 />
               ))}
-            </Box>
-            <Button
+            </LibIuhBox>
+            <LibIuhButtonContainedPyFontWeight
               variant="contained"
               onClick={handleVerifyCode}
               disabled={forgotLoading || forgotCode.length !== 6}
               fullWidth
               size="large"
-              sx={{
-                py: 1.35,
-                fontWeight: 700,
-                borderRadius: 2.5,
-                boxShadow: "0 4px 14px rgba(139, 0, 0, 0.25)",
-              }}
             >
               {forgotLoading ? "Đang xác minh..." : "Xác minh mã"}
-            </Button>
-            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <Button
+            </LibIuhButtonContainedPyFontWeight>
+            <LibIuhBox sx={boxLayoutSx5}>
+              <LibIuhButtonTextTextTransformFontWeight
                 variant="text"
                 size="small"
                 startIcon={<ArrowBackIcon />}
                 onClick={() => { setForgotStep(1); setForgotCode(""); setForgotError(""); }}
-                sx={{ textTransform: "none", fontWeight: 600, color: "text.secondary" }}
               >
                 Quay lại
-              </Button>
-              <Button
+              </LibIuhButtonTextTextTransformFontWeight>
+              <LibIuhButton
                 variant="text"
                 size="small"
                 onClick={handleForgotSendCode}
                 disabled={forgotLoading || resendCooldown > 0}
-                sx={{ textTransform: "none", fontWeight: 600 }}
+                sx={buttonTextTextTransformFontWeightSx2}
               >
                 {resendCooldown > 0 ? `Gửi lại (${resendCooldown}s)` : "Gửi lại mã"}
-              </Button>
-            </Box>
-          </Stack>
+              </LibIuhButton>
+            </LibIuhBox>
+          </LibIuhStack>
         )}
 
         {forgotStep === 3 && (
-          <Stack spacing={2.5}>
-            <Box sx={{ textAlign: "center", mb: 0.5 }}>
-              <Box
-                sx={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: "50%",
-                  mx: "auto",
-                  mb: 2,
-                  bgcolor: "action.hover",
-                  display: "grid",
-                  placeItems: "center",
-                }}
+          <LibIuhStack spacing={2.5}>
+            <LibIuhBox sx={boxTextAlignMbSx}>
+              <LibIuhBox
+                sx={boxWidthHeightSx}
               >
-                <LockOutlinedIcon sx={{ fontSize: 32, color: "primary.main" }} />
-              </Box>
-              <Typography variant="body2" color="text.secondary">Tạo mật khẩu mới cho tài khoản của bạn.</Typography>
-            </Box>
-            <TextField
+                <LockOutlinedIcon sx={emailOutlinedIconFontSizeColorSx} />
+              </LibIuhBox>
+              <LibIuhTypography variant="body2" color="text.secondary">Tạo mật khẩu mới cho tài khoản của bạn.</LibIuhTypography>
+            </LibIuhBox>
+            <LibIuhTextField
               label="Mật khẩu mới"
               type={showForgotPassword ? "text" : "password"}
               value={forgotPassword}
@@ -374,26 +381,26 @@ export default function ForgotPasswordDialog({
               slotProps={{
                 input: {
                   startAdornment: (
-                    <InputAdornment position="start">
-                      <LockOutlinedIcon sx={{ fontSize: 20, color: "text.secondary" }} />
-                    </InputAdornment>
+                    <LibIuhInputAdornment position="start">
+                      <LockOutlinedIcon sx={emailOutlinedIconFontSizeColorSx2} />
+                    </LibIuhInputAdornment>
                   ),
                   endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton
+                    <LibIuhInputAdornment position="end">
+                      <LibIuhIconButton
                         onClick={() => setShowForgotPassword(!showForgotPassword)}
                         edge="end"
                         size="small"
                       >
-                        {showForgotPassword ? <VisibilityOffIcon sx={{ fontSize: 20 }} /> : <VisibilityIcon sx={{ fontSize: 20 }} />}
-                      </IconButton>
-                    </InputAdornment>
+                        {showForgotPassword ? <VisibilityOffIcon sx={visibilityOffIconFontSizeSx} /> : <VisibilityIcon sx={visibilityOffIconFontSizeSx} />}
+                      </LibIuhIconButton>
+                    </LibIuhInputAdornment>
                   ),
                   sx: { borderRadius: 2.5 },
                 },
               }}
             />
-            <TextField
+            <LibIuhTextField
               label="Xác nhận mật khẩu mới"
               type={showForgotPassword ? "text" : "password"}
               value={forgotConfirmPassword}
@@ -404,76 +411,57 @@ export default function ForgotPasswordDialog({
               slotProps={{
                 input: {
                   startAdornment: (
-                    <InputAdornment position="start">
-                      <LockOutlinedIcon sx={{ fontSize: 20, color: "text.secondary" }} />
-                    </InputAdornment>
+                    <LibIuhInputAdornment position="start">
+                      <LockOutlinedIcon sx={emailOutlinedIconFontSizeColorSx2} />
+                    </LibIuhInputAdornment>
                   ),
                   sx: { borderRadius: 2.5 },
                 },
               }}
             />
-            <Button
+            <LibIuhButtonContainedPyFontWeight
               variant="contained"
               onClick={handleForgotReset}
               disabled={forgotLoading || !forgotPassword || !forgotConfirmPassword}
               fullWidth
               size="large"
-              sx={{
-                py: 1.35,
-                fontWeight: 700,
-                borderRadius: 2.5,
-                boxShadow: "0 4px 14px rgba(139, 0, 0, 0.25)",
-              }}
             >
               {forgotLoading ? "Đang xử lý..." : "Đặt lại mật khẩu"}
-            </Button>
-            <Button
+            </LibIuhButtonContainedPyFontWeight>
+            <LibIuhButtonTextTextTransformFontWeight
               variant="text"
               size="small"
               startIcon={<ArrowBackIcon />}
               onClick={() => { setForgotStep(2); setForgotError(""); setForgotPassword(""); setForgotConfirmPassword(""); }}
-              sx={{ textTransform: "none", fontWeight: 600, color: "text.secondary" }}
             >
               Quay lại
-            </Button>
-          </Stack>
+            </LibIuhButtonTextTextTransformFontWeight>
+          </LibIuhStack>
         )}
 
         {forgotStep === 4 && (
-          <Stack spacing={2} sx={{ alignItems: "center", py: 3 }}>
-            <Box
-              sx={{
-                width: 80,
-                height: 80,
-                borderRadius: "50%",
-                bgcolor: "success.light",
-                display: "grid",
-                placeItems: "center",
-                animation: "scaleIn 0.3s ease-out",
-                "@keyframes scaleIn": {
-                  "0%": { transform: "scale(0)", opacity: 0 },
-                  "100%": { transform: "scale(1)", opacity: 1 },
-                },
-              }}
+          <LibIuhStack spacing={2} sx={stackAlignItemsPySx}>
+            <LibIuhBox
+              sx={boxWidthHeightSx2}
             >
-              <CheckCircleOutlineOutlinedIcon sx={{ fontSize: 48, color: "success.main" }} />
-            </Box>
-            <Typography variant="h6" sx={{ fontWeight: 700 }}>Đặt lại mật khẩu thành công!</Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center" }}>
+              <CheckCircleOutlineOutlinedIcon sx={checkCircleOutlineOutlinedIconFontSizeColorSx2} />
+            </LibIuhBox>
+            <LibIuhBoldText variant="h6">Đặt lại mật khẩu thành công!</LibIuhBoldText>
+            <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2TextAlignSx}>
               Bạn có thể đăng nhập bằng mật khẩu mới ngay bây giờ.
-            </Typography>
-            <Button
+            </LibIuhTypography>
+            <LibIuhButton
               variant="contained"
               onClick={handleClose}
               fullWidth
               size="large"
-              sx={{ mt: 1, py: 1.5, fontWeight: 700 }}
+              sx={buttonContainedMtPySx}
             >
               Quay lại đăng nhập
-            </Button>
-          </Stack>
+            </LibIuhButton>
+          </LibIuhStack>
         )}
-      </DialogContent>
-    </Dialog>
+      </LibIuhDialogContent>
+    </LibIuhDialog>
   );
 }

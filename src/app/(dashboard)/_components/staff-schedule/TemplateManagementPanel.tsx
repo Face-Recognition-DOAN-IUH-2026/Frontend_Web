@@ -1,20 +1,9 @@
 "use client";
 
+
+import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDivider, LibIuhDrawer, LibIuhIconButton, LibIuhMenuItem, LibIuhStack, LibIuhTextField, LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTypography, LibIuhBoldText, LibIuhBlockText } from "@/shared/primitives";
 import { useEffect, useState } from "react";
-import {
-  Box,
-  Button,
-  CircularProgress,
-  Divider,
-  Drawer,
-  IconButton,
-  MenuItem,
-  Stack,
-  TextField,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-} from "@mui/material";
+
 import Alert from "antd/es/alert";
 import Modal from "antd/es/modal";
 import CloseIcon from "@mui/icons-material/Close";
@@ -22,6 +11,21 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
 import api from "@/lib/api-client";
 import type { LibraryZone, StaffShift, ScheduleStaff } from "@/lib/types";
+
+const drawerZIndexSx = { zIndex: 1300 } as const;
+const boxWidthHeightSx = { width: { xs: "100%", sm: 420 }, height: "100%", display: "flex", flexDirection: "column" } as const;
+const boxLayoutSx = { display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, py: 1.5, borderBottom: 1, borderColor: "divider" } as const;
+const boxFlexOverflowYSx = { flex: 1, overflowY: "auto", p: 2, display: "flex", flexDirection: "column", gap: 2 } as const;
+const typographyCaptionDisplayMbSx = { display: "block", mb: 0.5 } as const;
+const toggleButtonGroupFlexWrapGapSx = { flexWrap: "wrap", gap: 0.5, "& .MuiToggleButton-root": { px: 1, py: 0.25, fontSize: "0.7rem", textTransform: "none", borderRadius: 1 } } as const;
+const stackMbSx = { mb: 1 } as const;
+const buttonFontSizeTextTransformSx = { fontSize: "0.65rem", textTransform: "none" } as const;
+const textFieldFlexSx = { flex: 1 } as const;
+const typographyCaptionFontWeightTextTransformSx = { fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.5 } as const;
+const typographyBody2FontStyleMtSx = { fontStyle: "italic", mt: 0.5 } as const;
+const stackMtSx = { mt: 0.5 } as const;
+const boxLayoutSx2 = { display: "flex", alignItems: "center", justifyContent: "space-between", px: 1.5, py: 1, borderRadius: 1, bgcolor: "background.paper", border: 1, borderColor: "divider" } as const;
+const typographyBody2FontWeightSx = { fontWeight: 500 } as const;
 
 interface Props {
   open: boolean;
@@ -134,22 +138,22 @@ export default function TemplateManagementPanel({ open, onClose, zones, shifts, 
 
   return (
     <>
-      <Drawer anchor="right" open={open} onClose={onClose} sx={{ zIndex: 1300 }}>
-        <Box sx={{ width: { xs: "100%", sm: 420 }, height: "100%", display: "flex", flexDirection: "column" }}>
-          <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, py: 1.5, borderBottom: 1, borderColor: "divider" }}>
-            <Typography variant="subtitle2" color="primary" sx={{ fontWeight: 700 }}>
+      <LibIuhDrawer anchor="right" open={open} onClose={onClose} sx={drawerZIndexSx}>
+        <LibIuhBox sx={boxWidthHeightSx}>
+          <LibIuhBox sx={boxLayoutSx}>
+            <LibIuhBoldText variant="subtitle2" color="primary">
               Mẫu lịch tự động
-            </Typography>
-            <IconButton onClick={onClose} size="small">
+            </LibIuhBoldText>
+            <LibIuhIconButton onClick={onClose} size="small">
               <CloseIcon fontSize="small" />
-            </IconButton>
-          </Box>
+            </LibIuhIconButton>
+          </LibIuhBox>
 
-          <Box sx={{ flex: 1, overflowY: "auto", p: 2, display: "flex", flexDirection: "column", gap: 2 }}>
+          <LibIuhBox sx={boxFlexOverflowYSx}>
             {error && <Alert title={error} type="error" showIcon closable onClose={() => setError(null)} />}
 
-            <Stack spacing={1.5}>
-              <TextField
+            <LibIuhStack spacing={1.5}>
+              <LibIuhTextField
                 size="small"
                 placeholder="Tên mẫu (vd: Ca sáng T2-T6)"
                 value={name}
@@ -157,21 +161,21 @@ export default function TemplateManagementPanel({ open, onClose, zones, shifts, 
                 fullWidth
               />
 
-              <Box>
-                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 0.5 }}>Ngày trong tuần</Typography>
-                <ToggleButtonGroup
+              <LibIuhBox>
+                <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMbSx}>Ngày trong tuần</LibIuhTypography>
+                <LibIuhToggleButtonGroup
                   value={selectedDays}
                   onChange={(_, v) => setSelectedDays(v)}
                   size="small"
-                  sx={{ flexWrap: "wrap", gap: 0.5, "& .MuiToggleButton-root": { px: 1, py: 0.25, fontSize: "0.7rem", textTransform: "none", borderRadius: 1 } }}
+                  sx={toggleButtonGroupFlexWrapGapSx}
                 >
                   {DAYS.map((d, i) => (
-                    <ToggleButton key={i} value={i}>{d}</ToggleButton>
+                    <LibIuhToggleButton key={i} value={i}>{d}</LibIuhToggleButton>
                   ))}
-                </ToggleButtonGroup>
-              </Box>
+                </LibIuhToggleButtonGroup>
+              </LibIuhBox>
 
-              <TextField
+              <LibIuhTextField
                 select
                 size="small"
                 label="Ca trực"
@@ -179,13 +183,13 @@ export default function TemplateManagementPanel({ open, onClose, zones, shifts, 
                 onChange={(e) => setShiftId(e.target.value)}
                 fullWidth
               >
-                <MenuItem value="">Chọn ca trực</MenuItem>
+                <LibIuhMenuItem value="">Chọn ca trực</LibIuhMenuItem>
                 {shifts.filter((s) => s.isActive).map((s) => (
-                  <MenuItem key={s.id} value={s.id}>{s.name} ({s.startTime?.slice(0, 5)}-{s.endTime?.slice(0, 5)})</MenuItem>
+                  <LibIuhMenuItem key={s.id} value={s.id}>{s.name} ({s.startTime?.slice(0, 5)}-{s.endTime?.slice(0, 5)})</LibIuhMenuItem>
                 ))}
-              </TextField>
+              </LibIuhTextField>
 
-              <TextField
+              <LibIuhTextField
                 select
                 size="small"
                 label="Khu vực"
@@ -193,13 +197,13 @@ export default function TemplateManagementPanel({ open, onClose, zones, shifts, 
                 onChange={(e) => setZoneId(e.target.value)}
                 fullWidth
               >
-                <MenuItem value="">Chọn khu vực</MenuItem>
+                <LibIuhMenuItem value="">Chọn khu vực</LibIuhMenuItem>
                 {zones.filter((z) => z.isActive).map((z) => (
-                  <MenuItem key={z.id} value={z.id}>{z.zoneName} (Tầng {z.floor})</MenuItem>
+                  <LibIuhMenuItem key={z.id} value={z.id}>{z.zoneName} (Tầng {z.floor})</LibIuhMenuItem>
                 ))}
-              </TextField>
+              </LibIuhTextField>
 
-              <TextField
+              <LibIuhTextField
                 select
                 size="small"
                 label="Nhân viên"
@@ -207,24 +211,24 @@ export default function TemplateManagementPanel({ open, onClose, zones, shifts, 
                 onChange={(e) => setStaffId(e.target.value)}
                 fullWidth
               >
-                <MenuItem value="">Chọn nhân viên</MenuItem>
+                <LibIuhMenuItem value="">Chọn nhân viên</LibIuhMenuItem>
                 {staff.map((s) => (
-                  <MenuItem key={s.id} value={s.id}>{s.fullName || s.email}</MenuItem>
+                  <LibIuhMenuItem key={s.id} value={s.id}>{s.fullName || s.email}</LibIuhMenuItem>
                 ))}
-              </TextField>
+              </LibIuhTextField>
 
-              <Box>
-                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 0.5 }}>Thời hạn áp dụng</Typography>
-                <Stack direction="row" spacing={0.5} sx={{ mb: 1 }}>
-                  <Button
+              <LibIuhBox>
+                <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMbSx}>Thời hạn áp dụng</LibIuhTypography>
+                <LibIuhStack direction="row" spacing={0.5} sx={stackMbSx}>
+                  <LibIuhButton
                     size="small"
                     variant={!validFrom && !validTo ? "contained" : "outlined"}
                     onClick={() => { setValidFrom(""); setValidTo(""); }}
-                    sx={{ fontSize: "0.65rem", textTransform: "none" }}
+                    sx={buttonFontSizeTextTransformSx}
                   >
                     Vô thời hạn
-                  </Button>
-                  <Button
+                  </LibIuhButton>
+                  <LibIuhButton
                     size="small"
                     variant={validFrom && validTo && validFrom.startsWith(`${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`) ? "contained" : "outlined"}
                     onClick={() => {
@@ -234,11 +238,11 @@ export default function TemplateManagementPanel({ open, onClose, zones, shifts, 
                       setValidFrom(first.toISOString().split("T")[0]);
                       setValidTo(last.toISOString().split("T")[0]);
                     }}
-                    sx={{ fontSize: "0.65rem", textTransform: "none" }}
+                    sx={buttonFontSizeTextTransformSx}
                   >
                     Tháng này
-                  </Button>
-                  <Button
+                  </LibIuhButton>
+                  <LibIuhButton
                     size="small"
                     variant={validFrom && validTo && validFrom.startsWith(`${new Date().getFullYear()}-${String(new Date().getMonth() + 2).padStart(2, '0')}`) ? "contained" : "outlined"}
                     onClick={() => {
@@ -248,78 +252,70 @@ export default function TemplateManagementPanel({ open, onClose, zones, shifts, 
                       setValidFrom(first.toISOString().split("T")[0]);
                       setValidTo(last.toISOString().split("T")[0]);
                     }}
-                    sx={{ fontSize: "0.65rem", textTransform: "none" }}
+                    sx={buttonFontSizeTextTransformSx}
                   >
                     Tháng sau
-                  </Button>
-                </Stack>
-                <Stack direction="row" spacing={1}>
-                  <TextField
+                  </LibIuhButton>
+                </LibIuhStack>
+                <LibIuhStack direction="row" spacing={1}>
+                  <LibIuhTextField
                     size="small"
                     type="date"
                     label="Từ ngày"
                     value={validFrom}
                     onChange={(e) => setValidFrom(e.target.value)}
-                    sx={{ flex: 1 }}
+                    sx={textFieldFlexSx}
                     slotProps={{ inputLabel: { shrink: true } }}
                   />
-                  <TextField
+                  <LibIuhTextField
                     size="small"
                     type="date"
                     label="Đến ngày"
                     value={validTo}
                     onChange={(e) => setValidTo(e.target.value)}
-                    sx={{ flex: 1 }}
+                    sx={textFieldFlexSx}
                     slotProps={{ inputLabel: { shrink: true } }}
                   />
-                </Stack>
-              </Box>
+                </LibIuhStack>
+              </LibIuhBox>
 
-              <Button
-                fullWidth
-                variant="contained"
-                size="small"
-                onClick={handleCreate}
-                disabled={saving}
-                startIcon={saving ? <CircularProgress size={14} color="inherit" /> : <AddIcon />}
-              >
-                {saving ? "Đang tạo..." : "Thêm mẫu"}
-              </Button>
-            </Stack>
+              <LibIuhButton variant="contained" color="primary" data-appearance="solid" fullWidth size="small" onClick={handleCreate} disabled={saving} startIcon={saving ? <LibIuhCircularProgress size={14} color="inherit" /> : <AddIcon />}
+              >{saving ? "Đang tạo..." : "Thêm mới mẫu lịch"}</LibIuhButton>
+            </LibIuhStack>
 
-            <Divider />
+            <LibIuhDivider />
 
-            <Box>
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.5 }}>
+            <LibIuhBox>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontWeightTextTransformSx}>
                 Đã tạo ({templates.length})
-              </Typography>
-              {loading && <Typography variant="body2" color="text.secondary" sx={{ fontStyle: "italic", mt: 0.5 }}>Đang tải...</Typography>}
+              </LibIuhTypography>
+              {loading && <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2FontStyleMtSx}>Đang tải...</LibIuhTypography>}
               {!loading && templates.length === 0 && (
-                <Typography variant="body2" color="text.secondary" sx={{ fontStyle: "italic", mt: 0.5 }}>Chưa có mẫu nào</Typography>
+                <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2FontStyleMtSx}>Chưa có mẫu nào</LibIuhTypography>
               )}
-              <Stack spacing={0.5} sx={{ mt: 0.5 }}>
+              <LibIuhStack spacing={0.5} sx={stackMtSx}>
                 {templates.map((t) => (
-                  <Box key={t.id} sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 1.5, py: 1, borderRadius: 1, bgcolor: "background.paper", border: 1, borderColor: "divider" }}>
-                    <Box>
-                      <Typography variant="body2" sx={{ fontWeight: 500 }}>{t.name}</Typography>
-                      <Typography variant="caption" color="text.secondary">
+                  <LibIuhBox key={t.id} sx={boxLayoutSx2}>
+                    <LibIuhBox>
+                      <LibIuhTypography variant="body2" sx={typographyBody2FontWeightSx}>{t.name}</LibIuhTypography>
+                      <LibIuhTypography variant="caption" color="text.secondary">
                         {DAYS[t.dayOfWeek]} · {getShiftName(t.shiftId)} · {getZoneName(t.zoneId)}
-                      </Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                      </LibIuhTypography>
+                      <LibIuhBlockText variant="caption" color="text.secondary">
                         {getStaffName(t.staffId)}
                         {t.validFrom ? ` (${t.validFrom} → ${t.validTo || "..."})` : " (Vô thời hạn)"}
-                      </Typography>
-                    </Box>
-                    <IconButton size="small" color="error" onClick={() => openDeleteConfirm(t.id)}>
+                      </LibIuhBlockText>
+                    </LibIuhBox>
+                    <LibIuhIconButton size="small" color="error" onClick={() => openDeleteConfirm(t.id)}>
                       <DeleteIcon fontSize="small" />
-                    </IconButton>
-                  </Box>
+                    </LibIuhIconButton>
+                  </LibIuhBox>
                 ))}
-              </Stack>
-            </Box>
-          </Box>
-        </Box>
-      </Drawer>
+              </LibIuhStack>
+            </LibIuhBox>
+          </LibIuhBox>
+        </LibIuhBox>
+      </LibIuhDrawer>
 
     </>
   );

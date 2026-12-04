@@ -1,22 +1,15 @@
 "use client";
 
-import {
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  Paper,
-  Stack,
-  Tooltip,
-  Typography,
-} from "@mui/material";
+
+
+import { LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhPaper, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhStartAlignedStack, LibIuhCompactChip, LibIuhBoldChip } from "@/shared/primitives";
 import BookIcon from "@mui/icons-material/MenuBookOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import UsersIcon from "@mui/icons-material/GroupsOutlined";
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
-import DashboardCard from "@/app/(dashboard)/_components/ui/DashboardCard";
-import EmptyState from "@/app/(dashboard)/_components/ui/EmptyState";
-import LoadingOverlay from "@/app/(dashboard)/_components/ui/LoadingOverlay";
+import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
+import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
+import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import type { BorrowRecord, StaffActiveBorrowerSummary, StaffPatronActiveBorrowsResponse } from "@/lib/types";
 import {
   CONDITION_LABELS,
@@ -26,6 +19,16 @@ import {
   CopyCondition,
   CopyStatus,
 } from "@/lib/constants/copy";
+
+const usersIconFontSizeOpacitySx = { fontSize: 64, opacity: 0.3 } as const;
+const checkCircleIconFontSizeColorSx = { fontSize: 56, color: "success.main" } as const;
+const boxWidthHeightSx = { width: 44, height: 62, objectFit: "cover", borderRadius: 1, flexShrink: 0 } as const;
+const avatarRoundedWidthHeightSx = { width: 44, height: 62, bgcolor: "action.hover", color: "text.secondary", flexShrink: 0 } as const;
+const stackFlexMinWidthSx = { flex: 1, minWidth: 0 } as const;
+const typographyBody2FontWeightFontSizeSx = { fontWeight: 700, fontSize: 14 } as const;
+const stackAlignItemsFlexWrapSx = { alignItems: "center", flexWrap: "wrap", gap: 0.5 } as const;
+const typographyCaptionFontFamilyColorSx = { fontFamily: "JetBrains Mono, monospace", color: "primary.main", fontWeight: 600 } as const;
+const buttonContainedFlexShrinkAlignSelfSx = { flexShrink: 0, alignSelf: "center", textTransform: "none", fontWeight: 700 } as const;
 
 function isOverdue(record: BorrowRecord) {
   return new Date(record.due_at) < new Date();
@@ -46,9 +49,9 @@ function formatDate(value?: string) {
 
 function dueChip(record: BorrowRecord) {
   const left = daysUntil(record.due_at);
-  if (left < 0) return <Chip size="small" color="error" label={`Quá hạn ${Math.abs(left)} ngày`} sx={{ height: 20, fontSize: 11 }} />;
-  if (left <= 2) return <Chip size="small" color="warning" label="Sắp đến hạn" sx={{ height: 20, fontSize: 11 }} />;
-  return <Chip size="small" color="success" label="Đúng hạn" sx={{ height: 20, fontSize: 11 }} />;
+  if (left < 0) return <LibIuhCompactChip size="small" color="error" label={`Quá hạn ${Math.abs(left)} ngày`} />;
+  if (left <= 2) return <LibIuhCompactChip size="small" color="warning" label="Sắp đến hạn" />;
+  return <LibIuhCompactChip size="small" color="success" label="Đúng hạn" />;
 }
 
 interface ReturnActiveBorrowsProps {
@@ -71,33 +74,33 @@ export default function ReturnActiveBorrows({
 
   if (!selectedBorrower) {
     return (
-      <DashboardCard>
-        <EmptyState
-          icon={<UsersIcon sx={{ fontSize: 64, opacity: 0.3 }} />}
+      <LibIuhDashboardCard>
+        <LibIuhEmptyState
+          icon={<UsersIcon sx={usersIconFontSizeOpacitySx} />}
           title="Chọn độc giả để xem sách cần trả"
           description="Chọn một độc giả từ danh sách bên trái để kiểm tra danh sách sách đang mượn"
         />
-      </DashboardCard>
+      </LibIuhDashboardCard>
     );
   }
 
   return (
-    <DashboardCard
+    <LibIuhDashboardCard
       title="Sách cần trả"
-      actions={detail ? <Chip size="small" label={`${detail.total} cuốn`} sx={{ fontWeight: 700 }} /> : null}
+      actions={detail ? <LibIuhBoldChip size="small" label={`${detail.total} cuốn`} /> : null}
     >
       {loadingDetail ? (
-        <LoadingOverlay loading message="Đang tải danh sách sách..." />
+        <LibIuhLoadingOverlay loading message="Đang tải danh sách sách..." />
       ) : !detail || detail.records.length === 0 ? (
-        <EmptyState
-          icon={<CheckCircleIcon sx={{ fontSize: 56, color: "success.main" }} />}
+        <LibIuhEmptyState
+          icon={<CheckCircleIcon sx={checkCircleIconFontSizeColorSx} />}
           title="Độc giả đã trả hết sách"
           description="Hiện tại độc giả này không còn cuốn sách nào đang mượn."
         />
       ) : (
-        <Stack spacing={1.5}>
+        <LibIuhStack spacing={1.5}>
           {detail.records.map((record) => (
-            <Paper
+            <LibIuhPaper
               key={record.id}
               variant="outlined"
               sx={{
@@ -108,55 +111,53 @@ export default function ReturnActiveBorrows({
                 bgcolor: "background.paper",
               }}
             >
-              <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
+              <LibIuhStartAlignedStack direction="row" spacing={1.5}>
                 {record.book?.cover_url ? (
-                  <Box
+                  <LibIuhBox
                     component="img"
                     src={record.book.cover_url}
                     alt={record.book.title}
-                    sx={{ width: 44, height: 62, objectFit: "cover", borderRadius: 1, flexShrink: 0 }}
+                    sx={boxWidthHeightSx}
                   />
                 ) : (
-                  <Avatar variant="rounded" sx={{ width: 44, height: 62, bgcolor: "action.hover", color: "text.secondary", flexShrink: 0 }}>
+                  <LibIuhAvatar variant="rounded" sx={avatarRoundedWidthHeightSx}>
                     <BookIcon />
-                  </Avatar>
+                  </LibIuhAvatar>
                 )}
-                <Stack spacing={0.4} sx={{ flex: 1, minWidth: 0 }}>
-                  <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 14 }} noWrap>
+                <LibIuhStack spacing={0.4} sx={stackFlexMinWidthSx}>
+                  <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFontSizeSx} noWrap>
                     {record.book?.title || record.book_id}
-                  </Typography>
-                  <Typography variant="caption" color="text.secondary" noWrap>
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="caption" color="text.secondary" noWrap>
                     {record.book?.author || "Chưa rõ tác giả"}
-                  </Typography>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexWrap: "wrap", gap: 0.5 }}>
-                    <Typography variant="caption" sx={{ fontFamily: "JetBrains Mono, monospace", color: "primary.main", fontWeight: 600 }}>
+                  </LibIuhTypography>
+                  <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsFlexWrapSx}>
+                    <LibIuhTypography variant="caption" sx={typographyCaptionFontFamilyColorSx}>
                       {record.book?.isbn}
-                    </Typography>
+                    </LibIuhTypography>
                     {dueChip(record)}
                     {record.copy?.condition && (
-                      <Chip
+                      <LibIuhCompactChip
                         size="small"
                         color={getConditionColor(record.copy.condition)}
                         label={CONDITION_LABELS[record.copy.condition as CopyCondition] || record.copy.condition}
-                        sx={{ height: 20, fontSize: 11 }}
                       />
                     )}
                     {record.copy?.status && (
-                      <Chip
+                      <LibIuhCompactChip
                         size="small"
                         color={getStatusColor(record.copy.status)}
                         label={COPY_STATUS_LABELS[record.copy.status as CopyStatus] || record.copy.status}
-                        sx={{ height: 20, fontSize: 11 }}
                       />
                     )}
-                  </Stack>
-                  <Typography variant="caption" color="text.secondary">
+                  </LibIuhStack>
+                  <LibIuhTypography variant="caption" color="text.secondary">
                     {record.copy?.barcode ? `Mã: ${record.copy.barcode} | ` : ""}Mượn: {formatDate(record.borrow_at)} | Hạn: {formatDate(record.due_at)}
-                  </Typography>
-                </Stack>
-                <Tooltip title={!canUpdateBorrow ? getPermissionDeniedReason("borrows", "update") : ""}>
+                  </LibIuhTypography>
+                </LibIuhStack>
+                <LibIuhTooltip title={!canUpdateBorrow ? getPermissionDeniedReason("borrows", "update") : ""}>
                   <span>
-                    <Button
+                    <LibIuhButton
                       size="small"
                       variant="contained"
                       color="success"
@@ -166,17 +167,17 @@ export default function ReturnActiveBorrows({
                         if (!canUpdateBorrow) return;
                         onConfirmReturn(record);
                       }}
-                      sx={{ flexShrink: 0, alignSelf: "center", textTransform: "none", fontWeight: 700 }}
+                      sx={buttonContainedFlexShrinkAlignSelfSx}
                     >
                       Trả
-                    </Button>
+                    </LibIuhButton>
                   </span>
-                </Tooltip>
-              </Stack>
-            </Paper>
+                </LibIuhTooltip>
+              </LibIuhStartAlignedStack>
+            </LibIuhPaper>
           ))}
-        </Stack>
+        </LibIuhStack>
       )}
-    </DashboardCard>
+    </LibIuhDashboardCard>
   );
 }

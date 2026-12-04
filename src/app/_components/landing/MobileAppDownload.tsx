@@ -35,6 +35,129 @@ import SystemUpdateIcon from "@mui/icons-material/SystemUpdate";
 import { QRCodeSVG } from "qrcode.react";
 import { MOBILE_APP } from "@/lib/mobileApp";
 
+const stackPxPySx = {
+  px: 2,
+  py: 1.25,
+  borderRadius: 2,
+  border: "1px solid",
+  borderColor: "divider",
+  bgcolor: "action.hover",
+  minWidth: 90,
+  alignItems: "center",
+} as const;
+const typographyCaptionColorLineHeightSx = { color: "text.disabled", lineHeight: 1 } as const;
+const typographySubtitle2FontWeightLineHeightSx = { fontWeight: 800, lineHeight: 1 } as const;
+const dialogAppearanceSx = { "& .MuiDialog-paper": { borderRadius: 3 } } as const;
+const dialogTitleFontWeightPrSx = { fontWeight: 800, pr: 6, pb: 1.5 } as const;
+const iconButtonPositionRightSx = { position: "absolute", right: 12, top: 12 } as const;
+const dialogContentPtSx = { pt: 2.5 } as const;
+const typographySubtitle2FontWeightSx = { fontWeight: 700 } as const;
+const typographyBody2ColorLineHeightSx = { color: "text.secondary", lineHeight: 1.65, pb: 1 } as const;
+const boxMtSx = { mt: 2 } as const;
+const buttonOutlinedFontWeightTextTransformSx = { fontWeight: 600, textTransform: "none", borderRadius: 2 } as const;
+const dialogActionsPxPySx = { px: 3, py: 1.5 } as const;
+const buttonContainedBorderRadiusFontWeightSx = { borderRadius: 2, fontWeight: 700 } as const;
+const stackAlignItemsSx = { alignItems: "center" } as const;
+const boxLayoutSx = {
+  p: 2,
+  bgcolor: "#fff",
+  borderRadius: 2.75,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+} as const;
+const boxLayoutSx2 = {
+  position: "absolute",
+  bottom: -12,
+  right: -12,
+  width: 36,
+  height: 36,
+  borderRadius: "50%",
+  bgcolor: "#3DDC84",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  boxShadow: "0 4px 12px rgba(61,220,132,0.4)",
+} as const;
+const androidIconFontSizeColorSx = { fontSize: 20, color: "#fff" } as const;
+const stackTextAlignSx = { textAlign: "center" } as const;
+const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: "center" } as const;
+const qrCode2IconFontSizeColorSx = { fontSize: 16, color: "text.disabled" } as const;
+const typographySubtitle2FontWeightSx2 = { fontWeight: 800 } as const;
+const typographyCaptionColorSx = { color: "text.secondary" } as const;
+const buttonTextFontSizeFontWeightSx = {
+  fontSize: 12,
+  fontWeight: 600,
+  textTransform: "none",
+  color: "text.secondary",
+  "&:hover": { color: "primary.main" },
+} as const;
+const openInNewIconFontSizeSx = { fontSize: 13 } as const;
+const stackAlignItemsMbSx = { alignItems: "center", mb: 5 } as const;
+const phoneAndroidIconFontSizeSx = { fontSize: 15 } as const;
+const typographyH4FontWeightLetterSpacingSx = {
+  fontWeight: 850,
+  letterSpacing: "-0.02em",
+  textAlign: "center",
+} as const;
+const typographyBody1ColorTextAlignSx = {
+  color: "text.secondary",
+  textAlign: "center",
+  mt: 1,
+  maxWidth: 480,
+  lineHeight: 1.7,
+} as const;
+const alertOutlinedMbBorderRadiusSx = {
+  mb: 3,
+  borderRadius: 3,
+  borderColor: "#F59E0B",
+  bgcolor: "rgba(245, 158, 11, 0.08)",
+  "& .MuiAlert-icon": { color: "#F59E0B" },
+} as const;
+const typographySubtitle2FontWeightMbSx = { fontWeight: 800, mb: 0.5 } as const;
+const typographyBody2ColorLineHeightSx2 = { color: "text.secondary", lineHeight: 1.5 } as const;
+const boxLayoutSx3 = {
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr", md: "1fr 1px 320px" },
+} as const;
+const stackAlignItemsSx2 = { alignItems: "flex-start" } as const;
+const checkCircleIconFontSizeColorSx = { fontSize: 18, color: "#059669", mt: "2px", flexShrink: 0 } as const;
+const typographyBody2ColorLineHeightSx3 = { color: "text.secondary", lineHeight: 1.65 } as const;
+const stackFlexWrapGapSx = { flexWrap: "wrap", gap: 1.5 } as const;
+const androidIconFontSizeSx = { fontSize: 18 } as const;
+const buttonContainedAlignSelfPxSx = {
+  alignSelf: { xs: "stretch", sm: "flex-start" },
+  px: 4,
+  py: 1.5,
+  borderRadius: 2.5,
+  fontWeight: 700,
+  fontSize: "1rem",
+  background: "linear-gradient(135deg, #1E6091 0%, #0A2540 100%)",
+  boxShadow: "0 6px 20px rgba(30,96,145,0.35)",
+  "&:hover": {
+    background: "linear-gradient(135deg, #1a5580 0%, #081e34 100%)",
+    boxShadow: "0 8px 24px rgba(30,96,145,0.45)",
+    transform: "translateY(-1px)",
+  },
+  transition: "all 0.2s ease",
+} as const;
+const stackFlexWrapGapSx2 = { flexWrap: "wrap", gap: 1 } as const;
+const openInNewIconFontSizeSx2 = { fontSize: 16 } as const;
+const buttonOutlinedFontWeightTextTransformSx2 = {
+  fontWeight: 600,
+  textTransform: "none",
+  borderRadius: 2,
+  borderColor: "divider",
+  color: "text.secondary",
+  "&:hover": { borderColor: "#059669", color: "#059669" },
+} as const;
+const typographyCaptionLayoutSx = {
+  color: "text.disabled",
+  display: "flex",
+  alignItems: "center",
+  gap: 0.5,
+} as const;
+
 /* ─── data ──────────────────────────────────────────────────────────────── */
 
 const perks = [
@@ -107,22 +230,13 @@ function InfoBadge({
   return (
     <Stack
       spacing={0.5}
-      sx={{
-        px: 2,
-        py: 1.25,
-        borderRadius: 2,
-        border: "1px solid",
-        borderColor: "divider",
-        bgcolor: "action.hover",
-        minWidth: 90,
-        alignItems: "center",
-      }}
+      sx={stackPxPySx}
     >
       <Box sx={{ color: accent, lineHeight: 0 }}>{icon}</Box>
-      <Typography variant="caption" sx={{ color: "text.disabled", lineHeight: 1 }}>
+      <Typography variant="caption" sx={typographyCaptionColorLineHeightSx}>
         {label}
       </Typography>
-      <Typography variant="subtitle2" sx={{ fontWeight: 800, lineHeight: 1 }}>
+      <Typography variant="subtitle2" sx={typographySubtitle2FontWeightLineHeightSx}>
         {value}
       </Typography>
     </Stack>
@@ -149,18 +263,18 @@ function InstallGuideDialog({
       fullWidth
       maxWidth="sm"
       aria-labelledby="install-guide-title"
-      sx={{ "& .MuiDialog-paper": { borderRadius: 3 } }}
+      sx={dialogAppearanceSx}
     >
       <DialogTitle
         id="install-guide-title"
-        sx={{ fontWeight: 800, pr: 6, pb: 1.5 }}
+        sx={dialogTitleFontWeightPrSx}
       >
         Hướng dẫn cài đặt APK trên Android
         <IconButton
           onClick={onClose}
           aria-label="Đóng"
           size="small"
-          sx={{ position: "absolute", right: 12, top: 12 }}
+          sx={iconButtonPositionRightSx}
         >
           <CloseIcon />
         </IconButton>
@@ -168,7 +282,7 @@ function InstallGuideDialog({
 
       <Divider />
 
-      <DialogContent sx={{ pt: 2.5 }}>
+      <DialogContent sx={dialogContentPtSx}>
         <Stepper orientation="vertical" nonLinear activeStep={-1}>
           {installSteps.map((step) => (
             <Step key={step.label} active>
@@ -191,14 +305,14 @@ function InstallGuideDialog({
                   </Box>
                 }
               >
-                <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                <Typography variant="subtitle2" sx={typographySubtitle2FontWeightSx}>
                   {step.label}
                 </Typography>
               </StepLabel>
               <StepContent>
                 <Typography
                   variant="body2"
-                  sx={{ color: "text.secondary", lineHeight: 1.65, pb: 1 }}
+                  sx={typographyBody2ColorLineHeightSx}
                 >
                   {step.description}
                 </Typography>
@@ -208,14 +322,14 @@ function InstallGuideDialog({
         </Stepper>
 
         {isAndroid && (
-          <Box sx={{ mt: 2 }}>
+          <Box sx={boxMtSx}>
             <Button
               component="a"
               href={ANDROID_DOWNLOADS_INTENT}
               variant="outlined"
               size="small"
               startIcon={<FolderOpenIcon />}
-              sx={{ fontWeight: 600, textTransform: "none", borderRadius: 2 }}
+              sx={buttonOutlinedFontWeightTextTransformSx}
             >
               Mở thư mục Tải về ngay
             </Button>
@@ -224,8 +338,8 @@ function InstallGuideDialog({
       </DialogContent>
 
       <Divider />
-      <DialogActions sx={{ px: 3, py: 1.5 }}>
-        <Button onClick={onClose} variant="contained" sx={{ borderRadius: 2, fontWeight: 700 }}>
+      <DialogActions sx={dialogActionsPxPySx}>
+        <Button onClick={onClose} variant="contained" sx={buttonContainedBorderRadiusFontWeightSx}>
           Đã hiểu
         </Button>
       </DialogActions>
@@ -237,7 +351,7 @@ function InstallGuideDialog({
 
 function QrPanel({ isDark, apkUrl }: { isDark: boolean; apkUrl: string }) {
   return (
-    <Stack spacing={2.5} sx={{ alignItems: "center" }}>
+    <Stack spacing={2.5} sx={stackAlignItemsSx}>
       {/* QR frame */}
       <Box
         sx={{
@@ -253,14 +367,7 @@ function QrPanel({ isDark, apkUrl }: { isDark: boolean; apkUrl: string }) {
         }}
       >
         <Box
-          sx={{
-            p: 2,
-            bgcolor: "#fff",
-            borderRadius: 2.75,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
+          sx={boxLayoutSx}
         >
           <QRCodeSVG
             value={apkUrl}
@@ -275,32 +382,20 @@ function QrPanel({ isDark, apkUrl }: { isDark: boolean; apkUrl: string }) {
         </Box>
         {/* Android logo badge */}
         <Box
-          sx={{
-            position: "absolute",
-            bottom: -12,
-            right: -12,
-            width: 36,
-            height: 36,
-            borderRadius: "50%",
-            bgcolor: "#3DDC84",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 4px 12px rgba(61,220,132,0.4)",
-          }}
+          sx={boxLayoutSx2}
         >
-          <AndroidIcon sx={{ fontSize: 20, color: "#fff" }} />
+          <AndroidIcon sx={androidIconFontSizeColorSx} />
         </Box>
       </Box>
 
-      <Stack spacing={0.75} sx={{ textAlign: "center" }}>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", justifyContent: "center" }}>
-          <QrCode2Icon sx={{ fontSize: 16, color: "text.disabled" }} />
-          <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
+      <Stack spacing={0.75} sx={stackTextAlignSx}>
+        <Stack direction="row" spacing={0.75} sx={stackAlignItemsJustifyContentSx}>
+          <QrCode2Icon sx={qrCode2IconFontSizeColorSx} />
+          <Typography variant="subtitle2" sx={typographySubtitle2FontWeightSx2}>
             Quét mã để tải ngay
           </Typography>
         </Stack>
-        <Typography variant="caption" sx={{ color: "text.secondary" }}>
+        <Typography variant="caption" sx={typographyCaptionColorSx}>
           Mở camera điện thoại và hướng vào mã QR
         </Typography>
       </Stack>
@@ -313,14 +408,8 @@ function QrPanel({ isDark, apkUrl }: { isDark: boolean; apkUrl: string }) {
         rel="noopener noreferrer"
         variant="text"
         size="small"
-        endIcon={<OpenInNewIcon sx={{ fontSize: 13 }} />}
-        sx={{
-          fontSize: 12,
-          fontWeight: 600,
-          textTransform: "none",
-          color: "text.secondary",
-          "&:hover": { color: "primary.main" },
-        }}
+        endIcon={<OpenInNewIcon sx={openInNewIconFontSizeSx} />}
+        sx={buttonTextFontSizeFontWeightSx}
       >
         Xem tất cả phiên bản
       </Button>
@@ -376,9 +465,9 @@ export default function MobileAppDownload() {
     >
       <Container maxWidth="lg">
         {/* Section label */}
-        <Stack sx={{ alignItems: "center", mb: 5 }}>
+        <Stack sx={stackAlignItemsMbSx}>
           <Chip
-            icon={<PhoneAndroidIcon sx={{ fontSize: 15 }} />}
+            icon={<PhoneAndroidIcon sx={phoneAndroidIconFontSizeSx} />}
             label="ỨNG DỤNG DI ĐỘNG"
             size="small"
             sx={{
@@ -391,23 +480,13 @@ export default function MobileAppDownload() {
           />
           <Typography
             variant="h4"
-            sx={{
-              fontWeight: 850,
-              letterSpacing: "-0.02em",
-              textAlign: "center",
-            }}
+            sx={typographyH4FontWeightLetterSpacingSx}
           >
             Thư Viện IUH Trong Tầm Tay Bạn
           </Typography>
           <Typography
             variant="body1"
-            sx={{
-              color: "text.secondary",
-              textAlign: "center",
-              mt: 1,
-              maxWidth: 480,
-              lineHeight: 1.7,
-            }}
+            sx={typographyBody1ColorTextAlignSx}
           >
             Ứng dụng Android đồng bộ trực tiếp với hệ thống quản lý thư viện
             thông minh.
@@ -419,18 +498,12 @@ export default function MobileAppDownload() {
           <Alert
             severity="warning"
             variant="outlined"
-            sx={{
-              mb: 3,
-              borderRadius: 3,
-              borderColor: "#F59E0B",
-              bgcolor: "rgba(245, 158, 11, 0.08)",
-              "& .MuiAlert-icon": { color: "#F59E0B" },
-            }}
+            sx={alertOutlinedMbBorderRadiusSx}
           >
-            <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 0.5 }}>
+            <Typography variant="subtitle2" sx={typographySubtitle2FontWeightMbSx}>
               Bạn đang mở trong ứng dụng (Zalo / Messenger / TikTok)
             </Typography>
-            <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.5 }}>
+            <Typography variant="body2" sx={typographyBody2ColorLineHeightSx2}>
               Trình duyệt nội bộ này chặn tải và cài đặt file APK. Vui lòng nhấn vào biểu tượng <strong>⋮</strong> (3 dấu chấm ở góc trên bên phải) &rarr; chọn <strong>&ldquo;Mở bằng trình duyệt ngoài&rdquo; (Chrome)</strong> để tải và cài đặt ứng dụng thành công.
             </Typography>
           </Alert>
@@ -452,10 +525,7 @@ export default function MobileAppDownload() {
           }}
         >
           <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "1fr 1px 320px" },
-            }}
+            sx={boxLayoutSx3}
           >
             {/* ── Left: perks + download ── */}
             <Stack
@@ -473,14 +543,14 @@ export default function MobileAppDownload() {
                     key={perk}
                     direction="row"
                     spacing={1.5}
-                    sx={{ alignItems: "flex-start" }}
+                    sx={stackAlignItemsSx2}
                   >
                     <CheckCircleIcon
-                      sx={{ fontSize: 18, color: "#059669", mt: "2px", flexShrink: 0 }}
+                      sx={checkCircleIconFontSizeColorSx}
                     />
                     <Typography
                       variant="body2"
-                      sx={{ color: "text.secondary", lineHeight: 1.65 }}
+                      sx={typographyBody2ColorLineHeightSx3}
                     >
                       {perk}
                     </Typography>
@@ -491,27 +561,27 @@ export default function MobileAppDownload() {
               <Divider />
 
               {/* Meta badges */}
-              <Stack direction="row" spacing={1.5} sx={{ flexWrap: "wrap", gap: 1.5 }}>
+              <Stack direction="row" spacing={1.5} sx={stackFlexWrapGapSx}>
                 <InfoBadge
-                  icon={<AndroidIcon sx={{ fontSize: 18 }} />}
+                  icon={<AndroidIcon sx={androidIconFontSizeSx} />}
                   label="Nền tảng"
                   value="Android"
                   accent={accent}
                 />
                 <InfoBadge
-                  icon={<SystemUpdateIcon sx={{ fontSize: 18 }} />}
+                  icon={<SystemUpdateIcon sx={androidIconFontSizeSx} />}
                   label="Phiên bản"
                   value={`v${latestVersion}`}
                   accent={accent}
                 />
                 <InfoBadge
-                  icon={<DownloadRoundedIcon sx={{ fontSize: 18 }} />}
+                  icon={<DownloadRoundedIcon sx={androidIconFontSizeSx} />}
                   label="Dung lượng"
                   value={MOBILE_APP.sizeLabel}
                   accent={accent}
                 />
                 <InfoBadge
-                  icon={<PhoneAndroidIcon sx={{ fontSize: 18 }} />}
+                  icon={<PhoneAndroidIcon sx={androidIconFontSizeSx} />}
                   label="Yêu cầu"
                   value={`Android ${MOBILE_APP.minAndroid}+`}
                   accent={accent}
@@ -531,28 +601,13 @@ export default function MobileAppDownload() {
                   variant="contained"
                   size="large"
                   startIcon={<DownloadRoundedIcon />}
-                  sx={{
-                    alignSelf: { xs: "stretch", sm: "flex-start" },
-                    px: 4,
-                    py: 1.5,
-                    borderRadius: 2.5,
-                    fontWeight: 700,
-                    fontSize: "1rem",
-                    background: "linear-gradient(135deg, #1E6091 0%, #0A2540 100%)",
-                    boxShadow: "0 6px 20px rgba(30,96,145,0.35)",
-                    "&:hover": {
-                      background: "linear-gradient(135deg, #1a5580 0%, #081e34 100%)",
-                      boxShadow: "0 8px 24px rgba(30,96,145,0.45)",
-                      transform: "translateY(-1px)",
-                    },
-                    transition: "all 0.2s ease",
-                  }}
+                  sx={buttonContainedAlignSelfPxSx}
                 >
                   Tải APK cho Android
                 </Button>
 
                 {/* Secondary actions */}
-                <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", gap: 1 }}>
+                <Stack direction="row" spacing={1} sx={stackFlexWrapGapSx2}>
                   <Button
                     onClick={() => setGuideOpen(true)}
                     variant="outlined"
@@ -576,7 +631,7 @@ export default function MobileAppDownload() {
                     rel="noopener noreferrer"
                     variant="outlined"
                     size="medium"
-                    startIcon={<OpenInNewIcon sx={{ fontSize: 16 }} />}
+                    startIcon={<OpenInNewIcon sx={openInNewIconFontSizeSx2} />}
                     sx={{
                       fontWeight: 600,
                       textTransform: "none",
@@ -596,14 +651,7 @@ export default function MobileAppDownload() {
                       variant="outlined"
                       size="medium"
                       startIcon={<FolderOpenIcon />}
-                      sx={{
-                        fontWeight: 600,
-                        textTransform: "none",
-                        borderRadius: 2,
-                        borderColor: "divider",
-                        color: "text.secondary",
-                        "&:hover": { borderColor: "#059669", color: "#059669" },
-                      }}
+                      sx={buttonOutlinedFontWeightTextTransformSx2}
                     >
                       Mở thư mục Tải về
                     </Button>
@@ -613,14 +661,9 @@ export default function MobileAppDownload() {
                 {/* Tip */}
                 <Typography
                   variant="caption"
-                  sx={{
-                    color: "text.disabled",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 0.5,
-                  }}
+                  sx={typographyCaptionLayoutSx}
                 >
-                  <SecurityIcon sx={{ fontSize: 13 }} />
+                  <SecurityIcon sx={openInNewIconFontSizeSx} />
                   Sau khi tải, bật &ldquo;Cài đặt từ nguồn không xác định&rdquo; trong
                   Cài đặt Android để hoàn tất.
                 </Typography>

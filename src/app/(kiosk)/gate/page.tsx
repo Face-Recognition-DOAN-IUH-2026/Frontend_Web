@@ -1,30 +1,12 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDivider, LibIuhGrid, LibIuhIconButton, LibIuhInputAdornment, LibIuhLinearProgress, LibIuhPaper, LibIuhSnackbar, LibIuhStack, LibIuhTab, LibIuhTabs, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhSemiboldText, LibIuhMonospaceText, LibIuhWrappingStack } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Divider,
-  Grid,
-  IconButton,
-  InputAdornment,
-  LinearProgress,
-  Paper,
-  Snackbar,
-  Stack,
-  Tab,
-  Tabs,
-  TextField,
-  Tooltip,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 
 import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
 import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
@@ -54,10 +36,182 @@ import { useTaskSSE } from "@/lib/hooks/useTaskSSE";
 import CameraFeed from "@/app/(kiosk)/gate/_components/CameraFeed";
 import ChallengeStep from "@/app/(kiosk)/gate/_components/ChallengeStep";
 import ResultCard from "@/app/(kiosk)/gate/_components/ResultCard";
-import MuiStatCard from "@/app/(dashboard)/_components/ui/MuiStatCard";
+import LibIuhStatCard from "@/shared/LibIuhStatCard";
 import { useColorMode } from "@/lib/mui-theme";
 import { fadeInUp, slideInRight, successPop } from "@/lib/animations";
 import type { AccessLogPublic, CameraEvent, KioskResult, PatronLookupResult } from "@/lib/types";
+import { styled } from "@mui/material/styles";
+
+const typographyH5FontWeightColorSx = { fontWeight: 900, color: LIB_IUH_COLORS.white, letterSpacing: 0.5 } as const;
+const iconButtonColorBgcolorSx = {
+  color: LIB_IUH_LEGACY_COLORS["#A5B4FC"],
+  bgcolor: "rgba(255, 255, 255, 0.08)",
+  border: "1px solid rgba(255, 255, 255, 0.2)",
+  "&:hover": { bgcolor: "rgba(255, 255, 255, 0.18)" },
+} as const;
+const LibIuhIconButtonColorBgcolor = styled(LibIuhIconButton)(({ theme }) => theme.unstable_sx(iconButtonColorBgcolorSx)) as typeof LibIuhIconButton;
+const iconButtonColorBgcolorSx2 = {
+  color: LIB_IUH_LEGACY_COLORS["#FDE047"],
+  bgcolor: "rgba(255, 255, 255, 0.08)",
+  border: "1px solid rgba(255, 255, 255, 0.2)",
+  "&:hover": { bgcolor: "rgba(255, 255, 255, 0.18)" },
+} as const;
+const paperOutlinedPositionOverflowSx = {
+  position: "relative",
+  overflow: "hidden",
+  aspectRatio: "4 / 3",
+  bgcolor: LIB_IUH_LEGACY_COLORS["#070B14"],
+  borderRadius: 1,
+} as const;
+const circularProgressColorSx2 = { color: LIB_IUH_LEGACY_COLORS["#10B981"] } as const;
+const avatarBgcolorColorSx = { bgcolor: LIB_IUH_LEGACY_COLORS["#10B981"], color: "white", width: 34, height: 34 } as const;
+const avatarWidthHeightSx = { width: 32, height: 32, fontSize: "0.78rem", fontWeight: 700, bgcolor: "rgba(16,185,129,0.15)", color: LIB_IUH_LEGACY_COLORS["#059669"] } as const;
+const chipHeightFontSizeSx2 = {
+  height: 22,
+  fontSize: "0.68rem",
+  fontWeight: 700,
+  bgcolor: "rgba(16,185,129,0.12)",
+  color: LIB_IUH_LEGACY_COLORS["#059669"],
+  border: "1px solid rgba(16,185,129,0.25)",
+} as const;
+const avatarBgcolorColorSx2 = { bgcolor: LIB_IUH_LEGACY_COLORS["#2563EB"], color: "white", width: 34, height: 34 } as const;
+const avatarWidthHeightSx2 = { width: 32, height: 32, fontSize: "0.78rem", fontWeight: 700, bgcolor: "rgba(37,99,235,0.15)", color: LIB_IUH_LEGACY_COLORS["#2563EB"] } as const;
+const chipHeightFontSizeSx3 = {
+  height: 22,
+  fontSize: "0.68rem",
+  fontWeight: 700,
+  bgcolor: "rgba(37,99,235,0.12)",
+  color: LIB_IUH_LEGACY_COLORS["#2563EB"],
+  border: "1px solid rgba(37,99,235,0.25)",
+} as const;
+const boxWidthHeightSx3 = { width: 8, height: 8, borderRadius: "50%", bgcolor: LIB_IUH_LEGACY_COLORS["#10B981"], animation: "pulse 2s infinite" } as const;
+
+const boxMinHeightBgcolorSx = { minHeight: "100vh", bgcolor: "background.default", color: "text.primary", pb: 5 } as const;
+const boxMaxWidthMxSx = { maxWidth: 1600, mx: "auto", p: { xs: 1.5, sm: 2.5, md: 3 } } as const;
+const boxMbSx = { mb: 2.5 } as const;
+const boxPositionTopSx = {
+  position: "absolute",
+  top: -50,
+  right: -50,
+  width: 220,
+  height: 220,
+  borderRadius: "50%",
+  bgcolor: "rgba(212, 175, 55, 0.05)",
+  pointerEvents: "none",
+} as const;
+const boxPositionBottomSx = {
+  position: "absolute",
+  bottom: -80,
+  left: 240,
+  width: 260,
+  height: 260,
+  borderRadius: "50%",
+  bgcolor: "rgba(255, 255, 255, 0.03)",
+  pointerEvents: "none",
+} as const;
+const stackZIndexAlignItemsSx = { zIndex: 1, alignItems: "center", flexWrap: "wrap", rowGap: 1 } as const;
+const iconButtonBgcolorColorSx = {
+  bgcolor: "rgba(255, 255, 255, 0.12)",
+  color: "white",
+  border: "1px solid rgba(255, 255, 255, 0.2)",
+  "&:hover": { bgcolor: "rgba(255, 255, 255, 0.25)" },
+} as const;
+const boxHeightBgcolorSx = {
+  height: 46,
+  bgcolor: "white",
+  px: 1.5,
+  py: 0.5,
+  borderRadius: 2,
+  boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
+} as const;
+const typographyBody2ColorMtSx = { color: "rgba(255,255,255,0.85)", mt: 0.25, fontWeight: 500 } as const;
+const stackZIndexAlignItemsSx2 = { zIndex: 1, alignItems: "center" } as const;
+const stackAlignItemsJustifyContentSx = { alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between", mb: 1.25 } as const;
+const meetingRoomOutlinedIconFontSizeSx = { fontSize: 22 } as const;
+const chipHeightFontSizeSx = { height: 20, fontSize: "0.68rem", fontWeight: 700 } as const;
+const boxTextAlignSx = { textAlign: { xs: "left", sm: "right" } } as const;
+const typographyH6FontWeightLineHeightSx = { fontWeight: 850, lineHeight: 1.1 } as const;
+const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 2, mb: 2.5 } as const;
+const dividerMySx = { my: 2 } as const;
+const stackTextAlignSx = { textAlign: "center" } as const;
+const boxPySx = { py: 1 } as const;
+const boxLayoutSx2 = {
+  width: 68,
+  height: 68,
+  mx: "auto",
+  mb: 1.5,
+  borderRadius: "50%",
+  bgcolor: "rgba(10, 37, 64, 0.08)",
+  color: "primary.main",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  border: "2px dashed",
+  borderColor: "primary.main",
+} as const;
+const personSearchOutlinedIconFontSizeSx = { fontSize: 36 } as const;
+const typographyH6FontWeightSx = { fontWeight: 850 } as const;
+const typographyBody2MaxWidthMxSx = { maxWidth: 280, mx: "auto", mt: 0.5 } as const;
+const stackAlignItemsJustifyContentSx2 = { alignItems: "center", justifyContent: "center", mb: 1.5 } as const;
+const qrCodeScannerOutlinedIconFontSizeColorSx = { fontSize: 18, color: "text.secondary" } as const;
+const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: "text.secondary", textTransform: "uppercase", letterSpacing: 0.5 } as const;
+const textFieldAppearanceSx = {
+  "& .MuiOutlinedInput-root": {
+    borderRadius: 2,
+    bgcolor: "background.paper",
+    minHeight: 48,
+    "&:hover fieldset": { borderColor: "primary.main" },
+  },
+} as const;
+const stackAlignItemsPySx = { alignItems: "center", py: 1 } as const;
+const circularProgressColorSx = { color: "primary.main" } as const;
+const typographyBody2FontWeightFontFamilySx = { fontWeight: 700, fontFamily: "monospace" } as const;
+const boxWidthHeightSx = { width: "100%", height: "100%", objectFit: "cover" } as const;
+const boxPositionInsetSx = { position: "absolute", inset: 0, display: "grid", placeItems: "center", pointerEvents: "none" } as const;
+const boxWidthHeightSx2 = {
+  width: { xs: 150, sm: 180 },
+  height: { xs: 200, sm: 240 },
+  borderRadius: "48%",
+  border: "2px solid rgba(16, 185, 129, 0.8)",
+  boxShadow: "0 0 20px rgba(16, 185, 129, 0.4), inset 0 0 20px rgba(16, 185, 129, 0.2)",
+} as const;
+const stackPositionInsetSx = {
+  position: "absolute",
+  inset: 0,
+  bgcolor: "rgba(7, 11, 20, 0.75)",
+  backdropFilter: "blur(6px)",
+  color: "common.white",
+  alignItems: "center",
+  justifyContent: "center",
+} as const;
+const buttonMinHeightBorderRadiusSx = { minHeight: 40, borderRadius: 2 } as const;
+const checkCircleOutlineOutlinedIconFontSizeSx = { fontSize: 38 } as const;
+const typographyFontFamilyFontWeightSx = { fontFamily: "monospace", fontWeight: 700 } as const;
+const alertBorderRadiusSx = { borderRadius: 2 } as const;
+const linearProgressDeterminateHeightBorderRadiusSx = { height: 8, borderRadius: 99 } as const;
+const avatarMxWidthSx = { mx: "auto", width: 64, height: 64, bgcolor: "warning.main", color: "warning.contrastText" } as const;
+const typographyH4FontWeightFontFamilySx = { fontWeight: 900, fontFamily: "monospace", letterSpacing: 4, color: "primary.main", my: 0.5 } as const;
+const boxMtSx = { mt: 3 } as const;
+const loginOutlinedIconFontSizeSx = { fontSize: 18 } as const;
+const typographyFontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.95rem" } as const;
+const dividerBorderColorSx = { borderColor: "divider" } as const;
+const boxPxPySx = { px: 2, py: 4, textAlign: "center" } as const;
+const stackPxPySx = {
+  px: 2.25,
+  py: 1.25,
+  alignItems: "center",
+  justifyContent: "space-between",
+  "&:hover": { bgcolor: "action.hover" },
+} as const;
+const stackAlignItemsMinWidthSx = { alignItems: "center", minWidth: 0 } as const;
+const typographyFontWeightFontSizeSx2 = { fontWeight: 600, fontSize: "0.85rem" } as const;
+const stackFlexWrapMtSx = { flexWrap: "wrap", mt: 0.25 } as const;
+const typographyCaptionFontFamilyFontWeightSx = { fontFamily: "monospace", fontWeight: 600 } as const;
+const shieldOutlinedIconFontSizeColorSx = { fontSize: 18, color: "text.disabled" } as const;
+const typographyCaptionFontWeightColorSx2 = { fontWeight: 700, color: "text.secondary" } as const;
+const accessTimeOutlinedIconFontSizeColorSx = { fontSize: 14, color: "text.secondary" } as const;
+const typographyCaptionFontFamilyFontWeightSx2 = { fontFamily: "monospace", fontWeight: 700, color: "text.secondary" } as const;
+const alertFilledWidthBorderRadiusSx = { width: "100%", borderRadius: 2, fontWeight: 700, boxShadow: "0 8px 24px rgba(0,0,0,0.3)" } as const;
 
 interface TodayCounts {
   entries: number;
@@ -631,23 +785,23 @@ export default function GatePage() {
   const currentResultStatus = resultStatus(result);
 
   const getCapacityStatus = () => {
-    if (occupancyPct >= 90) return { label: "Sắp đầy chỗ", color: "error" as const, bg: "#ef4444" };
-    if (occupancyPct >= 70) return { label: "Đông đúc", color: "warning" as const, bg: "#f59e0b" };
-    return { label: "Thông thoáng", color: "success" as const, bg: "#10b981" };
+    if (occupancyPct >= 90) return { label: "Sắp đầy chỗ", color: "error" as const, bg: LIB_IUH_LEGACY_COLORS["#EF4444"] };
+    if (occupancyPct >= 70) return { label: "Đông đúc", color: "warning" as const, bg: LIB_IUH_LEGACY_COLORS["#F59E0B"] };
+    return { label: "Thông thoáng", color: "success" as const, bg: LIB_IUH_LEGACY_COLORS["#10B981"] };
   };
 
   const capStatus = getCapacityStatus();
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "background.default", color: "text.primary", pb: 5 }}>
-      <Box sx={{ maxWidth: 1600, mx: "auto", p: { xs: 1.5, sm: 2.5, md: 3 } }}>
+    <LibIuhBox sx={boxMinHeightBgcolorSx}>
+      <LibIuhBox sx={boxMaxWidthMxSx}>
         {/* Top Header Banner với IUH Signature Brand */}
-        <Box sx={{ mb: 2.5 }}>
-          <Box
+        <LibIuhBox sx={boxMbSx}>
+          <LibIuhBox
             sx={{
               p: { xs: 2, sm: 2.5 },
-              borderRadius: 3,
-              background: "linear-gradient(135deg, #0A2540 0%, #0F3C5C 50%, #0A2540 100%)",
+              borderRadius: 1,
+              background: `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 50%, ${LIB_IUH_COLORS.text} 100%)`,
               color: "white",
               display: "flex",
               alignItems: "center",
@@ -661,70 +815,40 @@ export default function GatePage() {
             }}
           >
             {/* Subtle Geometric Background Rings */}
-            <Box
-              sx={{
-                position: "absolute",
-                top: -50,
-                right: -50,
-                width: 220,
-                height: 220,
-                borderRadius: "50%",
-                bgcolor: "rgba(212, 175, 55, 0.05)",
-                pointerEvents: "none",
-              }}
+            <LibIuhBox
+              sx={boxPositionTopSx}
             />
-            <Box
-              sx={{
-                position: "absolute",
-                bottom: -80,
-                left: 240,
-                width: 260,
-                height: 260,
-                borderRadius: "50%",
-                bgcolor: "rgba(255, 255, 255, 0.03)",
-                pointerEvents: "none",
-              }}
+            <LibIuhBox
+              sx={boxPositionBottomSx}
             />
 
             {/* Left: Nút quay lại + Logo IUH + Tên Cổng + Badge SSE Live */}
-            <Stack direction="row" spacing={2} sx={{ zIndex: 1, alignItems: "center", flexWrap: "wrap", rowGap: 1 }}>
-              <Tooltip title="Quay lại Dashboard quản trị">
-                <IconButton
+            <LibIuhStack direction="row" spacing={2} sx={stackZIndexAlignItemsSx}>
+              <LibIuhTooltip title="Quay lại Dashboard quản trị">
+                <LibIuhIconButton
                   onClick={() => router.push("/dashboard")}
                   size="small"
-                  sx={{
-                    bgcolor: "rgba(255, 255, 255, 0.12)",
-                    color: "white",
-                    border: "1px solid rgba(255, 255, 255, 0.2)",
-                    "&:hover": { bgcolor: "rgba(255, 255, 255, 0.25)" },
-                  }}
+                  sx={iconButtonBgcolorColorSx}
                 >
                   <ArrowBackOutlinedIcon fontSize="small" />
-                </IconButton>
-              </Tooltip>
+                </LibIuhIconButton>
+              </LibIuhTooltip>
 
-              <Box
+              <LibIuhBox
                 component="img"
                 src="/logo.png"
                 alt="IUH Logo"
-                sx={{
-                  height: 46,
-                  bgcolor: "white",
-                  px: 1.5,
-                  py: 0.5,
-                  borderRadius: 2,
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
-                }}
+                sx={boxHeightBgcolorSx}
               />
 
-              <Box>
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                  <Typography variant="h5" sx={{ fontWeight: 900, color: "#FFFFFF", letterSpacing: 0.5 }}>
+              <LibIuhBox>
+                <LibIuhWrappingStack direction="row" spacing={1.5}>
+                  <LibIuhTypography variant="h5" sx={typographyH5FontWeightColorSx}>
                     CỔNG KIỂM SOÁT THƯ VIỆN THÔNG MINH
-                  </Typography>
+                  </LibIuhTypography>
 
                   {/* Real-time SSE Live Pill */}
-                  <Chip
+                  <LibIuhChip
                     size="small"
                     icon={
                       <RadioButtonCheckedIcon
@@ -738,93 +862,76 @@ export default function GatePage() {
                     label={isSseConnected ? "LIVE REAL-TIME" : "ĐANG KẾT NỐI..."}
                     sx={{
                       bgcolor: isSseConnected ? "rgba(16, 185, 129, 0.2)" : "rgba(245, 158, 11, 0.2)",
-                      color: isSseConnected ? "#a7f3d0" : "#fef3c7",
+                      color: isSseConnected ? LIB_IUH_LEGACY_COLORS["#A7F3D0"] : LIB_IUH_LEGACY_COLORS["#FEF3C7"],
                       border: "1px solid",
                       borderColor: isSseConnected ? "rgba(16, 185, 129, 0.4)" : "rgba(245, 158, 11, 0.4)",
-                      fontWeight: 800,
+                      fontWeight: 700,
                       fontSize: "0.7rem",
                       letterSpacing: 0.5,
                     }}
                   />
-                </Stack>
-                <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.85)", mt: 0.25, fontWeight: 500 }}>
+                </LibIuhWrappingStack>
+                <LibIuhTypography variant="body2" sx={typographyBody2ColorMtSx}>
                   Nhận diện khuôn mặt AI tự động · Đối chiếu Geofence & Liveness Passive
-                </Typography>
-              </Box>
-            </Stack>
+                </LibIuhTypography>
+              </LibIuhBox>
+            </LibIuhStack>
 
             {/* Right: Thanh công cụ Kiosk (Âm thanh, Fullscreen, Theme, Tải lại) */}
-            <Stack direction="row" spacing={1} sx={{ zIndex: 1, alignItems: "center" }}>
-              <Tooltip title={isMuted ? "Bật âm thanh chuông cửa" : "Tắt âm thanh"}>
-                <IconButton
+            <LibIuhStack direction="row" spacing={1} sx={stackZIndexAlignItemsSx2}>
+              <LibIuhTooltip title={isMuted ? "Bật âm thanh chuông cửa" : "Tắt âm thanh"}>
+                <LibIuhIconButton
                   onClick={() => setIsMuted(!isMuted)}
                   size="small"
                   sx={{
-                    color: isMuted ? "#fca5a5" : "#a5b4fc",
+                    color: isMuted ? LIB_IUH_LEGACY_COLORS["#FCA5A5"] : LIB_IUH_LEGACY_COLORS["#A5B4FC"],
                     bgcolor: "rgba(255, 255, 255, 0.08)",
                     border: "1px solid rgba(255, 255, 255, 0.2)",
                     "&:hover": { bgcolor: "rgba(255, 255, 255, 0.18)" },
                   }}
                 >
                   {isMuted ? <VolumeOffOutlinedIcon fontSize="small" /> : <VolumeUpOutlinedIcon fontSize="small" />}
-                </IconButton>
-              </Tooltip>
+                </LibIuhIconButton>
+              </LibIuhTooltip>
 
-              <Tooltip title={isFullscreen ? "Thoát toàn màn hình" : "Chế độ Kiosk Toàn màn hình (F11)"}>
-                <IconButton
+              <LibIuhTooltip title={isFullscreen ? "Thoát toàn màn hình" : "Chế độ Kiosk Toàn màn hình (F11)"}>
+                <LibIuhIconButtonColorBgcolor
                   onClick={toggleFullscreen}
                   size="small"
-                  sx={{
-                    color: "#a5b4fc",
-                    bgcolor: "rgba(255, 255, 255, 0.08)",
-                    border: "1px solid rgba(255, 255, 255, 0.2)",
-                    "&:hover": { bgcolor: "rgba(255, 255, 255, 0.18)" },
-                  }}
                 >
                   {isFullscreen ? <FullscreenExitOutlinedIcon fontSize="small" /> : <FullscreenOutlinedIcon fontSize="small" />}
-                </IconButton>
-              </Tooltip>
+                </LibIuhIconButtonColorBgcolor>
+              </LibIuhTooltip>
 
-              <Tooltip title="Tải lại số liệu">
-                <IconButton
+              <LibIuhTooltip title="Tải lại số liệu">
+                <LibIuhIconButtonColorBgcolor
                   onClick={loadData}
                   size="small"
-                  sx={{
-                    color: "#a5b4fc",
-                    bgcolor: "rgba(255, 255, 255, 0.08)",
-                    border: "1px solid rgba(255, 255, 255, 0.2)",
-                    "&:hover": { bgcolor: "rgba(255, 255, 255, 0.18)" },
-                  }}
                 >
                   <RefreshOutlinedIcon fontSize="small" />
-                </IconButton>
-              </Tooltip>
+                </LibIuhIconButtonColorBgcolor>
+              </LibIuhTooltip>
 
-              <Tooltip title={mode === "dark" ? "Chuyển sang Giao diện Sáng" : "Chuyển sang Giao diện Tối"}>
-                <IconButton
+              <LibIuhTooltip title={mode === "dark" ? "Chuyển sang Giao diện Sáng" : "Chuyển sang Giao diện Tối"}>
+                <LibIuhIconButton
                   onClick={toggleMode}
                   size="small"
-                  sx={{
-                    color: "#fde047",
-                    bgcolor: "rgba(255, 255, 255, 0.08)",
-                    border: "1px solid rgba(255, 255, 255, 0.2)",
-                    "&:hover": { bgcolor: "rgba(255, 255, 255, 0.18)" },
-                  }}
+                  sx={iconButtonColorBgcolorSx2}
                 >
                   {mode === "dark" ? <LightModeOutlinedIcon fontSize="small" /> : <DarkModeOutlinedIcon fontSize="small" />}
-                </IconButton>
-              </Tooltip>
-            </Stack>
-          </Box>
-        </Box>
+                </LibIuhIconButton>
+              </LibIuhTooltip>
+            </LibIuhStack>
+          </LibIuhBox>
+        </LibIuhBox>
 
         {/* Thanh Gauge Sức Chứa Phòng Đọc (Capacity Bar) */}
-        <Paper
+        <LibIuhPaper
           variant="outlined"
           sx={{
             p: 2,
             mb: 2.5,
-            borderRadius: 2.5,
+            borderRadius: 1,
             bgcolor: "background.paper",
             borderColor: "divider",
             boxShadow: (t) =>
@@ -833,13 +940,13 @@ export default function GatePage() {
                 : "0 2px 10px rgba(0, 0, 0, 0.03)",
           }}
         >
-          <Stack
+          <LibIuhStack
             direction={{ xs: "column", sm: "row" }}
             spacing={2}
-            sx={{ alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between", mb: 1.25 }}
+            sx={stackAlignItemsJustifyContentSx}
           >
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-              <Box
+            <LibIuhCenteredStack direction="row" spacing={1.5}>
+              <LibIuhBox
                 sx={{
                   width: 38,
                   height: 38,
@@ -851,51 +958,51 @@ export default function GatePage() {
                   justifyContent: "center",
                 }}
               >
-                <MeetingRoomOutlinedIcon sx={{ fontSize: 22 }} />
-              </Box>
-              <Box>
-                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
+                <MeetingRoomOutlinedIcon sx={meetingRoomOutlinedIconFontSizeSx} />
+              </LibIuhBox>
+              <LibIuhBox>
+                <LibIuhCenteredStack direction="row" spacing={1}>
+                  <LibIuhBoldText variant="subtitle1">
                     Sức chứa phòng đọc tự do
-                  </Typography>
-                  <Chip
+                  </LibIuhBoldText>
+                  <LibIuhChip
                     size="small"
                     label={capStatus.label}
                     color={capStatus.color}
-                    sx={{ height: 20, fontSize: "0.68rem", fontWeight: 700 }}
+                    sx={chipHeightFontSizeSx}
                   />
-                </Stack>
-                <Typography variant="caption" color="text.secondary">
+                </LibIuhCenteredStack>
+                <LibIuhTypography variant="caption" color="text.secondary">
                   Tự động cập nhật theo lượt vào/ra thực tế qua cổng kiểm soát
-                </Typography>
-              </Box>
-            </Stack>
+                </LibIuhTypography>
+              </LibIuhBox>
+            </LibIuhCenteredStack>
 
-            <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-              <Box sx={{ textAlign: { xs: "left", sm: "right" } }}>
-                <Typography variant="h6" sx={{ fontWeight: 850, lineHeight: 1.1 }}>
+            <LibIuhCenteredStack direction="row" spacing={2}>
+              <LibIuhBox sx={boxTextAlignSx}>
+                <LibIuhTypography variant="h6" sx={typographyH6FontWeightLineHeightSx}>
                   {activePatrons} / {LIBRARY_CAPACITY} người
-                </Typography>
-                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                </LibIuhTypography>
+                <LibIuhSemiboldText variant="caption" color="text.secondary">
                   Đạt {occupancyPct}% sức chứa
-                </Typography>
-              </Box>
-              <Chip
+                </LibIuhSemiboldText>
+              </LibIuhBox>
+              <LibIuhChip
                 variant="outlined"
                 label={`${remainingSeats} chỗ trống`}
                 sx={{
-                  fontWeight: 800,
+                  fontWeight: 700,
                   fontSize: "0.78rem",
                   borderColor: capStatus.bg,
                   color: capStatus.bg,
                   bgcolor: alpha(capStatus.bg, 0.08),
                 }}
               />
-            </Stack>
-          </Stack>
+            </LibIuhCenteredStack>
+          </LibIuhStack>
 
           {/* Visual Progress Bar */}
-          <LinearProgress
+          <LibIuhLinearProgress
             variant="determinate"
             value={occupancyPct}
             sx={{
@@ -909,55 +1016,55 @@ export default function GatePage() {
               },
             }}
           />
-        </Paper>
+        </LibIuhPaper>
 
         {/* 4 Thẻ KPI Giám Sát Thời Gian Thực (Standard MuiStatCard) */}
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 2, mb: 2.5 }}>
-          <MuiStatCard
+        <LibIuhBox sx={boxLayoutSx}>
+          <LibIuhStatCard
             label="Đang trong phòng đọc"
             value={activePatrons}
             icon={GroupsOutlinedIcon}
-            gradient="linear-gradient(135deg, #0A2540 0%, #0F3C5C 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`}
             pct={occupancyPct}
             delta={`${occupancyPct}% sức chứa`}
             deltaColor="default"
             index={0}
           />
-          <MuiStatCard
+          <LibIuhStatCard
             label="Lượt vào hôm nay"
             value={todayCounts.entries}
             icon={LoginOutlinedIcon}
-            gradient="linear-gradient(135deg, #059669 0%, #047857 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`}
             delta="+ Cổng vào chính"
             deltaColor="success"
             index={1}
           />
-          <MuiStatCard
+          <LibIuhStatCard
             label="Lượt ra hôm nay"
             value={todayCounts.exits}
             icon={LogoutOutlinedIcon}
-            gradient="linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#2563EB"]} 0%, ${LIB_IUH_LEGACY_COLORS["#1D4ED8"]} 100%)`}
             delta="- Cổng ra thư viện"
             deltaColor="default"
             index={2}
           />
-          <MuiStatCard
+          <LibIuhStatCard
             label="Cảnh báo / Bất thường"
             value={todayCounts.spoof + todayCounts.no_match}
             icon={ShieldOutlinedIcon}
-            gradient="linear-gradient(135deg, #DC2626 0%, #991B1B 100%)"
+            gradient={`linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#DC2626"]} 0%, ${LIB_IUH_LEGACY_COLORS["#991B1B"]} 100%)`}
             delta={`${todayCounts.spoof} giả mạo · ${todayCounts.no_match} chưa khớp`}
             deltaColor={todayCounts.spoof > 0 ? "error" : "default"}
             index={3}
           />
-        </Box>
+        </LibIuhBox>
 
         {/* Khung Chính: 2 Luồng Camera (Trái) + Trung Tâm Xử Lý Kiosk (Phải) */}
-        <Grid container spacing={2.5}>
+        <LibIuhGrid container spacing={2.5}>
           {/* Cột Trái (8/12): 2 Luồng Camera Cổng Vào & Cổng Ra */}
-          <Grid size={{ xs: 12, lg: 8 }}>
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 12, md: 6 }} sx={{ animation: `${fadeInUp} 0.4s ease-out`, animationFillMode: "both" }}>
+          <LibIuhGrid size={{ xs: 12, lg: 8 }}>
+            <LibIuhGrid container spacing={2}>
+              <LibIuhGrid size={{ xs: 12, md: 6 }} sx={{ animation: `${fadeInUp} 0.4s ease-out`, animationFillMode: "both" }}>
                 <CameraFeed
                   src={ENTRY_CAM}
                   cameraId={ENTRY_CAM_ID}
@@ -966,9 +1073,9 @@ export default function GatePage() {
                   onToggleWebcam={() => setUseEntryWebcam((p) => !p)}
                   overlay={entryOverlay}
                 />
-              </Grid>
+              </LibIuhGrid>
 
-              <Grid size={{ xs: 12, md: 6 }} sx={{ animation: `${fadeInUp} 0.4s ease-out`, animationDelay: "0.1s", animationFillMode: "both" }}>
+              <LibIuhGrid size={{ xs: 12, md: 6 }} sx={{ animation: `${fadeInUp} 0.4s ease-out`, animationDelay: "0.1s", animationFillMode: "both" }}>
                 <CameraFeed
                   src={EXIT_CAM}
                   cameraId={EXIT_CAM_ID}
@@ -977,18 +1084,18 @@ export default function GatePage() {
                   onToggleWebcam={() => setUseExitWebcam((p) => !p)}
                   overlay={exitOverlay}
                 />
-              </Grid>
-            </Grid>
-          </Grid>
+              </LibIuhGrid>
+            </LibIuhGrid>
+          </LibIuhGrid>
 
           {/* Cột Phải (4/12): Bảng Điều Khiển Kiosk & Kết Quả Xác Thực */}
-          <Grid size={{ xs: 12, lg: 4 }} sx={{ animation: `${fadeInUp} 0.45s ease-out`, animationDelay: "0.2s", animationFillMode: "both" }}>
-            <Paper
+          <LibIuhGrid size={{ xs: 12, lg: 4 }} sx={{ animation: `${fadeInUp} 0.45s ease-out`, animationDelay: "0.2s", animationFillMode: "both" }}>
+            <LibIuhPaper
               variant="outlined"
               sx={{
                 p: { xs: 2, sm: 2.5 },
                 height: "100%",
-                borderRadius: 3,
+                borderRadius: 1,
                 bgcolor: "background.paper",
                 borderColor: "divider",
                 boxShadow: (t) =>
@@ -999,7 +1106,7 @@ export default function GatePage() {
             >
               {/* Kết quả nhận diện AI tự động vừa diễn ra trong 6 giây */}
               {isRecentScanActive && step === "idle" && lastScanEvent && (
-                <Box sx={{ mb: 2.5, animation: `${fadeInUp} 0.35s ease-out` }}>
+                <LibIuhBox sx={{ mb: 2.5, animation: `${fadeInUp} 0.35s ease-out` }}>
                   <ResultCard
                     status={
                       lastScanEvent.status === "granted"
@@ -1029,60 +1136,47 @@ export default function GatePage() {
                         : undefined
                     }
                   />
-                  <Divider sx={{ my: 2 }} />
-                </Box>
+                  <LibIuhDivider sx={dividerMySx} />
+                </LibIuhBox>
               )}
 
               {/* Trạng thái IDLE: Quét tự động & Ô nhập thủ công */}
               {step === "idle" && (
-                <Stack spacing={2.5} sx={{ textAlign: "center" }}>
+                <LibIuhStack spacing={2.5} sx={stackTextAlignSx}>
                   {!isRecentScanActive && (
-                    <Box sx={{ py: 1 }}>
-                      <Box
-                        sx={{
-                          width: 68,
-                          height: 68,
-                          mx: "auto",
-                          mb: 1.5,
-                          borderRadius: "50%",
-                          bgcolor: "rgba(10, 37, 64, 0.08)",
-                          color: "primary.main",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          border: "2px dashed",
-                          borderColor: "primary.main",
-                        }}
+                    <LibIuhBox sx={boxPySx}>
+                      <LibIuhBox
+                        sx={boxLayoutSx2}
                       >
-                        <PersonSearchOutlinedIcon sx={{ fontSize: 36 }} />
-                      </Box>
-                      <Typography variant="h6" sx={{ fontWeight: 850 }}>
+                        <PersonSearchOutlinedIcon sx={personSearchOutlinedIconFontSizeSx} />
+                      </LibIuhBox>
+                      <LibIuhTypography variant="h6" sx={typographyH6FontWeightSx}>
                         Nhận diện khuôn mặt AI tự động
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 280, mx: "auto", mt: 0.5 }}>
+                      </LibIuhTypography>
+                      <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MaxWidthMxSx}>
                         Vui lòng đứng thẳng trước camera cổng vào hoặc cổng ra để hệ thống mở cửa.
-                      </Typography>
-                    </Box>
+                      </LibIuhTypography>
+                    </LibIuhBox>
                   )}
 
                   {/* Khối Nhập Thủ Công / Quét Thẻ Mã Vạch */}
-                  <Box
+                  <LibIuhBox
                     sx={{
                       p: 2,
-                      borderRadius: 2.5,
+                      borderRadius: 1,
                       bgcolor: (t) => (t.palette.mode === "dark" ? "rgba(255,255,255,0.02)" : "rgba(0,0,0,0.02)"),
                       border: "1px dashed",
                       borderColor: "divider",
                     }}
                   >
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "center", mb: 1.5 }}>
-                      <QrCodeScannerOutlinedIcon sx={{ fontSize: 18, color: "text.secondary" }} />
-                      <Typography variant="caption" sx={{ fontWeight: 800, color: "text.secondary", textTransform: "uppercase", letterSpacing: 0.5 }}>
+                    <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsJustifyContentSx2}>
+                      <QrCodeScannerOutlinedIcon sx={qrCodeScannerOutlinedIconFontSizeColorSx} />
+                      <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
                         Không nhận diện được? Nhập MSSV / Quét thẻ
-                      </Typography>
-                    </Stack>
+                      </LibIuhTypography>
+                    </LibIuhStack>
 
-                    <TextField
+                    <LibIuhTextField
                       value={mssvInput}
                       onChange={(e) => setMssvInput(e.target.value)}
                       onKeyDown={(e) => {
@@ -1095,11 +1189,11 @@ export default function GatePage() {
                       slotProps={{
                         input: {
                           endAdornment: mssvInput ? (
-                            <InputAdornment position="end">
-                              <IconButton size="small" onClick={() => setMssvInput("")} edge="end">
+                            <LibIuhInputAdornment position="end">
+                              <LibIuhIconButton size="small" onClick={() => setMssvInput("")} edge="end">
                                 <ClearOutlinedIcon fontSize="small" />
-                              </IconButton>
-                            </InputAdornment>
+                              </LibIuhIconButton>
+                            </LibIuhInputAdornment>
                           ) : null,
                         },
                         htmlInput: {
@@ -1113,17 +1207,10 @@ export default function GatePage() {
                           },
                         },
                       }}
-                      sx={{
-                        "& .MuiOutlinedInput-root": {
-                          borderRadius: 2,
-                          bgcolor: "background.paper",
-                          minHeight: 48,
-                          "&:hover fieldset": { borderColor: "primary.main" },
-                        },
-                      }}
+                      sx={textFieldAppearanceSx}
                     />
 
-                    <Button
+                    <LibIuhButton
                       variant="contained"
                       onClick={() => handleLookup(mssvInput)}
                       disabled={loading || !mssvInput.trim()}
@@ -1132,99 +1219,79 @@ export default function GatePage() {
                         mt: 1.5,
                         minHeight: 46,
                         fontSize: "0.95rem",
-                        background: "linear-gradient(135deg, #8B0000 0%, #700000 100%)",
+                        background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`,
                         borderRadius: 2,
                         fontWeight: 700,
                         textTransform: "none",
-                        boxShadow: "0 4px 14px rgba(139,0,0,0.3)",
+                        boxShadow: "0 4px 14px rgba(48, 79, 254,0.3)",
                         "&:hover": {
-                          background: "linear-gradient(135deg, #700000 0%, #500000 100%)",
+                          background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primaryDark} 0%, ${LIB_IUH_LEGACY_COLORS["#500000"]} 100%)`,
                         },
                       }}
                     >
                       Xác thực thủ công
-                    </Button>
-                  </Box>
+                    </LibIuhButton>
+                  </LibIuhBox>
 
                   {loading && (
-                    <Stack spacing={1} sx={{ alignItems: "center", py: 1 }}>
-                      <CircularProgress size={24} sx={{ color: "primary.main" }} />
-                      <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
+                    <LibIuhStack spacing={1} sx={stackAlignItemsPySx}>
+                      <LibIuhCircularProgress size={24} sx={circularProgressColorSx} />
+                      <LibIuhSemiboldText variant="body2" color="text.secondary">
                         {statusText || "Đang xử lý..."}
-                      </Typography>
-                    </Stack>
+                      </LibIuhSemiboldText>
+                    </LibIuhStack>
                   )}
-                </Stack>
+                </LibIuhStack>
               )}
 
               {/* Trạng thái VERIFY / CHALLENGE: Camera xác thực thủ công */}
               {(step === "verify" || step === "challenge") && (
-                <Stack spacing={2}>
-                  <Box sx={{ textAlign: "center" }}>
-                    <Typography variant="h6" sx={{ fontWeight: 850 }}>
+                <LibIuhStack spacing={2}>
+                  <LibIuhBox sx={stackTextAlignSx}>
+                    <LibIuhTypography variant="h6" sx={typographyH6FontWeightSx}>
                       Xác thực khuôn mặt
-                    </Typography>
-                    <Typography variant="body2" color="primary.main" sx={{ fontWeight: 700, fontFamily: "monospace" }}>
+                    </LibIuhTypography>
+                    <LibIuhTypography variant="body2" color="primary.main" sx={typographyBody2FontWeightFontFamilySx}>
                       {lookup?.patron?.full_name} ({mssv})
-                    </Typography>
-                  </Box>
+                    </LibIuhTypography>
+                  </LibIuhBox>
 
-                  <Paper
+                  <LibIuhPaper
                     variant="outlined"
-                    sx={{
-                      position: "relative",
-                      overflow: "hidden",
-                      aspectRatio: "4 / 3",
-                      bgcolor: "#070B14",
-                      borderRadius: 3,
-                    }}
+                    sx={paperOutlinedPositionOverflowSx}
                   >
-                    <Box
+                    <LibIuhBox
                       component="video"
                       ref={videoRef}
                       autoPlay
                       playsInline
                       muted
-                      sx={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      sx={boxWidthHeightSx}
                     />
 
                     {/* Biometric Oval Reticle with Corner Brackets */}
-                    <Box sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", pointerEvents: "none" }}>
-                      <Box
-                        sx={{
-                          width: { xs: 150, sm: 180 },
-                          height: { xs: 200, sm: 240 },
-                          borderRadius: "48%",
-                          border: "2px solid rgba(16, 185, 129, 0.8)",
-                          boxShadow: "0 0 20px rgba(16, 185, 129, 0.4), inset 0 0 20px rgba(16, 185, 129, 0.2)",
-                        }}
+                    <LibIuhBox sx={boxPositionInsetSx}>
+                      <LibIuhBox
+                        sx={boxWidthHeightSx2}
                       />
-                    </Box>
+                    </LibIuhBox>
 
                     {loading && (
-                      <Stack
-                        sx={{
-                          position: "absolute",
-                          inset: 0,
-                          bgcolor: "rgba(7, 11, 20, 0.75)",
-                          backdropFilter: "blur(6px)",
-                          color: "common.white",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}
+                      <LibIuhStack
+                        sx={stackPositionInsetSx}
                         spacing={1.5}
                       >
-                        <CircularProgress size={44} sx={{ color: "#10b981" }} />
-                        <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                        <LibIuhCircularProgress size={44} sx={circularProgressColorSx2} />
+                        <LibIuhSemiboldText variant="body2">
                           {statusText}
-                        </Typography>
-                      </Stack>
+                        </LibIuhSemiboldText>
+                      </LibIuhStack>
                     )}
-                  </Paper>
+                  </LibIuhPaper>
 
                   {step === "verify" ? (
-                    <Stack spacing={1.25}>
-                      <Button
+                    <LibIuhStack spacing={1.25}>
+                      <LibIuhButton
                         variant="contained"
                         size="large"
                         startIcon={<CheckCircleOutlineOutlinedIcon />}
@@ -1234,21 +1301,21 @@ export default function GatePage() {
                         sx={{
                           minHeight: 46,
                           fontSize: "0.95rem",
-                          background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+                          background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#10B981"]} 0%, ${LIB_IUH_LEGACY_COLORS["#059669"]} 100%)`,
                           borderRadius: 2,
                           fontWeight: 700,
                           textTransform: "none",
                           "&:hover": {
-                            background: "linear-gradient(135deg, #34d399 0%, #10b981 100%)",
+                            background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#34D399"]} 0%, ${LIB_IUH_LEGACY_COLORS["#10B981"]} 100%)`,
                           },
                         }}
                       >
                         Xác thực khuôn mặt
-                      </Button>
-                      <Button onClick={reset} disabled={loading} fullWidth sx={{ minHeight: 40, borderRadius: 2 }}>
+                      </LibIuhButton>
+                      <LibIuhButton onClick={reset} disabled={loading} fullWidth sx={buttonMinHeightBorderRadiusSx}>
                         Hủy bỏ
-                      </Button>
-                    </Stack>
+                      </LibIuhButton>
+                    </LibIuhStack>
                   ) : (
                     <ChallengeStep
                       studentCode={mssv}
@@ -1260,13 +1327,13 @@ export default function GatePage() {
                       onCancel={reset}
                     />
                   )}
-                </Stack>
+                </LibIuhStack>
               )}
 
               {/* Trạng thái RESULT: Kết quả tra cứu thủ công */}
               {step === "result" && !approvalEventCode && (
-                <Stack spacing={2.5} sx={{ textAlign: "center" }}>
-                  <Avatar
+                <LibIuhStack spacing={2.5} sx={stackTextAlignSx}>
+                  <LibIuhAvatar
                     sx={{
                       mx: "auto",
                       width: 68,
@@ -1277,44 +1344,44 @@ export default function GatePage() {
                     }}
                   >
                     {currentResultStatus === "success" ? (
-                      <CheckCircleOutlineOutlinedIcon sx={{ fontSize: 38 }} />
+                      <CheckCircleOutlineOutlinedIcon sx={checkCircleOutlineOutlinedIconFontSizeSx} />
                     ) : (
-                      <ErrorOutlineOutlinedIcon sx={{ fontSize: 38 }} />
+                      <ErrorOutlineOutlinedIcon sx={checkCircleOutlineOutlinedIconFontSizeSx} />
                     )}
-                  </Avatar>
+                  </LibIuhAvatar>
 
                   {result?.patron && (
-                    <Box>
-                      <Typography variant="h6" sx={{ fontWeight: 850 }}>
+                    <LibIuhBox>
+                      <LibIuhTypography variant="h6" sx={typographyH6FontWeightSx}>
                         {result.patron.full_name}
-                      </Typography>
-                      <Typography color="primary.main" sx={{ fontFamily: "monospace", fontWeight: 800 }}>
+                      </LibIuhTypography>
+                      <LibIuhTypography color="primary.main" sx={typographyFontFamilyFontWeightSx}>
                         {result.patron.student_code || result.patron.id}
-                      </Typography>
-                    </Box>
+                      </LibIuhTypography>
+                    </LibIuhBox>
                   )}
 
                   {result?.message && (
-                    <Alert severity={currentResultStatus === "success" ? "success" : currentResultStatus === "unregistered" ? "warning" : "error"} sx={{ borderRadius: 2 }}>
+                    <LibIuhAlert severity={currentResultStatus === "success" ? "success" : currentResultStatus === "unregistered" ? "warning" : "error"} sx={alertBorderRadiusSx}>
                       {result.message}
-                    </Alert>
+                    </LibIuhAlert>
                   )}
 
                   {result?.confidence != null && (
-                    <Stack spacing={0.75}>
-                      <LinearProgress
+                    <LibIuhStack spacing={0.75}>
+                      <LibIuhLinearProgress
                         variant="determinate"
                         value={Math.round(result.confidence * 100)}
                         color={currentResultStatus === "success" ? "success" : "warning"}
-                        sx={{ height: 8, borderRadius: 99 }}
+                        sx={linearProgressDeterminateHeightBorderRadiusSx}
                       />
-                      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                      <LibIuhSemiboldText variant="caption" color="text.secondary">
                         Độ tin cậy AI: {Math.round(result.confidence * 100)}%
-                      </Typography>
-                    </Stack>
+                      </LibIuhSemiboldText>
+                    </LibIuhStack>
                   )}
 
-                  <Button
+                  <LibIuhButton
                     variant="contained"
                     startIcon={<RestartAltOutlinedIcon />}
                     onClick={reset}
@@ -1322,87 +1389,87 @@ export default function GatePage() {
                     sx={{
                       minHeight: 46,
                       fontSize: "0.95rem",
-                      background: "linear-gradient(135deg, #8B0000 0%, #700000 100%)",
+                      background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`,
                       borderRadius: 2,
                       fontWeight: 700,
                       textTransform: "none",
-                      boxShadow: "0 4px 14px rgba(139,0,0,0.3)",
+                      boxShadow: "0 4px 14px rgba(48, 79, 254,0.3)",
                       "&:hover": {
-                        background: "linear-gradient(135deg, #700000 0%, #500000 100%)",
+                        background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primaryDark} 0%, ${LIB_IUH_LEGACY_COLORS["#500000"]} 100%)`,
                       },
                     }}
                   >
                     Thử lại
-                  </Button>
-                </Stack>
+                  </LibIuhButton>
+                </LibIuhStack>
               )}
 
               {/* Trạng thái RESULT với Mã Phiên Hỗ Trợ Thủ Thư */}
               {step === "result" && approvalEventCode && (
-                <Stack spacing={2} sx={{ textAlign: "center" }}>
-                  <Avatar sx={{ mx: "auto", width: 64, height: 64, bgcolor: "warning.main", color: "warning.contrastText" }}>
-                    <WarningAmberOutlinedIcon sx={{ fontSize: 36 }} />
-                  </Avatar>
-                  <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 850 }}>
+                <LibIuhStack spacing={2} sx={stackTextAlignSx}>
+                  <LibIuhAvatar sx={avatarMxWidthSx}>
+                    <WarningAmberOutlinedIcon sx={personSearchOutlinedIconFontSizeSx} />
+                  </LibIuhAvatar>
+                  <LibIuhBox>
+                    <LibIuhTypography variant="h6" sx={typographyH6FontWeightSx}>
                       Cần hỗ trợ tại quầy
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    </LibIuhTypography>
+                    <LibIuhTypography variant="caption" color="text.secondary">
                       Vui lòng xuất trình mã phiên này cho thủ thư để mở cổng
-                    </Typography>
-                  </Box>
+                    </LibIuhTypography>
+                  </LibIuhBox>
 
-                  <Paper variant="outlined" sx={{ p: 2, borderRadius: 2.5, bgcolor: (t) => (t.palette.mode === "dark" ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)") }}>
-                    <Typography variant="overline" color="text.secondary" sx={{ fontWeight: 700 }}>
+                  <LibIuhPaper variant="outlined" sx={{ p: 2, borderRadius: 1, bgcolor: (t) => (t.palette.mode === "dark" ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)") }}>
+                    <LibIuhBoldText variant="overline" color="text.secondary">
                       MÃ PHIÊN DUYỆT CỔNG
-                    </Typography>
-                    <Typography variant="h4" sx={{ fontWeight: 900, fontFamily: "monospace", letterSpacing: 4, color: "primary.main", my: 0.5 }}>
+                    </LibIuhBoldText>
+                    <LibIuhTypography variant="h4" sx={typographyH4FontWeightFontFamilySx}>
                       {approvalEventCode}
-                    </Typography>
-                    <Typography variant="caption" color="warning.main" sx={{ fontWeight: 700 }}>
+                    </LibIuhTypography>
+                    <LibIuhBoldText variant="caption" color="warning.main">
                       Hết hạn sau: {Math.floor(approvalTimer / 60)}:{(approvalTimer % 60).toString().padStart(2, "0")}
-                    </Typography>
-                  </Paper>
+                    </LibIuhBoldText>
+                  </LibIuhPaper>
 
                   {result?.patron && (
-                    <Box>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>{result.patron.full_name}</Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace" }}>
+                    <LibIuhBox>
+                      <LibIuhBoldText variant="subtitle2">{result.patron.full_name}</LibIuhBoldText>
+                      <LibIuhMonospaceText variant="caption" color="text.secondary">
                         {result.patron.student_code || result.patron.id}
-                      </Typography>
-                    </Box>
+                      </LibIuhMonospaceText>
+                    </LibIuhBox>
                   )}
 
-                  <Button
+                  <LibIuhButton
                     variant="contained"
                     startIcon={<RestartAltOutlinedIcon />}
                     onClick={reset}
                     fullWidth
                     sx={{
                       minHeight: 46,
-                      background: "linear-gradient(135deg, #8B0000 0%, #700000 100%)",
+                      background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`,
                       borderRadius: 2,
                       fontWeight: 700,
                       textTransform: "none",
                     }}
                   >
                     Quay lại
-                  </Button>
-                </Stack>
+                  </LibIuhButton>
+                </LibIuhStack>
               )}
-            </Paper>
-          </Grid>
-        </Grid>
+            </LibIuhPaper>
+          </LibIuhGrid>
+        </LibIuhGrid>
 
         {/* Khung Lịch Sử Ra Vào Gần Nhất (Dual Column với Tabs trên mobile) */}
-        <Box sx={{ mt: 3 }}>
-          <Grid container spacing={2.5}>
+        <LibIuhBox sx={boxMtSx}>
+          <LibIuhGrid container spacing={2.5}>
             {/* Cột Lịch Sử Vào */}
-            <Grid size={{ xs: 12, md: 6 }} sx={{ animation: `${slideInRight} 0.4s ease-out`, animationFillMode: "both" }}>
-              <Paper
+            <LibIuhGrid size={{ xs: 12, md: 6 }} sx={{ animation: `${slideInRight} 0.4s ease-out`, animationFillMode: "both" }}>
+              <LibIuhPaper
                 variant="outlined"
                 sx={{
-                  borderRadius: 3,
+                  borderRadius: 1,
                   overflow: "hidden",
                   bgcolor: "background.paper",
                   borderColor: "divider",
@@ -1412,7 +1479,7 @@ export default function GatePage() {
                       : "0 2px 10px rgba(0, 0, 0, 0.03)",
                 }}
               >
-                <Stack
+                <LibIuhStack
                   direction="row"
                   spacing={1.5}
                   sx={{
@@ -1425,94 +1492,81 @@ export default function GatePage() {
                     bgcolor: (t) => (t.palette.mode === "dark" ? "rgba(16, 185, 129, 0.08)" : "rgba(16, 185, 129, 0.04)"),
                   }}
                 >
-                  <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-                    <Avatar sx={{ bgcolor: "#10b981", color: "white", width: 34, height: 34 }}>
-                      <LoginOutlinedIcon sx={{ fontSize: 18 }} />
-                    </Avatar>
-                    <Box>
-                      <Typography sx={{ fontWeight: 800, fontSize: "0.95rem" }}>Lịch sử vào cổng</Typography>
-                      <Typography variant="caption" color="text.secondary">Các lượt vừa quét vào thành công</Typography>
-                    </Box>
-                  </Stack>
-                  <Chip
+                  <LibIuhCenteredStack direction="row" spacing={1.25}>
+                    <LibIuhAvatar sx={avatarBgcolorColorSx}>
+                      <LoginOutlinedIcon sx={loginOutlinedIconFontSizeSx} />
+                    </LibIuhAvatar>
+                    <LibIuhBox>
+                      <LibIuhTypography sx={typographyFontWeightFontSizeSx}>Lịch sử vào cổng</LibIuhTypography>
+                      <LibIuhTypography variant="caption" color="text.secondary">Các lượt vừa quét vào thành công</LibIuhTypography>
+                    </LibIuhBox>
+                  </LibIuhCenteredStack>
+                  <LibIuhChip
                     size="small"
                     label={`${entryLogs.length} lượt`}
-                    sx={{ fontWeight: 800, color: "#10b981", bgcolor: alpha("#10b981", 0.12), height: 22 }}
+                    sx={{ fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#10B981"], bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#10B981"], 0.12), height: 22 }}
                   />
-                </Stack>
+                </LibIuhStack>
 
-                <Stack divider={<Divider sx={{ borderColor: "divider" }} />}>
+                <LibIuhStack divider={<LibIuhDivider sx={dividerBorderColorSx} />}>
                   {entryLogs.length === 0 ? (
-                    <Box sx={{ px: 2, py: 4, textAlign: "center" }}>
-                      <Typography variant="body2" color="text.secondary">
+                    <LibIuhBox sx={boxPxPySx}>
+                      <LibIuhTypography variant="body2" color="text.secondary">
                         Chưa có lượt vào nào được ghi nhận gần đây.
-                      </Typography>
-                    </Box>
+                      </LibIuhTypography>
+                    </LibIuhBox>
                   ) : (
                     entryLogs.map((log) => {
                       const confidence = formatConfidence(log.confidence);
                       return (
-                        <Stack
+                        <LibIuhStack
                           key={log.id}
                           direction="row"
                           spacing={1.5}
-                          sx={{
-                            px: 2.25,
-                            py: 1.25,
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            "&:hover": { bgcolor: "action.hover" },
-                          }}
+                          sx={stackPxPySx}
                         >
-                          <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", minWidth: 0 }}>
-                            <Avatar sx={{ width: 32, height: 32, fontSize: "0.78rem", fontWeight: 700, bgcolor: "rgba(16,185,129,0.15)", color: "#059669" }}>
+                          <LibIuhStack direction="row" spacing={1.25} sx={stackAlignItemsMinWidthSx}>
+                            <LibIuhAvatar sx={avatarWidthHeightSx}>
                               {(log.patron_name || "Đ")[0].toUpperCase()}
-                            </Avatar>
-                            <Box sx={{ minWidth: 0 }}>
-                              <Typography noWrap sx={{ fontWeight: 750, fontSize: "0.85rem" }}>
+                            </LibIuhAvatar>
+                            <LibIuhBox>
+                              <LibIuhTypography noWrap sx={typographyFontWeightFontSizeSx2}>
                                 {log.patron_name || "Độc giả"}
-                              </Typography>
-                              <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", mt: 0.25 }}>
-                                <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace", fontWeight: 600 }}>
+                              </LibIuhTypography>
+                              <LibIuhStack direction="row" spacing={1} sx={stackFlexWrapMtSx}>
+                                <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontFamilyFontWeightSx}>
                                   {log.student_code || "---"}
-                                </Typography>
-                                <Typography variant="caption" color="text.secondary">
+                                </LibIuhTypography>
+                                <LibIuhTypography variant="caption" color="text.secondary">
                                   {formatGateTime(log.access_time)}
-                                </Typography>
-                              </Stack>
-                            </Box>
-                          </Stack>
+                                </LibIuhTypography>
+                              </LibIuhStack>
+                            </LibIuhBox>
+                          </LibIuhStack>
 
                           {confidence ? (
-                            <Chip
+                            <LibIuhChip
                               size="small"
                               label={`${confidence} Khớp AI`}
-                              sx={{
-                                height: 22,
-                                fontSize: "0.68rem",
-                                fontWeight: 800,
-                                bgcolor: "rgba(16,185,129,0.12)",
-                                color: "#059669",
-                                border: "1px solid rgba(16,185,129,0.25)",
-                              }}
+                              sx={chipHeightFontSizeSx2}
                             />
                           ) : (
-                            <ShieldOutlinedIcon sx={{ fontSize: 18, color: "text.disabled" }} />
+                            <ShieldOutlinedIcon sx={shieldOutlinedIconFontSizeColorSx} />
                           )}
-                        </Stack>
+                        </LibIuhStack>
                       );
                     })
                   )}
-                </Stack>
-              </Paper>
-            </Grid>
+                </LibIuhStack>
+              </LibIuhPaper>
+            </LibIuhGrid>
 
             {/* Cột Lịch Sử Ra */}
-            <Grid size={{ xs: 12, md: 6 }} sx={{ animation: `${slideInRight} 0.4s ease-out`, animationDelay: "0.1s", animationFillMode: "both" }}>
-              <Paper
+            <LibIuhGrid size={{ xs: 12, md: 6 }} sx={{ animation: `${slideInRight} 0.4s ease-out`, animationDelay: "0.1s", animationFillMode: "both" }}>
+              <LibIuhPaper
                 variant="outlined"
                 sx={{
-                  borderRadius: 3,
+                  borderRadius: 1,
                   overflow: "hidden",
                   bgcolor: "background.paper",
                   borderColor: "divider",
@@ -1522,7 +1576,7 @@ export default function GatePage() {
                       : "0 2px 10px rgba(0, 0, 0, 0.03)",
                 }}
               >
-                <Stack
+                <LibIuhStack
                   direction="row"
                   spacing={1.5}
                   sx={{
@@ -1535,92 +1589,79 @@ export default function GatePage() {
                     bgcolor: (t) => (t.palette.mode === "dark" ? "rgba(37, 99, 235, 0.08)" : "rgba(37, 99, 235, 0.04)"),
                   }}
                 >
-                  <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-                    <Avatar sx={{ bgcolor: "#2563eb", color: "white", width: 34, height: 34 }}>
-                      <LogoutOutlinedIcon sx={{ fontSize: 18 }} />
-                    </Avatar>
-                    <Box>
-                      <Typography sx={{ fontWeight: 800, fontSize: "0.95rem" }}>Lịch sử ra cổng</Typography>
-                      <Typography variant="caption" color="text.secondary">Các lượt vừa quét ra thành công</Typography>
-                    </Box>
-                  </Stack>
-                  <Chip
+                  <LibIuhCenteredStack direction="row" spacing={1.25}>
+                    <LibIuhAvatar sx={avatarBgcolorColorSx2}>
+                      <LogoutOutlinedIcon sx={loginOutlinedIconFontSizeSx} />
+                    </LibIuhAvatar>
+                    <LibIuhBox>
+                      <LibIuhTypography sx={typographyFontWeightFontSizeSx}>Lịch sử ra cổng</LibIuhTypography>
+                      <LibIuhTypography variant="caption" color="text.secondary">Các lượt vừa quét ra thành công</LibIuhTypography>
+                    </LibIuhBox>
+                  </LibIuhCenteredStack>
+                  <LibIuhChip
                     size="small"
                     label={`${exitLogs.length} lượt`}
-                    sx={{ fontWeight: 800, color: "#2563eb", bgcolor: alpha("#2563eb", 0.12), height: 22 }}
+                    sx={{ fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#2563EB"], bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#2563EB"], 0.12), height: 22 }}
                   />
-                </Stack>
+                </LibIuhStack>
 
-                <Stack divider={<Divider sx={{ borderColor: "divider" }} />}>
+                <LibIuhStack divider={<LibIuhDivider sx={dividerBorderColorSx} />}>
                   {exitLogs.length === 0 ? (
-                    <Box sx={{ px: 2, py: 4, textAlign: "center" }}>
-                      <Typography variant="body2" color="text.secondary">
+                    <LibIuhBox sx={boxPxPySx}>
+                      <LibIuhTypography variant="body2" color="text.secondary">
                         Chưa có lượt ra nào được ghi nhận gần đây.
-                      </Typography>
-                    </Box>
+                      </LibIuhTypography>
+                    </LibIuhBox>
                   ) : (
                     exitLogs.map((log) => {
                       const confidence = formatConfidence(log.confidence);
                       return (
-                        <Stack
+                        <LibIuhStack
                           key={log.id}
                           direction="row"
                           spacing={1.5}
-                          sx={{
-                            px: 2.25,
-                            py: 1.25,
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            "&:hover": { bgcolor: "action.hover" },
-                          }}
+                          sx={stackPxPySx}
                         >
-                          <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", minWidth: 0 }}>
-                            <Avatar sx={{ width: 32, height: 32, fontSize: "0.78rem", fontWeight: 700, bgcolor: "rgba(37,99,235,0.15)", color: "#2563eb" }}>
+                          <LibIuhStack direction="row" spacing={1.25} sx={stackAlignItemsMinWidthSx}>
+                            <LibIuhAvatar sx={avatarWidthHeightSx2}>
                               {(log.patron_name || "Đ")[0].toUpperCase()}
-                            </Avatar>
-                            <Box sx={{ minWidth: 0 }}>
-                              <Typography noWrap sx={{ fontWeight: 750, fontSize: "0.85rem" }}>
+                            </LibIuhAvatar>
+                            <LibIuhBox>
+                              <LibIuhTypography noWrap sx={typographyFontWeightFontSizeSx2}>
                                 {log.patron_name || "Độc giả"}
-                              </Typography>
-                              <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", mt: 0.25 }}>
-                                <Typography variant="caption" color="text.secondary" sx={{ fontFamily: "monospace", fontWeight: 600 }}>
+                              </LibIuhTypography>
+                              <LibIuhStack direction="row" spacing={1} sx={stackFlexWrapMtSx}>
+                                <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontFamilyFontWeightSx}>
                                   {log.student_code || "---"}
-                                </Typography>
-                                <Typography variant="caption" color="text.secondary">
+                                </LibIuhTypography>
+                                <LibIuhTypography variant="caption" color="text.secondary">
                                   {formatGateTime(log.access_time)}
-                                </Typography>
-                              </Stack>
-                            </Box>
-                          </Stack>
+                                </LibIuhTypography>
+                              </LibIuhStack>
+                            </LibIuhBox>
+                          </LibIuhStack>
 
                           {confidence ? (
-                            <Chip
+                            <LibIuhChip
                               size="small"
                               label={`${confidence} Khớp AI`}
-                              sx={{
-                                height: 22,
-                                fontSize: "0.68rem",
-                                fontWeight: 800,
-                                bgcolor: "rgba(37,99,235,0.12)",
-                                color: "#2563eb",
-                                border: "1px solid rgba(37,99,235,0.25)",
-                              }}
+                              sx={chipHeightFontSizeSx3}
                             />
                           ) : (
-                            <ShieldOutlinedIcon sx={{ fontSize: 18, color: "text.disabled" }} />
+                            <ShieldOutlinedIcon sx={shieldOutlinedIconFontSizeColorSx} />
                           )}
-                        </Stack>
+                        </LibIuhStack>
                       );
                     })
                   )}
-                </Stack>
-              </Paper>
-            </Grid>
-          </Grid>
-        </Box>
+                </LibIuhStack>
+              </LibIuhPaper>
+            </LibIuhGrid>
+          </LibIuhGrid>
+        </LibIuhBox>
 
         {/* Thanh Trạng Thái Chân Trang (System Health Status Footer) */}
-        <Box
+        <LibIuhBox
           sx={{
             mt: 3,
             p: 1.5,
@@ -1635,50 +1676,50 @@ export default function GatePage() {
             gap: 1.5,
           }}
         >
-          <Stack direction="row" spacing={2} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "#10b981", animation: "pulse 2s infinite" }} />
-              <Typography variant="caption" sx={{ fontWeight: 700, color: "text.secondary" }}>
+          <LibIuhWrappingStack direction="row" spacing={2}>
+            <LibIuhCenteredStack direction="row" spacing={1}>
+              <LibIuhBox sx={boxWidthHeightSx3} />
+              <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx2}>
                 Cổng kiểm soát: SẴN SÀNG HOẠT ĐỘNG
-              </Typography>
-            </Stack>
-            <Typography variant="caption" color="text.disabled">·</Typography>
-            <Typography variant="caption" color="text.secondary">
+              </LibIuhTypography>
+            </LibIuhCenteredStack>
+            <LibIuhTypography variant="caption" color="text.disabled">·</LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.secondary">
               AI Biometric Engine: <strong>InsightFace v2 Active</strong>
-            </Typography>
-            <Typography variant="caption" color="text.disabled">·</Typography>
-            <Typography variant="caption" color="text.secondary">
-              SSE Real-Time Stream: <strong style={{ color: isSseConnected ? "#059669" : "#d97706" }}>{isSseConnected ? "Đang đồng bộ" : "Mất kết nối"}</strong>
-            </Typography>
-          </Stack>
+            </LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.disabled">·</LibIuhTypography>
+            <LibIuhTypography variant="caption" color="text.secondary">
+              SSE Real-Time Stream: <strong className={isSseConnected ? "text-[#059669]" : "text-[#D97706]"}>{isSseConnected ? "Đang đồng bộ" : "Mất kết nối"}</strong>
+            </LibIuhTypography>
+          </LibIuhWrappingStack>
 
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-            <AccessTimeOutlinedIcon sx={{ fontSize: 14, color: "text.secondary" }} />
-            <Typography variant="caption" sx={{ fontFamily: "monospace", fontWeight: 700, color: "text.secondary" }}>
+          <LibIuhCenteredStack direction="row" spacing={1}>
+            <AccessTimeOutlinedIcon sx={accessTimeOutlinedIconFontSizeColorSx} />
+            <LibIuhTypography variant="caption" sx={typographyCaptionFontFamilyFontWeightSx2}>
               {currentTime || "--:--:--"}
-            </Typography>
-          </Stack>
-        </Box>
+            </LibIuhTypography>
+          </LibIuhCenteredStack>
+        </LibIuhBox>
 
         {/* Toast Thông Báo */}
-        <Snackbar
+        <LibIuhSnackbar
           open={Boolean(toast)}
           autoHideDuration={5000}
           onClose={() => setToast(null)}
           anchorOrigin={{ vertical: "top", horizontal: "right" }}
         >
           {toast ? (
-            <Alert
+            <LibIuhAlert
               onClose={() => setToast(null)}
               severity={toast.severity}
               variant="filled"
-              sx={{ width: "100%", borderRadius: 2, fontWeight: 700, boxShadow: "0 8px 24px rgba(0,0,0,0.3)" }}
+              sx={alertFilledWidthBorderRadiusSx}
             >
               {toast.msg}
-            </Alert>
+            </LibIuhAlert>
           ) : undefined}
-        </Snackbar>
-      </Box>
-    </Box>
+        </LibIuhSnackbar>
+      </LibIuhBox>
+    </LibIuhBox>
   );
 }

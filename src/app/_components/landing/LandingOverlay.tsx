@@ -1,26 +1,13 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhCard, LibIuhChip, LibIuhContainer, LibIuhDivider, LibIuhGrid, LibIuhIconButton, LibIuhInputAdornment, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhCenteredStack } from "@/shared/primitives";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  Avatar,
-  Box,
-  Button,
-  Card,
-  Chip,
-  Container,
-  Divider,
-  Grid,
-  IconButton,
-  InputAdornment,
-  Paper,
-  Stack,
-  TextField,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import LibraryBooksIcon from "@mui/icons-material/LocalLibrary";
 import SearchIcon from "@mui/icons-material/Search";
 import FaceIcon from "@mui/icons-material/FaceRetouchingNatural";
@@ -42,13 +29,128 @@ import AndroidIcon from "@mui/icons-material/Android";
 import { motion } from "framer-motion";
 import MobileAppDownload from "./MobileAppDownload";
 
+const boxWidthHeightSx = {
+  width: 8,
+  height: 8,
+  borderRadius: "50%",
+  bgcolor: LIB_IUH_LEGACY_COLORS["#059669"],
+  boxShadow: "0 0 10px #059669",
+} as const;
+const boxBgcolorColorSx = {
+  bgcolor: LIB_IUH_COLORS.textSecondary,
+  color: LIB_IUH_COLORS.white,
+  pt: 8,
+  pb: 4,
+  mt: "auto",
+} as const;
+const boxWidthHeightSx2 = { width: 40, height: 40, borderRadius: 2, bgcolor: LIB_IUH_LEGACY_COLORS["#1E6091"], display: "grid", placeItems: "center" } as const;
+const libraryBooksIconColorFontSizeSx = { color: LIB_IUH_LEGACY_COLORS["#FFF"], fontSize: 22 } as const;
+const typographySubtitle1FontWeightColorSx = { fontWeight: 850, color: LIB_IUH_COLORS.white } as const;
+const locationOnIconFontSizeColorSx = { fontSize: 18, color: LIB_IUH_LEGACY_COLORS["#D97706"] } as const;
+const typographySubtitle2FontWeightColorSx2 = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#D97706"], textTransform: "uppercase", letterSpacing: "0.05em" } as const;
+const typographyBody2ColorTextDecorationSx = { color: "rgba(255,255,255,0.75)", textDecoration: "none", "&:hover": { color: LIB_IUH_COLORS.white } } as const;
+
+const boxMinHeightBgcolorSx = { minHeight: "100vh", bgcolor: "transparent", color: "text.primary", display: "flex", flexDirection: "column", position: "relative", zIndex: 1 } as const;
+const stackPyAlignItemsSx = { py: 1.5, alignItems: "center", justifyContent: "space-between" } as const;
+const stackAlignItemsTextDecorationSx = { alignItems: "center", textDecoration: "none" } as const;
+const boxHeightWidthSx = {
+  height: { xs: 36, sm: 42 },
+  width: "auto",
+  objectFit: "contain",
+} as const;
+const typographySubtitle2FontWeightColorSx = { fontWeight: 700, color: "primary.main", lineHeight: 1.1 } as const;
+const typographyCaptionColorFontSizeSx = { color: "text.secondary", fontSize: "0.7rem", fontWeight: 500 } as const;
+const buttonTextTransformFontWeightSx = { textTransform: "none", fontWeight: 600, display: { xs: "none", md: "inline-flex" } } as const;
+const buttonTextTransformFontWeightSx2 = { textTransform: "none", fontWeight: 600, display: { xs: "none", sm: "inline-flex" } } as const;
+const buttonContainedTextTransformFontWeightSx = {
+  textTransform: "none",
+  fontWeight: 700,
+  borderRadius: 2,
+  px: 2.5,
+  boxShadow: "0 4px 14px rgba(30,96,145,0.25)",
+} as const;
+const boxPtPbSx = {
+  pt: { xs: 7, md: 11 },
+  pb: { xs: 8, md: 13 },
+  position: "relative",
+  overflow: "hidden",
+} as const;
+const containerPositionZIndexSx = { position: "relative", zIndex: 1 } as const;
+const stackAlignItemsTextAlignSx = { alignItems: "center", textAlign: "center", maxWidth: 880, mx: "auto" } as const;
+const typographyH2FontWeightFontSizeSx = {
+  fontWeight: 900,
+  fontSize: { xs: "2.3rem", sm: "3.2rem", md: "3.85rem" },
+  lineHeight: 1.15,
+  letterSpacing: "-0.025em",
+} as const;
+const typographyBody1ColorFontSizeSx = {
+  color: "text.secondary",
+  fontSize: { xs: "1rem", md: "1.18rem" },
+  lineHeight: 1.75,
+  maxWidth: 720,
+} as const;
+const textFieldStandardInputSx = { input: { py: 1.3, fontSize: "0.98rem" } } as const;
+const inputAdornmentPlSx = { pl: 1.5 } as const;
+const searchIconColorSx = { color: "primary.main" } as const;
+const buttonContainedPxPySx = {
+  px: 3.5,
+  py: 1.2,
+  borderRadius: 1,
+  fontWeight: 700,
+  flexShrink: 0,
+  boxShadow: "0 4px 14px rgba(30,96,145,0.3)",
+} as const;
+const stackPtSx = { pt: 1 } as const;
+const buttonContainedPxPySx2 = {
+  px: 4,
+  py: 1.5,
+  borderRadius: 1,
+  fontWeight: 700,
+  fontSize: "1rem",
+  boxShadow: "0 4px 16px rgba(30,96,145,0.3)",
+} as const;
+const containerPySx = { py: { xs: 6, md: 10 } } as const;
+const stackTextAlignMbSx = { textAlign: "center", mb: 6 } as const;
+const typographyOverlineColorFontWeightSx = { color: "primary.main", fontWeight: 700, letterSpacing: "0.12em" } as const;
+const typographyH4FontWeightLetterSpacingSx = { fontWeight: 850, letterSpacing: "-0.015em" } as const;
+const typographyBody1ColorMaxWidthSx = { color: "text.secondary", maxWidth: 640, mx: "auto" } as const;
+const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }, gap: 3 } as const;
+const boxLayoutSx2 = { display: "flex", alignItems: "center", justifyContent: "space-between", mb: 2.5 } as const;
+const typographyH6FontWeightMbSx = { fontWeight: 700, mb: 1, lineHeight: 1.3 } as const;
+const typographyBody2ColorLineHeightSx = { color: "text.secondary", lineHeight: 1.6, flex: 1 } as const;
+const boxLayoutSx3 = { display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 4, textAlign: "center" } as const;
+const typographyBody2ColorFontWeightSx = { color: "text.secondary", fontWeight: 600 } as const;
+const containerPySx2 = { py: { xs: 8, md: 12 } } as const;
+const stackTextAlignMbSx2 = { textAlign: "center", mb: 8 } as const;
+const typographyOverlineColorFontWeightSx2 = { color: "secondary.main", fontWeight: 700, letterSpacing: "0.12em" } as const;
+const boxLayoutSx4 = { display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 4 } as const;
+const typographyH2FontWeightColorSx = {
+  fontWeight: 900,
+  color: "primary.main",
+  opacity: 0.15,
+  position: "absolute",
+  top: 16,
+  right: 20,
+  lineHeight: 1,
+} as const;
+const typographyH6FontWeightMbSx2 = { fontWeight: 700, mb: 1.5, mt: 1 } as const;
+const typographyBody2ColorLineHeightSx2 = { color: "text.secondary", lineHeight: 1.7 } as const;
+const boxLayoutSx5 = { display: "grid", gridTemplateColumns: { xs: "1fr", md: "2fr 1fr 1fr" }, gap: 6, mb: 6 } as const;
+const typographyCaptionColorSx = { color: "rgba(255,255,255,0.7)" } as const;
+const typographyBody2ColorLineHeightSx3 = { color: "rgba(255,255,255,0.75)", lineHeight: 1.7 } as const;
+const typographyBody2ColorSx = { color: "rgba(255,255,255,0.85)" } as const;
+const typographyCaptionColorPtSx = { color: "rgba(255,255,255,0.6)", pt: 1 } as const;
+const dividerBorderColorMySx = { borderColor: "rgba(255,255,255,0.12)", my: 3 } as const;
+const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: "space-between", gap: 2 } as const;
+const typographyCaptionColorSx2 = { color: "rgba(255,255,255,0.6)" } as const;
+
 const features = [
   {
     icon: FaceIcon,
     title: "Kiểm soát Cổng AI",
     desc: "Nhận diện khuôn mặt độc giả tự động tại cổng vào/ra với công nghệ chống giả mạo (Anti-spoofing).",
     badge: "AI Powered",
-    color: "#0A2540",
+    color: LIB_IUH_COLORS.text,
     bg: "rgba(10, 37, 64, 0.08)",
   },
   {
@@ -56,7 +158,7 @@ const features = [
     title: "Mượn / Trả Sách Nhanh",
     desc: "Quét mã vạch tự động, theo dõi hạn trả theo thời gian thực và tự động gửi nhắc nhở khi đến hạn.",
     badge: "Tiện lợi",
-    color: "#059669",
+    color: LIB_IUH_LEGACY_COLORS["#059669"],
     bg: "rgba(5, 150, 105, 0.08)",
   },
   {
@@ -64,7 +166,7 @@ const features = [
     title: "Kho Sách & Tài liệu Số",
     desc: "Tra cứu hàng chục nghìn đầu sách giáo trình, tài liệu chuyên ngành, luận văn và sách tham khảo.",
     badge: "10,000+ Sách",
-    color: "#D97706",
+    color: LIB_IUH_LEGACY_COLORS["#D97706"],
     bg: "rgba(217, 119, 6, 0.08)",
   },
   {
@@ -72,16 +174,16 @@ const features = [
     title: "Trợ lý AI & Không gian 3D",
     desc: "Trợ lý thông minh giải đáp quy chế 24/7, gợi ý sách theo ngành học và trải nghiệm tham quan ảo 360°.",
     badge: "Công nghệ mới",
-    color: "#8B0000",
-    bg: "rgba(139, 0, 0, 0.08)",
+    color: LIB_IUH_COLORS.primary,
+    bg: "rgba(48, 79, 254, 0.08)",
   },
 ];
 
 const stats = [
-  { value: "15,000+", label: "Độc giả sinh viên & Giảng viên", color: "#0A2540" },
-  { value: "20,000+", label: "Đầu sách & Giáo trình số", color: "#D97706" },
-  { value: "99.2%", label: "Độ chính xác nhận diện khuôn mặt", color: "#059669" },
-  { value: "24/7", label: "Hỗ trợ tra cứu & Đặt mượn sách", color: "#8B0000" },
+  { value: "15,000+", label: "Độc giả sinh viên & Giảng viên", color: LIB_IUH_COLORS.text },
+  { value: "20,000+", label: "Đầu sách & Giáo trình số", color: LIB_IUH_LEGACY_COLORS["#D97706"] },
+  { value: "99.2%", label: "Độ chính xác nhận diện khuôn mặt", color: LIB_IUH_LEGACY_COLORS["#059669"] },
+  { value: "24/7", label: "Hỗ trợ tra cứu & Đặt mượn sách", color: LIB_IUH_COLORS.primary },
 ];
 
 const steps = [
@@ -118,9 +220,9 @@ export default function LandingOverlay() {
   };
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "transparent", color: "text.primary", display: "flex", flexDirection: "column", position: "relative", zIndex: 1 }}>
+    <LibIuhBox sx={boxMinHeightBgcolorSx}>
       {/* ── Top Navigation Bar ────────────────────────────────────────── */}
-      <Box
+      <LibIuhBox
         component="header"
         sx={{
           position: "sticky",
@@ -134,75 +236,60 @@ export default function LandingOverlay() {
           transition: "all 0.3s ease",
         }}
       >
-        <Container maxWidth="lg">
-          <Stack direction="row" sx={{ py: 1.5, alignItems: "center", justifyContent: "space-between" }}>
+        <LibIuhContainer maxWidth="lg">
+          <LibIuhStack direction="row" sx={stackPyAlignItemsSx}>
             {/* Logo */}
-            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", textDecoration: "none" }} component={Link} href="/">
-              <Box
+            <LibIuhStack direction="row" spacing={1.5} sx={stackAlignItemsTextDecorationSx} component={Link} href="/">
+              <LibIuhBox
                 component="img"
                 src={isDark ? "/logo-white.png" : "/logo.png"}
                 alt="IUH Logo"
-                sx={{
-                  height: { xs: 36, sm: 42 },
-                  width: "auto",
-                  objectFit: "contain",
-                }}
+                sx={boxHeightWidthSx}
               />
-              <Box sx={{ borderLeft: "1.5px solid", borderColor: isDark ? "rgba(255,255,255,0.15)" : "divider", pl: 1.5, display: { xs: "none", sm: "block" } }}>
-                <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "primary.main", lineHeight: 1.1 }}>
+              <LibIuhBox sx={{ borderLeft: "1.5px solid", borderColor: isDark ? "rgba(255,255,255,0.15)" : "divider", pl: 1.5, display: { xs: "none", sm: "block" } }}>
+                <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightColorSx}>
                   THƯ VIỆN THÔNG MINH
-                </Typography>
-                <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.7rem", fontWeight: 500 }}>
+                </LibIuhTypography>
+                <LibIuhTypography variant="caption" sx={typographyCaptionColorFontSizeSx}>
                   Smart Library System
-                </Typography>
-              </Box>
-            </Stack>
+                </LibIuhTypography>
+              </LibIuhBox>
+            </LibIuhStack>
 
             {/* Nav Links */}
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <Button component={Link} href="/library/vr-tour" startIcon={<ExploreIcon />} sx={{ textTransform: "none", fontWeight: 600, display: { xs: "none", md: "inline-flex" } }}>
+            <LibIuhCenteredStack direction="row" spacing={1}>
+              <LibIuhButton component={Link} href="/library/vr-tour" startIcon={<ExploreIcon />} sx={buttonTextTransformFontWeightSx}>
                 Tham quan 3D
-              </Button>
-              <Button component={Link} href="/gate" startIcon={<DoorFrontIcon />} sx={{ textTransform: "none", fontWeight: 600, display: { xs: "none", sm: "inline-flex" } }}>
+              </LibIuhButton>
+              <LibIuhButton component={Link} href="/gate" startIcon={<DoorFrontIcon />} sx={buttonTextTransformFontWeightSx2}>
                 Cổng Kiosk
-              </Button>
-              <Button component={Link} href="#tai-app" startIcon={<AndroidIcon />} sx={{ textTransform: "none", fontWeight: 600, display: { xs: "none", md: "inline-flex" } }}>
+              </LibIuhButton>
+              <LibIuhButton component={Link} href="#tai-app" startIcon={<AndroidIcon />} sx={buttonTextTransformFontWeightSx}>
                 Tải app
-              </Button>
+              </LibIuhButton>
 
-              <Button
+              <LibIuhButton
                 component={Link}
                 href="/login"
                 variant="contained"
                 startIcon={<LoginIcon />}
-                sx={{
-                  textTransform: "none",
-                  fontWeight: 700,
-                  borderRadius: 2,
-                  px: 2.5,
-                  boxShadow: "0 4px 14px rgba(30,96,145,0.25)",
-                }}
+                sx={buttonContainedTextTransformFontWeightSx}
               >
                 Đăng nhập
-              </Button>
-            </Stack>
-          </Stack>
-        </Container>
-      </Box>
+              </LibIuhButton>
+            </LibIuhCenteredStack>
+          </LibIuhStack>
+        </LibIuhContainer>
+      </LibIuhBox>
 
       {/* ── Hero Section ────────────────────────────────────────────── */}
-      <Box
-        sx={{
-          pt: { xs: 7, md: 11 },
-          pb: { xs: 8, md: 13 },
-          position: "relative",
-          overflow: "hidden",
-        }}
+      <LibIuhBox
+        sx={boxPtPbSx}
       >
-        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
-          <Stack spacing={4} sx={{ alignItems: "center", textAlign: "center", maxWidth: 880, mx: "auto" }}>
+        <LibIuhContainer maxWidth="lg" sx={containerPositionZIndexSx}>
+          <LibIuhStack spacing={4} sx={stackAlignItemsTextAlignSx}>
             {/* Top Pill Badge */}
-            <Box
+            <LibIuhBox
               sx={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -219,70 +306,54 @@ export default function LandingOverlay() {
                   : "0 4px 16px rgba(30, 96, 145, 0.08)",
               }}
             >
-              <Box
-                sx={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: "50%",
-                  bgcolor: "#059669",
-                  boxShadow: "0 0 10px #059669",
-                }}
+              <LibIuhBox
+                sx={boxWidthHeightSx}
               />
-              <Typography
+              <LibIuhTypography
                 variant="caption"
                 sx={{
-                  fontWeight: 750,
+                  fontWeight: 600,
                   letterSpacing: "0.06em",
                   textTransform: "uppercase",
-                  color: isDark ? "#38BDF8" : "#1E6091",
+                  color: isDark ? LIB_IUH_LEGACY_COLORS["#38BDF8"] : LIB_IUH_LEGACY_COLORS["#1E6091"],
                   fontSize: "0.78rem",
                 }}
               >
                 Hệ Thống Thư Viện Thông Minh Thế Hệ Mới IUH
-              </Typography>
-            </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
 
             {/* Main Headline */}
-            <Typography
+            <LibIuhTypography
               variant="h2"
-              sx={{
-                fontWeight: 900,
-                fontSize: { xs: "2.3rem", sm: "3.2rem", md: "3.85rem" },
-                lineHeight: 1.15,
-                letterSpacing: "-0.025em",
-              }}
+              sx={typographyH2FontWeightFontSizeSx}
             >
               Không Gian Tri Thức &{" "}
-              <Box
+              <LibIuhBox
                 component="span"
                 sx={{
                   background: isDark
-                    ? "linear-gradient(135deg, #38BDF8 0%, #818CF8 50%, #F59E0B 100%)"
-                    : "linear-gradient(135deg, #0A2540 0%, #1E6091 50%, #0284C7 100%)",
+                    ? `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#38BDF8"]} 0%, ${LIB_IUH_LEGACY_COLORS["#818CF8"]} 50%, ${LIB_IUH_LEGACY_COLORS["#F59E0B"]} 100%)`
+                    : `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_LEGACY_COLORS["#1E6091"]} 50%, ${LIB_IUH_LEGACY_COLORS["#0284C7"]} 100%)`,
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   display: "inline-block",
                 }}
               >
                 Công Nghệ Số IUH
-              </Box>
-            </Typography>
+              </LibIuhBox>
+            </LibIuhTypography>
 
             {/* Subtitle */}
-            <Typography
+            <LibIuhTypography
               variant="body1"
-              sx={{
-                color: "text.secondary",
-                fontSize: { xs: "1rem", md: "1.18rem" },
-                lineHeight: 1.75,
-                maxWidth: 720,
-              }}
+              sx={typographyBody1ColorFontSizeSx}
             >
               Tra cứu tài liệu số, mượn trả tự động, kiểm soát ra vào bằng công nghệ nhận diện khuôn mặt và trợ lý AI thông minh phục vụ học tập, nghiên cứu.
-            </Typography>
+            </LibIuhTypography>
 
             {/* Search Bar on Landing Page */}
-            <Box
+            <LibIuhBox
               component="form"
               onSubmit={handleSearch}
               sx={{
@@ -308,7 +379,7 @@ export default function LandingOverlay() {
                 },
               }}
             >
-              <TextField
+              <LibIuhTextField
                 fullWidth
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -318,50 +389,36 @@ export default function LandingOverlay() {
                   input: {
                     disableUnderline: true,
                     startAdornment: (
-                      <InputAdornment position="start" sx={{ pl: 1.5 }}>
-                        <SearchIcon sx={{ color: "primary.main" }} />
-                      </InputAdornment>
+                      <LibIuhInputAdornment position="start" sx={inputAdornmentPlSx}>
+                        <SearchIcon sx={searchIconColorSx} />
+                      </LibIuhInputAdornment>
                     ),
                   },
                 }}
-                sx={{ input: { py: 1.3, fontSize: "0.98rem" } }}
+                sx={textFieldStandardInputSx}
               />
-              <Button
+              <LibIuhButton
                 type="submit"
                 variant="contained"
-                sx={{
-                  px: 3.5,
-                  py: 1.2,
-                  borderRadius: 2.5,
-                  fontWeight: 700,
-                  flexShrink: 0,
-                  boxShadow: "0 4px 14px rgba(30,96,145,0.3)",
-                }}
+                sx={buttonContainedPxPySx}
               >
                 Tìm sách
-              </Button>
-            </Box>
+              </LibIuhButton>
+            </LibIuhBox>
 
             {/* Quick action buttons */}
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ pt: 1 }}>
-              <Button
+            <LibIuhStack direction={{ xs: "column", sm: "row" }} spacing={2} sx={stackPtSx}>
+              <LibIuhButton
                 component={Link}
                 href="/login"
                 variant="contained"
                 size="large"
                 endIcon={<ArrowForwardIcon />}
-                sx={{
-                  px: 4,
-                  py: 1.5,
-                  borderRadius: 2.5,
-                  fontWeight: 700,
-                  fontSize: "1rem",
-                  boxShadow: "0 4px 16px rgba(30,96,145,0.3)",
-                }}
+                sx={buttonContainedPxPySx2}
               >
                 Vào trang quản lý
-              </Button>
-              <Button
+              </LibIuhButton>
+              <LibIuhButton
                 component={Link}
                 href="/library/vr-tour"
                 variant="outlined"
@@ -370,7 +427,7 @@ export default function LandingOverlay() {
                 sx={{
                   px: 4,
                   py: 1.5,
-                  borderRadius: 2.5,
+                  borderRadius: 1,
                   fontWeight: 700,
                   fontSize: "1rem",
                   backdropFilter: "blur(8px)",
@@ -378,29 +435,29 @@ export default function LandingOverlay() {
                 }}
               >
                 Khám phá 3D Tour
-              </Button>
-            </Stack>
-          </Stack>
-        </Container>
-      </Box>
+              </LibIuhButton>
+            </LibIuhStack>
+          </LibIuhStack>
+        </LibIuhContainer>
+      </LibIuhBox>
 
       {/* ── Key Features Grid ────────────────────────────────────────── */}
-      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>
-        <Stack spacing={2} sx={{ textAlign: "center", mb: 6 }}>
-          <Typography variant="overline" sx={{ color: "primary.main", fontWeight: 800, letterSpacing: "0.12em" }}>
+      <LibIuhContainer maxWidth="lg" sx={containerPySx}>
+        <LibIuhStack spacing={2} sx={stackTextAlignMbSx}>
+          <LibIuhTypography variant="overline" sx={typographyOverlineColorFontWeightSx}>
             TÍNH NĂNG NỔI BẬT
-          </Typography>
-          <Typography variant="h4" sx={{ fontWeight: 850, letterSpacing: "-0.015em" }}>
+          </LibIuhTypography>
+          <LibIuhTypography variant="h4" sx={typographyH4FontWeightLetterSpacingSx}>
             Giải Pháp Thư Viện Toàn Diện & Hiện Đại
-          </Typography>
-          <Typography variant="body1" sx={{ color: "text.secondary", maxWidth: 640, mx: "auto" }}>
+          </LibIuhTypography>
+          <LibIuhTypography variant="body1" sx={typographyBody1ColorMaxWidthSx}>
             Tích hợp công nghệ AI tiên tiến giúp tối ưu hóa trải nghiệm mượn trả và quản lý tài nguyên.
-          </Typography>
-        </Stack>
+          </LibIuhTypography>
+        </LibIuhStack>
 
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }, gap: 3 }}>
+        <LibIuhBox sx={boxLayoutSx}>
           {features.map((f) => (
-            <Card
+            <LibIuhCard
               key={f.title}
               sx={{
                 p: 3.5,
@@ -426,34 +483,34 @@ export default function LandingOverlay() {
                 },
               }}
             >
-              <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 2.5 }}>
-                <Box
+              <LibIuhBox sx={boxLayoutSx2}>
+                <LibIuhBox
                   sx={{
                     width: 48,
                     height: 48,
-                    borderRadius: 2.5,
+                    borderRadius: 1,
                     bgcolor: f.bg,
                     display: "grid",
                     placeItems: "center",
                   }}
                 >
                   <f.icon sx={{ color: f.color, fontSize: 26 }} />
-                </Box>
-                <Chip label={f.badge} size="small" sx={{ fontWeight: 700, fontSize: "0.7rem", bgcolor: f.bg, color: f.color }} />
-              </Box>
-              <Typography variant="h6" sx={{ fontWeight: 800, mb: 1, lineHeight: 1.3 }}>
+                </LibIuhBox>
+                <LibIuhChip label={f.badge} size="small" sx={{ fontWeight: 700, fontSize: "0.7rem", bgcolor: f.bg, color: f.color }} />
+              </LibIuhBox>
+              <LibIuhTypography variant="h6" sx={typographyH6FontWeightMbSx}>
                 {f.title}
-              </Typography>
-              <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.6, flex: 1 }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="body2" sx={typographyBody2ColorLineHeightSx}>
                 {f.desc}
-              </Typography>
-            </Card>
+              </LibIuhTypography>
+            </LibIuhCard>
           ))}
-        </Box>
-      </Container>
+        </LibIuhBox>
+      </LibIuhContainer>
 
       {/* ── Live Stats Strip ────────────────────────────────────────── */}
-      <Box
+      <LibIuhBox
         sx={{
           bgcolor: isDark ? "rgba(15, 23, 42, 0.65)" : "rgba(255, 255, 255, 0.72)",
           backdropFilter: "blur(18px)",
@@ -464,36 +521,36 @@ export default function LandingOverlay() {
           boxShadow: isDark ? "inset 0 1px 0 rgba(255,255,255,0.05)" : "inset 0 1px 0 rgba(255,255,255,0.8)",
         }}
       >
-        <Container maxWidth="lg">
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 4, textAlign: "center" }}>
+        <LibIuhContainer maxWidth="lg">
+          <LibIuhBox sx={boxLayoutSx3}>
             {stats.map((s) => (
-              <Box key={s.label}>
-                <Typography variant="h3" sx={{ fontWeight: 900, color: s.color, lineHeight: 1.1, mb: 0.5 }}>
+              <LibIuhBox key={s.label}>
+                <LibIuhTypography variant="h3" sx={{ fontWeight: 900, color: s.color, lineHeight: 1.1, mb: 0.5 }}>
                   {s.value}
-                </Typography>
-                <Typography variant="body2" sx={{ color: "text.secondary", fontWeight: 600 }}>
+                </LibIuhTypography>
+                <LibIuhTypography variant="body2" sx={typographyBody2ColorFontWeightSx}>
                   {s.label}
-                </Typography>
-              </Box>
+                </LibIuhTypography>
+              </LibIuhBox>
             ))}
-          </Box>
-        </Container>
-      </Box>
+          </LibIuhBox>
+        </LibIuhContainer>
+      </LibIuhBox>
 
       {/* ── 3-Step Process Guide ────────────────────────────────────── */}
-      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
-        <Stack spacing={2} sx={{ textAlign: "center", mb: 8 }}>
-          <Typography variant="overline" sx={{ color: "secondary.main", fontWeight: 800, letterSpacing: "0.12em" }}>
+      <LibIuhContainer maxWidth="lg" sx={containerPySx2}>
+        <LibIuhStack spacing={2} sx={stackTextAlignMbSx2}>
+          <LibIuhTypography variant="overline" sx={typographyOverlineColorFontWeightSx2}>
             QUY TRÌNH TIỆN LỢI
-          </Typography>
-          <Typography variant="h4" sx={{ fontWeight: 850, letterSpacing: "-0.015em" }}>
+          </LibIuhTypography>
+          <LibIuhTypography variant="h4" sx={typographyH4FontWeightLetterSpacingSx}>
             Mượn Sách Dễ Dàng Chỉ Với 3 Bước
-          </Typography>
-        </Stack>
+          </LibIuhTypography>
+        </LibIuhStack>
 
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 4 }}>
+        <LibIuhBox sx={boxLayoutSx4}>
           {steps.map((st) => (
-            <Paper
+            <LibIuhPaper
               key={st.num}
               sx={{
                 p: 4,
@@ -512,139 +569,125 @@ export default function LandingOverlay() {
                 },
               }}
             >
-              <Typography
+              <LibIuhTypography
                 variant="h2"
-                sx={{
-                  fontWeight: 900,
-                  color: "primary.main",
-                  opacity: 0.15,
-                  position: "absolute",
-                  top: 16,
-                  right: 20,
-                  lineHeight: 1,
-                }}
+                sx={typographyH2FontWeightColorSx}
               >
                 {st.num}
-              </Typography>
-              <Typography variant="h6" sx={{ fontWeight: 800, mb: 1.5, mt: 1 }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="h6" sx={typographyH6FontWeightMbSx2}>
                 {st.title}
-              </Typography>
-              <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.7 }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="body2" sx={typographyBody2ColorLineHeightSx2}>
                 {st.desc}
-              </Typography>
-            </Paper>
+              </LibIuhTypography>
+            </LibIuhPaper>
           ))}
-        </Box>
-      </Container>
+        </LibIuhBox>
+      </LibIuhContainer>
 
       {/* ── Mobile App Download ─────────────────────────────────────── */}
       <MobileAppDownload />
 
       {/* ── Footer ─────────────────────────────────────────────────── */}
-      <Box
+      <LibIuhBox
         component="footer"
-        sx={{
-          bgcolor: "#0F3C5C",
-          color: "#FFFFFF",
-          pt: 8,
-          pb: 4,
-          mt: "auto",
-        }}
+        sx={boxBgcolorColorSx}
       >
-        <Container maxWidth="lg">
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "2fr 1fr 1fr" }, gap: 6, mb: 6 }}>
+        <LibIuhContainer maxWidth="lg">
+          <LibIuhBox sx={boxLayoutSx5}>
             {/* Column 1: School info */}
-            <Stack spacing={2}>
-              <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                <Box sx={{ width: 40, height: 40, borderRadius: 2, bgcolor: "#1E6091", display: "grid", placeItems: "center" }}>
-                  <LibraryBooksIcon sx={{ color: "#fff", fontSize: 22 }} />
-                </Box>
-                <Box>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 850, color: "#FFFFFF" }}>
+            <LibIuhStack spacing={2}>
+              <LibIuhCenteredStack direction="row" spacing={1.5}>
+                <LibIuhBox sx={boxWidthHeightSx2}>
+                  <LibraryBooksIcon sx={libraryBooksIconColorFontSizeSx} />
+                </LibIuhBox>
+                <LibIuhBox>
+                  <LibIuhTypography variant="subtitle1" sx={typographySubtitle1FontWeightColorSx}>
                     THƯ VIỆN ĐẠI HỌC CÔNG NGHIỆP TP.HCM
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.7)" }}>
+                  </LibIuhTypography>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionColorSx}>
                     Industrial University of Ho Chi Minh City
-                  </Typography>
-                </Box>
-              </Stack>
-              <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.75)", lineHeight: 1.7 }}>
+                  </LibIuhTypography>
+                </LibIuhBox>
+              </LibIuhCenteredStack>
+              <LibIuhTypography variant="body2" sx={typographyBody2ColorLineHeightSx3}>
                 Trung tâm Thông tin - Thư viện phục vụ nhu cầu nghiên cứu, giảng dạy và học tập của cán bộ, giảng viên và sinh viên trường.
-              </Typography>
-              <Stack spacing={1} sx={{ pt: 1 }}>
-                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <LocationOnIcon sx={{ fontSize: 18, color: "#D97706" }} />
-                  <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.85)" }}>
+              </LibIuhTypography>
+              <LibIuhStack spacing={1} sx={stackPtSx}>
+                <LibIuhCenteredStack direction="row" spacing={1}>
+                  <LocationOnIcon sx={locationOnIconFontSizeColorSx} />
+                  <LibIuhTypography variant="body2" sx={typographyBody2ColorSx}>
                     12 Nguyễn Văn Bảo, Phường 4, Quận Gò Vấp, TP. Hồ Chí Minh
-                  </Typography>
-                </Stack>
-                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <PhoneIcon sx={{ fontSize: 18, color: "#D97706" }} />
-                  <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.85)" }}>
+                  </LibIuhTypography>
+                </LibIuhCenteredStack>
+                <LibIuhCenteredStack direction="row" spacing={1}>
+                  <PhoneIcon sx={locationOnIconFontSizeColorSx} />
+                  <LibIuhTypography variant="body2" sx={typographyBody2ColorSx}>
                     (028) 38940 390 - Hotline Thư viện
-                  </Typography>
-                </Stack>
-                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <EmailIcon sx={{ fontSize: 18, color: "#D97706" }} />
-                  <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.85)" }}>
+                  </LibIuhTypography>
+                </LibIuhCenteredStack>
+                <LibIuhCenteredStack direction="row" spacing={1}>
+                  <EmailIcon sx={locationOnIconFontSizeColorSx} />
+                  <LibIuhTypography variant="body2" sx={typographyBody2ColorSx}>
                     thuvien@iuh.edu.vn
-                  </Typography>
-                </Stack>
-              </Stack>
-            </Stack>
+                  </LibIuhTypography>
+                </LibIuhCenteredStack>
+              </LibIuhStack>
+            </LibIuhStack>
 
             {/* Column 2: Quick Links */}
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#D97706", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+            <LibIuhStack spacing={1.5}>
+              <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightColorSx2}>
                 Liên kết nhanh
-              </Typography>
-              <Typography component={Link} href="/books" variant="body2" sx={{ color: "rgba(255,255,255,0.75)", textDecoration: "none", "&:hover": { color: "#FFFFFF" } }}>
+              </LibIuhTypography>
+              <LibIuhTypography component={Link} href="/books" variant="body2" sx={typographyBody2ColorTextDecorationSx}>
                 Tra cứu sách & tài liệu
-              </Typography>
-              <Typography component={Link} href="/gate" variant="body2" sx={{ color: "rgba(255,255,255,0.75)", textDecoration: "none", "&:hover": { color: "#FFFFFF" } }}>
+              </LibIuhTypography>
+              <LibIuhTypography component={Link} href="/gate" variant="body2" sx={typographyBody2ColorTextDecorationSx}>
                 Cổng Kiosk tự động
-              </Typography>
-              <Typography component={Link} href="/library/vr-tour" variant="body2" sx={{ color: "rgba(255,255,255,0.75)", textDecoration: "none", "&:hover": { color: "#FFFFFF" } }}>
+              </LibIuhTypography>
+              <LibIuhTypography component={Link} href="/library/vr-tour" variant="body2" sx={typographyBody2ColorTextDecorationSx}>
                 Tham quan thực tế ảo 3D
-              </Typography>
-              <Typography component={Link} href="#tai-app" variant="body2" sx={{ color: "rgba(255,255,255,0.75)", textDecoration: "none", "&:hover": { color: "#FFFFFF" } }}>
+              </LibIuhTypography>
+              <LibIuhTypography component={Link} href="#tai-app" variant="body2" sx={typographyBody2ColorTextDecorationSx}>
                 Tải ứng dụng di động (APK)
-              </Typography>
+              </LibIuhTypography>
 
-            </Stack>
+            </LibIuhStack>
 
             {/* Column 3: Hours */}
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#D97706", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+            <LibIuhStack spacing={1.5}>
+              <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightColorSx2}>
                 Giờ mở cửa
-              </Typography>
-              <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.85)" }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="body2" sx={typographyBody2ColorSx}>
                 <strong>Thứ 2 - Thứ 6:</strong> 07:00 - 20:30
-              </Typography>
-              <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.85)" }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="body2" sx={typographyBody2ColorSx}>
                 <strong>Thứ 7:</strong> 07:30 - 17:00
-              </Typography>
-              <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.85)" }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="body2" sx={typographyBody2ColorSx}>
                 <strong>Chủ nhật & Ngày lễ:</strong> Nghỉ
-              </Typography>
-              <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.6)", pt: 1 }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="caption" sx={typographyCaptionColorPtSx}>
                 * Hệ thống trực tuyến và Trợ lý AI hoạt động 24/7.
-              </Typography>
-            </Stack>
-          </Box>
+              </LibIuhTypography>
+            </LibIuhStack>
+          </LibIuhBox>
 
-          <Divider sx={{ borderColor: "rgba(255,255,255,0.12)", my: 3 }} />
+          <LibIuhDivider sx={dividerBorderColorMySx} />
 
-          <Stack direction={{ xs: "column", sm: "row" }} sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
-            <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.6)" }}>
+          <LibIuhStack direction={{ xs: "column", sm: "row" }} sx={stackAlignItemsJustifyContentSx}>
+            <LibIuhTypography variant="caption" sx={typographyCaptionColorSx2}>
               © {new Date().getFullYear()} Thư viện Đại học Công nghiệp TP.HCM (IUH). Bảo lưu mọi quyền.
-            </Typography>
-            <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.6)" }}>
+            </LibIuhTypography>
+            <LibIuhTypography variant="caption" sx={typographyCaptionColorSx2}>
               Hệ thống Quản lý Thư viện Thông minh v2.0
-            </Typography>
-          </Stack>
-        </Container>
-      </Box>
-    </Box>
+            </LibIuhTypography>
+          </LibIuhStack>
+        </LibIuhContainer>
+      </LibIuhBox>
+    </LibIuhBox>
   );
 }

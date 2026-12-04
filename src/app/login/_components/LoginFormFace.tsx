@@ -1,23 +1,202 @@
 "use client";
 
+
+
+import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
+import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhPaper, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Box,
-  Button,
-  CircularProgress,
-  Paper,
-  Stack,
-  Typography,
-  alpha,
-  useTheme,
-} from "@mui/material";
+import { alpha, useTheme } from "@mui/material";
 import FaceRetouchingNaturalOutlinedIcon from "@mui/icons-material/FaceRetouchingNaturalOutlined";
 import PhotoCameraOutlinedIcon from "@mui/icons-material/PhotoCameraOutlined";
 import VideocamOffOutlinedIcon from "@mui/icons-material/VideocamOffOutlined";
 import RefreshOutlinedIcon from "@mui/icons-material/RefreshOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import WbIncandescentOutlinedIcon from "@mui/icons-material/WbIncandescentOutlined";
-import CameraFallback from "@/app/_components/CameraFallback";
+import LibIuhCameraFallback from "@/shared/LibIuhCameraFallback";
+
+const boxWidthHeightSx = { width: "100%", height: "100%", position: "relative" } as const;
+const boxWidthHeightSx2 = { width: "100%", height: "100%", objectFit: "cover" } as const;
+const stackPositionInsetSx = {
+  position: "absolute",
+  inset: 0,
+  bgcolor: "rgba(7, 17, 30, 0.78)",
+  backdropFilter: "blur(6px)",
+  alignItems: "center",
+  justifyContent: "center",
+  color: "white",
+  p: 3,
+  textAlign: "center",
+  gap: 1.5,
+  zIndex: 10,
+} as const;
+const boxPositionDisplaySx = { position: "relative", display: "grid", placeItems: "center" } as const;
+const circularProgressColorSx = { color: "primary.main" } as const;
+const boxPositionWidthSx = {
+  position: "absolute",
+  width: 70,
+  height: 70,
+  borderRadius: "50%",
+  border: "1px solid rgba(255,255,255,0.2)",
+  animation: "rippleRing 1.5s infinite ease-out",
+} as const;
+const typographySubtitle2FontWeightLetterSpacingSx = { fontWeight: 700, letterSpacing: 0.5, mt: 0.5 } as const;
+const typographyCaptionColorSx = { color: "rgba(255,255,255,0.7)" } as const;
+const boxWidthHeightSx3 = {
+  width: "100%",
+  height: "100%",
+  objectFit: "cover",
+  transform: "scaleX(-1)", // Mirror effect for natural selfie alignment
+} as const;
+const stackPositionInsetSx2 = {
+  position: "absolute",
+  inset: 0,
+  bgcolor: "rgba(7, 17, 30, 0.85)",
+  color: "white",
+  alignItems: "center",
+  justifyContent: "center",
+  zIndex: 4,
+} as const;
+const typographyBody2MtFontWeightSx = { mt: 1.5, fontWeight: 500, color: "rgba(255,255,255,0.9)" } as const;
+const boxPositionWidthSx2 = {
+  position: "absolute",
+  width: "54%",
+  height: "72%",
+  borderRadius: "48%",
+  border: "2px solid",
+  borderColor: "primary.light",
+  boxShadow: "0 0 0 9999px rgba(7, 17, 30, 0.58)",
+  zIndex: 2,
+  animation: "pulseHud 3s infinite ease-in-out",
+  pointerEvents: "none",
+} as const;
+const boxPositionWidthSx3 = {
+  position: "absolute",
+  width: "60%",
+  height: "78%",
+  zIndex: 2,
+  pointerEvents: "none",
+  "&::before, &::after": {
+    content: '""',
+    position: "absolute",
+    width: 18,
+    height: 18,
+    borderColor: "rgba(255, 255, 255, 0.65)",
+  },
+  "&::before": {
+    top: 0,
+    left: 0,
+    borderTop: "2px solid",
+    borderLeft: "2px solid",
+    borderTopLeftRadius: "6px",
+  },
+  "&::after": {
+    top: 0,
+    right: 0,
+    borderTop: "2px solid",
+    borderRight: "2px solid",
+    borderTopRightRadius: "6px",
+  },
+} as const;
+const boxPositionWidthSx4 = {
+  position: "absolute",
+  width: "60%",
+  height: "78%",
+  zIndex: 2,
+  pointerEvents: "none",
+  "&::before, &::after": {
+    content: '""',
+    position: "absolute",
+    width: 18,
+    height: 18,
+    borderColor: "rgba(255, 255, 255, 0.65)",
+  },
+  "&::before": {
+    bottom: 0,
+    left: 0,
+    borderBottom: "2px solid",
+    borderLeft: "2px solid",
+    borderBottomLeftRadius: "6px",
+  },
+  "&::after": {
+    bottom: 0,
+    right: 0,
+    borderBottom: "2px solid",
+    borderRight: "2px solid",
+    borderBottomRightRadius: "6px",
+  },
+} as const;
+const boxLayoutSx = {
+  position: "absolute",
+  top: 14,
+  zIndex: 4,
+  display: "flex",
+  alignItems: "center",
+  gap: 1,
+  px: 1.8,
+  py: 0.6,
+  borderRadius: 20,
+  bgcolor: "rgba(7, 17, 30, 0.72)",
+  backdropFilter: "blur(8px)",
+  border: "1px solid rgba(255,255,255,0.12)",
+  color: "white",
+} as const;
+const typographyCaptionFontWeightFontSizeSx = { fontWeight: 600, fontSize: "0.78rem" } as const;
+const typographyCaptionPositionBottomSx = {
+  position: "absolute",
+  bottom: 14,
+  zIndex: 4,
+  color: "rgba(255,255,255,0.9)",
+  bgcolor: "rgba(7, 17, 30, 0.68)",
+  backdropFilter: "blur(6px)",
+  border: "1px solid rgba(255,255,255,0.08)",
+  px: 2,
+  py: 0.5,
+  borderRadius: 1,
+  fontSize: "0.76rem",
+} as const;
+const stackAlignItemsPxSx = {
+  alignItems: "center",
+  px: 3,
+  textAlign: "center",
+  py: 2,
+} as const;
+const faceRetouchingNaturalOutlinedIconFontSizeSx = { fontSize: 40 } as const;
+const boxPositionBottomSx = {
+  position: "absolute",
+  bottom: -2,
+  right: -2,
+  bgcolor: "background.paper",
+  borderRadius: "50%",
+  p: 0.3,
+  display: "grid",
+  placeItems: "center",
+  color: "secondary.main",
+} as const;
+const verifiedUserOutlinedIconFontSizeSx = { fontSize: 18 } as const;
+const typographySubtitle1FontWeightMbSx = { fontWeight: 700, mb: 0.5 } as const;
+const typographyBody2FontSizeMaxWidthSx = { fontSize: "0.85rem", maxWidth: 280 } as const;
+const wbIncandescentOutlinedIconFontSizeColorSx = { fontSize: 15, color: "text.secondary" } as const;
+const typographyCaptionFontSizeSx = { fontSize: "0.75rem" } as const;
+const buttonOutlinedBorderRadiusPySx = { borderRadius: 1, py: 1.1, fontWeight: 600 } as const;
+const buttonContainedPyFontWeightSx = {
+  py: 1.35,
+  fontWeight: 700,
+  borderRadius: 1,
+  boxShadow: "0 4px 14px rgba(48, 79, 254, 0.25)",
+} as const;
+const buttonContainedPyFontWeightSx2 = {
+  py: 1.3,
+  fontWeight: 700,
+  borderRadius: 1,
+  boxShadow: "0 4px 14px rgba(48, 79, 254, 0.25)",
+} as const;
+const buttonOutlinedBorderRadiusMinWidthSx = {
+  borderRadius: 1,
+  minWidth: 120,
+  borderColor: "divider",
+  color: "text.secondary",
+  "&:hover": { borderColor: "text.primary", color: "text.primary" },
+} as const;
 
 interface LoginFormFaceProps {
   onFaceLogin: (file: File) => Promise<void>;
@@ -218,13 +397,13 @@ export default function LoginFormFace({
   }, [cameraReady, imagePreview, isLoading, executeFaceLogin]);
 
   return (
-    <Stack spacing={2.5}>
-      <Paper
+    <LibIuhStack spacing={2.5}>
+      <LibIuhPaper
         variant="outlined"
         sx={{
           aspectRatio: "4 / 3",
           overflow: "hidden",
-          bgcolor: isCameraOn || imagePreview ? "#07111E" : (theme.palette.mode === "dark" ? "background.paper" : "#F8FAFC"),
+          bgcolor: isCameraOn || imagePreview ? LIB_IUH_LEGACY_COLORS["#07111E"] : (theme.palette.mode === "dark" ? "background.paper" : LIB_IUH_LEGACY_COLORS["#F8FAFC"]),
           display: "grid",
           placeItems: "center",
           position: "relative",
@@ -237,7 +416,7 @@ export default function LoginFormFace({
         }}
       >
         {/* CSS Animations */}
-        <Box
+        <LibIuhBox
           component="style"
           dangerouslySetInnerHTML={{
             __html: `
@@ -260,59 +439,40 @@ export default function LoginFormFace({
 
         {/* ── STATE 1: Display Captured Image Preview + In-Frame Verification ── */}
         {imagePreview ? (
-          <Box sx={{ width: "100%", height: "100%", position: "relative" }}>
-            <Box
+          <LibIuhBox sx={boxWidthHeightSx}>
+            <LibIuhBox
               component="img"
               src={imagePreview}
               alt="Ảnh khuôn mặt độc giả"
-              sx={{ width: "100%", height: "100%", objectFit: "cover" }}
+              sx={boxWidthHeightSx2}
             />
             {/* In-Frame Verification Overlay (Prevents Layout Shift) */}
             {isLoading && (
-              <Stack
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  bgcolor: "rgba(7, 17, 30, 0.78)",
-                  backdropFilter: "blur(6px)",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "white",
-                  p: 3,
-                  textAlign: "center",
-                  gap: 1.5,
-                  zIndex: 10,
-                }}
+              <LibIuhStack
+                sx={stackPositionInsetSx}
               >
-                <Box sx={{ position: "relative", display: "grid", placeItems: "center" }}>
-                  <CircularProgress
+                <LibIuhBox sx={boxPositionDisplaySx}>
+                  <LibIuhCircularProgress
                     size={56}
                     thickness={3.5}
-                    sx={{ color: "primary.main" }}
+                    sx={circularProgressColorSx}
                   />
-                  <Box
-                    sx={{
-                      position: "absolute",
-                      width: 70,
-                      height: 70,
-                      borderRadius: "50%",
-                      border: "1px solid rgba(255,255,255,0.2)",
-                      animation: "rippleRing 1.5s infinite ease-out",
-                    }}
+                  <LibIuhBox
+                    sx={boxPositionWidthSx}
                   />
-                </Box>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, letterSpacing: 0.5, mt: 0.5 }}>
+                </LibIuhBox>
+                <LibIuhTypography variant="subtitle2" sx={typographySubtitle2FontWeightLetterSpacingSx}>
                   Đang đối soát sinh trắc học...
-                </Typography>
-                <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.7)" }}>
+                </LibIuhTypography>
+                <LibIuhTypography variant="caption" sx={typographyCaptionColorSx}>
                   Hệ thống AI đang so khớp khuôn mặt với cơ sở dữ liệu thư viện
-                </Typography>
-              </Stack>
+                </LibIuhTypography>
+              </LibIuhStack>
             )}
-          </Box>
+          </LibIuhBox>
         ) : showFaceFallback ? (
           /* ── STATE 2: Camera Fallback ── */
-          <CameraFallback
+          <LibIuhCameraFallback
             lastFrameUrl={hasFaceCameraWorkedRef.current ? lastFaceFrameRef.current : null}
             onRetry={startCamera}
             showManualInput
@@ -324,129 +484,51 @@ export default function LoginFormFace({
         ) : isCameraOn ? (
           /* ── STATE 3: Active Camera & Biometric Oval HUD ── */
           <>
-            <Box
+            <LibIuhBox
               component="video"
               ref={videoRef}
               autoPlay
               playsInline
               muted
-              sx={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                transform: "scaleX(-1)", // Mirror effect for natural selfie alignment
-              }}
+              sx={boxWidthHeightSx3}
             />
 
             {/* Connecting Camera Overlay */}
             {!cameraReady && (
-              <Stack
-                sx={{
-                  position: "absolute",
-                  inset: 0,
-                  bgcolor: "rgba(7, 17, 30, 0.85)",
-                  color: "white",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  zIndex: 4,
-                }}
+              <LibIuhStack
+                sx={stackPositionInsetSx2}
               >
-                <CircularProgress color="inherit" size={32} thickness={4} />
-                <Typography variant="body2" sx={{ mt: 1.5, fontWeight: 500, color: "rgba(255,255,255,0.9)" }}>
+                <LibIuhCircularProgress color="inherit" size={32} thickness={4} />
+                <LibIuhTypography variant="body2" sx={typographyBody2MtFontWeightSx}>
                   Đang kết nối camera...
-                </Typography>
-              </Stack>
+                </LibIuhTypography>
+              </LibIuhStack>
             )}
 
             {/* Biometric Face ID Mask & HUD */}
             {cameraReady && (
               <>
                 {/* Oval Biometric Reticle */}
-                <Box
-                  sx={{
-                    position: "absolute",
-                    width: "54%",
-                    height: "72%",
-                    borderRadius: "48%",
-                    border: "2px solid",
-                    borderColor: "primary.light",
-                    boxShadow: "0 0 0 9999px rgba(7, 17, 30, 0.58)",
-                    zIndex: 2,
-                    animation: "pulseHud 3s infinite ease-in-out",
-                    pointerEvents: "none",
-                  }}
+                <LibIuhBox
+                  sx={boxPositionWidthSx2}
                 />
 
                 {/* Corner Target Marks (Biometric Framing) */}
-                <Box
-                  sx={{
-                    position: "absolute",
-                    width: "60%",
-                    height: "78%",
-                    zIndex: 2,
-                    pointerEvents: "none",
-                    "&::before, &::after": {
-                      content: '""',
-                      position: "absolute",
-                      width: 18,
-                      height: 18,
-                      borderColor: "rgba(255, 255, 255, 0.65)",
-                    },
-                    "&::before": {
-                      top: 0,
-                      left: 0,
-                      borderTop: "2px solid",
-                      borderLeft: "2px solid",
-                      borderTopLeftRadius: "6px",
-                    },
-                    "&::after": {
-                      top: 0,
-                      right: 0,
-                      borderTop: "2px solid",
-                      borderRight: "2px solid",
-                      borderTopRightRadius: "6px",
-                    },
-                  }}
+                <LibIuhBox
+                  sx={boxPositionWidthSx3}
                 />
-                <Box
-                  sx={{
-                    position: "absolute",
-                    width: "60%",
-                    height: "78%",
-                    zIndex: 2,
-                    pointerEvents: "none",
-                    "&::before, &::after": {
-                      content: '""',
-                      position: "absolute",
-                      width: 18,
-                      height: 18,
-                      borderColor: "rgba(255, 255, 255, 0.65)",
-                    },
-                    "&::before": {
-                      bottom: 0,
-                      left: 0,
-                      borderBottom: "2px solid",
-                      borderLeft: "2px solid",
-                      borderBottomLeftRadius: "6px",
-                    },
-                    "&::after": {
-                      bottom: 0,
-                      right: 0,
-                      borderBottom: "2px solid",
-                      borderRight: "2px solid",
-                      borderBottomRightRadius: "6px",
-                    },
-                  }}
+                <LibIuhBox
+                  sx={boxPositionWidthSx4}
                 />
 
                 {/* Scanning Laser Beam */}
-                <Box
+                <LibIuhBox
                   sx={{
                     position: "absolute",
                     width: "52%",
                     height: "2px",
-                    background: "linear-gradient(90deg, transparent, #D4AF37 30%, #8B0000 70%, transparent)",
-                    boxShadow: "0 0 10px rgba(212, 175, 55, 0.8), 0 0 16px rgba(139, 0, 0, 0.6)",
+                    background: `linear-gradient(90deg, transparent, ${LIB_IUH_COLORS.warning} 30%, ${LIB_IUH_COLORS.primary} 70%, transparent)`,
+                    boxShadow: "0 0 10px rgba(212, 175, 55, 0.8), 0 0 16px rgba(48, 79, 254, 0.6)",
                     zIndex: 3,
                     animation: "scanLaser 2.2s infinite ease-in-out",
                     pointerEvents: "none",
@@ -454,71 +536,40 @@ export default function LoginFormFace({
                 />
 
                 {/* Top Status & Countdown Bar */}
-                <Box
-                  sx={{
-                    position: "absolute",
-                    top: 14,
-                    zIndex: 4,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1,
-                    px: 1.8,
-                    py: 0.6,
-                    borderRadius: 20,
-                    bgcolor: "rgba(7, 17, 30, 0.72)",
-                    backdropFilter: "blur(8px)",
-                    border: "1px solid rgba(255,255,255,0.12)",
-                    color: "white",
-                  }}
+                <LibIuhBox
+                  sx={boxLayoutSx}
                 >
-                  <Box
+                  <LibIuhBox
                     sx={{
                       width: 8,
                       height: 8,
                       borderRadius: "50%",
-                      bgcolor: countdownProgress > 20 ? "#10B981" : "#F59E0B",
-                      boxShadow: `0 0 8px ${countdownProgress > 20 ? "#10B981" : "#F59E0B"}`,
+                      bgcolor: countdownProgress > 20 ? LIB_IUH_LEGACY_COLORS["#10B981"] : LIB_IUH_LEGACY_COLORS["#F59E0B"],
+                      boxShadow: `0 0 8px ${countdownProgress > 20 ? LIB_IUH_LEGACY_COLORS["#10B981"] : LIB_IUH_LEGACY_COLORS["#F59E0B"]}`,
                     }}
                   />
-                  <Typography variant="caption" sx={{ fontWeight: 600, fontSize: "0.78rem" }}>
+                  <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightFontSizeSx}>
                     Tự động nhận diện sau {Math.max(1, Math.ceil((countdownProgress / 100) * 2.4))}s
-                  </Typography>
-                </Box>
+                  </LibIuhTypography>
+                </LibIuhBox>
 
                 {/* Bottom Guidance Tag */}
-                <Typography
+                <LibIuhTypography
                   variant="caption"
-                  sx={{
-                    position: "absolute",
-                    bottom: 14,
-                    zIndex: 4,
-                    color: "rgba(255,255,255,0.9)",
-                    bgcolor: "rgba(7, 17, 30, 0.68)",
-                    backdropFilter: "blur(6px)",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    px: 2,
-                    py: 0.5,
-                    borderRadius: 4,
-                    fontSize: "0.76rem",
-                  }}
+                  sx={typographyCaptionPositionBottomSx}
                 >
                   Giữ khuôn mặt ổn định trong khung elip
-                </Typography>
+                </LibIuhTypography>
               </>
             )}
           </>
         ) : (
           /* ── STATE 4: Friendly Initial State (Not Connected Yet) ── */
-          <Stack
+          <LibIuhStack
             spacing={2}
-            sx={{
-              alignItems: "center",
-              px: 3,
-              textAlign: "center",
-              py: 2,
-            }}
+            sx={stackAlignItemsPxSx}
           >
-            <Box
+            <LibIuhBox
               sx={{
                 width: 76,
                 height: 76,
@@ -532,34 +583,24 @@ export default function LoginFormFace({
                 position: "relative",
               }}
             >
-              <FaceRetouchingNaturalOutlinedIcon sx={{ fontSize: 40 }} />
-              <Box
-                sx={{
-                  position: "absolute",
-                  bottom: -2,
-                  right: -2,
-                  bgcolor: "background.paper",
-                  borderRadius: "50%",
-                  p: 0.3,
-                  display: "grid",
-                  placeItems: "center",
-                  color: "secondary.main",
-                }}
+              <FaceRetouchingNaturalOutlinedIcon sx={faceRetouchingNaturalOutlinedIconFontSizeSx} />
+              <LibIuhBox
+                sx={boxPositionBottomSx}
               >
-                <VerifiedUserOutlinedIcon sx={{ fontSize: 18 }} />
-              </Box>
-            </Box>
+                <VerifiedUserOutlinedIcon sx={verifiedUserOutlinedIconFontSizeSx} />
+              </LibIuhBox>
+            </LibIuhBox>
 
-            <Box>
-              <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 0.5 }}>
+            <LibIuhBox>
+              <LibIuhTypography variant="subtitle1" sx={typographySubtitle1FontWeightMbSx}>
                 Đăng nhập khuôn mặt AI
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ fontSize: "0.85rem", maxWidth: 280 }}>
+              </LibIuhTypography>
+              <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2FontSizeMaxWidthSx}>
                 Nhận diện nhanh không cần nhập mật khẩu. Vui lòng bật camera để tiếp tục.
-              </Typography>
-            </Box>
+              </LibIuhTypography>
+            </LibIuhBox>
 
-            <Stack
+            <LibIuhStack
               direction="row"
               spacing={1}
               sx={{
@@ -570,18 +611,18 @@ export default function LoginFormFace({
                 alignItems: "center",
               }}
             >
-              <WbIncandescentOutlinedIcon sx={{ fontSize: 15, color: "text.secondary" }} />
-              <Typography variant="caption" color="text.secondary" sx={{ fontSize: "0.75rem" }}>
+              <WbIncandescentOutlinedIcon sx={wbIncandescentOutlinedIconFontSizeColorSx} />
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionFontSizeSx}>
                 Đảm bảo đủ ánh sáng và không đeo khẩu trang
-              </Typography>
-            </Stack>
-          </Stack>
+              </LibIuhTypography>
+            </LibIuhStack>
+          </LibIuhStack>
         )}
-      </Paper>
+      </LibIuhPaper>
 
       {/* ── Control Actions ── */}
       {imagePreview ? (
-        <Button
+        <LibIuhButton
           variant="outlined"
           startIcon={<RefreshOutlinedIcon />}
           onClick={() => {
@@ -591,62 +632,46 @@ export default function LoginFormFace({
           disabled={isLoading}
           fullWidth
           size="medium"
-          sx={{ borderRadius: 2.5, py: 1.1, fontWeight: 600 }}
+          sx={buttonOutlinedBorderRadiusPySx}
         >
           Chụp lại
-        </Button>
+        </LibIuhButton>
       ) : !isCameraOn ? (
-        <Button
+        <LibIuhButton
           variant="contained"
           startIcon={<PhotoCameraOutlinedIcon />}
           onClick={startCamera}
           size="large"
           fullWidth
-          sx={{
-            py: 1.35,
-            fontWeight: 700,
-            borderRadius: 2.5,
-            boxShadow: "0 4px 14px rgba(139, 0, 0, 0.25)",
-          }}
+          sx={buttonContainedPyFontWeightSx}
         >
           Bật camera
-        </Button>
+        </LibIuhButton>
       ) : (
-        <Stack direction="row" spacing={1.5}>
-          <Button
+        <LibIuhStack direction="row" spacing={1.5}>
+          <LibIuhButton
             variant="contained"
             startIcon={<PhotoCameraOutlinedIcon />}
             onClick={executeFaceLogin}
             disabled={!cameraReady || isLoading}
             fullWidth
             size="large"
-            sx={{
-              py: 1.3,
-              fontWeight: 700,
-              borderRadius: 2.5,
-              boxShadow: "0 4px 14px rgba(139, 0, 0, 0.25)",
-            }}
+            sx={buttonContainedPyFontWeightSx2}
           >
             Chụp ngay
-          </Button>
-          <Button
+          </LibIuhButton>
+          <LibIuhButton
             color="inherit"
             variant="outlined"
             startIcon={<VideocamOffOutlinedIcon />}
             onClick={stopCamera}
             disabled={isLoading}
-            sx={{
-              borderRadius: 2.5,
-              minWidth: 120,
-              borderColor: "divider",
-              color: "text.secondary",
-              "&:hover": { borderColor: "text.primary", color: "text.primary" },
-            }}
+            sx={buttonOutlinedBorderRadiusMinWidthSx}
           >
             Tắt
-          </Button>
-        </Stack>
+          </LibIuhButton>
+        </LibIuhStack>
       )}
-    </Stack>
+    </LibIuhStack>
   );
 }

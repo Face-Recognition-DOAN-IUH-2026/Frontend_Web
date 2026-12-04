@@ -1,25 +1,25 @@
 "use client";
 
+
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhInputAdornment, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSemiboldText, LibIuhSemiboldChip } from "@/shared/primitives";
 import React, { useState, useEffect } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  InputAdornment,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+
 import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
 import SellOutlinedIcon from "@mui/icons-material/SellOutlined";
 import type { BookWithStats } from "@/lib/types";
 import api, { getErrorMessage } from "@/lib/api-client";
+
+const dialogTitleLayoutSx = { display: "flex", alignItems: "center", gap: 1, fontFamily: "'Wix Madefor Display', sans-serif" } as const;
+const paidOutlinedIconColorSx = { color: "primary.main" } as const;
+const stackMtSx = { mt: 1 } as const;
+const boxMaxHeightOverflowSx = { maxHeight: 150, overflow: "auto", p: 1.5, bgcolor: "action.hover", borderRadius: 1 } as const;
+const stackPyAlignItemsSx = { py: 0.5, alignItems: "center" } as const;
+const sellOutlinedIconColorFontSizeSx = { color: "text.secondary", fontSize: 16 } as const;
+const typographyBody2FontFamilyColorSx = { fontFamily: "'JetBrains Mono', monospace", color: "text.secondary", minWidth: 120 } as const;
+const typographyBody2FontWeightFlexSx = { fontWeight: 600, flex: 1 } as const;
+const typographyCaptionDisplayMtSx = { display: "block", mt: 0.5, textAlign: "center" } as const;
+const stackFlexWrapGapSx = { flexWrap: "wrap", gap: 1 } as const;
+const dialogActionsPSx = { p: 2 } as const;
 
 export interface BookBulkPriceDialogProps {
   open: boolean;
@@ -95,49 +95,49 @@ export function BookBulkPriceDialog({
   };
 
   return (
-    <Dialog open={open} onClose={loading ? undefined : onClose} maxWidth="sm" fullWidth>
-      <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1, fontFamily: "'Space Grotesk', sans-serif" }}>
-        <PaidOutlinedIcon sx={{ color: "primary.main" }} />
+    <LibIuhDialog open={open} onClose={loading ? undefined : onClose} maxWidth="sm" fullWidth>
+      <LibIuhDialogTitle sx={dialogTitleLayoutSx}>
+        <PaidOutlinedIcon sx={paidOutlinedIconColorSx} />
         {selectedIds.size === 1
           ? `Cập nhật đơn giá: ${selectedBooks[0]?.title || "1 cuốn sách"}`
           : `Sửa giá hàng loạt cho ${selectedIds.size} cuốn sách`}
-      </DialogTitle>
-      <DialogContent>
-        <Stack spacing={2.5} sx={{ mt: 1 }}>
-          <Typography variant="body2" color="text.secondary">
+      </LibIuhDialogTitle>
+      <LibIuhDialogContent>
+        <LibIuhStack spacing={2.5} sx={stackMtSx}>
+          <LibIuhTypography variant="body2" color="text.secondary">
             Đơn giá này được dùng để quản lý giá trị tài sản thư viện và tự động tính phí bồi thường khi bạn đọc làm mất hoặc hư hỏng sách.
-          </Typography>
+          </LibIuhTypography>
 
           {/* Danh sách sách đang chọn */}
-          <Box sx={{ maxHeight: 150, overflow: "auto", p: 1.5, bgcolor: "action.hover", borderRadius: 1 }}>
+          <LibIuhBox sx={boxMaxHeightOverflowSx}>
             {selectedBooks.slice(0, 5).map((book) => (
-              <Stack key={book.id} direction="row" spacing={1} sx={{ py: 0.5, alignItems: "center" }}>
-                <SellOutlinedIcon fontSize="small" sx={{ color: "text.secondary", fontSize: 16 }} />
-                <Typography
+              <LibIuhStack key={book.id} direction="row" spacing={1} sx={stackPyAlignItemsSx}>
+                <SellOutlinedIcon fontSize="small" sx={sellOutlinedIconColorFontSizeSx} />
+                <LibIuhTypography
                   variant="body2"
-                  sx={{ fontFamily: "'JetBrains Mono', monospace", color: "text.secondary", minWidth: 120 }}
+                  sx={typographyBody2FontFamilyColorSx}
                 >
                   {book.isbn}
-                </Typography>
-                <Typography variant="body2" sx={{ fontWeight: 600, flex: 1 }} noWrap>
+                </LibIuhTypography>
+                <LibIuhTypography variant="body2" sx={typographyBody2FontWeightFlexSx} noWrap>
                   {book.title}
-                </Typography>
-                <Typography variant="caption" color="primary.main" sx={{ fontWeight: 600 }}>
+                </LibIuhTypography>
+                <LibIuhSemiboldText variant="caption" color="primary.main">
                   {book.price != null && Number(book.price) > 0
                     ? `${Number(book.price).toLocaleString("vi-VN")} đ`
                     : "Chưa có giá"}
-                </Typography>
-              </Stack>
+                </LibIuhSemiboldText>
+              </LibIuhStack>
             ))}
             {selectedBooks.length > 5 && (
-              <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5, textAlign: "center" }}>
+              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionDisplayMtSx}>
                 ... và {selectedBooks.length - 5} cuốn sách khác
-              </Typography>
+              </LibIuhTypography>
             )}
-          </Box>
+          </LibIuhBox>
 
           {/* Ô nhập giá */}
-          <TextField
+          <LibIuhTextField
             label="Đơn giá mới (VNĐ)"
             value={priceInput ? Number(priceInput).toLocaleString("vi-VN") : ""}
             onChange={(e) => handlePriceChange(e.target.value)}
@@ -148,19 +148,19 @@ export function BookBulkPriceDialog({
             helperText={error || "Ví dụ: 120.000 đ"}
             slotProps={{
               input: {
-                endAdornment: <InputAdornment position="end">VNĐ</InputAdornment>,
+                endAdornment: <LibIuhInputAdornment position="end">VNĐ</LibIuhInputAdornment>,
               },
             }}
           />
 
           {/* Gợi ý mức giá phổ biến */}
-          <Stack spacing={1}>
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+          <LibIuhStack spacing={1}>
+            <LibIuhSemiboldText variant="caption" color="text.secondary">
               Gợi ý mức giá thông dụng:
-            </Typography>
-            <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", gap: 1 }}>
+            </LibIuhSemiboldText>
+            <LibIuhStack direction="row" spacing={1} sx={stackFlexWrapGapSx}>
               {PRESET_PRICES.map((p) => (
-                <Chip
+                <LibIuhSemiboldChip
                   key={p}
                   label={`${p.toLocaleString("vi-VN")} đ`}
                   clickable
@@ -168,30 +168,28 @@ export function BookBulkPriceDialog({
                   color={numPrice === p ? "primary" : "default"}
                   size="small"
                   onClick={() => handlePriceChange(String(p))}
-                  sx={{ fontWeight: 600 }}
                 />
               ))}
-            </Stack>
-          </Stack>
+            </LibIuhStack>
+          </LibIuhStack>
 
-          {error && <Alert severity="error">{error}</Alert>}
-        </Stack>
-      </DialogContent>
-      <DialogActions sx={{ p: 2 }}>
-        <Button onClick={onClose} disabled={loading} sx={{ textTransform: "none" }}>
+          {error && <LibIuhAlert severity="error">{error}</LibIuhAlert>}
+        </LibIuhStack>
+      </LibIuhDialogContent>
+      <LibIuhDialogActions sx={dialogActionsPSx}>
+        <LibIuhButton onClick={onClose} disabled={loading}>
           Hủy
-        </Button>
-        <Button
+        </LibIuhButton>
+        <LibIuhButton
           variant="contained"
           color="primary"
           disabled={loading || !numPrice || numPrice <= 0}
           onClick={handleSave}
-          startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <PaidOutlinedIcon />}
-          sx={{ textTransform: "none", fontWeight: 700 }}
+          startIcon={loading ? <LibIuhCircularProgress size={16} color="inherit" /> : <PaidOutlinedIcon />}
         >
           {loading ? "Đang cập nhật..." : `Áp dụng ${numPrice > 0 ? `${numPrice.toLocaleString("vi-VN")} đ` : ""}`}
-        </Button>
-      </DialogActions>
-    </Dialog>
+        </LibIuhButton>
+      </LibIuhDialogActions>
+    </LibIuhDialog>
   );
 }
