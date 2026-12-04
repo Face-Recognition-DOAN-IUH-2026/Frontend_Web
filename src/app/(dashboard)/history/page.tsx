@@ -1,4 +1,5 @@
 "use client";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhDateRangePicker from "@/shared/LibIuhDateRangePicker";
 import { historyStyles } from "./history.styles";
@@ -536,9 +537,21 @@ export default function HistoryPage() {
         sx={historyStyles.filterPanel}
       >
         <LibIuhStack spacing={2}>
+          <LibIuhFilterTabs
+            value={status}
+            onChange={(value) => { setStatus(value); setSkip(0); }}
+            label="Lọc kết quả quét"
+            options={[
+              { value: "", label: "Tất cả kết quả" },
+              { value: "success", label: "Thành công" },
+              { value: "failed", label: "Không khớp" },
+              { value: "expired", label: "Hết hạn thẻ" },
+              { value: "spoof", label: "Phát hiện giả mạo" },
+            ]}
+          />
           {/* Hàng 1: Ô tìm kiếm + Dropdowns lọc */}
           <LibIuhGrid container spacing={1.5} sx={historyStyles.centered}>
-            <LibIuhGrid size={{ xs: 12, md: 3.5 }}>
+            <LibIuhGrid size={{ xs: 12, md: 5.5 }}>
               <LibIuhTextField
                 placeholder="Tìm theo MSSV hoặc họ tên độc giả..."
                 value={search}
@@ -596,24 +609,6 @@ export default function HistoryPage() {
                 <LibIuhMenuItem value="exit_gate">Cổng ra thư viện</LibIuhMenuItem>
                 <LibIuhMenuItem value="kiosk">Kiosk tự phục vụ</LibIuhMenuItem>
                 <LibIuhMenuItem value="web_login">Đăng nhập web</LibIuhMenuItem>
-              </LibIuhTextField>
-            </LibIuhGrid>
-
-            <LibIuhGrid size={{ xs: 6, sm: 3, md: 2 }}>
-              <LibIuhTextField
-                select
-                label="Kết quả quét"
-                value={status}
-                onChange={(e) => { setStatus(e.target.value); setSkip(0); }}
-                fullWidth
-                size="small"
-                sx={historyStyles.filterInput}
-              >
-                <LibIuhMenuItem value="">Tất cả kết quả</LibIuhMenuItem>
-                <LibIuhMenuItem value="success">Thành công</LibIuhMenuItem>
-                <LibIuhMenuItem value="failed">Không khớp</LibIuhMenuItem>
-                <LibIuhMenuItem value="expired">Hết hạn thẻ</LibIuhMenuItem>
-                <LibIuhMenuItem value="spoof">Phát hiện giả mạo</LibIuhMenuItem>
               </LibIuhTextField>
             </LibIuhGrid>
 

@@ -44,6 +44,7 @@ interface ReturnBorrowerListProps {
   search: string;
   onSearchChange: (search: string) => void;
   filter: BorrowerFilter;
+  filterCounts: Record<BorrowerFilter, number>;
   onFilterChange: (filter: BorrowerFilter) => void;
   loading: boolean;
   selectedBorrower: StaffActiveBorrowerSummary | null;
@@ -58,6 +59,7 @@ export default function ReturnBorrowerList({
   search,
   onSearchChange,
   filter,
+  filterCounts,
   onFilterChange,
   loading,
   selectedBorrower,
@@ -68,9 +70,16 @@ export default function ReturnBorrowerList({
     <LibIuhStack spacing={2}>
       <LibIuhDashboardCard>
         <LibIuhStack spacing={2}>
-          <LibIuhFilterTabs value={filter} onChange={value => onFilterChange(value as BorrowerFilter)} options={[
-            { value: "all", label: "Tất cả" }, { value: "overdue", label: "Quá hạn", tone: "error" }, { value: "active", label: "Đúng hạn", tone: "success" },
-          ]} />
+          <LibIuhFilterTabs
+            value={filter}
+            onChange={onFilterChange}
+            label="Lọc tình trạng mượn sách"
+            options={[
+              { value: "all", label: "Tất cả", count: filterCounts.all },
+              { value: "overdue", label: "Quá hạn", count: filterCounts.overdue, tone: "error" },
+              { value: "active", label: "Đúng hạn", count: filterCounts.active, tone: "success" },
+            ]}
+          />
           <LibIuhSearchField
             value={search}
             onChange={onSearchChange}

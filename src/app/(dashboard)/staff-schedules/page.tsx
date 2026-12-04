@@ -3,45 +3,36 @@ import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
 
-import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
-import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhDivider, LibIuhIconButton, LibIuhMenuItem, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhMenuItem, LibIuhStack, LibIuhTextField, LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
+import Link from "next/link";
+import AddIcon from "@mui/icons-material/Add";
+import EditIcon from "@mui/icons-material/EditOutlined";
+import LibIuhSearchField from "@/shared/LibIuhSearchField";
+import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
+import ScheduleCalendar from "@/app/(dashboard)/_components/staff-schedule/ScheduleCalendar";
 import { useState, useMemo } from "react";
-import { LibIuhAlert as Alert, LibIuhBox as Box, LibIuhButton as Button, LibIuhDivider as Divider, LibIuhIconButton as IconButton, LibIuhMenuItem as MenuItem, LibIuhPaper as Paper, LibIuhStack as Stack, LibIuhTextField as TextField, LibIuhToggleButton as ToggleButton, LibIuhToggleButtonGroup as ToggleButtonGroup, LibIuhTooltip as Tooltip, LibIuhTypography as Typography } from "@/shared/primitives";
 import PrevIcon from "@mui/icons-material/ArrowBack";
 import NextIcon from "@mui/icons-material/ArrowForward";
 import TodayIcon from "@mui/icons-material/TodayOutlined";
 import PrintIcon from "@mui/icons-material/PrintOutlined";
-import ActiveIcon from "@mui/icons-material/CheckCircleOutlined";
 import TotalIcon from "@mui/icons-material/AssignmentOutlined";
-import StaffIcon from "@mui/icons-material/PersonOutlined";
 import MapIcon from "@mui/icons-material/PinDropOutlined";
 import HistoryIcon from "@mui/icons-material/HistoryOutlined";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import SettingsIcon from "@mui/icons-material/SettingsOutlined";
 import ScheduleOutlined from "@mui/icons-material/ScheduleOutlined";
 import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
-import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded";
-import ViewModuleRoundedIcon from "@mui/icons-material/ViewModuleRounded";
-import ViewAgendaRoundedIcon from "@mui/icons-material/ViewAgendaRounded";
 import { useAuth } from "@/lib/auth-context";
 import { usePermission } from "@/lib/permission-context";
-import { staggerSx } from "@/lib/useStaggeredAnimation";
-import { useScheduleData, formatDateRange } from "@/hooks/useScheduleData";
+import { useScheduleData, formatDateRange, toDateInput } from "@/hooks/useScheduleData";
 import { useScheduleFilters } from "@/hooks/useScheduleFilters";
 import { useAutoSchedule } from "@/hooks/useAutoSchedule";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { StaffScheduleAssignment } from "@/lib/types";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
-import LibIuhStatCard from "@/shared/LibIuhStatCard";
-import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
-import TimetableGrid from "@/app/(dashboard)/_components/staff-schedule/TimetableGrid";
-import TimetableLegend from "@/app/(dashboard)/_components/staff-schedule/TimetableLegend";
-import DayAgendaView from "@/app/(dashboard)/_components/staff-schedule/DayAgendaView";
 import CopyWeekDialog from "@/app/(dashboard)/_components/staff-schedule/CopyWeekDialog";
 import AssignStaffDialog from "@/app/(dashboard)/_components/staff-schedule/AssignStaffDialog";
-import ScheduleManagementPanel from "@/app/(dashboard)/_components/staff-schedule/ScheduleManagementPanel";
 import AutoScheduleDialog from "@/app/(dashboard)/_components/staff-schedule/AutoScheduleDialog";
 import AuditLogsPanel from "@/app/(dashboard)/_components/staff-schedule/AuditLogsPanel";
 import GeofenceConfigPanel from "@/app/(dashboard)/_components/staff-schedule/GeofenceConfigPanel";
@@ -55,26 +46,12 @@ import useUndo from "@/lib/hooks/useUndo";
 import { useToast } from "@/lib/toast-context";
 import { styled } from "@mui/material/styles";
 
-const iconButtonColorBorderSx = { color: LIB_IUH_COLORS.warning, border: "1px solid rgba(212,175,55,0.4)", "&:hover": { bgcolor: "rgba(212,175,55,0.1)" } } as const;
-const iconButtonColorBorderSx2 = { color: LIB_IUH_LEGACY_COLORS["#D97706"], border: "1px solid rgba(217,119,6,0.3)", "&:hover": { bgcolor: "rgba(217,119,6,0.1)" } } as const;
-const iconButtonColorBorderSx3 = { color: LIB_IUH_LEGACY_COLORS["#EF4444"], border: "1px solid rgba(239,68,68,0.35)", "&:hover": { bgcolor: "rgba(239,68,68,0.1)" } } as const;
 
 const scheduleOutlinedFontSizeSx = { fontSize: 32 } as const;
 const iconButtonBorderBorderColorSx = { border: "1px solid", borderColor: "divider", color: "text.secondary", "&:hover": { bgcolor: "action.hover", color: "primary.main" } } as const;
 const LibIuhIconButtonBorderBorderColor = styled(LibIuhIconButton)(({ theme }) => theme.unstable_sx(iconButtonBorderBorderColorSx)) as typeof LibIuhIconButton;
-const todayIconFontSizeSx = { fontSize: 16 } as const;
-const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 2 } as const;
 const alertBorderRadiusSx = { borderRadius: 2 } as const;
-const boxPxPtSx = { px: 2.5, pt: 2, pb: 1.5 } as const;
-const typographyH6FontWeightSx = { fontWeight: 800 } as const;
-const dividerBorderColorSx = { borderColor: "divider" } as const;
-const boxWidthSx = { width: "100%" } as const;
 
-const STAT_GRADIENT = {
-  total: `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`,
-  active: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)`,
-  staff: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#3B82F6"]} 0%, ${LIB_IUH_LEGACY_COLORS["#1D4ED8"]} 100%)`,
-};
 
 export default function StaffSchedulesPage() {
   const { user } = useAuth();
@@ -89,23 +66,27 @@ export default function StaffSchedulesPage() {
   const canDelete = isAdmin || can("schedules", "delete");
   const canManage = isAdmin || canCreate || canUpdate || canDelete;
 
-  const {
-    staff, zones, shifts, assignments, loading, assignmentsLoading, error, setError,
-    weekStart, days, from, to,
-    goPrevWeek, goNextWeek, goToday, jumpToDate, loadData,
-  } = useScheduleData(canManage);
+  const [viewMode, setViewMode] = useState<"month" | "week">("month");
+  const [month, setMonth] = useState(() => new Date());
+  const [editing, setEditing] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
 
   const {
-    filter, zoneFilter, shiftFilter, staffSearch, myShiftsOnly,
-    setFilter, setZoneFilter, setShiftFilter, setStaffSearch, setMyShiftsOnly,
-    shiftList, filteredAssignments, filteredShifts, weekStats,
+    staff, zones, shifts, assignments, loading, assignmentsLoading, error, setError,
+    days, from, to,
+    goPrevWeek, goNextWeek, goToday, jumpToDate, loadData,
+  } = useScheduleData(canManage, viewMode === "month" ? month : undefined);
+
+  const {
+    filter, zoneFilter, shiftFilter, staffFilter, staffSearch, myShiftsOnly,
+    setFilter, setZoneFilter, setShiftFilter, setStaffFilter, setStaffSearch, setMyShiftsOnly,
+    shiftList, filteredAssignments, filteredShifts,
   } = useScheduleFilters(assignments, shifts, staff, zones, user?.id);
 
   const auto = useAutoSchedule(loadData, setError);
 
-  const [viewMode, setViewMode] = useState<"grid" | "agenda">("grid");
+  const [newAssignment, setNewAssignment] = useState<{ date: string; shiftId: string } | null>(null);
   const [showCopyWeek, setShowCopyWeek] = useState(false);
-  const [showManagement, setShowManagement] = useState(false);
   const [assignDialog, setAssignDialog] = useState<{ date: string; shiftId: string; shiftName: string } | null>(null);
   const [showAuditLogs, setShowAuditLogs] = useState(false);
   const [showGeofence, setShowGeofence] = useState(false);
@@ -113,7 +94,13 @@ export default function StaffSchedulesPage() {
   const [showDeleteWeek, setShowDeleteWeek] = useState(false);
   const [showCheckInMap, setShowCheckInMap] = useState(false);
   const [mapAssignmentId, setMapAssignmentId] = useState<string | null>(null);
-  const [mapZoneName, setMapZoneName] = useState("");  const handleCellClick = (date: string, shiftId: string) => {
+  const [mapZoneName, setMapZoneName] = useState("");
+
+  const handleCellClick = (date: string, shiftId?: string) => {
+    if (!shiftId) {
+      setNewAssignment({ date, shiftId: shiftList[0]?.id || "" });
+      return;
+    }
     const shift = shifts.find((s) => s.id === shiftId);
     setAssignDialog({ date, shiftId, shiftName: shift?.name || "" });
   };
@@ -155,96 +142,142 @@ export default function StaffSchedulesPage() {
     );
   }
 
-  const isCurrentWeek = from === (() => { const d = new Date(); const day = d.getDay() || 7; d.setDate(d.getDate() - day + 1); return d; })().toISOString().slice(0, 10);
+  const visibleMonth = viewMode === "month" ? month : days[3];
+  const today = new Date();
+  const isThisMonth = today.getFullYear() === visibleMonth.getFullYear() && today.getMonth() === visibleMonth.getMonth();
+  const monthTitle = `Tháng ${visibleMonth.getMonth() + 1}, ${visibleMonth.getFullYear()}`;
+  const moveMonth = (step: number) => {
+    const next = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + step, 1);
+    setMonth(next);
+    if (viewMode === "week") jumpToDate(new Date(next.getFullYear(), next.getMonth(), 4));
+  };
+
+  const changeView = (value: "month" | "week") => {
+    if (value === viewMode) return;
+    if (value === "week") {
+      jumpToDate(isThisMonth ? today : new Date(month.getFullYear(), month.getMonth(), 4));
+    } else {
+      setMonth(days[3]);
+    }
+    setViewMode(value);
+  };
 
   const headerActions = (
     <>
-      <LibIuhTooltip title="Tuần trước">
-        <LibIuhIconButtonBorderBorderColor onClick={goPrevWeek} size="small">
-          <PrevIcon fontSize="small" />
-        </LibIuhIconButtonBorderBorderColor>
-      </LibIuhTooltip>
-      <LibIuhButton onClick={goToday} size="small" variant={isCurrentWeek ? "contained" : "outlined"} startIcon={<TodayIcon sx={todayIconFontSizeSx} />}
-        sx={{ borderRadius: 2, fontWeight: 700, fontSize: "0.75rem",
-          ...(isCurrentWeek
-            ? { bgcolor: "primary.main", "&:hover": { bgcolor: "primary.dark" } }
-            : { color: "text.secondary", borderColor: "divider", "&:hover": { borderColor: "primary.main", color: "primary.main" } }
-          ),
-        }}
-      >
-        Hôm nay
-      </LibIuhButton>
-      <LibIuhTooltip title="Tuần sau">
-        <LibIuhIconButtonBorderBorderColor onClick={goNextWeek} size="small">
-          <NextIcon fontSize="small" />
-        </LibIuhIconButtonBorderBorderColor>
-      </LibIuhTooltip>
+      {canUpdate && (
+        <>
+          <LibIuhButton component={Link} href="/staff-schedules/zones" startIcon={<SettingsIcon />} variant="outlined">
+            Khu vực
+          </LibIuhButton>
+          <LibIuhButton component={Link} href="/staff-schedules/shifts" startIcon={<ScheduleOutlined />} variant="outlined">
+            Ca trực
+          </LibIuhButton>
+        </>
+      )}
+      {canUpdate && (
+        <LibIuhButton variant="contained" color="warning" startIcon={<EditIcon />} onClick={() => setEditing(!editing)}>
+          {editing ? "Xong" : "Chỉnh sửa lịch"}
+        </LibIuhButton>
+      )}
       {canCreate && (
-        <LibIuhTooltip title="Gợi ý lịch tự động">
-          <LibIuhIconButton onClick={() => auto.setShowAutoSchedule(true)} size="small" sx={iconButtonColorBorderSx}>
-            <AutoAwesomeIcon fontSize="small" />
-          </LibIuhIconButton>
-        </LibIuhTooltip>
+        <LibIuhButton variant="contained" startIcon={<AddIcon />}
+          onClick={() => handleCellClick(viewMode === "month"
+            ? toDateInput(isThisMonth ? today : new Date(month.getFullYear(), month.getMonth(), 1))
+            : from)}
+          disabled={!shiftList.length || !zones.length}>
+          Thêm mới lịch
+        </LibIuhButton>
       )}
-      {(isAdmin || canUpdate) && (
-        <LibIuhTooltip title="Quản lý ca/khu vực">
-          <LibIuhIconButtonBorderBorderColor onClick={() => setShowManagement(true)} size="small">
-            <SettingsIcon fontSize="small" />
-          </LibIuhIconButtonBorderBorderColor>
-        </LibIuhTooltip>
-      )}
-      {(isAdmin || canCreate) && (
-        <LibIuhTooltip title="Mẫu lịch">
-          <LibIuhIconButtonBorderBorderColor onClick={() => setShowTemplates(true)} size="small">
-            <TotalIcon fontSize="small" />
-          </LibIuhIconButtonBorderBorderColor>
-        </LibIuhTooltip>
-      )}
-      {(isAdmin || canUpdate) && (
-        <LibIuhTooltip title="Geofence">
-          <LibIuhIconButton onClick={() => setShowGeofence(true)} size="small" sx={iconButtonColorBorderSx2}>
-            <MapIcon fontSize="small" />
-          </LibIuhIconButton>
-        </LibIuhTooltip>
-      )}
-      {canManage && (
-        <LibIuhTooltip title="Nhật ký">
-          <LibIuhIconButtonBorderBorderColor onClick={() => setShowAuditLogs(true)} size="small">
-            <HistoryIcon fontSize="small" />
-          </LibIuhIconButtonBorderBorderColor>
-        </LibIuhTooltip>
-      )}
-      {canDelete && (
-        <LibIuhTooltip title="Xóa lịch tuần này">
-          <LibIuhIconButton
-            onClick={() => setShowDeleteWeek(true)}
-            size="small"
-            sx={iconButtonColorBorderSx3}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={18} height={18}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
-          </LibIuhIconButton>
-        </LibIuhTooltip>
-      )}
-      <LibIuhTooltip title="In lịch">
-        <LibIuhIconButtonBorderBorderColor onClick={() => window.print()} size="small">
-          <PrintIcon fontSize="small" />
-        </LibIuhIconButtonBorderBorderColor>
-      </LibIuhTooltip>
+      <LibIuhMoreActions label="Thao tác lịch trực" actions={[
+        { key: "today", label: "Hôm nay", icon: <TodayIcon />, onClick: () => { goToday(); setMonth(new Date()); } },
+        { key: "filters", label: "Bộ lọc", onClick: () => setShowFilters(!showFilters) },
+        { key: "auto", label: "Gợi ý lịch tự động", icon: <AutoAwesomeIcon />, hidden: !canCreate, onClick: () => auto.setShowAutoSchedule(true) },
+        { key: "templates", label: "Mẫu lịch", icon: <TotalIcon />, hidden: !canCreate, onClick: () => setShowTemplates(true) },
+        { key: "copy", label: "Sao chép tuần", icon: <ContentCopyRoundedIcon />, hidden: !canCreate || viewMode !== "week", onClick: () => setShowCopyWeek(true) },
+        { key: "geofence", label: "Geofence", icon: <MapIcon />, hidden: !canUpdate, onClick: () => setShowGeofence(true) },
+        { key: "audit", label: "Nhật ký", icon: <HistoryIcon />, hidden: !canManage, onClick: () => setShowAuditLogs(true) },
+        { key: "delete", label: "Xóa lịch tuần này", danger: true, hidden: !canDelete || viewMode !== "week", onClick: () => setShowDeleteWeek(true) },
+        { key: "print", label: "In lịch", icon: <PrintIcon />, onClick: () => window.print() },
+      ]} />
     </>
   );
 
   return (
     <LibIuhStack spacing={3}>
       <LibIuhPageHeader
-        title="Lịch trực theo tuần"
-        subtitle={formatDateRange(days)}
-        icon={ScheduleOutlined}
+        title={monthTitle}
+        breadcrumbLabel="Lịch trực"
         onRefresh={loadData}
-        actions={headerActions}
+        actions={(
+          <>
+            <LibIuhIconButton aria-label="Tháng trước" onClick={() => moveMonth(-1)} size="small"><PrevIcon fontSize="small" /></LibIuhIconButton>
+            <LibIuhIconButton aria-label="Tháng sau" onClick={() => moveMonth(1)} size="small"><NextIcon fontSize="small" /></LibIuhIconButton>
+            {headerActions}
+          </>
+        )}
       />
 <LibIuhPageBody>
+
+      {mapAssignmentId && (
+        <CheckInMapModal open={showCheckInMap} onClose={() => setShowCheckInMap(false)} assignmentId={mapAssignmentId} zoneName={mapZoneName} onSuccess={loadData} />
+      )}
+
+      <LibIuhStack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+        <LibIuhSearchField value={staffSearch} onChange={setStaffSearch} placeholder="Tìm kiếm theo tên hoặc từ khóa" />
+        <LibIuhTextField
+          select size="small" value={staffFilter} onChange={(event) => setStaffFilter(event.target.value)}
+          slotProps={{ select: { displayEmpty: true, inputProps: { "aria-label": "Tên thủ thư" } } }}
+          sx={{ width: { xs: "100%", sm: 300 }, "& .MuiInputBase-root": { minHeight: 48 } }}
+        >
+          <LibIuhMenuItem value="">Tên thủ thư</LibIuhMenuItem>
+          {staff.map((person) => <LibIuhMenuItem key={person.id} value={person.id}>{person.fullName || person.email}</LibIuhMenuItem>)}
+        </LibIuhTextField>
+      </LibIuhStack>
+
+      {showFilters && (
+      <ScheduleFilterBar
+        filter={filter}
+        setFilter={setFilter}
+        zoneFilter={zoneFilter}
+        setZoneFilter={setZoneFilter}
+        shiftFilter={shiftFilter}
+        setShiftFilter={setShiftFilter}
+        myShiftsOnly={myShiftsOnly}
+        setMyShiftsOnly={setMyShiftsOnly}
+        zones={zones}
+        shiftList={shiftList}
+      />
+      )}
+
+      {error ? (
+        <LibIuhAlert severity="error" onClose={() => setError(null)} sx={alertBorderRadiusSx}>{error}</LibIuhAlert>
+      ) : null}
+
+      <LibIuhStack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 1 }}>
+        <LibIuhStack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+          <LibIuhIconButtonBorderBorderColor aria-label="Kỳ trước" size="small" onClick={viewMode === "month" ? () => moveMonth(-1) : goPrevWeek}><PrevIcon fontSize="small" /></LibIuhIconButtonBorderBorderColor>
+          <LibIuhTypography variant="h6">{viewMode === "month" ? `Tháng ${month.getMonth() + 1}` : formatDateRange(days)}</LibIuhTypography>
+          <LibIuhIconButtonBorderBorderColor aria-label="Kỳ sau" size="small" onClick={viewMode === "month" ? () => moveMonth(1) : goNextWeek}><NextIcon fontSize="small" /></LibIuhIconButtonBorderBorderColor>
+        </LibIuhStack>
+        <LibIuhToggleButtonGroup exclusive value={viewMode} size="small" aria-label="Chế độ hiển thị lịch"
+          onChange={(_, value) => { if (value) changeView(value); }}>
+          <LibIuhToggleButton value="month">Tháng</LibIuhToggleButton>
+          <LibIuhToggleButton value="week">Tuần</LibIuhToggleButton>
+        </LibIuhToggleButtonGroup>
+      </LibIuhStack>
+
+      <LibIuhLoadingOverlay loading={loading || !!assignmentsLoading} message="Đang tải lịch trực...">
+        <ScheduleCalendar
+          month={viewMode === "month" ? month : undefined}
+          days={days}
+          shifts={filteredShifts}
+          zones={zones}
+          assignments={filteredAssignmentsWithUndo}
+          statusFilter={filter}
+          onAdd={canCreate && (editing || !canUpdate) ? handleCellClick : undefined}
+          onDelete={canDelete && (editing || !canUpdate) ? handleDeleteAssignment : undefined}
+        />
+      </LibIuhLoadingOverlay>
 
       <MyShiftPanel
         onChanged={canManage ? loadData : undefined}
@@ -255,79 +288,34 @@ export default function StaffSchedulesPage() {
         }}
       />
 
-      {mapAssignmentId && (
-        <CheckInMapModal open={showCheckInMap} onClose={() => setShowCheckInMap(false)} assignmentId={mapAssignmentId} zoneName={mapZoneName} onSuccess={loadData} />
-      )}
-
-      <LibIuhBox sx={boxLayoutSx}>
-        {[
-          { key: "total", label: "Tổng ca tuần", value: weekStats.total, icon: TotalIcon, gradient: STAT_GRADIENT.total, pct: 100 },
-          { key: "active", label: "Đang trực", value: weekStats.active, icon: ActiveIcon, gradient: STAT_GRADIENT.active, pct: weekStats.total ? (weekStats.active / weekStats.total) * 100 : 0 },
-          { key: "staff", label: "Nhân viên", value: weekStats.staffCount, icon: StaffIcon, gradient: STAT_GRADIENT.staff, pct: 100 },
-        ].map((s, idx) => (
-          <LibIuhStatCard key={s.key} label={s.label} value={s.value} icon={s.icon} gradient={s.gradient} pct={s.pct} index={idx} />
-        ))}
-      </LibIuhBox>
-
-      <ScheduleFilterBar
-        filter={filter}
-        setFilter={setFilter}
-        zoneFilter={zoneFilter}
-        setZoneFilter={setZoneFilter}
-        shiftFilter={shiftFilter}
-        setShiftFilter={setShiftFilter}
-        staffSearch={staffSearch}
-        setStaffSearch={setStaffSearch}
-        myShiftsOnly={myShiftsOnly}
-        setMyShiftsOnly={setMyShiftsOnly}
-        zones={zones}
-        shiftList={shiftList}
-      />
-
-      {error ? (
-        <LibIuhAlert severity="error" onClose={() => setError(null)} sx={alertBorderRadiusSx}>{error}</LibIuhAlert>
-      ) : null}
-
-      <LibIuhLoadingOverlay loading={loading} message="Đang tải lịch trực...">
-        <LibIuhPaper
-          variant="outlined"
-          sx={{
-            borderRadius: 1,
-            bgcolor: "background.paper",
-            borderColor: "divider",
-            overflow: "hidden",
-            height: "auto",
-            display: "block",
-            boxShadow: (theme) =>
-              theme.palette.mode === "dark"
-                ? "0 4px 20px rgba(0, 0, 0, 0.25)"
-                : "0 2px 10px rgba(0, 0, 0, 0.03)",
-          }}
-        >
-          <Box sx={boxPxPtSx}>
-            <Typography variant="h6" sx={typographyH6FontWeightSx}>
-              Bảng phân công trực theo tuần
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              {formatDateRange(days)}
-            </Typography>
-          </Box>
-          <Divider sx={dividerBorderColorSx} />
-          <Box sx={boxWidthSx}>
-            <TimetableGrid
-              days={days} shifts={filteredShifts} assignments={filteredAssignmentsWithUndo}
-              filter={filter} isAdmin={canManage}
-              onCellClick={canCreate ? handleCellClick : undefined}
-              onDeleteAssignment={canDelete ? handleDeleteAssignment : undefined}
-            />
-          </Box>
-          <Divider sx={dividerBorderColorSx} />
-          <Box sx={{ p: { xs: 1.5, sm: 2 }, bgcolor: (theme) => theme.palette.mode === "dark" ? "rgba(15, 23, 42, 0.4)" : "rgba(248, 250, 252, 0.6)" }}>
-            <TimetableLegend />
-          </Box>
-        </LibIuhPaper>
-      </LibIuhLoadingOverlay>
-
+      <LibIuhDialog open={!!newAssignment} onClose={() => setNewAssignment(null)} fullWidth maxWidth="xs">
+        <LibIuhDialogTitle>Thêm mới lịch</LibIuhDialogTitle>
+        {newAssignment && (
+          <>
+            <LibIuhDialogContent dividers>
+              <LibIuhStack spacing={2}>
+                <LibIuhTextField label="Ngày trực" type="date" value={newAssignment.date}
+                  slotProps={{ inputLabel: { shrink: true } }}
+                  onChange={(event) => setNewAssignment({ ...newAssignment, date: event.target.value })} />
+                <LibIuhTextField label="Ca trực" select value={newAssignment.shiftId}
+                  onChange={(event) => setNewAssignment({ ...newAssignment, shiftId: event.target.value })}>
+                  {shiftList.map((shift) => <LibIuhMenuItem key={shift.id} value={shift.id}>{shift.name}</LibIuhMenuItem>)}
+                </LibIuhTextField>
+              </LibIuhStack>
+            </LibIuhDialogContent>
+            <LibIuhDialogActions>
+              <LibIuhButton onClick={() => setNewAssignment(null)}>Hủy</LibIuhButton>
+              <LibIuhButton variant="contained" disabled={!newAssignment.date || !newAssignment.shiftId}
+                onClick={() => {
+                  handleCellClick(newAssignment.date, newAssignment.shiftId);
+                  setNewAssignment(null);
+                }}>
+                Tiếp tục
+              </LibIuhButton>
+            </LibIuhDialogActions>
+          </>
+        )}
+      </LibIuhDialog>
       <AssignStaffDialog
         open={!!assignDialog} date={assignDialog?.date || ""} shiftId={assignDialog?.shiftId || ""} shiftName={assignDialog?.shiftName || ""}
         shifts={shiftList} zones={zones} staff={staff}
@@ -337,7 +325,6 @@ export default function StaffSchedulesPage() {
         onAssigned={() => { setAssignDialog(null); loadData(); }}
       />
 
-      <ScheduleManagementPanel open={showManagement} onClose={() => setShowManagement(false)} zones={zones} shifts={shiftList} onUpdate={loadData} />
       <AuditLogsPanel open={showAuditLogs} onClose={() => setShowAuditLogs(false)} />
       <GeofenceConfigPanel open={showGeofence} onClose={() => setShowGeofence(false)} zones={zones} onUpdated={loadData} />
       <TemplateManagementPanel open={showTemplates} onClose={() => setShowTemplates(false)} zones={zones} shifts={shifts} staff={staff} onUpdated={loadData} />

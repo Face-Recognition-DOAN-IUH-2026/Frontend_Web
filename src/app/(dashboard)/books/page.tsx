@@ -14,7 +14,7 @@ import InventoryIcon from "@mui/icons-material/Inventory2Outlined";
 import LibIuhStatCard from "@/shared/LibIuhStatCard";
 import BookIcon from "@mui/icons-material/MenuBookOutlined";
 import DeleteIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import DescriptionIcon from "@mui/icons-material/DescriptionOutlined";
+import FileDownloadIcon from "@mui/icons-material/FileDownloadOutlined";
 import TableChartIcon from "@mui/icons-material/TableChartOutlined";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScannerOutlined";
 import UploadIcon from "@mui/icons-material/UploadFileOutlined";
@@ -381,14 +381,6 @@ export default function BooksPage() {
         actions={
           <>
             <LibIuhButton variant="contained" color="primary" data-appearance="solid" disabled={!canCreateBook} onClick={() => router.push("/books/new")} startIcon={<AddOutlinedIcon />}>Thêm mới đầu sách</LibIuhButton>
-            <LibIuhTooltip title="Tải mẫu">
-              <LibIuhOutlinedActionButton
-                onClick={() => api.downloadBookTemplate()}
-                size="small"
->
-                <DescriptionIcon fontSize="small" />
-              </LibIuhOutlinedActionButton>
-            </LibIuhTooltip>
             <LibIuhTooltip title={!canReadBook ? getPermissionDeniedReason("books", "read") : "Xuất Excel"}>
               <span>
                 <LibIuhOutlinedActionButton
@@ -461,30 +453,42 @@ export default function BooksPage() {
             spacing={1.5}
             data-book-slot="filterLayout"
 >
-            <LibIuhSearchField
-              value={searchQuery}
-              onChange={setSearchQuery}
-              placeholder="Tìm kiếm sách theo ISBN, tên, tác giả..."
-              className="LibIuhBookManagement-search"
-            />
+            <LibIuhStack direction="row" spacing={1} sx={{ flex: 1, minWidth: 0, alignItems: "center" }}>
+              <LibIuhBox sx={{ flex: 1, minWidth: 0 }}>
+                <LibIuhSearchField
+                  value={searchQuery}
+                  onChange={setSearchQuery}
+                  placeholder="Tìm kiếm sách theo ISBN, tên, tác giả..."
+                  className="LibIuhBookManagement-search"
+                />
+              </LibIuhBox>
+              <LibIuhMoreActions
+                label="Thao tác khác"
+                actions={[
+                  {
+                    key: "download-template",
+                    label: "Tải file mẫu",
+                    icon: <FileDownloadIcon />,
+                    onClick: async () => {
+                      try {
+                        await api.downloadBookTemplate();
+                      } catch (error) {
+                        toast.error(getErrorMessage(error) || "Không thể tải file mẫu");
+                      }
+                    },
+                  },
+                  {
+                    key: "import-excel",
+                    label: "Import Excel",
+                    icon: <UploadIcon />,
+                    disabled: !canCreateBook,
+                    onClick: () => setImportChoiceOpen(true),
+                  },
+                ]}
+              />
+            </LibIuhStack>
             <LibIuhStack direction="row" spacing={1} data-book-slot="toolbar">
               <input ref={fileInputRef} type="file" accept=".xlsx,.xls" hidden onChange={handleFileChange} />
-              <LibIuhTooltip title={!canCreateBook ? getPermissionDeniedReason("books", "create") : ""}>
-                <span>
-                  <LibIuhButton
-                    variant="contained"
-                    disabled={!canCreateBook}
-                    startIcon={<UploadIcon />}
-                    onClick={() => {
-                      if (!canCreateBook) return;
-                      setImportChoiceOpen(true);
-                    }}
-                    data-book-slot="fullWidthButton"
->
-                    Nhập Excel
-                  </LibIuhButton>
-                </span>
-              </LibIuhTooltip>
               <LibIuhTooltip title={!canCreateBook ? getPermissionDeniedReason("books", "create") : ""}>
                 <span>
                   <LibIuhButton

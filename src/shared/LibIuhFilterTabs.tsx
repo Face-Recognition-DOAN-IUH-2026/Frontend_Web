@@ -7,8 +7,8 @@ import { LIB_IUH_COLORS as C } from "@/constants/colors";
 
 const boxLayoutSx = { display: "inline-flex", alignItems: "center", gap: 1, whiteSpace: "nowrap" } as const;
 
-export interface LibIuhFilterOption {
-  value: string;
+export interface LibIuhFilterOption<Value extends string = string> {
+  value: Value;
   label: ReactNode;
   count?: number;
   tone?: "primary" | "success" | "warning" | "error";
@@ -20,7 +20,7 @@ const LibIuhFilterRoot = styled(LibIuhTabs)(({ theme }) => ({
   "& .MuiTabs-indicator": { height: 2, backgroundColor: theme.palette.text.secondary },
 }));
 const LibIuhFilterTab = styled(LibIuhTab)(({ theme }) => ({
-  "&&&&": { flex: 1, minWidth: 0, minHeight: 52, padding: "9px 16px", fontSize: 16, fontWeight: 600,
+  "&&&&": { flex: 1, minWidth: "max-content", minHeight: 52, padding: "9px 16px", fontSize: 16, fontWeight: 600,
     lineHeight: "24px", letterSpacing: "0.4px", color: theme.palette.text.primary },
   [theme.breakpoints.down("sm")]: { "&&&&": { flex: "0 0 auto", minWidth: "max-content" } },
 }));
@@ -32,12 +32,12 @@ const LibIuhFilterCount = styled("span")(({ theme }) => ({
   '&[data-tone="warning"]': { backgroundColor: theme.palette.mode === "dark" ? C.darkBorder : C.warningLight, color: C.warning },
   '&[data-tone="error"]': { backgroundColor: theme.palette.mode === "dark" ? C.darkBorder : C.errorLight, color: C.error },
 }));
-export default function LibIuhFilterTabs({
+export default function LibIuhFilterTabs<Value extends string>({
   value, onChange, options, label = "Lọc dữ liệu", uppercase = true,
-}: { value: string; onChange: (value: string) => void; options: LibIuhFilterOption[]; label?: string; uppercase?: boolean }) {
+}: { value: Value; onChange: (value: Value) => void; options: readonly LibIuhFilterOption<Value>[]; label?: string; uppercase?: boolean }) {
   const id = useId();
-  return <LibIuhFilterRoot value={value} onChange={(_, next: string) => onChange(next)}
-    variant="scrollable" scrollButtons={false} aria-label={label}>
+  return <LibIuhFilterRoot value={value} onChange={(_, next: Value) => onChange(next)}
+    variant="scrollable" scrollButtons="auto" aria-label={label}>
     {options.map(option => <LibIuhFilterTab key={option.value} value={option.value} disabled={option.disabled}
       id={id + "-" + option.value} sx={{ "&&&&&": { textTransform: uppercase ? "uppercase" : "none", fontWeight: uppercase ? 600 : 500, letterSpacing: uppercase ? "0.4px" : 0 } }}
       label={<LibIuhBox component="span" sx={boxLayoutSx}>

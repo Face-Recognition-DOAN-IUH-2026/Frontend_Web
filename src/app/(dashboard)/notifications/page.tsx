@@ -1,10 +1,11 @@
 "use client";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
 
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
-import { LibIuhAvatar, LibIuhBadge, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDivider, LibIuhIconButton, LibIuhInputAdornment, LibIuhList, LibIuhPagination, LibIuhPaper, LibIuhSkeleton, LibIuhStack, LibIuhTab, LibIuhTabs, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhStartAlignedStack, LibIuhFlexibleBox } from "@/shared/primitives";
+import { LibIuhAvatar, LibIuhBadge, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDivider, LibIuhIconButton, LibIuhInputAdornment, LibIuhList, LibIuhPagination, LibIuhPaper, LibIuhSkeleton, LibIuhStack, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhStartAlignedStack, LibIuhFlexibleBox } from "@/shared/primitives";
 import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { alpha, useTheme } from "@mui/material";
@@ -80,28 +81,6 @@ const boxLayoutSx = {
 } as const;
 const typographyCaptionFontWeightDisplaySx = { fontWeight: 600, display: "block" } as const;
 const typographyH6FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.1 } as const;
-const tabsScrollableMinHeightSx = {
-  minHeight: 40,
-  "& .MuiTabs-indicator": {
-    height: 3,
-    borderRadius: "3px 3px 0 0",
-  },
-  "& .MuiTab-root": {
-    minHeight: 40,
-    textTransform: "none",
-    fontWeight: 700,
-    fontSize: "0.82rem",
-    px: 1.75,
-    py: 0.5,
-    borderRadius: 1.5,
-    transition: "all 0.15s ease",
-  },
-} as const;
-const chipHeightFontSizeSx = {
-  height: 18,
-  fontSize: "0.68rem",
-  fontWeight: 700,
-} as const;
 const boxWidthSx = { width: { xs: "100%", md: 280 } } as const;
 const searchOutlinedIconColorSx = { color: "text.secondary" } as const;
 const boxPSx = { p: { xs: 1.5, sm: 2.5 } } as const;
@@ -908,62 +887,25 @@ export default function NotificationsPage() {
             borderColor: "divider",
             bgcolor: isDark ? alpha(LIB_IUH_COLORS.white, 0.02) : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
             display: "flex",
-            flexDirection: { xs: "column", md: "row" },
+            flexDirection: "column",
             gap: 1.5,
-            alignItems: { xs: "stretch", md: "center" },
-            justifyContent: "space-between",
           }}
         >
-          {/* Segmented Category Tabs */}
-          <LibIuhTabs
+          <LibIuhFilterTabs
             value={activeTab}
-            onChange={(_, val) => {
-              setActiveTab(val);
+            onChange={(value) => {
+              setActiveTab(value);
               setPage(1);
             }}
-            variant="scrollable"
-            scrollButtons="auto"
-            sx={tabsScrollableMinHeightSx}
-          >
-            <LibIuhTab
-              value="all"
-              label={
-                <LibIuhCenteredStack direction="row" spacing={0.75}>
-                  <span>Tất cả</span>
-                  <LibIuhChip
-                    size="small"
-                    label={total}
-                    sx={{
-                      height: 18,
-                      fontSize: "0.68rem",
-                      fontWeight: 700,
-                      bgcolor: activeTab === "all" ? alpha(LIB_IUH_LEGACY_COLORS["#2563EB"], 0.15) : (isDark ? alpha(LIB_IUH_COLORS.white, 0.08) : LIB_IUH_LEGACY_COLORS["#E2E8F0"]),
-                      color: activeTab === "all" ? "primary.main" : "text.secondary",
-                    }}
-                  />
-                </LibIuhCenteredStack>
-              }
-            />
-            <LibIuhTab
-              value="unread"
-              label={
-                <LibIuhCenteredStack direction="row" spacing={0.75}>
-                  <span>Chưa đọc</span>
-                  {unreadCount > 0 && (
-                    <LibIuhChip
-                      size="small"
-                      label={unreadCount}
-                      color="error"
-                      sx={chipHeightFontSizeSx}
-                    />
-                  )}
-                </LibIuhCenteredStack>
-              }
-            />
-            <LibIuhTab value="borrow" label="Mượn & Trả" />
-            <LibIuhTab value="schedule" label="Lịch trực" />
-            <LibIuhTab value="system" label="Hệ thống & An ninh" />
-          </LibIuhTabs>
+            label="Lọc thông báo"
+            options={[
+              { value: "all", label: "Tất cả", count: activeTab !== "unread" ? total : undefined },
+              { value: "unread", label: "Chưa đọc", count: unreadCount, tone: "error" },
+              { value: "borrow", label: "Mượn & Trả" },
+              { value: "schedule", label: "Lịch trực" },
+              { value: "system", label: "Hệ thống & An ninh" },
+            ]}
+          />
 
           {/* Quick Search Field */}
           <LibIuhBox sx={boxWidthSx}>

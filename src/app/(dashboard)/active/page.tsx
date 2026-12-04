@@ -1,4 +1,5 @@
 "use client";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
@@ -114,7 +115,6 @@ const textFieldMinWidthSx = {
 } as const;
 const dividerMySx = { my: 0.25 } as const;
 const stackAlignItemsFlexWrapSx2 = { alignItems: "center", flexWrap: "wrap", gap: 0.75 } as const;
-const typographyCaptionFontWeightColorSx2 = { fontWeight: 700, color: "text.secondary", mr: 0.5 } as const;
 const buttonTextTransformFontSizeSx = { textTransform: "none", fontSize: "0.75rem", color: "text.secondary" } as const;
 const boxLayoutSx = { width: 64, height: 64, borderRadius: 1, display: "flex", alignItems: "center", justifyContent: "center", bgcolor: "rgba(0,0,0,0.04)", color: "text.disabled", mb: 1 } as const;
 const menuBookOutlinedIconFontSizeSx = { fontSize: 32 } as const;
@@ -799,42 +799,19 @@ export default function ActivePage() {
 
         <LibIuhDivider sx={dividerMySx} />
 
-        {/* Bộ lọc Pills theo Thời gian lưu lại */}
+        <LibIuhFilterTabs
+          value={durationFilter}
+          onChange={setDurationFilter}
+          label="Lọc theo thời gian lưu lại"
+          options={[
+            { value: "all", label: "Tất cả", count: patrons.length },
+            { value: "under_1h", label: "< 1 giờ", count: patrons.filter((p) => (Date.now() - new Date(p.entered_at).getTime()) < 3600000).length },
+            { value: "1_to_4h", label: "1 - 4 giờ", count: patrons.filter((p) => { const m = (Date.now() - new Date(p.entered_at).getTime()) / 60000; return m >= 60 && m < 240; }).length },
+            { value: "4_to_8h", label: "4 - 8 giờ", count: patrons.filter((p) => { const m = (Date.now() - new Date(p.entered_at).getTime()) / 60000; return m >= 240 && m < 480; }).length },
+            { value: "over_8h", label: "> 8 giờ ⚠", count: stalePatrons.length, tone: "error" },
+          ]}
+        />
         <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsFlexWrapSx2}>
-          <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx2}>
-            Thời gian:
-          </LibIuhTypography>
-
-          {[
-            { key: "all", label: "Tất cả", count: patrons.length },
-            { key: "under_1h", label: "< 1 giờ", count: patrons.filter((p) => (Date.now() - new Date(p.entered_at).getTime()) < 3600000).length },
-            { key: "1_to_4h", label: "1 - 4 giờ", count: patrons.filter((p) => { const m = (Date.now() - new Date(p.entered_at).getTime()) / 60000; return m >= 60 && m < 240; }).length },
-            { key: "4_to_8h", label: "4 - 8 giờ", count: patrons.filter((p) => { const m = (Date.now() - new Date(p.entered_at).getTime()) / 60000; return m >= 240 && m < 480; }).length },
-            { key: "over_8h", label: "> 8 giờ ⚠", count: stalePatrons.length, highlight: stalePatrons.length > 0 },
-          ].map((pill) => {
-            const isSelected = durationFilter === pill.key;
-            return (
-              <LibIuhChip
-                key={pill.key}
-                clickable
-                onClick={() => setDurationFilter(pill.key as DurationFilter)}
-                label={`${pill.label} (${pill.count})`}
-                color={isSelected ? "primary" : pill.highlight ? "error" : "default"}
-                variant={isSelected ? "filled" : "outlined"}
-                sx={{
-                  fontWeight: 700,
-                  fontSize: "0.75rem",
-                  height: 28,
-                  borderRadius: "20px",
-                  ...(isSelected && {
-                    bgcolor: LIB_IUH_COLORS.primary,
-                    "&:hover": { bgcolor: LIB_IUH_COLORS.primaryDark },
-                  }),
-                }}
-              />
-            );
-          })}
-
           {(search || durationFilter !== "all" || cameraFilter !== "all" || sortBy !== "newest") && (
             <LibIuhButton
               size="small"

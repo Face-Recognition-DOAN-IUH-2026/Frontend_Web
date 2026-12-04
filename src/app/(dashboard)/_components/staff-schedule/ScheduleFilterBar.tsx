@@ -1,7 +1,8 @@
 "use client";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 
 
-import { LibIuhInputAdornment, LibIuhMenuItem, LibIuhToggleButton, LibIuhTooltip } from "@/shared/primitives";
+import { LibIuhInputAdornment, LibIuhMenuItem, LibIuhTooltip } from "@/shared/primitives";
 import {
   LibIuhFilterBarSurface,
   LibIuhFilterBarLayout,
@@ -10,7 +11,6 @@ import {
   LibIuhFilterBarHeadingIconBox,
   LibIuhFilterBarHeadingIcon,
   LibIuhFilterBarHeadingText,
-  LibIuhFilterBarStatusGroup,
   LibIuhFilterBarDivider,
   LibIuhFilterBarFieldGroup,
   LibIuhFilterBarWideField,
@@ -82,6 +82,7 @@ export default function ScheduleFilterBar({
     <LibIuhFilterBarSurface
       variant="outlined"
     >
+      <LibIuhFilterTabs value={filter} onChange={setFilter} options={STATUS_FILTERS} label="Lọc trạng thái ca trực" />
       <LibIuhFilterBarLayout
         direction={{ xs: "column", lg: "row" }}
         spacing={2}
@@ -102,20 +103,6 @@ export default function ScheduleFilterBar({
             </LibIuhFilterBarHeadingText>
           </LibIuhFilterBarHeading>
 
-          <LibIuhFilterBarStatusGroup
-            value={filter}
-            exclusive
-            onChange={(_, val) => {
-              if (val) setFilter(val);
-            }}
-            size="small"
-          >
-            {STATUS_FILTERS.map((f) => (
-              <LibIuhToggleButton key={f.value} value={f.value}>
-                {f.label}
-              </LibIuhToggleButton>
-            ))}
-          </LibIuhFilterBarStatusGroup>
           {setMyShiftsOnly && (
             <LibIuhFilterBarResetButton
               aria-pressed={myShiftsOnly}

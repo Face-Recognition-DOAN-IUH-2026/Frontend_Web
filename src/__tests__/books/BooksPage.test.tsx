@@ -186,12 +186,13 @@ describe("BooksPage", () => {
     });
   });
 
-  it("renders download template button", async () => {
+  it("downloads the template from the more actions menu", async () => {
     render(<BooksPage />);
 
-    await waitFor(() => {
-      expect(screen.getByLabelText("Tải mẫu")).toBeInTheDocument();
-    });
+    await userEvent.click(await screen.findByRole("button", { name: "Thao tác khác" }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Tải file mẫu" }));
+
+    expect(mockApi.downloadBookTemplate).toHaveBeenCalledTimes(1);
   });
 
   it("renders export excel button", async () => {
@@ -249,15 +250,11 @@ describe("BooksPage", () => {
     expect(screen.queryByText("Chọn phương thức nhập dữ liệu Excel")).not.toBeInTheDocument();
   });
 
-  it("opens import choice modal when clicking 'Nhập Excel' button", async () => {
+  it("opens the import choice modal from the more actions menu", async () => {
     render(<BooksPage />);
 
-    await waitFor(() => {
-      expect(screen.getByText("Nhập Excel")).toBeInTheDocument();
-    });
-
-    const importButton = screen.getByRole("button", { name: /nhập excel/i });
-    await userEvent.click(importButton);
+    await userEvent.click(await screen.findByRole("button", { name: "Thao tác khác" }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Import Excel" }));
 
     await waitFor(() => {
       expect(screen.getByText("Chọn phương thức nhập dữ liệu Excel")).toBeInTheDocument();

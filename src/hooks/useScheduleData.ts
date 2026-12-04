@@ -93,7 +93,7 @@ export const fetchScheduleData = async (from: string, to: string, isAdmin: boole
   }
 };
 
-export function useScheduleData(canViewAllOverride?: boolean): ScheduleData {
+export function useScheduleData(canViewAllOverride?: boolean, calendarMonth?: Date): ScheduleData {
   const { user } = useAuth();
   const { can } = usePermission();
   const isAdmin = user?.role === "admin";
@@ -157,9 +157,14 @@ export function useScheduleData(canViewAllOverride?: boolean): ScheduleData {
     }
   );
 
-  // 4. Assignments for selected week (dynamic, keepPreviousData preserves UI during week changes)
+  const monthStart = calendarMonth && new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), 1);
+  const monthEnd = calendarMonth && new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 0);
+  const assignmentFrom = monthStart ? toDateInput(monthStart) : from;
+  const assignmentTo = monthEnd ? toDateInput(monthEnd) : to;
+
+  // Load assignments for the visible calendar range.
   const assignmentKey = isStaff
-    ? ["schedule:assignments", from, to, canManageAll ? "all" : "my"]
+    ? ["schedule:assignments", assignmentFrom, assignmentTo, canManageAll ? "all" : "my"]
     : null;
 
   const {
@@ -171,10 +176,10 @@ export function useScheduleData(canViewAllOverride?: boolean): ScheduleData {
     assignmentKey,
     async () => {
       if (canManageAll) {
-        const res = await api.getScheduleAssignments({ from, to });
+        const res = await api.getScheduleAssignments({ from: assignmentFrom, to: assignmentTo });
         return res.items;
       } else {
-        const res = await api.getMySchedules({ from, to });
+        const res = await api.getMySchedules({ from: assignmentFrom, to: assignmentTo });
         return res.items;
       }
     },

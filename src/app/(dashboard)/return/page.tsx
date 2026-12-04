@@ -1,16 +1,14 @@
 "use client";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
 
-import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
-import { LibIuhAlert, LibIuhAlertTitle, LibIuhBadge, LibIuhBox, LibIuhButton, LibIuhGrid, LibIuhPaper, LibIuhStack, LibIuhTab, LibIuhTabs, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
+import { LIB_IUH_COLORS } from "@/constants/colors";
+import { LibIuhAlert, LibIuhAlertTitle, LibIuhBadge, LibIuhButton, LibIuhGrid, LibIuhStack, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LibIuhSlide as Slide } from "@/shared/primitives";
 import ReturnIcon from "@mui/icons-material/AssignmentReturnOutlined";
-import AssignmentReturnIcon from "@mui/icons-material/AssignmentReturnOutlined";
-import ReceiptLongIcon from "@mui/icons-material/ReceiptLongOutlined";
-import QrCode2Icon from "@mui/icons-material/QrCode2Outlined";
 import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { slideInRight } from "@/lib/animations";
@@ -36,69 +34,6 @@ import {
   PendingPaymentOrders,
 } from "@/app/(dashboard)/_components/return";
 
-const tabsPxMinHeightSx = {
-  px: 2,
-  minHeight: 52,
-  overflow: "visible",
-  "& .MuiTabs-scroller": {
-    overflow: "visible !important",
-  },
-  "& .MuiTabs-indicator": {
-    bgcolor: LIB_IUH_COLORS.primary,
-    height: 3,
-    borderRadius: "3px 3px 0 0",
-  },
-  "& .MuiTab-root": {
-    textTransform: "none",
-    fontWeight: 700,
-    fontSize: "0.95rem",
-    minHeight: 52,
-    py: 1.25,
-    px: 2.5,
-    overflow: "visible",
-    color: "text.secondary",
-    transition: "all 0.2s ease-in-out",
-    "&:hover": {
-      color: LIB_IUH_COLORS.primary,
-      bgcolor: "rgba(48, 79, 254, 0.04)",
-    },
-    "&.Mui-selected": {
-      color: LIB_IUH_COLORS.primary,
-      fontWeight: 700,
-      "& .MuiSvgIcon-root": {
-        color: LIB_IUH_COLORS.primary,
-      },
-    },
-  },
-} as const;
-const boxLayoutSx2 = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  bgcolor: LIB_IUH_COLORS.primary,
-  color: LIB_IUH_COLORS.white,
-  fontSize: "0.72rem",
-  fontWeight: 700,
-  height: 18,
-  minWidth: 18,
-  px: 0.6,
-  borderRadius: "9px",
-  boxShadow: "0 2px 4px rgba(48, 79, 254, 0.25)",
-} as const;
-const boxLayoutSx3 = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  bgcolor: LIB_IUH_LEGACY_COLORS["#E65100"],
-  color: LIB_IUH_COLORS.white,
-  fontSize: "0.72rem",
-  fontWeight: 700,
-  height: 18,
-  minWidth: 18,
-  px: 0.6,
-  borderRadius: "9px",
-  boxShadow: "0 2px 4px rgba(230, 81, 0, 0.25)",
-} as const;
 const buttonContainedColorFontWeightSx = {
   color: "error.main",
   fontWeight: 700,
@@ -112,13 +47,6 @@ const buttonOutlinedColorBorderColorSx = {
   borderColor: "divider",
   "&:hover": { borderColor: "primary.main", bgcolor: "action.hover" },
 } as const;
-const paperOutlinedBorderRadiusBgcolorSx = {
-  borderRadius: 2,
-  bgcolor: "background.paper",
-  overflow: "visible",
-} as const;
-const assignmentReturnIconFontSizeSx = { fontSize: 20 } as const;
-const boxLayoutSx = { display: "inline-flex", alignItems: "center", gap: 0.75 } as const;
 const alertFilledBorderRadiusAlignItemsSx = {
   borderRadius: 2,
   alignItems: "center",
@@ -162,7 +90,7 @@ export default function ReturnPage() {
   const [qrSourceItem, setQrSourceItem] = useState<any | null>(null);
   const [qrOrder, setQrOrder] = useState<PaymentOrderResponse | null>(null);
   const [qrPatronInfo, setQrPatronInfo] = useState<{ name?: string; studentCode?: string }>({});
-  const [activeTab, setActiveTab] = useState<number>(0);
+  const [activeTab, setActiveTab] = useState<"counter" | "fines" | "payments">("counter");
 
   const showNotice = useCallback((type: "success" | "warning" | "error" | "info", msg: string, _duration?: number) => {
     toast(msg, type);
@@ -245,18 +173,19 @@ export default function ReturnPage() {
     }
   }, [selectedStudentCode, loadPatronDetail]);
 
-  const filteredBorrowers = useMemo(() => {
+  const searchedBorrowers = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return borrowers.filter((borrower) => {
-      const matchesSearch = !q
-        || borrower.patron.student_code.toLowerCase().includes(q)
-        || (borrower.patron.full_name || "").toLowerCase().includes(q);
-      const matchesFilter = filter === "all"
-        || (filter === "overdue" && borrower.overdue_count > 0)
-        || (filter === "active" && borrower.overdue_count === 0);
-      return matchesSearch && matchesFilter;
-    });
-  }, [borrowers, filter, search]);
+    return borrowers.filter((borrower) =>
+      !q || borrower.patron.student_code.toLowerCase().includes(q)
+        || (borrower.patron.full_name || "").toLowerCase().includes(q),
+    );
+  }, [borrowers, search]);
+
+  const borrowerGroups = useMemo(() => ({
+    all: searchedBorrowers,
+    overdue: searchedBorrowers.filter((borrower) => borrower.overdue_count > 0),
+    active: searchedBorrowers.filter((borrower) => borrower.overdue_count === 0),
+  }), [searchedBorrowers]);
 
   const totals = useMemo(() => ({
     borrowers: borrowers.length,
@@ -455,65 +384,28 @@ export default function ReturnPage() {
         </Slide>
       ) : null}
 
-      {/* Thanh Tabs phân chia chức năng: Quầy trả sách | Sổ nợ | Đơn SePay */}
-      <LibIuhPaper
-        elevation={0}
-        variant="outlined"
-        sx={paperOutlinedBorderRadiusBgcolorSx}
-      >
-        <LibIuhTabs
-          value={activeTab}
-          onChange={(_, val) => setActiveTab(val)}
-          sx={tabsPxMinHeightSx}
-        >
-          <LibIuhTab
-            icon={<AssignmentReturnIcon sx={assignmentReturnIconFontSizeSx} />}
-            iconPosition="start"
-            label="Quầy trả sách"
-          />
-          <LibIuhTab
-            icon={<ReceiptLongIcon sx={assignmentReturnIconFontSizeSx} />}
-            iconPosition="start"
-            label={
-              <LibIuhBox sx={boxLayoutSx}>
-                <span>Sổ nợ phí phạt</span>
-                {unpaidFines.length > 0 && (
-                  <LibIuhBox
-                    component="span"
-                    sx={boxLayoutSx2}
-                  >
-                    {unpaidFines.length > 99 ? "99+" : unpaidFines.length}
-                  </LibIuhBox>
-                )}
-              </LibIuhBox>
-            }
-          />
-          <LibIuhTab
-            icon={<QrCode2Icon sx={assignmentReturnIconFontSizeSx} />}
-            iconPosition="start"
-            label={
-              <LibIuhBox sx={boxLayoutSx}>
-                <span>Đơn SePay chờ đối soát</span>
-                {pendingOrders.length > 0 && (
-                  <LibIuhBox
-                    component="span"
-                    sx={boxLayoutSx3}
-                  >
-                    {pendingOrders.length > 99 ? "99+" : pendingOrders.length}
-                  </LibIuhBox>
-                )}
-              </LibIuhBox>
-            }
-          />
-        </LibIuhTabs>
-      </LibIuhPaper>
+      <LibIuhFilterTabs
+        value={activeTab}
+        onChange={setActiveTab}
+        label="Chức năng quầy trả sách"
+        options={[
+          { value: "counter", label: "Quầy trả sách" },
+          { value: "fines", label: "Sổ nợ phí phạt", count: unpaidFines.length, tone: "error" },
+          { value: "payments", label: "Đơn SePay chờ đối soát", count: pendingOrders.length, tone: "warning" },
+        ]}
+      />
 
       {/* TAB 0: QUẦY TRẢ SÁCH (Check-in) */}
-      {activeTab === 0 && (
+      {activeTab === "counter" && (
         <LibIuhGrid container spacing={2}>
           <LibIuhGrid size={{ xs: 12, md: 5, lg: 4 }}>
             <ReturnBorrowerList
-              filteredBorrowers={filteredBorrowers}
+              filteredBorrowers={borrowerGroups[filter]}
+              filterCounts={{
+                all: borrowerGroups.all.length,
+                overdue: borrowerGroups.overdue.length,
+                active: borrowerGroups.active.length,
+              }}
               selectedStudentCode={selectedStudentCode}
               onSelectBorrower={setSelectedStudentCode}
               search={search}
@@ -585,7 +477,7 @@ export default function ReturnPage() {
       )}
 
       {/* TAB 1: SỔ NỢ PHÍ PHẠT TOÀN THƯ VIỆN */}
-      {activeTab === 1 && (
+      {activeTab === "fines" && (
         <FinesLedger
           items={unpaidFines}
           payingFineId={payingFineId}
@@ -597,7 +489,7 @@ export default function ReturnPage() {
       )}
 
       {/* TAB 2: ĐƠN SEPAY CHỜ XỬ LÝ / ĐỐI SOÁT */}
-      {activeTab === 2 && (
+      {activeTab === "payments" && (
         <PendingPaymentOrders
           items={pendingOrders}
           loading={loadingPending}

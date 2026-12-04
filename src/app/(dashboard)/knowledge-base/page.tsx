@@ -1,4 +1,5 @@
 "use client";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
 
@@ -76,8 +77,6 @@ const boxMtPtSx = { mt: 3, pt: 2, borderTop: 1, borderColor: "divider" } as cons
 const stackAlignItemsJustifyContentSx = { alignItems: { sm: "center" }, justifyContent: "space-between" } as const;
 const typographyCaptionFontWeightDisplaySx = { fontWeight: 700, display: "block", mb: 0.5 } as const;
 const boxPtBorderTopSx = { pt: 1, borderTop: 1, borderColor: "divider" } as const;
-const tabsMinHeightSx = { minHeight: 36 } as const;
-const tabMinHeightPySx = { minHeight: 36, py: 0.5, textTransform: "none" } as const;
 const textFieldWidthSx = { width: 220 } as const;
 const searchOutlinedIconFontSizeColorSx = { fontSize: 18, color: "text.secondary" } as const;
 const linearProgressMbSx = { mb: 2 } as const;
@@ -678,19 +677,6 @@ export default function KnowledgeBasePage() {
         subtitle={`Hiển thị ${filteredDocuments.length} / ${documents.length} tài liệu đã vector hóa`}
         actions={
           <LibIuhCenteredStack direction="row" spacing={1.5}>
-            {/* Audience filter tabs */}
-            <LibIuhTabs
-              value={audienceFilter}
-              onChange={(_, val) => setAudienceFilter(val)}
-              textColor="primary"
-              indicatorColor="primary"
-              sx={tabsMinHeightSx}
-            >
-              <LibIuhTab value="all" label="Tất cả" sx={tabMinHeightPySx} />
-              <LibIuhTab value="public" label="Công khai" sx={tabMinHeightPySx} />
-              <LibIuhTab value="staff_only" label="Nội bộ" sx={tabMinHeightPySx} />
-            </LibIuhTabs>
-
             {/* Search Input */}
             <LibIuhTextField
               size="small"
@@ -712,6 +698,17 @@ export default function KnowledgeBasePage() {
         }
       >
         {loading && <LibIuhLinearProgress sx={linearProgressMbSx} />}
+
+        <LibIuhFilterTabs
+          value={audienceFilter}
+          onChange={setAudienceFilter}
+          label="Lọc quyền xem tài liệu"
+          options={[
+            { value: "all", label: "Tất cả", count: documents.length },
+            { value: "public", label: "Công khai", count: documents.filter((doc) => doc.audience === "public").length },
+            { value: "staff_only", label: "Nội bộ", count: documents.filter((doc) => doc.audience === "staff_only").length },
+          ]}
+        />
 
         {filteredDocuments.length === 0 && !loading ? (
           <LibIuhEmptyState

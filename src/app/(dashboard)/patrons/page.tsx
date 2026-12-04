@@ -1,4 +1,9 @@
 "use client";
+import LibIuhFilterTabs, { type LibIuhFilterOption } from "@/shared/LibIuhFilterTabs";
+import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
+import LibIuhSearchField from "@/shared/LibIuhSearchField";
+import FileDownloadIcon from "@mui/icons-material/FileDownloadOutlined";
+import FileUploadIcon from "@mui/icons-material/FileUploadOutlined";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import { collectTablePages } from "@/lib/table-collections";
 
@@ -23,8 +28,6 @@ import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import LibIuhConfirmDialog from "@/shared/LibIuhConfirmDialog";
-import PatronStatCards from "@/app/(dashboard)/_components/ui/PatronStatCards";
-import PatronToolbar from "@/app/(dashboard)/_components/ui/PatronToolbar";
 import PatronListView from "@/app/(dashboard)/_components/ui/PatronListView";
 import PatronImportWizard from "@/app/(dashboard)/_components/ui/PatronImportWizard";
 import CreatePatronDialog from "@/app/(dashboard)/_components/ui/CreatePatronDialog";
@@ -32,13 +35,13 @@ import type { PatronCreate, PatronPublic, PatronUpdate } from "@/lib/types";
 import { LibIuhOtpPinInput } from "@/shared";
 
 const buttonContainedBgcolorFontWeightSx = {
-    bgcolor: LIB_IUH_COLORS.primary,
-    fontWeight: 700,
-    borderRadius: 2,
-    textTransform: "none",
-    boxShadow: "0 2px 8px rgba(48, 79, 254, 0.25)",
-    "&:hover": { bgcolor: LIB_IUH_COLORS.primaryDark },
-  } as const;
+  bgcolor: LIB_IUH_COLORS.primary,
+  fontWeight: 700,
+  borderRadius: 2,
+  textTransform: "none",
+  boxShadow: "0 2px 8px rgba(48, 79, 254, 0.25)",
+  "&:hover": { bgcolor: LIB_IUH_COLORS.primaryDark },
+} as const;
 
 const peopleIconFontSizeSx = { fontSize: 32 } as const;
 const boxWidthDisplaySx = { width: { xs: "100vw", sm: 440 }, display: "flex", flexDirection: "column", height: "100%" } as const;
@@ -110,15 +113,30 @@ export default function PatronsPage() {
 
   useEffect(() => { load(); }, [load]);
 
-  const filtered = useMemo(() => {
-    let list = patrons;
-    if (filter === "active") list = list.filter((p) => p.status === "active");
-    else if (filter === "inactive") list = list.filter((p) => p.status === "inactive");
-    else if (filter === "expired") list = list.filter((p) => !!p.membership_expiry && new Date(p.membership_expiry) < new Date());
-    else if (filter === "deleted") list = list.filter((p) => p.status === "deleted");
-    else if (filter === "has_face") list = list.filter((p) => p.has_face);
-    else if (filter === "no_face") list = list.filter((p) => !p.has_face);
-    return list;
+  const { filtered, filterOptions } = useMemo(() => {
+    const now = new Date();
+    const groups: Record<FilterValue, PatronPublic[]> = {
+      all: patrons,
+      active: patrons.filter((patron) => patron.status === "active"),
+      inactive: patrons.filter((patron) => patron.status === "inactive"),
+      expired: patrons.filter((patron) => !!patron.membership_expiry && new Date(patron.membership_expiry) < now),
+      has_face: patrons.filter((patron) => patron.has_face),
+      no_face: patrons.filter((patron) => !patron.has_face),
+      deleted: patrons.filter((patron) => patron.status === "deleted"),
+    };
+    const options: LibIuhFilterOption<FilterValue>[] = [
+      { value: "all", label: "Tất cả" },
+      { value: "active", label: "Hoạt động", tone: "success" },
+      { value: "inactive", label: "Tạm khóa", tone: "warning" },
+      { value: "expired", label: "Hết hạn", tone: "warning" },
+      { value: "has_face", label: "Có khuôn mặt", tone: "success" },
+      { value: "no_face", label: "Chưa có khuôn mặt", tone: "warning" },
+      { value: "deleted", label: "Đã xóa", tone: "error" },
+    ];
+    return {
+      filtered: groups[filter],
+      filterOptions: options.map((option) => ({ ...option, count: groups[option.value].length })),
+    };
   }, [patrons, filter]);
 
   const openEdit = (patron: PatronPublic) => {
@@ -223,214 +241,230 @@ export default function PatronsPage() {
         title="Danh sách độc giả"
         icon={PeopleIcon}
         statBadges={statBadges}
-        onRefresh={load}
         actions={
           canCreatePatron ? (
             <LibIuhButton variant="contained" color="primary" data-appearance="solid" size="small" startIcon={<PersonAddOutlinedIcon />} onClick={() => setShowCreate(true)} sx={buttonContainedBgcolorFontWeightSx}
-            >Th?m m?i độc giả</LibIuhButton>
+            >Thêm mới độc giả</LibIuhButton>
           ) : null
         }
       />
-<LibIuhPageBody>
+      <LibIuhPageBody>
 
-      <PatronStatCards
-        patrons={patrons}
-        selectedFilter={filter}
-        onSelectFilter={setFilter}
-      />
+        <LibIuhFilterTabs value={filter} onChange={setFilter} options={filterOptions} label="Lọc trạng thái bạn đọc" />
 
-      <PatronToolbar
-        query={query}
-        onQueryChange={setQuery}
-        filter={filter}
-        onFilterChange={setFilter}
-        onImportExcel={() => setShowImport(true)}
-        onDownloadTemplate={handleDownloadTemplate}
-        onCreatePatron={() => setShowCreate(true)}
-      />
+        <LibIuhCenteredStack direction="row" spacing={1}>
+          <LibIuhSearchField
+            value={query}
+            onChange={setQuery}
+            placeholder="Tìm theo tên, MSSV, mã thẻ..."
+          />
+          <LibIuhTooltip title={canCreatePatron ? "Thao tác khác" : getPermissionDeniedReason("patrons", "create")}>
+            <span>
+              <LibIuhMoreActions
+                label="Thao tác khác"
+                actions={[
+                  {
+                    key: "download-template",
+                    label: "Tải file mẫu",
+                    icon: <FileDownloadIcon />,
+                    onClick: handleDownloadTemplate,
+                    disabled: !canCreatePatron,
+                  },
+                  {
+                    key: "import-excel",
+                    label: "Import Excel",
+                    icon: <FileUploadIcon />,
+                    onClick: () => setShowImport(true),
+                    disabled: !canCreatePatron,
+                  },
+                ]}
+              />
+            </span>
+          </LibIuhTooltip>
+        </LibIuhCenteredStack>
 
-      {loading && filtered.length === 0 ? (
-        <LibIuhLoadingOverlay loading message="Đang tải danh sách độc giả..." />
-      ) : filtered.length === 0 ? (
-        <LibIuhEmptyState
-          icon={<PeopleIcon sx={peopleIconFontSizeSx} />}
-          title="Không tìm thấy độc giả nào"
-          action={<LibIuhButton size="small" onClick={() => { setQuery(""); setFilter("all"); }}>Xóa bộ lọc</LibIuhButton>}
-        />
-      ) : (
-        <PatronListView
-          patrons={filtered}
-          onEdit={openEdit}
-          onRenew={(p) => { setRenewTarget(p); setRenewMonths(12); }}
-          onDelete={(p) => { setDeleteTarget(p); setDeleteConfirmText(""); }}
-          onRestore={(p) => { setRestoreTarget(p); setRestoreConfirmText(""); }}
-        />
-      )}
+        {loading && filtered.length === 0 ? (
+          <LibIuhLoadingOverlay loading message="Đang tải danh sách độc giả..." />
+        ) : filtered.length === 0 ? (
+          <LibIuhEmptyState
+            icon={<PeopleIcon sx={peopleIconFontSizeSx} />}
+            title="Không tìm thấy độc giả nào"
+            action={<LibIuhButton size="small" onClick={() => { setQuery(""); setFilter("all"); }}>Xóa bộ lọc</LibIuhButton>}
+          />
+        ) : (
+          <PatronListView
+            patrons={filtered}
+            onEdit={openEdit}
+            onRenew={(p) => { setRenewTarget(p); setRenewMonths(12); }}
+            onDelete={(p) => { setDeleteTarget(p); setDeleteConfirmText(""); }}
+            onRestore={(p) => { setRestoreTarget(p); setRestoreConfirmText(""); }}
+          />
+        )}
 
-      <PatronImportWizard open={showImport} onClose={() => setShowImport(false)} onSuccess={load} />
-      <CreatePatronDialog open={showCreate} onClose={() => setShowCreate(false)} onSuccess={load} />
+        <PatronImportWizard open={showImport} onClose={() => setShowImport(false)} onSuccess={load} />
+        <CreatePatronDialog open={showCreate} onClose={() => setShowCreate(false)} onSuccess={load} />
 
-      <LibIuhDrawer
-        anchor="right"
-        open={!!editTarget}
-        onClose={() => { if (!editSaving) setEditTarget(null); }}
-        slotProps={{ backdrop: { invisible: true } }}
-      >
-        <LibIuhBox sx={boxWidthDisplaySx}>
-          <LibIuhStack direction="row" sx={stackAlignItemsJustifyContentSx}>
-            <LibIuhBoldText variant="h6">Sửa độc giả</LibIuhBoldText>
-            <LibIuhIconButton onClick={() => setEditTarget(null)}><CloseIcon /></LibIuhIconButton>
-          </LibIuhStack>
-
-          {editTarget ? (
-            <LibIuhStack spacing={2.5} sx={stackFlexOverflowSx}>
-              <LibIuhCenteredStack direction="row" spacing={2}>
-                <LibIuhAvatar sx={{ width: 48, height: 48, bgcolor: STAT_GRADIENT.total, fontWeight: 700 }}>
-                  {initials(editTarget.full_name)}
-                </LibIuhAvatar>
-                <LibIuhBox>
-                  <LibIuhBoldText>{editTarget.full_name}</LibIuhBoldText>
-                  <LibIuhMonospaceText variant="body2" color="text.secondary">
-                    {editTarget.student_code}
-                  </LibIuhMonospaceText>
-                </LibIuhBox>
-              </LibIuhCenteredStack>
-
-              <LibIuhTextField label="Họ tên" value={editForm.full_name || ""} onChange={(e) => setEditForm({ ...editForm, full_name: e.target.value })} fullWidth />
-              <LibIuhTextField label="Lớp" value={editForm.class_name || ""} onChange={(e) => setEditForm({ ...editForm, class_name: e.target.value })} fullWidth />
-              <LibIuhTextField label="Khóa học" value={editForm.course || ""} onChange={(e) => setEditForm({ ...editForm, course: e.target.value })} fullWidth />
-              <LibIuhTextField label="HKTT" value={editForm.permanent_address || ""} onChange={(e) => setEditForm({ ...editForm, permanent_address: e.target.value })} fullWidth multiline rows={2} />
-              <LibIuhTextField label="CMND/CCCD" value={editForm.identity_number || ""} onChange={(e) => setEditForm({ ...editForm, identity_number: e.target.value })} fullWidth />
-              <LibIuhTextField label="Email" value={editForm.email || ""} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} fullWidth />
-              <LibIuhTextField label="SĐT" value={editForm.phone || ""} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })} fullWidth />
-              <LibIuhTextField label="Hạn thẻ" type="date" value={editForm.membership_expiry || ""} onChange={(e) => setEditForm({ ...editForm, membership_expiry: e.target.value })} slotProps={{ inputLabel: { shrink: true } }} fullWidth />
-              <LibIuhTextField select label="Trạng thái" value={editForm.status || "active"} onChange={(e) => setEditForm({ ...editForm, status: e.target.value })} fullWidth>
-                <LibIuhMenuItem value="active">Hoạt động</LibIuhMenuItem>
-                <LibIuhMenuItem value="inactive">Tạm khóa</LibIuhMenuItem>
-              </LibIuhTextField>
+        <LibIuhDrawer
+          anchor="right"
+          open={!!editTarget}
+          onClose={() => { if (!editSaving) setEditTarget(null); }}
+          slotProps={{ backdrop: { invisible: true } }}
+        >
+          <LibIuhBox sx={boxWidthDisplaySx}>
+            <LibIuhStack direction="row" sx={stackAlignItemsJustifyContentSx}>
+              <LibIuhBoldText variant="h6">Sửa độc giả</LibIuhBoldText>
+              <LibIuhIconButton onClick={() => setEditTarget(null)}><CloseIcon /></LibIuhIconButton>
             </LibIuhStack>
-          ) : null}
 
-          <LibIuhStack direction="row" spacing={1.5} sx={stackPxPySx}>
-            <LibIuhButton fullWidth variant="outlined" onClick={() => setEditTarget(null)} disabled={editSaving}>Hủy</LibIuhButton>
+            {editTarget ? (
+              <LibIuhStack spacing={2.5} sx={stackFlexOverflowSx}>
+                <LibIuhCenteredStack direction="row" spacing={2}>
+                  <LibIuhAvatar sx={{ width: 48, height: 48, bgcolor: STAT_GRADIENT.total, fontWeight: 700 }}>
+                    {initials(editTarget.full_name)}
+                  </LibIuhAvatar>
+                  <LibIuhBox>
+                    <LibIuhBoldText>{editTarget.full_name}</LibIuhBoldText>
+                    <LibIuhMonospaceText variant="body2" color="text.secondary">
+                      {editTarget.student_code}
+                    </LibIuhMonospaceText>
+                  </LibIuhBox>
+                </LibIuhCenteredStack>
+
+                <LibIuhTextField label="Họ tên" value={editForm.full_name || ""} onChange={(e) => setEditForm({ ...editForm, full_name: e.target.value })} fullWidth />
+                <LibIuhTextField label="Lớp" value={editForm.class_name || ""} onChange={(e) => setEditForm({ ...editForm, class_name: e.target.value })} fullWidth />
+                <LibIuhTextField label="Khóa học" value={editForm.course || ""} onChange={(e) => setEditForm({ ...editForm, course: e.target.value })} fullWidth />
+                <LibIuhTextField label="HKTT" value={editForm.permanent_address || ""} onChange={(e) => setEditForm({ ...editForm, permanent_address: e.target.value })} fullWidth multiline rows={2} />
+                <LibIuhTextField label="CMND/CCCD" value={editForm.identity_number || ""} onChange={(e) => setEditForm({ ...editForm, identity_number: e.target.value })} fullWidth />
+                <LibIuhTextField label="Email" value={editForm.email || ""} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} fullWidth />
+                <LibIuhTextField label="SĐT" value={editForm.phone || ""} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })} fullWidth />
+                <LibIuhTextField label="Hạn thẻ" type="date" value={editForm.membership_expiry || ""} onChange={(e) => setEditForm({ ...editForm, membership_expiry: e.target.value })} slotProps={{ inputLabel: { shrink: true } }} fullWidth />
+                <LibIuhTextField select label="Trạng thái" value={editForm.status || "active"} onChange={(e) => setEditForm({ ...editForm, status: e.target.value })} fullWidth>
+                  <LibIuhMenuItem value="active">Hoạt động</LibIuhMenuItem>
+                  <LibIuhMenuItem value="inactive">Tạm khóa</LibIuhMenuItem>
+                </LibIuhTextField>
+              </LibIuhStack>
+            ) : null}
+
+            <LibIuhStack direction="row" spacing={1.5} sx={stackPxPySx}>
+              <LibIuhButton fullWidth variant="outlined" onClick={() => setEditTarget(null)} disabled={editSaving}>Hủy</LibIuhButton>
+              <LibIuhTooltip title={!canUpdatePatron ? getPermissionDeniedReason("patrons", "update") : ""}>
+                <span className="w-full">
+                  <LibIuhButton fullWidth variant="contained" onClick={handleEdit} disabled={editSaving || !canUpdatePatron}>
+                    {editSaving ? <LibIuhCircularProgress size={20} /> : "Lưu thay đổi"}
+                  </LibIuhButton>
+                </span>
+              </LibIuhTooltip>
+            </LibIuhStack>
+          </LibIuhBox>
+        </LibIuhDrawer>
+
+        <LibIuhDialog open={!!renewTarget} onClose={() => { setRenewTarget(null); setRenewMonths(12); }}>
+          <LibIuhDialogTitle>Gia hạn thẻ độc giả</LibIuhDialogTitle>
+          <LibIuhDialogContent>
+            <LibIuhStack spacing={2}>
+              <LibIuhTypography>
+                Gia hạn thẻ cho <strong>{renewTarget?.full_name}</strong> ({renewTarget?.student_code})
+              </LibIuhTypography>
+              <LibIuhTypography variant="body2" color="text.secondary">
+                Hạn hiện tại: {renewTarget?.membership_expiry}
+              </LibIuhTypography>
+              <LibIuhTextField
+                select
+                label="Gia hạn thêm"
+                value={renewMonths}
+                onChange={(e) => setRenewMonths(Number(e.target.value))}
+                fullWidth
+              >
+                <LibIuhMenuItem value={1}>1 tháng</LibIuhMenuItem>
+                <LibIuhMenuItem value={3}>3 tháng</LibIuhMenuItem>
+                <LibIuhMenuItem value={6}>6 tháng</LibIuhMenuItem>
+                <LibIuhMenuItem value={12}>1 năm</LibIuhMenuItem>
+                <LibIuhMenuItem value={24}>2 năm</LibIuhMenuItem>
+              </LibIuhTextField>
+              <LibIuhSemiboldText variant="body2" color="primary.main">
+                Hạn mới: {(() => {
+                  const d = new Date(renewTarget?.membership_expiry || Date.now());
+                  if (d < new Date()) d.setTime(Date.now());
+                  d.setMonth(d.getMonth() + renewMonths);
+                  return d.toISOString().split("T")[0];
+                })()}
+              </LibIuhSemiboldText>
+            </LibIuhStack>
+          </LibIuhDialogContent>
+          <LibIuhDialogActions>
+            <LibIuhButton onClick={() => { setRenewTarget(null); setRenewMonths(12); }} color="inherit">Hủy</LibIuhButton>
             <LibIuhTooltip title={!canUpdatePatron ? getPermissionDeniedReason("patrons", "update") : ""}>
-              <span className="w-full">
-                <LibIuhButton fullWidth variant="contained" onClick={handleEdit} disabled={editSaving || !canUpdatePatron}>
-                  {editSaving ? <LibIuhCircularProgress size={20} /> : "Lưu thay đổi"}
+              <span>
+                <LibIuhButton variant="contained" onClick={handleRenew} disabled={!canUpdatePatron}>Gia hạn</LibIuhButton>
+              </span>
+            </LibIuhTooltip>
+          </LibIuhDialogActions>
+        </LibIuhDialog>
+
+        <LibIuhDialog open={!!deleteTarget} onClose={() => { setDeleteTarget(null); setDeleteConfirmText(""); }}>
+          <LibIuhDialogTitle>Xóa độc giả?</LibIuhDialogTitle>
+          <LibIuhDialogContent>
+            <LibIuhStack spacing={2}>
+              <LibIuhTypography>
+                Xóa <strong>{deleteTarget?.full_name}</strong>? Thao tác này sẽ xóa dữ liệu liên quan và không thể hoàn tác từ giao diện.
+              </LibIuhTypography>
+              <LibIuhTypography variant="body2" color="text.secondary">
+                Nhập <strong>XÓA</strong> để xác nhận:
+              </LibIuhTypography>
+              <LibIuhTextField
+                value={deleteConfirmText}
+                onChange={(e) => setDeleteConfirmText(e.target.value)}
+                placeholder="Nhập XÓA"
+                size="small"
+                autoFocus
+                fullWidth
+              />
+            </LibIuhStack>
+          </LibIuhDialogContent>
+          <LibIuhDialogActions>
+            <LibIuhButton onClick={() => { setDeleteTarget(null); setDeleteConfirmText(""); }} color="inherit">Hủy</LibIuhButton>
+            <LibIuhTooltip title={!canDeletePatron ? getPermissionDeniedReason("patrons", "delete") : ""}>
+              <span>
+                <LibIuhButton color="error" variant="contained" onClick={handleDelete} disabled={deleteConfirmText !== "XÓA" || !canDeletePatron}>
+                  Xóa vĩnh viễn
                 </LibIuhButton>
               </span>
             </LibIuhTooltip>
-          </LibIuhStack>
-        </LibIuhBox>
-      </LibIuhDrawer>
+          </LibIuhDialogActions>
+        </LibIuhDialog>
 
-      <LibIuhDialog open={!!renewTarget} onClose={() => { setRenewTarget(null); setRenewMonths(12); }}>
-        <LibIuhDialogTitle>Gia hạn thẻ độc giả</LibIuhDialogTitle>
-        <LibIuhDialogContent>
-          <LibIuhStack spacing={2}>
-            <LibIuhTypography>
-              Gia hạn thẻ cho <strong>{renewTarget?.full_name}</strong> ({renewTarget?.student_code})
-            </LibIuhTypography>
-            <LibIuhTypography variant="body2" color="text.secondary">
-              Hạn hiện tại: {renewTarget?.membership_expiry}
-            </LibIuhTypography>
-            <LibIuhTextField
-              select
-              label="Gia hạn thêm"
-              value={renewMonths}
-              onChange={(e) => setRenewMonths(Number(e.target.value))}
-              fullWidth
-            >
-              <LibIuhMenuItem value={1}>1 tháng</LibIuhMenuItem>
-              <LibIuhMenuItem value={3}>3 tháng</LibIuhMenuItem>
-              <LibIuhMenuItem value={6}>6 tháng</LibIuhMenuItem>
-              <LibIuhMenuItem value={12}>1 năm</LibIuhMenuItem>
-              <LibIuhMenuItem value={24}>2 năm</LibIuhMenuItem>
-            </LibIuhTextField>
-            <LibIuhSemiboldText variant="body2" color="primary.main">
-              Hạn mới: {(() => {
-                const d = new Date(renewTarget?.membership_expiry || Date.now());
-                if (d < new Date()) d.setTime(Date.now());
-                d.setMonth(d.getMonth() + renewMonths);
-                return d.toISOString().split("T")[0];
-              })()}
-            </LibIuhSemiboldText>
-          </LibIuhStack>
-        </LibIuhDialogContent>
-        <LibIuhDialogActions>
-          <LibIuhButton onClick={() => { setRenewTarget(null); setRenewMonths(12); }} color="inherit">Hủy</LibIuhButton>
-          <LibIuhTooltip title={!canUpdatePatron ? getPermissionDeniedReason("patrons", "update") : ""}>
-            <span>
-              <LibIuhButton variant="contained" onClick={handleRenew} disabled={!canUpdatePatron}>Gia hạn</LibIuhButton>
-            </span>
-          </LibIuhTooltip>
-        </LibIuhDialogActions>
-      </LibIuhDialog>
-
-      <LibIuhDialog open={!!deleteTarget} onClose={() => { setDeleteTarget(null); setDeleteConfirmText(""); }}>
-        <LibIuhDialogTitle>Xóa độc giả?</LibIuhDialogTitle>
-        <LibIuhDialogContent>
-          <LibIuhStack spacing={2}>
-            <LibIuhTypography>
-              Xóa <strong>{deleteTarget?.full_name}</strong>? Thao tác này sẽ xóa dữ liệu liên quan và không thể hoàn tác từ giao diện.
-            </LibIuhTypography>
-            <LibIuhTypography variant="body2" color="text.secondary">
-              Nhập <strong>XÓA</strong> để xác nhận:
-            </LibIuhTypography>
-            <LibIuhTextField
-              value={deleteConfirmText}
-              onChange={(e) => setDeleteConfirmText(e.target.value)}
-              placeholder="Nhập XÓA"
-              size="small"
-              autoFocus
-              fullWidth
-            />
-          </LibIuhStack>
-        </LibIuhDialogContent>
-        <LibIuhDialogActions>
-          <LibIuhButton onClick={() => { setDeleteTarget(null); setDeleteConfirmText(""); }} color="inherit">Hủy</LibIuhButton>
-          <LibIuhTooltip title={!canDeletePatron ? getPermissionDeniedReason("patrons", "delete") : ""}>
-            <span>
-              <LibIuhButton color="error" variant="contained" onClick={handleDelete} disabled={deleteConfirmText !== "XÓA" || !canDeletePatron}>
-                Xóa vĩnh viễn
-              </LibIuhButton>
-            </span>
-          </LibIuhTooltip>
-        </LibIuhDialogActions>
-      </LibIuhDialog>
-
-      <LibIuhDialog open={!!restoreTarget} onClose={() => { setRestoreTarget(null); setRestoreConfirmText(""); }}>
-        <LibIuhDialogTitle>Khôi phục độc giả?</LibIuhDialogTitle>
-        <LibIuhDialogContent>
-          <LibIuhStack spacing={2}>
-            <LibIuhTypography>
-              Khôi phục <strong>{restoreTarget?.full_name}</strong>? Nếu thẻ đã hết hạn, hạn thẻ sẽ được tự động gia hạn 1 năm.
-            </LibIuhTypography>
-            <LibIuhTypography variant="body2" color="text.secondary">
-              Nhập <strong>KHÔI PHỤC</strong> để xác nhận:
-            </LibIuhTypography>
-            <LibIuhTextField
-              value={restoreConfirmText}
-              onChange={(e) => setRestoreConfirmText(e.target.value)}
-              placeholder="Nhập KHÔI PHỤC"
-              size="small"
-              autoFocus
-              fullWidth
-            />
-          </LibIuhStack>
-        </LibIuhDialogContent>
-        <LibIuhDialogActions>
-          <LibIuhButton onClick={() => { setRestoreTarget(null); setRestoreConfirmText(""); }} color="inherit">Hủy</LibIuhButton>
-          <LibIuhTooltip title={!canUpdatePatron ? getPermissionDeniedReason("patrons", "update") : ""}>
-            <span>
-              <LibIuhButton color="success" variant="contained" onClick={handleRestore} disabled={restoreConfirmText !== "KHÔI PHỤC" || !canUpdatePatron}>
-                Khôi phục
-              </LibIuhButton>
-            </span>
-          </LibIuhTooltip>
-        </LibIuhDialogActions>
-      </LibIuhDialog>
-    </LibIuhPageBody>
-</LibIuhStack>
+        <LibIuhDialog open={!!restoreTarget} onClose={() => { setRestoreTarget(null); setRestoreConfirmText(""); }}>
+          <LibIuhDialogTitle>Khôi phục độc giả?</LibIuhDialogTitle>
+          <LibIuhDialogContent>
+            <LibIuhStack spacing={2}>
+              <LibIuhTypography>
+                Khôi phục <strong>{restoreTarget?.full_name}</strong>? Nếu thẻ đã hết hạn, hạn thẻ sẽ được tự động gia hạn 1 năm.
+              </LibIuhTypography>
+              <LibIuhTypography variant="body2" color="text.secondary">
+                Nhập <strong>KHÔI PHỤC</strong> để xác nhận:
+              </LibIuhTypography>
+              <LibIuhTextField
+                value={restoreConfirmText}
+                onChange={(e) => setRestoreConfirmText(e.target.value)}
+                placeholder="Nhập KHÔI PHỤC"
+                size="small"
+                autoFocus
+                fullWidth
+              />
+            </LibIuhStack>
+          </LibIuhDialogContent>
+          <LibIuhDialogActions>
+            <LibIuhButton onClick={() => { setRestoreTarget(null); setRestoreConfirmText(""); }} color="inherit">Hủy</LibIuhButton>
+            <LibIuhTooltip title={!canUpdatePatron ? getPermissionDeniedReason("patrons", "update") : ""}>
+              <span>
+                <LibIuhButton color="success" variant="contained" onClick={handleRestore} disabled={restoreConfirmText !== "KHÔI PHỤC" || !canUpdatePatron}>
+                  Khôi phục
+                </LibIuhButton>
+              </span>
+            </LibIuhTooltip>
+          </LibIuhDialogActions>
+        </LibIuhDialog>
+      </LibIuhPageBody>
+    </LibIuhStack>
   );
 }

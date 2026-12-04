@@ -1,4 +1,5 @@
 "use client";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 
 
 
@@ -68,7 +69,6 @@ const typographySubtitle2FontWeightMbSx = { fontWeight: 700, mb: 1 } as const;
 const boxLayoutSx2 = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 1.5, width: "100%" } as const;
 const cardActionAreaPSx = { p: 1.75 } as const;
 const radioPMtSx = { p: 0.25, mt: 0.25 } as const;
-const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: "text.secondary", mr: 0.5 } as const;
 const textFieldWidthSx = { width: { xs: "100%", sm: 280 } } as const;
 const tableCellFontWeightBgcolorSx = { fontWeight: 700, bgcolor: "background.paper" } as const;
 const tableCellPyColorSx = { py: 5, color: "text.secondary" } as const;
@@ -723,40 +723,18 @@ export default function PatronImportWizard({
               </LibIuhBox>
 
               {/* SEARCH & FILTER CONTROLS */}
-              <LibIuhSpacedStack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-                <LibIuhWrappingStack direction="row" spacing={1}>
-                  <LibIuhTypography variant="caption" sx={typographyCaptionFontWeightColorSx}>
-                    Lọc bảng:
-                  </LibIuhTypography>
-                  <LibIuhSemiboldChip
-                    size="small"
-                    label={`Tất cả (${previewData.preview.length})`}
-                    color={statusFilter === "all" ? "primary" : "default"}
-                    variant={statusFilter === "all" ? "filled" : "outlined"}
-                    onClick={() => { setStatusFilter("all"); setPage(0); }}
-                  />
-                  <LibIuhSemiboldChip
-                    size="small"
-                    label={`Mới: ${previewData.summary.new}`}
-                    color={statusFilter === "new" ? "success" : "default"}
-                    variant={statusFilter === "new" ? "filled" : "outlined"}
-                    onClick={() => { setStatusFilter("new"); setPage(0); }}
-                  />
-                  <LibIuhSemiboldChip
-                    size="small"
-                    label={`Đã có sẵn: ${previewData.summary.exists}`}
-                    color={statusFilter === "exists" ? "warning" : "default"}
-                    variant={statusFilter === "exists" ? "filled" : "outlined"}
-                    onClick={() => { setStatusFilter("exists"); setPage(0); }}
-                  />
-                  <LibIuhSemiboldChip
-                    size="small"
-                    label={`Lỗi: ${previewData.summary.error}`}
-                    color={statusFilter === "error" ? "error" : "default"}
-                    variant={statusFilter === "error" ? "filled" : "outlined"}
-                    onClick={() => { setStatusFilter("error"); setPage(0); }}
-                  />
-                </LibIuhWrappingStack>
+              <LibIuhSpacedStack spacing={1.5}>
+                <LibIuhFilterTabs
+                  value={statusFilter}
+                  onChange={(value) => { setStatusFilter(value); setPage(0); }}
+                  label="Lọc kết quả nhập bạn đọc"
+                  options={[
+                    { value: "all", label: "Tất cả", count: previewData.preview.length },
+                    { value: "new", label: "Mới", count: previewData.summary.new, tone: "success" },
+                    { value: "exists", label: "Đã có sẵn", count: previewData.summary.exists, tone: "warning" },
+                    { value: "error", label: "Lỗi", count: previewData.summary.error, tone: "error" },
+                  ]}
+                />
 
                 <LibIuhTextField
                   size="small"

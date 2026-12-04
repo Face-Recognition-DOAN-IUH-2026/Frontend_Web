@@ -1,4 +1,5 @@
 "use client";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 
 
 
@@ -10,7 +11,6 @@ import AntdDatePicker from "antd/es/date-picker";
 import dayjs from "dayjs";
 
 const { RangePicker } = AntdDatePicker;
-import FilterListIcon from "@mui/icons-material/FilterList";
 import AssignmentIndIcon from "@mui/icons-material/AssignmentInd";
 import FingerprintIcon from "@mui/icons-material/Fingerprint";
 import TuneIcon from "@mui/icons-material/Tune";
@@ -49,8 +49,6 @@ const boxPxPySx = { px: 3, py: 1.5, borderBottom: 1, borderColor: "divider", dis
 const textFieldAppearanceSx = { "& .MuiInputBase-root": { fontSize: "0.8rem" } } as const;
 const searchIconFontSizeSx = { fontSize: 15 } as const;
 const rangePickerWidthStyle = { width: "100%" } as const;
-const stackAlignItemsOverflowXSx = { alignItems: "center", overflowX: "auto", "&::-webkit-scrollbar": { display: "none" } } as const;
-const filterListIconFontSizeColorSx = { fontSize: 14, color: "text.secondary", flexShrink: 0 } as const;
 const boxFlexOverflowYSx = { flex: 1, overflowY: "auto" } as const;
 const alertMxMtSx = { mx: 3, mt: 2 } as const;
 const boxLayoutSx3 = { display: "flex", justifyContent: "center", alignItems: "center", py: 4, gap: 1 } as const;
@@ -107,10 +105,10 @@ const CATEGORY_ACTIONS: Record<string, string[]> = {
 };
 
 const CATEGORY_FILTERS = [
-  { key: "all",        label: "Tất cả",     icon: <TimelineIcon sx={assignmentIndIconFontSizeSx} /> },
-  { key: "assignment", label: "Phân ca",    icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} /> },
-  { key: "attendance", label: "Điểm danh",  icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} /> },
-  { key: "config",     label: "Cấu hình",   icon: <TuneIcon sx={assignmentIndIconFontSizeSx} /> },
+  { value: "all", label: "Tất cả" },
+  { value: "assignment", label: "Phân ca" },
+  { value: "attendance", label: "Điểm danh" },
+  { value: "config", label: "Cấu hình" },
 ];
 
 const METADATA_LABELS: Record<string, string> = {
@@ -346,28 +344,12 @@ export default function AuditLogsPanel({ open, onClose }: Props) {
             placeholder={["Từ ngày", "Đến ngày"]}
             format="DD/MM/YYYY"
           />
-          <LibIuhStack direction="row" spacing={1} sx={stackAlignItemsOverflowXSx}>
-            <FilterListIcon sx={filterListIconFontSizeColorSx} />
-            {CATEGORY_FILTERS.map((cat) => (
-              <LibIuhChip
-                key={cat.key}
-                icon={cat.icon as any}
-                label={cat.label}
-                size="small"
-                onClick={() => { setFilterCategory(cat.key); setPage(1); }}
-                variant={filterCategory === cat.key ? "filled" : "outlined"}
-                sx={{
-                  height: 26, fontSize: 11, borderRadius: "13px", flexShrink: 0,
-                  fontWeight: filterCategory === cat.key ? 700 : 500,
-                  bgcolor: filterCategory === cat.key ? "primary.main" : "transparent",
-                  color: filterCategory === cat.key ? LIB_IUH_LEGACY_COLORS["#FFF"] : "text.secondary",
-                  borderColor: filterCategory === cat.key ? "primary.main" : "divider",
-                  "& .MuiChip-icon": { color: filterCategory === cat.key ? LIB_IUH_LEGACY_COLORS["#FFF"] : "text.secondary", fontSize: 14 },
-                  "&:hover": { bgcolor: filterCategory === cat.key ? "primary.dark" : "action.hover" },
-                }}
-              />
-            ))}
-          </LibIuhStack>
+          <LibIuhFilterTabs
+            value={filterCategory}
+            onChange={(value) => { setFilterCategory(value); setPage(1); }}
+            options={CATEGORY_FILTERS}
+            label="Lọc loại nhật ký ca trực"
+          />
         </LibIuhBox>
 
         {/* Content */}
