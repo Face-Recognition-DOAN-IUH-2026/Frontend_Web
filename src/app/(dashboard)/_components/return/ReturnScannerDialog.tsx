@@ -535,14 +535,21 @@ export default function ReturnScannerDialog({
     setScannedReturns((prev) => prev.filter((item) => item.isbn !== isbn));
   };
 
-  const handleBatchReturn = async () => {
+  const handleBatchReturn = async (payByQr = false) => {
     if (!scannedReturns.length) return;
     setBatchReturning(true);
     let ok = 0;
     let fail = 0;
+    const qrRecords: BorrowRecord[] = [];
     for (const item of scannedReturns) {
       try {
-        await api.staffReturnBorrowRecord(item.record.id, null, item.condition || "good");
+        const result = payByQr
+          ? await api.staffReturnBorrowRecord(item.record.id, null, item.condition || "good", {
+              is_paid_immediately: false,
+              payment_method: "qr_code",
+            })
+          : await api.staffReturnBorrowRecord(item.record.id, null, item.condition || "good");
+        if (payByQr && result.record) qrRecords.push(result.record);
         ok++;
       } catch {
         fail++;
@@ -555,7 +562,8 @@ export default function ReturnScannerDialog({
       fail > 0 ? "warning" : "success",
       `Trả ${ok} sách thành công${fail > 0 ? `, ${fail} thất bại` : ""}`
     );
-    await onBatchComplete();
+    if (payByQr) await onBatchComplete(qrRecords);
+    else await onBatchComplete();
   };
 
   const totalBorrowCount = detail?.records.length || 0;
@@ -1012,12 +1020,22 @@ export default function ReturnScannerDialog({
                 variant="contained"
                 color={totalBatchDue > 0 ? "warning" : "success"}
                 disabled={batchReturning || scannedReturns.length === 0}
-                onClick={handleBatchReturn}
+                onClick={() => void handleBatchReturn()}
                 startIcon={batchReturning ? <LibIuhCircularProgress size={16} color="inherit" /> : <CheckCircleIcon />}
                 sx={buttonContainedTextTransformFontWeightSx2}
               >
                 {batchReturning ? "Đang trả sách..." : `Xác nhận trả (${scannedReturns.length} cuốn)`}
               </LibIuhButton>
+              {totalBatchDue > 0 && (
+                <LibIuhButton
+                  variant="contained"
+                  disabled={batchReturning}
+                  onClick={() => void handleBatchReturn(true)}
+                  startIcon={<QrCodeScannerIcon />}
+                >
+                  Trả và tạo QR SePay
+                </LibIuhButton>
+              )}
             </LibIuhStack>
           </LibIuhDialogActions>
         );

@@ -58,7 +58,7 @@ export interface ReturnScannerDialogProps {
   onClose: () => void;
   detail: StaffPatronActiveBorrowsResponse | null;
   fineConfig?: FineConfigDto | null;
-  onBatchComplete: () => Promise<void>;
+  onBatchComplete: (qrRecords?: BorrowRecord[]) => Promise<void>;
   showNotice: (type: "success" | "warning" | "error" | "info", msg: string, duration?: number) => void;
 }
 
