@@ -47,6 +47,7 @@ const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: 
 
 const tabs = [
   { label: "Tổng quan", href: "/stats" },
+              { label: "Báo cáo nghiệp vụ", href: "/stats/reports" },
   { label: "Tài chính", href: "/stats/finance" },
   { label: "Kho sách", href: "/stats/inventory" },
   { label: "Nhận diện", href: "/stats/recognition" },
