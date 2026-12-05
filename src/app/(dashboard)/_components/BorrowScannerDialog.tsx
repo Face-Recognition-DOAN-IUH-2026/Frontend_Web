@@ -575,7 +575,7 @@ export default function BorrowScannerDialog({
             });
             const detectNative = async () => {
               if (!active || !videoRef.current) return;
-              if (videoRef.current.readyState >= 2) {
+              if (!document.hidden && videoRef.current.readyState >= 2) {
                 try {
                   const barcodes = await detector.detect(videoRef.current);
                   if (active && barcodes && barcodes.length > 0) {
