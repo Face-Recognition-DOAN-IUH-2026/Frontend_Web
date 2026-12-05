@@ -3,6 +3,7 @@
 
 
 
+import type { ReturnMetricsProps } from "@/interface/Ireturn";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhPaper, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import UsersIcon from "@mui/icons-material/GroupsOutlined";
@@ -22,14 +23,6 @@ const boxLayoutSx2 = {
   alignItems: "center",
   justifyContent: "center",
 } as const;
-
-interface ReturnMetricsProps {
-  totals: {
-    borrowers: number;
-    books: number;
-    overdue: number;
-  };
-}
 
 export default function ReturnMetricsBar({ totals }: ReturnMetricsProps) {
   const items = [

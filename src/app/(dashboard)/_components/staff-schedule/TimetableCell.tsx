@@ -1,12 +1,12 @@
 "use client";
 
 
+import type { TimetableCellProps, StaffScheduleAssignment, StaffShift } from "@/interface/Ischedule";
 import { LibIuhBox, LibIuhIconButton, LibIuhMenu, LibIuhMenuItem, LibIuhListItemIcon, LibIuhListItemText, LibIuhTooltip } from "@/shared/primitives";
 import { useState, useCallback } from "react";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
-import type { StaffScheduleAssignment, StaffShift } from "@/lib/types";
 import AssignmentCard from "./AssignmentCard";
 import { styled } from "@mui/material/styles";
 
@@ -24,16 +24,6 @@ const LibIuhIconButtonWidthPy = styled(LibIuhIconButton)(({ theme }) => theme.un
 const addIconFontSizeSx = { fontSize: 14 } as const;
 const menuItemColorSx = { color: "error.main" } as const;
 const deleteIconFontSizeColorSx = { fontSize: 18, color: "error.main" } as const;
-
-interface TimetableCellProps {
-  assignments: StaffScheduleAssignment[];
-  date?: string;
-  shiftId?: string;
-  isAdmin?: boolean;
-  onCellClick?: (date: string, shiftId: string) => void;
-  onDeleteAssignment?: (id: string) => void;
-  shift?: StaffShift | null;
-}
 
 function isUnderstaffed(assignments: StaffScheduleAssignment[], shift?: StaffShift | null): boolean {
   if (!shift?.minStaff) return false;

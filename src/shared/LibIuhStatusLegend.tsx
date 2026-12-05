@@ -1,18 +1,11 @@
 "use client";
 
+import type { LibIuhLegendItem } from "@/interface/IStatusLegend";
+export type { LibIuhLegendItem } from "@/interface/IStatusLegend";
 import { alpha, styled } from "@mui/material/styles";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhChip, LibIuhStack, LibIuhTypography } from "./primitives";
-
-export interface LibIuhLegendItem {
-  label: string;
-  color: string;
-  bgLight: string;
-  bgDark: string;
-  borderLight: string;
-  borderDark: string;
-}
 
 const LegendLayout = styled(LibIuhStack)(({ theme }) => theme.unstable_sx({
   alignItems: "center",

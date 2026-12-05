@@ -1,7 +1,10 @@
 "use client";
+import type { UserPublic } from "@/interface/Iauth";
+import type { AccessLogPublic } from "@/interface/Iaccess";
+import type { BorrowRecord } from "@/interface/Iborrow";
+import type { PatronPublic, PatronUpdate } from "@/interface/Ipatrons";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhPersonDetail from "@/shared/LibIuhPersonDetail";
-import type { UserPublic } from "@/lib/types";
 
 
 
@@ -43,7 +46,6 @@ import {
   buildAngleErrorMessage,
 } from "@/lib/face-enroll-errors";
 import { initials, formatDate, formatDateTime, statusLabel, statusColor } from "@/lib/utils";
-import type { AccessLogPublic, BorrowRecord, PatronPublic, PatronUpdate } from "@/lib/types";
 import type { CaptureAngle } from "@/shared/LibIuhMultiAngleCapture";
 
 const stackAlignItemsPySx = { alignItems: "flex-start", py: 1 } as const;
@@ -288,7 +290,7 @@ export default function PatronDetailPage() {
       </LibIuhButton>
     ) : (
       <LibIuhStack direction="row" spacing={1} sx={stackFlexWrapSx}>
-        <LibIuhButton variant="contained" color="warning" data-appearance="solid" startIcon={<EditOutlinedIcon />} onClick={openEdit}>Ch?nh s?a th?ng tin</LibIuhButton>
+        <LibIuhButton variant="contained" color="warning" data-appearance="solid" startIcon={<EditOutlinedIcon />} onClick={openEdit}>Chỉnh sửa thông tin</LibIuhButton>
         <LibIuhButton variant="outlined" startIcon={<UpdateOutlinedIcon />} onClick={handleRenew}>
           Gia hạn
         </LibIuhButton>
@@ -298,7 +300,7 @@ export default function PatronDetailPage() {
           startIcon={<PhotoCameraOutlinedIcon />}
           onClick={() => setShowEnroll(true)}
         >
-          {patron.has_face ? "📸 Cập nhật khuôn mặt" : "📸 Đăng ký khuôn mặt"}
+          {patron.has_face ? "Cập nhật khuôn mặt" : "Đăng ký khuôn mặt"}
         </LibIuhButton>
         <LibIuhButton color="error" variant="outlined" startIcon={<DeleteOutlineOutlinedIcon />} onClick={() => setShowDelete(true)}>
           Xóa
@@ -325,7 +327,6 @@ export default function PatronDetailPage() {
           <LibIuhPageHeader
             backHref="/patrons"
             title="Chi tiết độc giả"
-            subtitle={`MSSV: ${patron.student_code} · Mã thẻ: ${patron.card_number || "-"}`}
             icon={PersonIcon}
             actions={headerActions}
           />

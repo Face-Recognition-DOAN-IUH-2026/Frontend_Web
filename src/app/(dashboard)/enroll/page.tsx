@@ -1,4 +1,5 @@
 "use client";
+import type { PatronPublic } from "@/interface/Ipatrons";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
@@ -22,7 +23,6 @@ import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import { useToast } from "@/lib/toast-context";
-import type { PatronPublic } from "@/lib/types";
 
 const stackMaxWidthMxSx = { maxWidth: 960, mx: "auto" } as const;
 const stackAlignItemsWidthSx = { alignItems: "center", width: "100%", py: 0.5 } as const;

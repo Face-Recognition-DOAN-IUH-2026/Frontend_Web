@@ -2,6 +2,7 @@
 
 
 
+import type { PendingPaymentOrdersProps } from "@/interface/Ireturn";
 import { LIB_IUH_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhButton, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhSemiboldText, LibIuhBoldChip, LibIuhBoldTableCell } from "@/shared/primitives";
 import { useState } from "react";
@@ -10,7 +11,7 @@ import PendingActionsIcon from "@mui/icons-material/PendingActions";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import LibIuhConfirmDialog from "@/shared/LibIuhConfirmDialog";
 import { getPermissionDeniedReason } from "@/lib/permission-context";
-import type { PendingPaymentOrder } from "@/lib/types/borrow";
+import type { PendingPaymentOrder } from "@/interface/Iborrow";
 
 const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: "space-between", mb: 2 } as const;
 const typographyBody2MbSx = { mb: 2 } as const;
@@ -18,15 +19,6 @@ const boxFontFamilyFontWeightSx = { fontFamily: "monospace", fontWeight: 700 } a
 const boxPyTextAlignSx = { py: 3, textAlign: "center" } as const;
 const typographyBody2FontFamilyFontWeightSx = { fontFamily: "monospace", fontWeight: 600 } as const;
 const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "primary.main" } as const;
-
-interface PendingPaymentOrdersProps {
-  items: PendingPaymentOrder[];
-  loading: boolean;
-  confirmingCode: string | null;
-  canUpdateBorrow: boolean;
-  onRefresh: () => void;
-  onConfirm: (orderCode: string) => void;
-}
 
 export default function PendingPaymentOrders({
   items,

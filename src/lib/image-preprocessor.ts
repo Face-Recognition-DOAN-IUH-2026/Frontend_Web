@@ -5,22 +5,7 @@
  * Falls back to canvas-based processing if Web Worker is not available.
  */
 
-interface PreprocessResult {
-  blob: Blob;
-  width: number;
-  height: number;
-  originalSize: number;
-  processedSize: number;
-  brightness: number;
-}
-
-interface PreprocessOptions {
-  maxWidth?: number;
-  maxHeight?: number;
-  quality?: number;
-  convertToGrayscale?: boolean;
-  brightnessThreshold?: number;
-}
+import type { PreprocessResult, PreprocessOptions } from "@/interface/Iimage";
 
 const DEFAULT_OPTIONS: PreprocessOptions = {
   maxWidth: 640,

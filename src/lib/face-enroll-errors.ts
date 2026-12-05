@@ -4,6 +4,9 @@
  * nhưng UI trước đây chỉ hiện câu chung nên thủ thư không biết góc nào lỗi.
  */
 
+import type { FailedAngle } from "@/interface/Iface";
+export type { FailedAngle } from "@/interface/Iface";
+
 export const ANGLE_VI_LABELS: Record<string, string> = {
   frontal: "Nhìn thẳng",
   right: "Quay phải",
@@ -29,12 +32,6 @@ export function mapEnrollError(code: string | null | undefined, fallback: string
   if (code && ERROR_MESSAGES[code]) return ERROR_MESSAGES[code];
   if (code && code.length < 120 && !/^[A-Z_]+$/.test(code)) return code;
   return fallback;
-}
-
-export interface FailedAngle {
-  angle: string;
-  label: string;
-  error: string | null;
 }
 
 /**

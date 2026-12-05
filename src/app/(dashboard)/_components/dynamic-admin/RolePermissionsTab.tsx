@@ -1,4 +1,6 @@
 "use client";
+import type { RolePermissionsTabProps, SystemResource, CrudAction, RolePermissionConfig, RouteCategory } from "@/interface/Ipermission";
+export type { RolePermissionsTabProps } from "@/interface/Ipermission";
 import LibIuhCreateButton from "@/shared/LibIuhCreateButton";
 
 
@@ -27,16 +29,7 @@ import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
 import UnfoldLessIcon from "@mui/icons-material/UnfoldLess";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
-import {
-  ALL_RESOURCES,
-  RESOURCE_LABELS,
-  CATEGORY_LABELS,
-  type SystemResource,
-  type CrudAction,
-  type RolePermissionConfig,
-  type RouteCategory,
-  type ALL_ROUTES,
-} from "@/lib/types";
+import { ALL_RESOURCES, RESOURCE_LABELS, CATEGORY_LABELS, type ALL_ROUTES } from "@/interface";
 import { styled } from "@mui/material/styles";
 
 const autoAwesomeOutlinedIconColorFontSizeSx = { color: LIB_IUH_LEGACY_COLORS["#059669"], fontSize: 20 } as const;
@@ -171,28 +164,6 @@ const buttonContainedBorderRadiusTextTransformSx = {
   whiteSpace: "nowrap",
   boxShadow: "0 2px 8px rgba(48, 79, 254,0.3)",
 } as const;
-
-export interface RolePermissionsTabProps {
-  roles: Record<string, RolePermissionConfig>;
-  selectedRole: string;
-  setSelectedRole: (role: string) => void;
-  activeRoleConfig: RolePermissionConfig;
-  filteredRoutes: typeof ALL_ROUTES;
-  routeSearch: string;
-  setRouteSearch: (val: string) => void;
-  routeFilter: "all" | "allowed" | "blocked";
-  setRouteFilter: (val: "all" | "allowed" | "blocked") => void;
-  handleToggleRouteForRole: (path: string) => void;
-  handleToggleAllRoutesForRole: (enableAll: boolean) => void;
-  handleToggleCategoryRoutesForRole?: (category: string, enableAll: boolean) => void;
-  handleToggleCrudForRole: (resource: SystemResource, action: CrudAction) => void;
-  handleSetResourcePresetForRole: (resource: SystemResource, preset: "full" | "readonly") => void;
-  handleSaveRoleConfig: () => void;
-  handleApplyRoleTemplate?: (template: "circulation" | "cataloging" | "assistant") => void;
-  handleDeleteCustomRole?: (roleKey: string) => void;
-  saving: boolean;
-  setOpenNewRoleModal: (open: boolean) => void;
-}
 
 const CATEGORY_ORDER: RouteCategory[] = [
   "library",

@@ -1,4 +1,5 @@
 "use client";
+import type { ConditionAttentionItem, ConditionAttentionReport } from "@/interface/Iborrow";
 import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
 
 
@@ -16,7 +17,6 @@ import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { ConditionAttentionItem, ConditionAttentionReport } from "@/lib/types";
 import { CONDITION_LABELS, type CopyCondition } from "@/lib/constants/copy";
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import LibIuhConfirmDialog from "@/shared/LibIuhConfirmDialog";

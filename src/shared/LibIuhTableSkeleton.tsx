@@ -3,6 +3,7 @@
 
 
 
+import type { TableSkeletonProps } from "@/interface/Itable";
 import { LibIuhBox, LibIuhPaper, LibIuhSkeleton, LibIuhStack } from "@/shared/primitives";
 import { styled } from "@mui/material/styles";
 
@@ -10,12 +11,6 @@ const paperOutlinedPBorderRadiusSx = { p: 2, borderRadius: 2, bgcolor: "backgrou
 const LibIuhPaperOutlinedPBorderRadius = styled(LibIuhPaper)(({ theme }) => theme.unstable_sx(paperOutlinedPBorderRadiusSx)) as typeof LibIuhPaper;
 const stackPbMbSx = { pb: 1.5, mb: 1.5, borderBottom: 1, borderColor: "divider" } as const;
 const skeletonRoundedBorderRadiusSx = { borderRadius: 1 } as const;
-interface TableSkeletonProps {
-  columns?: number;
-  rows?: number;
-  height?: number;
-}
-
 export default function LibIuhTableSkeleton({
   columns = 5,
   rows = 6,

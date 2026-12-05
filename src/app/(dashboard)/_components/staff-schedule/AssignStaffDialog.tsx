@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { AssignStaffDialogProps, AssignStaffDialogFormValues as FormValues, ScheduleStaff, StaffShift, LibraryZone, StaffScheduleAssignment } from "@/interface/Ischedule";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { useMemo, useState } from "react";
 import Modal from "antd/es/modal";
@@ -12,32 +13,11 @@ import Alert from "antd/es/alert";
 import notification from "antd/es/notification";
 import { useColorMode } from "@/lib/mui-theme";
 import api from "@/lib/api-client";
-import type { ScheduleStaff, StaffShift, LibraryZone, StaffScheduleAssignment } from "@/lib/types";
 
 const divDisplayJustifyContentStyle = { display: "flex", justifyContent: "flex-end", gap: 8 } as const;
 const divDisplayGapStyle = { display: "flex", gap: 8, marginBottom: 16, fontSize: "0.75rem" } as const;
 const alertMarginBottomStyle = { marginBottom: 12 } as const;
 const alertMarginBottomStyle2 = { marginBottom: 8 } as const;
-
-interface AssignStaffDialogProps {
-  open: boolean;
-  date: string;
-  shiftId: string;
-  shiftName: string;
-  shifts: StaffShift[];
-  zones: LibraryZone[];
-  staff: ScheduleStaff[];
-  existingAssignments: StaffScheduleAssignment[];
-  dayAssignments: StaffScheduleAssignment[];
-  onClose: () => void;
-  onAssigned: () => void;
-}
-
-interface FormValues {
-  zoneId: string;
-  staffId: string;
-  forceSave: boolean;
-}
 
 export default function AssignStaffDialog({
   open,

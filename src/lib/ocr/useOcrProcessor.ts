@@ -1,20 +1,9 @@
 "use client";
 
+import type { OcrProcessorState, UseOcrProcessorReturn, ScannedCardData } from "@/interface/Iface";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { OcrWorker } from "./OcrWorker";
-import { parseCardText, ScannedCardData } from "./parseCardText";
-
-interface OcrProcessorState {
-  progress: number;
-  loading: boolean;
-  workerAvailable: boolean;
-}
-
-interface UseOcrProcessorReturn {
-  state: OcrProcessorState;
-  runOcr: (imageData: string) => Promise<Partial<ScannedCardData> | null>;
-  terminate: () => void;
-}
+import { parseCardText } from "./parseCardText";
 
 /**
  * OCR processor that sends images to the backend for server-side Tesseract OCR.

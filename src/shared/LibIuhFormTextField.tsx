@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { FormTextFieldProps } from "@/interface/Iforms";
 import { LibIuhTextField } from "@/shared/primitives";
 import { Controller, Control, FieldValues, Path } from "react-hook-form";
 import type { SxProps } from "@mui/material";
@@ -9,20 +10,6 @@ import { styled } from "@mui/material/styles";
 const LibIuhFormInput = styled(LibIuhTextField)(({ theme }) =>
   theme.unstable_sx({ "& .MuiOutlinedInput-root": { borderRadius: 2 } }),
 );
-
-interface FormTextFieldProps<T extends FieldValues> {
-  name: Path<T>;
-  control: Control<T>;
-  label: string;
-  rules?: Record<string, any>;
-  fullWidth?: boolean;
-  disabled?: boolean;
-  type?: string;
-  multiline?: boolean;
-  rows?: number;
-  size?: "small" | "medium";
-  sx?: SxProps;
-}
 
 export default function LibIuhFormTextField<T extends FieldValues>({
   name,

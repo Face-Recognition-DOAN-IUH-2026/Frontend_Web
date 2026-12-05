@@ -13,3 +13,11 @@ export interface SystemConfigEntry {
 export interface SettingsByCategory {
   [category: string]: SystemConfigEntry[];
 }
+
+export interface CategoryMetaItem {
+  label: string;
+  sublabel: string;
+  icon: React.ReactElement;
+  color: string;
+  gradient: string;
+}

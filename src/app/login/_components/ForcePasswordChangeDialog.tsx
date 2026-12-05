@@ -2,6 +2,7 @@
 
 
 
+import type { ForcePasswordChangeDialogProps } from "@/interface/Iauth";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhDialog, LibIuhDialogTitle, LibIuhDialogContent, LibIuhDialogActions, LibIuhTextField, LibIuhButton, LibIuhTypography, LibIuhAlert, LibIuhStack, LibIuhBox, LibIuhInputAdornment, LibIuhIconButton, LibIuhCircularProgress, LibIuhCenteredStack } from "@/shared/primitives";
 import React, { useState } from "react";
@@ -29,12 +30,6 @@ const dialogContentPtSx = { pt: 1.5 } as const;
 const alertMbBorderRadiusSx = { mb: 2.5, borderRadius: 2 } as const;
 const alertMbBorderRadiusSx2 = { mb: 2, borderRadius: 2 } as const;
 const dialogActionsPxPbSx = { px: 3, pb: 2.5, pt: 1 } as const;
-
-interface ForcePasswordChangeDialogProps {
-  open: boolean;
-  initialOldPassword?: string;
-  onSuccess: () => void;
-}
 
 export default function ForcePasswordChangeDialog({
   open,

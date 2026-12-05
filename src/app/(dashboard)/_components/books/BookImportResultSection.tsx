@@ -1,13 +1,14 @@
 "use client";
 
 
+import type { BookImportResultSectionProps, BookImportResultRow } from "@/interface/Ibooks";
+export type { BookImportResultSectionProps } from "@/interface/Ibooks";
 import { LibIuhButton, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhPaper, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTooltip, LibIuhCenteredStack, LibIuhBoldText, LibIuhBoldChip, LibIuhSemiboldTableCell, LibIuhBoldTableCell } from "@/shared/primitives";
 import React from "react";
 
 import CloseIcon from "@mui/icons-material/Close";
 import PrintIcon from "@mui/icons-material/PrintOutlined";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
-import type { BookImportResultRow } from "@/lib/types";
 import { BarcodeRangeList } from "./BarcodeRangeList";
 import { styled } from "@mui/material/styles";
 
@@ -30,14 +31,6 @@ const tableCellFontWeightBgcolorSx4 = { fontWeight: 700, bgcolor: "background.pa
 const tableCellFontFamilyWhiteSpaceSx = { fontFamily: "'JetBrains Mono', monospace", whiteSpace: "nowrap" } as const;
 const dialogActionsPxPySx = { px: 3, py: 2, borderTop: 1, borderColor: "divider" } as const;
 const buttonOutlinedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 600 } as const;
-
-export interface BookImportResultSectionProps {
-  showResults: boolean;
-  importResults: BookImportResultRow[] | null;
-  onPrintBarcodes: () => void;
-  canPrint?: boolean;
-  onClose?: () => void;
-}
 
 function statusColor(status: string): "success" | "info" | "warning" | "error" | "default" {
   if (["new", "imported"].includes(status)) return "success";

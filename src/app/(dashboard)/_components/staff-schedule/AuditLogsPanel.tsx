@@ -1,4 +1,5 @@
 "use client";
+import type { AuditLogsPanelProps as Props } from "@/interface/Ischedule";
 import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 
 
@@ -71,11 +72,6 @@ const scheduleIconFontSizeColorSx = { fontSize: 10, color: "text.secondary" } as
 const typographyCaptionFontSizeColorSx2 = { fontSize: "0.65rem", color: "text.secondary", mx: 0.5 } as const;
 const typographyCaptionFontSizeSx = { fontSize: "0.65rem" } as const;
 const boxPxPySx2 = { px: 3, py: 1.5, borderTop: 1, borderColor: "divider", bgcolor: "background.paper", display: "flex", justifyContent: "center" } as const;
-
-interface Props {
-  open: boolean;
-  onClose: () => void;
-}
 
 function getApiError(err: any): string {
   const data = err?.response?.data;

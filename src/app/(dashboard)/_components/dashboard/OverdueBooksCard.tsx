@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { OverdueRow } from "@/interface/Idashboard";
+import type { BorrowRecord } from "@/interface/Iborrow";
 import { LibIuhBox, LibIuhButton, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhBoldText, LibIuhMonospaceText, LibIuhBoldTableCell, LibIuhBoldChip } from "@/shared/primitives";
 import Link from "next/link";
 import { useMemo } from "react";
@@ -9,21 +11,12 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
-import type { BorrowRecord } from "@/lib/types";
 
 const warningAmberIconFontSizeColorSx = { fontSize: 40, color: "text.disabled" } as const;
 const tableContainerMaxHeightOverflowYSx = { maxHeight: 320, overflowY: "auto" } as const;
 const tableCellFontFamilySx = { fontFamily: "monospace" } as const;
 
 const DAY_MS = 86400000;
-
-interface OverdueRow {
-  id: string;
-  title: string;
-  barcode: string;
-  dueDate: string;
-  daysOverdue: number;
-}
 
 export default function OverdueBooksCard({ borrows }: { borrows: BorrowRecord[] }) {
   const rows: OverdueRow[] = useMemo(() => {

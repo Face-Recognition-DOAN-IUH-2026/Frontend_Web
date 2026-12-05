@@ -2,6 +2,8 @@
 
 
 
+import type { ReturnActiveBorrowsProps } from "@/interface/Ireturn";
+import type { BorrowRecord, StaffActiveBorrowerSummary, StaffPatronActiveBorrowsResponse } from "@/interface/Iborrow";
 import { LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhPaper, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhStartAlignedStack, LibIuhCompactChip, LibIuhBoldChip } from "@/shared/primitives";
 import BookIcon from "@mui/icons-material/MenuBookOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
@@ -10,7 +12,6 @@ import { usePermission, getPermissionDeniedReason } from "@/lib/permission-conte
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
-import type { BorrowRecord, StaffActiveBorrowerSummary, StaffPatronActiveBorrowsResponse } from "@/lib/types";
 import {
   CONDITION_LABELS,
   COPY_STATUS_LABELS,
@@ -52,14 +53,6 @@ function dueChip(record: BorrowRecord) {
   if (left < 0) return <LibIuhCompactChip size="small" color="error" label={`Quá hạn ${Math.abs(left)} ngày`} />;
   if (left <= 2) return <LibIuhCompactChip size="small" color="warning" label="Sắp đến hạn" />;
   return <LibIuhCompactChip size="small" color="success" label="Đúng hạn" />;
-}
-
-interface ReturnActiveBorrowsProps {
-  selectedBorrower: StaffActiveBorrowerSummary | null;
-  detail: StaffPatronActiveBorrowsResponse | null;
-  loadingDetail: boolean;
-  returningId: string | null;
-  onConfirmReturn: (record: BorrowRecord) => void;
 }
 
 export default function ReturnActiveBorrows({

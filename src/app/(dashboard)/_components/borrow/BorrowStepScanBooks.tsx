@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { BorrowStepScanBooksProps, BorrowCartItem } from "@/interface/Iborrow";
+export type { BorrowStepScanBooksProps } from "@/interface/Iborrow";
 import { LibIuhAlert, LibIuhAutocomplete, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDivider, LibIuhGrid, LibIuhIconButton, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSemiboldText, LibIuhFlexibleBox, LibIuhBoldText, LibIuhBoldChip, LibIuhBlockText } from "@/shared/primitives";
 import React, { useState, useRef, useCallback, useEffect } from "react";
 
@@ -18,8 +20,7 @@ import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import BookRecommendations from "@/app/(dashboard)/_components/BookRecommendations";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import { CONDITION_LABELS, getConditionColor, type CopyCondition } from "@/lib/constants/copy";
-import type { QuickSearchCopy } from "@/lib/types/borrow";
-import type { BorrowCartItem } from "./types";
+import type { QuickSearchCopy } from "@/interface/Iborrow";
 import SelectBookCopyModal from "./SelectBookCopyModal";
 import { styled } from "@mui/material/styles";
 
@@ -58,21 +59,6 @@ const chipFontSizeFontFamilySx = { fontSize: "0.68rem", fontFamily: "'JetBrains 
 const chipOutlinedFontSizeHeightSx = { fontSize: "0.68rem", height: 20 } as const;
 const chipFontSizeHeightSx2 = { fontSize: "0.68rem", height: 20, fontWeight: 600 } as const;
 const checkCircleIconFontSizeSx = { fontSize: "14px !important" } as const;
-
-export interface BorrowStepScanBooksProps {
-  manualIsbn: string;
-  setManualIsbn: (val: string) => void;
-  isLookingUpBook: boolean;
-  cartItems: BorrowCartItem[];
-  remaining: number;
-  handleAddBookToCart: (code: string) => void;
-  handleRemoveFromCart: (barcode: string) => void;
-  setWebcamScannerOpen: (open: boolean) => void;
-  setIpScannerOpen: (open: boolean) => void;
-  borrowCamUrl: string | null;
-  setCurrentStep: (step: number) => void;
-  patronCode: string;
-}
 
 export function BorrowStepScanBooks({
   manualIsbn,

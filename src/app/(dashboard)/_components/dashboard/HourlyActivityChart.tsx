@@ -2,6 +2,8 @@
 
 
 
+import type { HourlyActivityChartProps } from "@/interface/Idashboard";
+import type { AccessLogPublic } from "@/interface/Iaccess";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhStack, LibIuhTypography, LibIuhSpacedStack, LibIuhCenteredStack } from "@/shared/primitives";
 import { useMemo, useState } from "react";
@@ -24,7 +26,6 @@ import ShowChartIcon from "@mui/icons-material/ShowChartOutlined";
 import ClockIcon from "@mui/icons-material/ScheduleOutlined";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
-import type { AccessLogPublic } from "@/lib/types";
 
 const boxWidthHeightSx = { width: 8, height: 8, borderRadius: "50%", bgcolor: LIB_IUH_LEGACY_COLORS["#10B981"] } as const;
 const typographyBody2FontWeightColorSx = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#10B981"] } as const;
@@ -40,11 +41,6 @@ const trendingUpIconFontSizeSx = { fontSize: 14 } as const;
 const buttonPxMinWidthSx = { px: 1, minWidth: 32 } as const;
 const clockIconFontSizeColorSx = { fontSize: 40, color: "text.disabled" } as const;
 const boxHeightWidthSx = { height: 250, width: "100%", minWidth: 0, px: 0.5, pt: 1 } as const;
-
-interface HourlyActivityChartProps {
-  logs: AccessLogPublic[];
-  loading: boolean;
-}
 
 type ChartViewType = "area" | "bar";
 

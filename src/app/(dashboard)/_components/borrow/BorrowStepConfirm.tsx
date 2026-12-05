@@ -1,6 +1,9 @@
 "use client";
 
 
+import type { BorrowStepConfirmProps, BorrowCartItem } from "@/interface/Iborrow";
+import type { FineBracket } from "@/interface/Ireturn";
+export type { BorrowStepConfirmProps } from "@/interface/Iborrow";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhGrid, LibIuhPaper, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhBoldText, LibIuhFlexibleBox, LibIuhCenteredStack, LibIuhSemiboldChip } from "@/shared/primitives";
 import React from "react";
 
@@ -11,8 +14,6 @@ import LocalLibraryIcon from "@mui/icons-material/LocalLibraryOutlined";
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import { CONDITION_LABELS, getConditionColor, type CopyCondition } from "@/lib/constants/copy";
-import type { FineBracket } from "@/lib/fee-estimate";
-import type { BorrowCartItem } from "./types";
 
 const gridFlexMinHeightSx = { flex: 1, minHeight: 0 } as const;
 const gridDisplayFlexDirectionSx = { display: "flex", flexDirection: "column", gap: 2 } as const;
@@ -42,20 +43,6 @@ const buttonContainedPyBorderRadiusSx = {
   textTransform: "none",
 } as const;
 const buttonOutlinedTextTransformFontWeightSx = { textTransform: "none", fontWeight: 700, borderRadius: "4px" } as const;
-
-export interface BorrowStepConfirmProps {
-  patronName: string;
-  patronCode: string;
-  borrowDateStr: string;
-  dueDateStr: string;
-  cartItems: BorrowCartItem[];
-  creatingSlip: boolean;
-  handleConfirmBorrowSlip: () => void;
-  setCurrentStep: (step: number) => void;
-  finePerDay?: number;
-  fineBrackets?: FineBracket[];
-  maxBorrowDays?: number;
-}
 
 export function BorrowStepConfirm({
   patronName,

@@ -1,15 +1,7 @@
+import type { SystemResource, CrudAction, RolePermissionConfig, UserPermissionOverride, EffectivePermissions } from "@/interface/Ipermission";
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import {
-  ALL_RESOURCES,
-  ALL_ACTIONS,
-  ALL_ROUTES,
-  type SystemResource,
-  type CrudAction,
-  type RolePermissionConfig,
-  type UserPermissionOverride,
-  type EffectivePermissions,
-} from "../../lib/types";
+import { ALL_RESOURCES, ALL_ACTIONS, ALL_ROUTES } from "../../lib/types";
 
 // Permission algebra testing (pure function mirror)
 function resolveEffective(

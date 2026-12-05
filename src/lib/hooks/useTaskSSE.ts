@@ -1,19 +1,10 @@
 "use client";
 
+import type { TaskSSEState } from "@/interface/Itasks";
+import type { FaceResultEvent } from "@/interface/Iaccess";
+export type { TaskSSEState } from "@/interface/Itasks";
 import { useCallback, useEffect, useRef, useState } from "react";
 import api from "@/lib/api-client";
-import type { FaceResultEvent } from "@/lib/types";
-
-export interface TaskSSEState {
-  /** Current task status: IDLE | CONNECTING | WAITING | SUCCESS | FAILURE | ERROR | TIMEOUT */
-  status: "IDLE" | "CONNECTING" | "WAITING" | "SUCCESS" | "FAILURE" | "ERROR" | "TIMEOUT";
-  /** Result data when status is SUCCESS */
-  result: Record<string, unknown> | null;
-  /** Error message when status is FAILURE or ERROR or TIMEOUT */
-  error: string | null;
-  /** Whether SSE is connected */
-  connected: boolean;
-}
 
 /**
  * Generic hook that replaces HTTP polling for task results.

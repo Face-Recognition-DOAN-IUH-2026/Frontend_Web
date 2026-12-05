@@ -2,6 +2,8 @@
 
 
 
+import type { AdminTourModalProps } from "@/interface/IAdminTourModal";
+import type { NavigationArrowData, Room } from "@/interface/Ivr";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhCard, LibIuhCardContent, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhGrid, LibIuhIconButton, LibIuhInputAdornment, LibIuhMenuItem, LibIuhPaper, LibIuhStack, LibIuhTab, LibIuhTabs, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhSpacedStack, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
 import React, { useState } from "react";
@@ -22,7 +24,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 import SaveOutlinedIcon from "@mui/icons-material/SaveOutlined";
 
-import type { NavigationArrowData, Room } from "@/lib/vr/tourData";
 import { useToast } from "@/lib/toast-context";
 import { styled } from "@mui/material/styles";
 
@@ -132,17 +133,6 @@ const buttonOutlinedBorderRadiusTextTransformSx = { borderRadius: 2, textTransfo
 const LibIuhButtonOutlinedBorderRadiusTextTransform = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonOutlinedBorderRadiusTextTransformSx)) as typeof LibIuhButton;
 const dialogActionsPxPySx = { px: 3, py: 2, borderTop: 1, borderColor: "divider", justifyContent: "space-between" } as const;
 const buttonBorderRadiusTextTransformSx = { borderRadius: 2, textTransform: "none", fontWeight: 600 } as const;
-
-interface AdminTourModalProps {
-  open: boolean;
-  onClose: () => void;
-  rooms: Record<string, Room>;
-  currentRoomId: string;
-  onSelectRoom: (roomId: string) => void;
-  onSaveRooms: (newRooms: Record<string, Room>) => Promise<boolean>;
-  onResetDefault: () => Promise<boolean>;
-  availableImages: string[];
-}
 
 export default function LibIuhAdminTourModal({
   open,

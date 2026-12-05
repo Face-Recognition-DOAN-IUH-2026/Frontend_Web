@@ -1,6 +1,6 @@
+import type { StaffScheduleAssignment, StaffShift, ScheduleStaff, LibraryZone } from "@/interface/Ischedule";
 import { renderHook, act } from "@testing-library/react";
 import { useScheduleFilters } from "@/hooks/useScheduleFilters";
-import type { StaffScheduleAssignment, StaffShift, ScheduleStaff, LibraryZone } from "@/lib/types";
 
 const mockShifts: StaffShift[] = [
   { id: "s1", name: "Sáng", startTime: "08:00", endTime: "12:00", minStaff: 1, maxStaff: 2, isActive: true },

@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { ForgotPasswordDialogProps } from "@/interface/Iauth";
 import { LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogContent, LibIuhIconButton, LibIuhInputAdornment, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSemiboldText, LibIuhBoldText } from "@/shared/primitives";
 import { useEffect, useState } from "react";
 
@@ -77,11 +78,6 @@ const boxWidthHeightSx2 = {
 const checkCircleOutlineOutlinedIconFontSizeColorSx2 = { fontSize: 48, color: "success.main" } as const;
 const typographyBody2TextAlignSx = { textAlign: "center" } as const;
 const buttonContainedMtPySx = { mt: 1, py: 1.5, fontWeight: 700 } as const;
-
-interface ForgotPasswordDialogProps {
-  open: boolean;
-  onClose: () => void;
-}
 
 export default function ForgotPasswordDialog({
   open,

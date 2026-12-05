@@ -1,4 +1,6 @@
 "use client";
+import type { ReturnBorrowerListProps } from "@/interface/Ireturn";
+import type { StaffActiveBorrowerSummary } from "@/interface/Iborrow";
 import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 
 
@@ -13,7 +15,6 @@ import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import LibIuhSearchField from "@/shared/LibIuhSearchField";
-import type { StaffActiveBorrowerSummary } from "@/lib/types";
 
 const usersIconFontSizeOpacitySx = { fontSize: 48, opacity: 0.3 } as const;
 const listFlexMaxHeightSx = { flex: 1, maxHeight: 420, overflowY: "auto", display: "flex", flexDirection: "column", gap: 1 } as const;
@@ -35,21 +36,6 @@ function formatDate(value?: string) {
 
 function borrowerName(borrower: StaffActiveBorrowerSummary) {
   return borrower.patron.full_name || borrower.patron.student_code || "Không rõ tên";
-}
-
-interface ReturnBorrowerListProps {
-  filteredBorrowers: StaffActiveBorrowerSummary[];
-  selectedStudentCode: string | null;
-  onSelectBorrower: (code: string) => void;
-  search: string;
-  onSearchChange: (search: string) => void;
-  filter: BorrowerFilter;
-  filterCounts: Record<BorrowerFilter, number>;
-  onFilterChange: (filter: BorrowerFilter) => void;
-  loading: boolean;
-  selectedBorrower: StaffActiveBorrowerSummary | null;
-  onOpenScanner: () => void;
-  onOpenOverdueGuide: () => void;
 }
 
 export default function ReturnBorrowerList({

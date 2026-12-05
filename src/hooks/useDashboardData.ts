@@ -1,52 +1,20 @@
 "use client";
 
+import type { DashboardData, DashboardSnapshot } from "@/interface/Idashboard";
+import type { AccessLogPublic, CameraStatus, StatsResponse } from "@/interface/Iaccess";
+import type { BorrowRecord } from "@/interface/Iborrow";
+import type { Notification } from "@/interface/Inotification";
+import type { StaffScheduleAssignment } from "@/interface/Ischedule";
+export type { DashboardData } from "@/interface/Idashboard";
+export type { DashboardSnapshot } from "@/interface/Idashboard";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import useSWR from "swr";
 import api from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
-import type {
-  AccessLogPublic,
-  BorrowRecord,
-  CameraStatus,
-  Notification,
-  StatsResponse,
-  StaffScheduleAssignment,
-} from "@/lib/types";
 
 function toDateStr(d: Date) {
   return d.toISOString().split("T")[0];
-}
-
-export interface DashboardData {
-  stats: StatsResponse | null;
-  recentLogs: AccessLogPublic[];
-  hourlyLogs: AccessLogPublic[];
-  cameraStatuses: CameraStatus[];
-  borrowStats: { total: number; active: number; overdue: number } | null;
-  activeBorrows: BorrowRecord[];
-  todaySchedule: StaffScheduleAssignment[];
-  notifications: Notification[];
-  loading: boolean;
-  logsLoading?: boolean;
-  hourlyLoading?: boolean;
-  camerasLoading?: boolean;
-  borrowsLoading?: boolean;
-  scheduleLoading?: boolean;
-  notifsLoading?: boolean;
-  error: string;
-  refresh: () => Promise<void>;
-}
-
-export interface DashboardSnapshot {
-  stats: StatsResponse | null;
-  recentLogs: AccessLogPublic[];
-  hourlyLogs: AccessLogPublic[];
-  cameraStatuses: CameraStatus[];
-  borrowStats: { total: number; active: number; overdue: number } | null;
-  activeBorrows: BorrowRecord[];
-  todaySchedule: StaffScheduleAssignment[];
-  notifications: Notification[];
 }
 
 export const fetchDashboardData = async (): Promise<DashboardSnapshot> => {

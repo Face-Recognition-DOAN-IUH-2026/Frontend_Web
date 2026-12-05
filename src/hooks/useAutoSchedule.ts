@@ -1,20 +1,9 @@
 "use client";
 
+import type { AutoScheduleState } from "@/interface/Ischedule";
+export type { AutoScheduleState } from "@/interface/Ischedule";
 import { useCallback, useRef, useState } from "react";
 import api, { getErrorMessage } from "@/lib/api-client";
-
-export interface AutoScheduleState {
-  showAutoSchedule: boolean;
-  setShowAutoSchedule: (v: boolean) => void;
-  autoStep: "select" | "preview";
-  autoProposals: any[];
-  autoSkipped: number;
-  autoActualRange: { from: string; to: string } | null;
-  autoLoading: boolean;
-  handleAutoSchedule: (from: string, to: string) => Promise<void>;
-  handleAutoScheduleConfirm: (selected?: any[]) => Promise<void>;
-  setError: React.Dispatch<React.SetStateAction<string | null>>;
-}
 
 export function useAutoSchedule(
   loadData: () => Promise<void>,

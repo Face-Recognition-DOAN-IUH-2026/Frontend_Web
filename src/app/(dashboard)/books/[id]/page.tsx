@@ -1,4 +1,5 @@
 "use client";
+import type { BookCopy, BookWithStats } from "@/interface/Ibooks";
 import { styled } from "@mui/material/styles";
 import { LIB_IUH_ASSETS } from "@/constants/figma-assets";
 import LibIuhEditButton from "@/shared/LibIuhEditButton";
@@ -21,7 +22,6 @@ import ViewInArIcon from "@mui/icons-material/ViewInArOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { usePermission } from "@/lib/permission-context";
 import { useToast } from "@/lib/toast-context";
-import type { BookCopy, BookWithStats } from "@/lib/types";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
@@ -220,7 +220,6 @@ function BookDetailPage({ bookId }: { bookId: string }) {
           <LibIuhPageHeader
             backHref="/books"
             title="Chi tiết đầu sách"
-            breadcrumbLabel={book.title?.trim() || "Chi tiết đầu sách"}
             icon={MenuBookIcon}
             actions={headerActions}
           />

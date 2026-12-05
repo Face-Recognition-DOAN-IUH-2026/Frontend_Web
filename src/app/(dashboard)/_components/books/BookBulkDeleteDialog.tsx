@@ -1,13 +1,14 @@
 "use client";
 
 
+import type { BookBulkDeleteDialogProps, BookWithStats } from "@/interface/Ibooks";
+export type { BookBulkDeleteDialogProps } from "@/interface/Ibooks";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhStack, LibIuhTextField, LibIuhTypography } from "@/shared/primitives";
 import React from "react";
 
 import AlertIcon from "@mui/icons-material/WarningAmberOutlined";
 import LockIcon from "@mui/icons-material/LockOutlined";
 import DeleteIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import type { BookWithStats } from "@/lib/types";
 
 const dialogTitleLayoutSx = { display: "flex", alignItems: "center", gap: 1, fontFamily: "'Wix Madefor Display', sans-serif" } as const;
 const alertIconColorSx = { color: "warning.main" } as const;
@@ -18,18 +19,6 @@ const lockIconColorSx = { color: "error.main" } as const;
 const typographyBody2FontFamilyColorSx = { fontFamily: "'JetBrains Mono', monospace", color: "text.secondary", minWidth: 120 } as const;
 const typographyBody2FontWeightFlexSx = { fontWeight: 600, flex: 1 } as const;
 const dialogActionsPSx = { p: 2 } as const;
-
-export interface BookBulkDeleteDialogProps {
-  open: boolean;
-  onClose: () => void;
-  selectedIds: Set<string>;
-  displayBooks: BookWithStats[];
-  deleteInput: string;
-  setDeleteInput: (val: string) => void;
-  deleteConfirmed: boolean;
-  deleting: boolean;
-  onDelete: () => void;
-}
 
 export function BookBulkDeleteDialog({
   open,

@@ -1,7 +1,7 @@
+import type { BorrowRecord, StaffPatronActiveBorrowsResponse } from "@/interface/Iborrow";
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import ReturnConfirmDialog from '@/app/(dashboard)/_components/return/ReturnConfirmDialog';
-import type { BorrowRecord, StaffPatronActiveBorrowsResponse } from '@/lib/types';
 
 jest.mock('@/lib/permission-context', () => ({
   usePermission: () => ({ can: () => true }),

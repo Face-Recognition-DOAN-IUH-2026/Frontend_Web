@@ -2,6 +2,7 @@
 
 
 
+import type { MuiStatCardProps } from "@/interface/Istatistics";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAvatar, LibIuhBox, LibIuhChip, LibIuhLinearProgress, LibIuhPaper, LibIuhStack, LibIuhTypography, LibIuhCenteredStack } from "@/shared/primitives";
 import Link from "next/link";
@@ -25,21 +26,6 @@ const typographyH4FontFamilyFontWeightSx = {
   mb: 0.5,
   color: "text.primary",
 } as const;
-
-interface MuiStatCardProps {
-  label: string;
-  value: number | string;
-  icon: SvgIconComponent;
-  /** gradient string — dùng để tô màu icon avatar và progress bar */
-  gradient: string;
-  pct?: number;
-  index?: number;
-  /** Optional: delta / trend text (e.g. "+12 hôm nay") */
-  delta?: string;
-  deltaColor?: "success" | "warning" | "error" | "default";
-  /** Optional: navigation link */
-  href?: string;
-}
 
 /**
  * Modern Aesthetic KPI Stat Card — Chuẩn Impeccable Design.

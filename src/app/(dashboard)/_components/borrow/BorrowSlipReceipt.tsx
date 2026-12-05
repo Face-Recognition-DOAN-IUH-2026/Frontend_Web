@@ -1,6 +1,9 @@
 "use client";
 
 
+import type { SlipReceiptItem, BorrowSlipReceiptProps } from "@/interface/Iborrow";
+export type { SlipReceiptItem } from "@/interface/Iborrow";
+export type { BorrowSlipReceiptProps } from "@/interface/Iborrow";
 import { LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhStack, LibIuhTypography, LibIuhBoldText, LibIuhFlexibleBox, LibIuhJustifiedStack, LibIuhBlockText } from "@/shared/primitives";
 import React from "react";
 
@@ -34,22 +37,6 @@ const typographyBody2FontWeightColorSx2 = { fontWeight: 700, color: "text.second
 const typographyCaptionFontFamilyColorSx = { fontFamily: "'JetBrains Mono', monospace", color: "primary.main" } as const;
 const typographyCaptionDisplayFontStyleSx = { display: "block", fontStyle: "italic", mt: 1 } as const;
 const dialogActionsJustifyContentPxSx = { justifyContent: "space-between", px: 3, pb: 2.5 } as const;
-
-export interface SlipReceiptItem {
-  title: string;
-  barcode: string;
-  author?: string | null;
-}
-
-export interface BorrowSlipReceiptProps {
-  open: boolean;
-  patronName: string;
-  patronCode: string;
-  borrowDateStr: string;
-  dueDateStr: string;
-  items: SlipReceiptItem[];
-  onClose: () => void;
-}
 
 export default function BorrowSlipReceipt({
   open,

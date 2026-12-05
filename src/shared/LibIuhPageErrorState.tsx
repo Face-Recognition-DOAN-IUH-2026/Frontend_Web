@@ -1,4 +1,5 @@
 "use client";
+import type { PageErrorStateProps } from "@/interface/IPageErrorState";
 import { LibIuhBox, LibIuhButton, LibIuhStack, LibIuhTypography, LibIuhBoldText } from "./primitives";
 import WifiOffIcon from "@mui/icons-material/WifiOffOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
@@ -8,12 +9,6 @@ const stackAlignItemsMaxWidthSx = { alignItems: "center", maxWidth: 380, textAli
 const wifiOffIconFontSizeColorSx = { fontSize: 64, color: "text.disabled" } as const;
 const typographyBody2LineHeightSx = { lineHeight: 1.65 } as const;
 const buttonContainedBorderRadiusFontWeightSx = { borderRadius: 2.5, fontWeight: 700 } as const;
-
-interface PageErrorStateProps {
-  title?: string;
-  message?: string;
-  onRetry?: () => void;
-}
 
 export default function LibIuhPageErrorState({
   title = "Không thể tải dữ liệu",

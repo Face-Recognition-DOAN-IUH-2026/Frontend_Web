@@ -1,6 +1,9 @@
 "use client";
 
 
+import type { SelectBookCopyModalProps } from "@/interface/Iborrow";
+import type { BookWithStats, BookCopyData } from "@/interface/Ibooks";
+export type { SelectBookCopyModalProps } from "@/interface/Iborrow";
 import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhIconButton, LibIuhInputAdornment, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSpacedStack, LibIuhCenteredStack, LibIuhStartAlignedStack, LibIuhBoldText, LibIuhCompactChip } from "@/shared/primitives";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 
@@ -10,7 +13,6 @@ import BookmarkIcon from "@mui/icons-material/BookmarkBorderOutlined";
 import BookIcon from "@mui/icons-material/MenuBookOutlined";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlineOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { BookWithStats, BookCopyData } from "@/lib/types";
 
 const dialogTitlePbSx = { pb: 1 } as const;
 const typographyH6FontWeightFontSizeSx = { fontWeight: 700, fontSize: "1.1rem" } as const;
@@ -52,13 +54,6 @@ const boxDisplayFlexWrapSx2 = { display: "flex", flexWrap: "wrap", gap: 0.8 } as
 const chipFontSizeHeightSx = { fontSize: "0.75rem", height: 22 } as const;
 const dialogActionsPxPySx = { px: 2.5, py: 1.5 } as const;
 const buttonTextTransformFontWeightSx = { textTransform: "none", fontWeight: 600 } as const;
-
-export interface SelectBookCopyModalProps {
-  open: boolean;
-  isbn: string | null;
-  onSelectCopy: (copyBarcode: string) => void;
-  onClose: () => void;
-}
 
 export default function SelectBookCopyModal({
   open,

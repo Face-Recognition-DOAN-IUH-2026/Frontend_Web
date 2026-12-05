@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { ScannedItem, BookImportResultRow, BookWithStats } from "@/interface/Ibooks";
 import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhInputAdornment, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSpacedStack, LibIuhCenteredStack, LibIuhStartAlignedStack, LibIuhWrappingStack, LibIuhCompactChip } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMediaQuery, useTheme } from "@mui/material";
@@ -12,7 +13,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import DeleteIcon from "@mui/icons-material/DeleteOutlined";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScannerOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { BookImportResultRow, BookWithStats } from "@/lib/types";
 
 const typographyH6FontWeightSx = { fontWeight: 900 } as const;
 const dialogContentPDisplaySx = { p: 2, display: "flex", flexDirection: "column", overflow: "hidden" } as const;
@@ -45,13 +45,6 @@ const typographyCaptionFontFamilyColorSx = { fontFamily: "monospace", color: "pr
 const stackAlignItemsMtSx = { alignItems: "center", mt: 0.5 } as const;
 const textFieldWidthSx = { width: 100 } as const;
 const iconButtonMtSx = { mt: 0.5 } as const;
-
-interface ScannedItem {
-  isbn: string;
-  quantity: number;
-  lookup: BookWithStats | null;
-  loading: boolean;
-}
 
 export default function IsbnScannerDialog({
   open,

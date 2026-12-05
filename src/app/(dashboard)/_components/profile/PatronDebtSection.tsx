@@ -1,4 +1,7 @@
 "use client";
+import type { PatronDebtSectionProps } from "@/interface/Ipatrons";
+import type { PatronFineItem, PaymentOrderResponse } from "@/interface/Iborrow";
+export type { PatronDebtSectionProps } from "@/interface/Ipatrons";
 import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
 
 
@@ -11,7 +14,6 @@ import QrCode2Icon from "@mui/icons-material/QrCode2";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { PatronFineItem, PaymentOrderResponse } from "@/lib/types";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhDynamicQrPaymentDialog from "@/shared/LibIuhDynamicQrPaymentDialog";
 
@@ -25,12 +27,6 @@ const tableHeadBgcolorSx = { bgcolor: "action.hover" } as const;
 const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "primary.main" } as const;
 const stackJustifyContentAlignItemsSx = { justifyContent: "space-between", alignItems: "center", pt: 1 } as const;
 const buttonContainedBorderRadiusFontWeightSx = { borderRadius: 2, fontWeight: 700, textTransform: "none", px: 3 } as const;
-
-export interface PatronDebtSectionProps {
-  patronName?: string;
-  studentCode?: string;
-  onNotice?: (type: "success" | "warning" | "error" | "info", msg: string) => void;
-}
 
 export default function PatronDebtSection({
   patronName,

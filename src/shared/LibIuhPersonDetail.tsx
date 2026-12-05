@@ -1,4 +1,7 @@
 "use client";
+import type { UserPublic } from "@/interface/Iauth";
+import type { BorrowRecord } from "@/interface/Iborrow";
+import type { AccessLogPublic } from "@/interface/Iaccess";
 import LibIuhQuickInfo from "./LibIuhQuickInfo";
 
 import { useEffect, useMemo, useState } from "react";
@@ -15,7 +18,6 @@ import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { usePermission } from "@/lib/permission-context";
 import { formatDate, formatDateTime, roleLabel, statusLabel } from "@/lib/utils";
-import type { UserPublic, BorrowRecord, AccessLogPublic } from "@/lib/types";
 import LibIuhFilterTabs from "./LibIuhFilterTabs";
 import LibIuhDataTable from "./LibIuhDataTable";
 import LibIuhSearchField from "./LibIuhSearchField";

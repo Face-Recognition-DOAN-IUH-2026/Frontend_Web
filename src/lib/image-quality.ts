@@ -9,6 +9,10 @@
  * - Độ sáng: giá trị trung bình kênh sáng, chặn quá tối / cháy sáng.
  */
 
+import type { QualityMetrics, QualityVerdict } from "@/interface/Iimage";
+export type { QualityMetrics } from "@/interface/Iimage";
+export type { QualityVerdict } from "@/interface/Iimage";
+
 export const QUALITY_THRESHOLDS = {
   /** Hạ ngưỡng mờ xuống 0 để bỏ qua kiểm tra mờ */
   blur: 0,
@@ -17,16 +21,6 @@ export const QUALITY_THRESHOLDS = {
   /** Độ sáng trung bình tối đa (0-255). */
   maxBrightness: 220,
 };
-
-export interface QualityMetrics {
-  blurVariance: number;
-  brightness: number;
-}
-
-export interface QualityVerdict {
-  ok: boolean;
-  reason: string | null;
-}
 
 /**
  * Phương sai của Laplacian (kernel 4-neighbour) trên mảng xám row-major.

@@ -1,13 +1,14 @@
 "use client";
 
+import type { StaffShift } from "@/interface/Ischedule";
+import type { DataTableColumn } from "@/interface/Itable";
 import { useState } from "react";
 import useSWR, { useSWRConfig } from "swr";
 import AddIcon from "@mui/icons-material/Add";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { usePermission } from "@/lib/permission-context";
-import type { StaffShift } from "@/lib/types";
-import LibIuhDataTable, { type DataTableColumn } from "@/shared/LibIuhDataTable";
+import LibIuhDataTable from "@/shared/LibIuhDataTable";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhSearchField from "@/shared/LibIuhSearchField";
@@ -84,7 +85,6 @@ export default function ScheduleShiftsPage() {
     <LibIuhStack spacing={2.5}>
       <LibIuhPageHeader
         title="Danh sách ca trực"
-        breadcrumbLabel="Danh sách ca trực"
         breadcrumbLabels={{ "/staff-schedules": "Lịch trực", "staff-schedules": "Lịch trực" }}
         backHref="/staff-schedules"
         actions={<>

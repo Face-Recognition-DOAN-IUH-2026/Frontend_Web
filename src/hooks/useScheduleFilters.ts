@@ -1,26 +1,8 @@
 "use client";
 
+import type { ScheduleFilters, LibraryZone, ScheduleStaff, StaffScheduleAssignment, StaffShift } from "@/interface/Ischedule";
+export type { ScheduleFilters } from "@/interface/Ischedule";
 import { useMemo, useState } from "react";
-import type { LibraryZone, ScheduleStaff, StaffScheduleAssignment, StaffShift } from "@/lib/types";
-
-export interface ScheduleFilters {
-  filter: string;
-  zoneFilter: string;
-  shiftFilter: string;
-  staffFilter: string;
-  staffSearch: string;
-  myShiftsOnly: boolean;
-  setFilter: (v: string) => void;
-  setZoneFilter: (v: string) => void;
-  setShiftFilter: (v: string) => void;
-  setStaffFilter: (v: string) => void;
-  setStaffSearch: (v: string) => void;
-  setMyShiftsOnly: (v: boolean) => void;
-  shiftList: StaffShift[];
-  filteredAssignments: StaffScheduleAssignment[];
-  filteredShifts: StaffShift[];
-  weekStats: { total: number; active: number; staffCount: number };
-}
 
 export function useScheduleFilters(
   assignments: StaffScheduleAssignment[],

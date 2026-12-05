@@ -2,6 +2,7 @@
 
 
 
+import type { PulseAnimationProps } from "@/interface/Ikiosk";
 import { LibIuhBox } from "@/shared/primitives";
 import { keyframes, styled } from "@mui/material/styles";
 
@@ -10,11 +11,6 @@ const pulseAnimation = keyframes`
   50% { opacity: 0.4; }
   100% { transform: scale(1.8); opacity: 0; }
 `;
-
-interface PulseAnimationProps {
-  color?: 'blue' | 'emerald' | 'red';
-  size?: number;
-}
 
 const LibIuhPulseFrame = styled(LibIuhBox, { shouldForwardProp: (prop) => prop !== "diameter" })<{ diameter: number }>(({ diameter }) => ({
   position: "relative",

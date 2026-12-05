@@ -1,9 +1,5 @@
+import type { UseHoldOptions } from "@/interface/Ifeedback";
 import { useCallback, useEffect, useRef, useState } from 'react';
-
-interface UseHoldOptions {
-  onHoldComplete: () => void;
-  duration?: number;
-}
 
 export default function useHold({ onHoldComplete, duration = 1000 }: UseHoldOptions) {
   const [holding, setHolding] = useState(false);

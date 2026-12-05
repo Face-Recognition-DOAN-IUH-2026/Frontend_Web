@@ -2,6 +2,7 @@
 
 
 
+import type { EmptyStateProps } from "@/interface/IEmptyState";
 import { LibIuhBox, LibIuhStack, LibIuhTypography, LibIuhSemiboldText } from "@/shared/primitives";
 import InboxOutlinedIcon from "@mui/icons-material/InboxOutlined";
 import { ReactNode } from "react";
@@ -23,13 +24,6 @@ const boxWidthHeightSx = {
   color: "text.secondary",
 } as const;
 const typographyBody2MaxWidthSx = { maxWidth: 360 } as const;
-
-interface EmptyStateProps {
-  icon?: ReactNode;
-  title: string;
-  description?: string;
-  action?: ReactNode;
-}
 
 export default function LibIuhEmptyState({ icon, title, description, action }: EmptyStateProps) {
   return (

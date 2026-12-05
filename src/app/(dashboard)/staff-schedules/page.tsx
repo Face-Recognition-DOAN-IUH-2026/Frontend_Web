@@ -206,7 +206,6 @@ export default function StaffSchedulesPage() {
     <LibIuhStack spacing={3}>
       <LibIuhPageHeader
         title={monthTitle}
-        breadcrumbLabel="Lịch trực"
         onRefresh={loadData}
         actions={(
           <>

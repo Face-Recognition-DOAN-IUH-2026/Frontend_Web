@@ -2,6 +2,7 @@
 
 
 
+import type { LoginFormFaceProps } from "@/interface/Iauth";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhPaper, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -197,13 +198,6 @@ const buttonOutlinedBorderRadiusMinWidthSx = {
   color: "text.secondary",
   "&:hover": { borderColor: "text.primary", color: "text.primary" },
 } as const;
-
-interface LoginFormFaceProps {
-  onFaceLogin: (file: File) => Promise<void>;
-  isLoading: boolean;
-  onSwitchToPassword: (prefillEmail?: string) => void;
-  setError: (err: string) => void;
-}
 
 export default function LoginFormFace({
   onFaceLogin,

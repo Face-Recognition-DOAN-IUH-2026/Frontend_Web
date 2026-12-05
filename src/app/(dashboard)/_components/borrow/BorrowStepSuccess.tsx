@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { BorrowStepSuccessProps } from "@/interface/Iborrow";
+export type { BorrowStepSuccessProps } from "@/interface/Iborrow";
 import { LibIuhBox, LibIuhButton, LibIuhStack, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import React from "react";
 import { alpha, useTheme } from "@mui/material";
@@ -35,15 +37,6 @@ const buttonOutlinedBorderRadiusFontWeightSx = {
   px: 3,
   borderColor: "divider",
 } as const;
-
-export interface BorrowStepSuccessProps {
-  slipSuccess: { message: string; count: number };
-  patronName: string;
-  patronCode: string;
-  dueDateStr: string;
-  handleClearSession: () => void;
-  onPrintReceipt: () => void;
-}
 
 export function BorrowStepSuccess({
   slipSuccess,

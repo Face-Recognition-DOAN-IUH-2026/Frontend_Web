@@ -1,4 +1,5 @@
 "use client";
+import type { BorrowRecord, StaffActiveBorrowerSummary, StaffPatronActiveBorrowsResponse } from "@/interface/Iborrow";
 import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
@@ -17,9 +18,8 @@ import { usePermission } from "@/lib/permission-context";
 import { useToast } from "@/lib/toast-context";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhOverdueGuideModal from "@/shared/LibIuhOverdueGuideModal";
-import type { BorrowRecord, StaffActiveBorrowerSummary, StaffPatronActiveBorrowsResponse } from "@/lib/types";
-import type { PaymentOrderResponse } from "@/lib/types/borrow";
-import type { PendingPaymentOrder } from "@/lib/types/borrow";
+import type { PaymentOrderResponse } from "@/interface/Iborrow";
+import type { PendingPaymentOrder } from "@/interface/Iborrow";
 
 import {
   ReturnMetricsBar,
@@ -345,8 +345,6 @@ export default function ReturnPage() {
     if (selectedStudentCode) await loadPatronDetail(selectedStudentCode);
   };
 
-  const statBadges = `${totals.borrowers} độc giả | ${totals.books} sách đang mượn | ${totals.overdue} quá hạn`;
-
   const headerActions = selectedStudentCode ? (
     <LibIuhButton
       variant="outlined"
@@ -363,7 +361,6 @@ export default function ReturnPage() {
       <LibIuhPageHeader
         title="Trả sách"
         icon={ReturnIcon}
-        statBadges={statBadges}
         onRefresh={loadBorrowers}
         actions={headerActions}
       />

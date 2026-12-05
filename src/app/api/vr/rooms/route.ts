@@ -1,7 +1,8 @@
+import type { Room } from "@/interface/Ivr";
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
-import { libraryTourData, Room } from "@/lib/vr/tourData";
+import { libraryTourData } from "@/lib/vr/tourData";
 
 const CONFIG_PATH = path.join(process.cwd(), "public", "VRLIB", "tour-config.json");
 const VRLIB_DIR = path.join(process.cwd(), "public", "VRLIB");

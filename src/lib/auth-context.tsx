@@ -1,5 +1,6 @@
 "use client";
 
+import type { AuthContextType, AuthUser, LoginRequest } from "@/interface/Iauth";
 import {
   createContext,
   useContext,
@@ -18,7 +19,6 @@ import api, {
   isTokenExpiringSoon,
   getApiAccessToken,
 } from "./api-client";
-import type { AuthContextType, AuthUser, LoginRequest } from "./types";
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 

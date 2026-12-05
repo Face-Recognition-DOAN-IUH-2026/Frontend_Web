@@ -1,4 +1,7 @@
-import type { BookWithStats } from "./book";
+import type React from "react";
+import type { FineBracket } from "@/interface/Ireturn";
+
+import type { BookInfo, BookWithStats } from "./Ibooks";
 
 export interface BorrowRecord {
   id: string;
@@ -24,8 +27,8 @@ export interface BorrowRecord {
   paid_at?: string | null;
   renewal_count?: number;
   return_condition?: string | null;
-  book?: import("./book").BookInfo | null;
-  copy?: import("./book").BookCopy | null;
+  book?: import("./Ibooks").BookInfo | null;
+  copy?: import("./Ibooks").BookCopy | null;
 }
 
 export interface StaffPatronSummary {
@@ -62,7 +65,7 @@ export interface BorrowResponse {
   message: string;
   condition_warning?: string | null;
   record: BorrowRecord | null;
-  book: import("./book").BookInfo | null;
+  book: import("./Ibooks").BookInfo | null;
 }
 
 export interface ReturnResponse {
@@ -75,7 +78,7 @@ export interface ReturnResponse {
 export interface StaffReturnRequest {
   barcode: string;
   note?: string | null;
-  condition?: import("./book").CopyCondition | string | null;
+  condition?: import("./Ibooks").CopyCondition | string | null;
   is_paid_immediately?: boolean;
   payment_method?: "cash" | "qr_code";
 }
@@ -301,4 +304,147 @@ export interface QuickSearchCopy {
     author: string | null;
     shelf_location: string | null;
   } | null;
+}
+
+export interface BorrowCartItem {
+  barcode: string;
+  isbn: string;
+  loading: boolean;
+  can_borrow: boolean;
+  reason?: string | null;
+  book?: BookInfo | null;
+  copy_id?: string | null;
+  book_id?: string | null;
+  copy_barcode?: string | null;
+  shelf_location?: string | null;
+  condition?: string | null;
+  status?: string | null;
+}
+
+export interface BorrowStepPatronProps {
+  patronCode: string;
+  setPatronCode: (val: string) => void;
+  patronId: string | null;
+  patronName: string;
+  activeCount: number;
+  overdueCount: number;
+  borrowConfig: {
+    max_borrow_books: number;
+    max_borrow_days?: number;
+    fine?: {
+      fine_brackets?: Array<{ from: number; to: number | null; amount: number }>;
+      fine_per_day?: number;
+    } | null;
+  };
+  remaining: number;
+  canBorrow: boolean;
+  faceVerifyDisabled: boolean;
+  handleLookupAndOpenCamera: () => void;
+  startWebcam: () => void;
+  stopWebcam: () => void;
+  handleFaceVerify: () => void;
+  setOverdueGuideOpen: (open: boolean) => void;
+  setCurrentStep: (step: number) => void;
+  videoRef: React.RefObject<HTMLVideoElement | null>;
+  cameraStarted: boolean;
+  cameraLoading: boolean;
+  cameraReady: boolean;
+  cameraError: string;
+  faceScanning: boolean;
+}
+
+export interface SelectBookCopyModalProps {
+  open: boolean;
+  isbn: string | null;
+  onSelectCopy: (copyBarcode: string) => void;
+  onClose: () => void;
+}
+
+export interface BorrowStepScanBooksProps {
+  manualIsbn: string;
+  setManualIsbn: (val: string) => void;
+  isLookingUpBook: boolean;
+  cartItems: BorrowCartItem[];
+  remaining: number;
+  handleAddBookToCart: (code: string) => void;
+  handleRemoveFromCart: (barcode: string) => void;
+  setWebcamScannerOpen: (open: boolean) => void;
+  setIpScannerOpen: (open: boolean) => void;
+  borrowCamUrl: string | null;
+  setCurrentStep: (step: number) => void;
+  patronCode: string;
+}
+
+export interface BorrowStepConfirmProps {
+  patronName: string;
+  patronCode: string;
+  borrowDateStr: string;
+  dueDateStr: string;
+  cartItems: BorrowCartItem[];
+  creatingSlip: boolean;
+  handleConfirmBorrowSlip: () => void;
+  setCurrentStep: (step: number) => void;
+  finePerDay?: number;
+  fineBrackets?: FineBracket[];
+  maxBorrowDays?: number;
+}
+
+export interface BorrowStepSuccessProps {
+  slipSuccess: { message: string; count: number };
+  patronName: string;
+  patronCode: string;
+  dueDateStr: string;
+  handleClearSession: () => void;
+  onPrintReceipt: () => void;
+}
+
+export interface SlipReceiptItem {
+  title: string;
+  barcode: string;
+  author?: string | null;
+}
+
+export interface BorrowSlipReceiptProps {
+  open: boolean;
+  patronName: string;
+  patronCode: string;
+  borrowDateStr: string;
+  dueDateStr: string;
+  items: SlipReceiptItem[];
+  onClose: () => void;
+}
+
+export interface ScannedBorrowItem {
+  barcode: string;
+  isbn: string;
+  loading: boolean;
+  can_borrow: boolean;
+  reason: string | null;
+  book: BookWithStats | null;
+  copy_id: string | null;
+  book_id: string | null;
+  copy_barcode: string | null;
+}
+
+export interface BorrowIPCameraDialogProps {
+  open: boolean;
+  patronId: string;
+  patronName: string;
+  maxItems?: number;
+  cameraUrl: string;
+  initialItems?: BorrowCartItem[];
+  onClose: () => void;
+  onSuccess: (result: { message: string; count: number; items: SlipReceiptItem[] }) => void;
+}
+
+export interface BorrowScannerDialogScannedBorrowItem {
+  barcode: string;
+  isbn: string;
+  loading: boolean;
+  can_borrow: boolean;
+  reason: string | null;
+  book: BookWithStats | null;
+  copy_id: string | null;
+  book_id: string | null;
+  copy_barcode: string | null;
 }

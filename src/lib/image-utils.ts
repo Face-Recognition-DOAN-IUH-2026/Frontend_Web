@@ -1,10 +1,8 @@
+import type { DownscaleOptions } from "@/interface/Iimage";
+export type { DownscaleOptions } from "@/interface/Iimage";
+
 const MAX_DIMENSION = 1280;
 const JPEG_QUALITY = 0.85;
-
-export interface DownscaleOptions {
-  maxDimension?: number;
-  quality?: number;
-}
 
 export async function downscaleImage(
   file: File,

@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import DynamicQrPaymentDialog from '@/app/(dashboard)/_components/return/DynamicQrPaymentDialog';
 import api from '@/lib/api-client';
-import type { PaymentOrderResponse } from '@/lib/types/borrow';
+import type { PaymentOrderResponse } from '@/interface/Iborrow';
 
 jest.mock('@/lib/api-client', () => ({
   __esModule: true,

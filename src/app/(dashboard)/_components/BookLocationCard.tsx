@@ -2,6 +2,7 @@
 
 
 
+import type { BookLocationCardProps, BookCardData } from "@/interface/Ibooks";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhButton, LibIuhCard, LibIuhCardContent, LibIuhChip, LibIuhDialog, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhTypography, LibIuhBoldText, LibIuhInlineRow } from "@/shared/primitives";
 import { useState } from "react";
@@ -11,7 +12,6 @@ import LocationOnIcon from "@mui/icons-material/LocationOnOutlined";
 import MapIcon from "@mui/icons-material/MapOutlined";
 import ViewInArIcon from "@mui/icons-material/ViewInArOutlined";
 import dynamic from "next/dynamic";
-import type { BookCardData } from "./BookCard";
 
 const dialogTitleLayoutSx2 = { m: 0, p: 2, display: "flex", justifyContent: "space-between", alignItems: "center", bgcolor: LIB_IUH_LEGACY_COLORS["#0F172A"], color: "white" } as const;
 
@@ -52,10 +52,6 @@ const LibIuhVRViewer = dynamic(
   () => import("@/shared/LibIuhVRViewer"),
   { ssr: false }
 );
-
-interface BookLocationCardProps {
-  data: BookCardData & { shelf_location?: string };
-}
 
 export default function BookLocationCard({ data }: BookLocationCardProps) {
   const [mapOpen, setMapOpen] = useState(false);

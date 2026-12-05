@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { BookProps } from "@/interface/Ibooks";
 import { styled } from "@mui/material/styles";
 import { LibIuhBox, LibIuhTypography } from "@/shared/primitives";
 import { useRef, Suspense, useMemo, useEffect } from "react";
@@ -33,10 +34,6 @@ const LibIuhBookViewerSpinner = styled(LibIuhBox)(({ theme }) =>
 const LibIuhBookViewerSurface = styled(LibIuhBox)(({ theme }) =>
   theme.unstable_sx({ width: "100%", height: "400px", cursor: "grab", "&:active": { cursor: "grabbing" } }),
 );
-
-interface BookProps {
-  coverUrl: string;
-}
 
 function BookModel({ coverUrl }: BookProps) {
   const meshRef = useRef<THREE.Mesh>(null);

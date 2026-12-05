@@ -1,13 +1,13 @@
 "use client";
 
 
+import type { GeofenceConfigPanelProps as Props, LibraryZone } from "@/interface/Ischedule";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDrawer, LibIuhIconButton, LibIuhMenuItem, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhBoldText, LibIuhCenteredStack, LibIuhInlineRow } from "@/shared/primitives";
 import { useEffect, useState } from "react";
 
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteIcon from "@mui/icons-material/Delete";
 import api from "@/lib/api-client";
-import type { LibraryZone } from "@/lib/types";
 
 const drawerZIndexSx = { zIndex: 1300 } as const;
 const boxWidthHeightSx = { width: { xs: "100%", sm: 440 }, height: "100%", display: "flex", flexDirection: "column" } as const;
@@ -23,13 +23,6 @@ const typographyCaptionFontStyleSx = { fontStyle: "italic" } as const;
 const typographySubtitle2FontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.85rem" } as const;
 const typographyCaptionDisplayMtSx = { display: "block", mt: 0.3 } as const;
 const typographyCaptionFontStyleFontSizeSx = { fontStyle: "italic", fontSize: "0.72rem" } as const;
-
-interface Props {
-  open: boolean;
-  onClose: () => void;
-  zones: LibraryZone[];
-  onUpdated: () => void;
-}
 
 function getApiError(err: any): string {
   const data = err?.response?.data;

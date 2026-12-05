@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { CameraFallbackProps } from "@/interface/Icamera";
 import { LibIuhBox, LibIuhButton, LibIuhStack, LibIuhTextField, LibIuhTypography } from "@/shared/primitives";
 import { useEffect, useRef } from "react";
 
@@ -44,17 +45,6 @@ const boxLayoutSx2 = {
 const stackAlignItemsColorSx = { alignItems: "center", color: "text.secondary", px: 2 } as const;
 const boxWidthSx = { width: "100%" } as const;
 const inputDisplayStyle = { display: "none" } as const;
-
-interface CameraFallbackProps {
-  lastFrameUrl?: string | null;
-  onRetry: () => void;
-  onManualSubmit?: (value: string) => void;
-  manualLabel?: string;
-  manualPlaceholder?: string;
-  showManualInput?: boolean;
-  showFileUpload?: boolean;
-  onFileUpload?: (file: File) => void;
-}
 
 export default function LibIuhCameraFallback({
   lastFrameUrl,

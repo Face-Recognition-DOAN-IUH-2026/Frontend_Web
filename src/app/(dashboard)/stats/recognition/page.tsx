@@ -1,4 +1,6 @@
 "use client";
+import type { RecognitionStatItem } from "@/interface/Iaccess";
+import type { KpiCardProps } from "@/interface/Istatistics";
 import { LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableHead, LibIuhTableRow } from "@/shared/primitives";
 import { LibIuhChartLegendLabel } from "@/shared/LibIuhChart";
 
@@ -15,13 +17,11 @@ import GppBadIcon from "@mui/icons-material/GppBadOutlined";
 import PersonSearchIcon from "@mui/icons-material/PersonSearchOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { RecognitionStatItem } from "@/lib/types";
 import LibIuhReportStatCard from "@/shared/LibIuhReportStatCard";
 import LibIuhChartCard from "@/shared/LibIuhChartCard";
 import LibIuhSectionLayout from "@/shared/LibIuhSectionLayout";
 import LibIuhTabNavigation from "@/shared/LibIuhTabNavigation";
 import LibIuhKpiGrid from "@/shared/LibIuhKpiGrid";
-import type { KpiCardProps } from "@/shared/LibIuhKpiGrid";
 
 const boxMtSx = { mt: 3 } as const;
 const typographyH6FontWeightMbSx = { fontWeight: 700, mb: 2 } as const;

@@ -1,4 +1,6 @@
 "use client";
+import type { Message, ToolResult, AIToolSummary } from "@/interface/Iai";
+import type { LibraryScheduleData } from "@/interface/Ischedule";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
@@ -33,9 +35,8 @@ import { staggerSx } from "@/lib/useStaggeredAnimation";
 import api from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import BookCard, { parseBookCard } from "@/app/(dashboard)/_components/BookCard";
-import LibraryHoursCard, { type LibraryScheduleData } from "@/app/(dashboard)/_components/LibraryHoursCard";
+import LibraryHoursCard from "@/app/(dashboard)/_components/LibraryHoursCard";
 import { fadeInUp } from "@/lib/animations";
-import type { AIToolSummary } from "@/lib/types";
 import { styled } from "@mui/material/styles";
 
 const typographyBody2FontWeightColorSx = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#10B981"] } as const;
@@ -126,19 +127,6 @@ const typographyWhiteSpaceLineHeightSx = { whiteSpace: "pre-wrap", lineHeight: 1
 const stackMaxWidthMtSx = { maxWidth: "100%", mt: 0.5 } as const;
 const typographyCaptionFontSizeSx2 = { fontSize: "0.7rem" } as const;
 const checkIconFontSizeSx = { fontSize: 14 } as const;
-
-interface Message {
-  id: string;
-  role: "user" | "assistant" | "system";
-  content: string;
-  toolResults?: ToolResult[];
-  timestamp: Date;
-}
-
-interface ToolResult {
-  name: string;
-  result: { success: boolean; data?: any; error?: string };
-}
 
 const FRIENDLY_TOOL_NAMES: Record<string, string> = {
   search_books: "Tìm kiếm sách",
@@ -464,24 +452,13 @@ export default function AiAssistantPage() {
     }
   };
 
-  const stats = [
-    { key: "msg", label: "Tin nhắn", value: messages.length, gradient: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)` },
-    { key: "session", label: "Phiên", value: sessionId ? sessionId.slice(0, 6) : "Mới", gradient: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#059669"]} 0%, ${LIB_IUH_LEGACY_COLORS["#047857"]} 100%)` },
-    { key: "status", label: "Trạng thái", value: loading ? "Xử lý..." : "Sẵn sàng", gradient: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#D97706"]} 0%, ${LIB_IUH_LEGACY_COLORS["#B45309"]} 100%)` },
-  ];
-
   const showEmpty = messages.length <= 1 && messages[0]?.role === "assistant";
-
-  const statBadges = stats
-    .map((s) => `${s.label}: ${typeof s.value === "number" ? s.value.toLocaleString("vi-VN") : s.value}`)
-    .join(" • ");
 
   return (
     <LibIuhStack spacing={3} sx={stackHeightOverflowSx}>
       <LibIuhPageHeader
         title="AI Trợ lý"
         icon={SmartToyIcon}
-        statBadges={statBadges}
         onRefresh={clearChat}
         actions={
           <LibIuhCenteredStack direction="row" spacing={1.5}>

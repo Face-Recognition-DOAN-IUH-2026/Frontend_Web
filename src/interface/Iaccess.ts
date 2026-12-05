@@ -1,4 +1,4 @@
-import type { PatronPublic } from "./patron";
+import type { PatronPublic } from "./Ipatrons";
 
 export interface AccessLogPublic {
   id: string;

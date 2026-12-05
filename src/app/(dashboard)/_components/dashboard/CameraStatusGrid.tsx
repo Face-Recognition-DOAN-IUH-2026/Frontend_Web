@@ -2,6 +2,8 @@
 
 
 
+import type { CameraStatusGridProps } from "@/interface/Idashboard";
+import type { CameraStatus } from "@/interface/Iaccess";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhPaper, LibIuhStack, LibIuhTypography, LibIuhCenteredStack, LibIuhStartAlignedStack, LibIuhFlexibleBox, LibIuhSpacedStack } from "@/shared/primitives";
 import Link from "next/link";
@@ -13,7 +15,6 @@ import CameraIcon from "@mui/icons-material/PhotoCameraOutlined";
 import VideocamIcon from "@mui/icons-material/VideocamOutlined";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
-import type { CameraStatus } from "@/lib/types";
 
 const videocamIconFontSizeColorSx = { fontSize: 22, color: LIB_IUH_LEGACY_COLORS["#FFF"] } as const;
 const boxPositionBottomSx = {
@@ -50,11 +51,6 @@ const boxPositionSx = { position: "relative" } as const;
 const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "text.primary" } as const;
 const checkCircleIconFontSizeSx = { fontSize: "12px !important" } as const;
 const typographyCaptionDisplayMtSx = { display: "block", mt: 0.5, fontSize: "0.72rem" } as const;
-
-interface CameraStatusGridProps {
-  cameras: CameraStatus[];
-  loading: boolean;
-}
 
 function cameraLabel(id: string) {
   if (id === "entry_gate") return "Cổng vào chính";

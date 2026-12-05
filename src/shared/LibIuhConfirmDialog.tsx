@@ -3,22 +3,11 @@
 
 
 
+import type { ConfirmDialogProps } from "@/interface/IConfirmDialog";
 import { LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhCircularProgress, LibIuhTypography } from "@/shared/primitives";
 
 const dialogTitleFontWeightSx = { fontWeight: 700 } as const;
 const dialogActionsPxPbSx = { px: 3, pb: 2.5 } as const;
-interface ConfirmDialogProps {
-  open: boolean;
-  title: string;
-  message: string;
-  confirmLabel?: string;
-  cancelLabel?: string;
-  onConfirm: () => void;
-  onCancel: () => void;
-  loading?: boolean;
-  severity?: "error" | "warning" | "info";
-}
-
 export default function LibIuhConfirmDialog({
   open,
   title,

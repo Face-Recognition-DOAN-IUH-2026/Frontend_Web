@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { ScheduleManagementPanelProps, LibraryZone, StaffShift } from "@/interface/Ischedule";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
 import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDivider, LibIuhDrawer, LibIuhIconButton, LibIuhMenuItem, LibIuhStack, LibIuhTab, LibIuhTabs, LibIuhTextField, LibIuhTypography, LibIuhBoldText, LibIuhCenteredStack } from "@/shared/primitives";
 import { useState } from "react";
@@ -11,7 +12,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
 import api from "@/lib/api-client";
-import type { LibraryZone, StaffShift } from "@/lib/types";
 
 const alertMarginBottomStyle = { marginBottom: 8 } as const;
 const drawerZIndexSx = { zIndex: 1300 } as const;
@@ -28,14 +28,6 @@ const textFieldFlexSx = { flex: 1 } as const;
 const typographyCaptionWhiteSpaceSx = { whiteSpace: "nowrap" } as const;
 const buttonContainedMlSx = { ml: "auto" } as const;
 const boxPxPySx = { px: 2, py: 1.5, borderTop: 1, borderColor: "divider" } as const;
-
-interface ScheduleManagementPanelProps {
-  open: boolean;
-  onClose: () => void;
-  zones: LibraryZone[];
-  shifts: StaffShift[];
-  onUpdate: () => void;
-}
 
 function getApiError(err: any): string {
   const data = err?.response?.data;

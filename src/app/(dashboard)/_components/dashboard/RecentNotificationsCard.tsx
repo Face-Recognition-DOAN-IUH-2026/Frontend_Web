@@ -2,6 +2,8 @@
 
 
 
+import type { RecentNotificationsCardProps } from "@/interface/Idashboard";
+import type { Notification } from "@/interface/Inotification";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAvatar, LibIuhButton, LibIuhStack, LibIuhTypography, LibIuhFlexibleBox, LibIuhBlockText } from "@/shared/primitives";
 import Link from "next/link";
@@ -14,7 +16,6 @@ import PersonIcon from "@mui/icons-material/PersonOutlineOutlined";
 import NotificationsIcon from "@mui/icons-material/NotificationsNoneOutlined";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
-import type { Notification } from "@/lib/types";
 
 const warningIconFontSizeSx = { fontSize: 18 } as const;
 const notificationsIconFontSizeColorSx = { fontSize: 40, color: "text.disabled" } as const;
@@ -27,11 +28,6 @@ const stackAlignItemsPSx = {
   "&:hover": { bgcolor: "action.hover" },
 } as const;
 const typographyCaptionWhiteSpaceFlexShrinkSx = { whiteSpace: "nowrap", flexShrink: 0 } as const;
-
-interface RecentNotificationsCardProps {
-  notifications: Notification[];
-  loading: boolean;
-}
 
 const TYPE_CONFIG: Record<string, { icon: React.ReactNode; color: string }> = {
   borrow_overdue: { icon: <WarningIcon sx={warningIconFontSizeSx} />, color: LIB_IUH_LEGACY_COLORS["#DC2626"] },

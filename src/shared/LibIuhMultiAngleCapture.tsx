@@ -2,6 +2,10 @@
 
 
 
+import type { AngleConfig, CapturedAngle, MultiAngleCaptureProps } from "@/interface/Icamera";
+export type { AngleConfig } from "@/interface/Icamera";
+export type { CapturedAngle } from "@/interface/Icamera";
+export type { MultiAngleCaptureProps } from "@/interface/Icamera";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCheckbox, LibIuhChip, LibIuhCircularProgress, LibIuhGrid, LibIuhIconButton, LibIuhLinearProgress, LibIuhPaper, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhFlexibleBox, LibIuhBoldText, LibIuhSemiboldText } from "@/shared/primitives";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -67,27 +71,6 @@ const typographyBody2ColorSx = { color: "text.secondary" } as const;
 
 export type CaptureAngle = "frontal" | "right" | "left" | "down";
 export type MultiAngleCaptureStatus = "pending" | "capturing" | "done";
-
-export interface AngleConfig {
-  angle: CaptureAngle;
-  instruction: string;
-  tip: string;
-  requirements: { yaw: [number, number]; pitch: [number, number] };
-}
-
-export interface CapturedAngle {
-  angle: CaptureAngle;
-  status: MultiAngleCaptureStatus;
-  file: File | null;
-  dataUrl: string | null;
-}
-
-export interface MultiAngleCaptureProps {
-  consent: boolean;
-  setConsent?: (v: boolean) => void;
-  onFilesReady: (files: Record<CaptureAngle, File>) => Promise<void> | void;
-  className?: string;
-}
 
 const DEFAULT_ANGLES: AngleConfig[] = [
   { angle: "frontal", instruction: "Nhìn thẳng", tip: "Mắt nhìn thẳng vào camera", requirements: { yaw: [-15, 15], pitch: [-15, 15] } },

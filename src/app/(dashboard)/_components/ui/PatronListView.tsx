@@ -1,14 +1,16 @@
 "use client";
 
+import type { DataTableColumn } from "@/interface/Itable";
+import type { PatronPublic } from "@/interface/Ipatrons";
+import type { PatronListViewProps } from "@/interface/Ipatrons";
 import { LibIuhBox, LibIuhChip, LibIuhTypography, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhMonospaceText, LibIuhStartAlignedStack } from "@/shared/primitives";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import FaceIcon from "@mui/icons-material/FaceRetouchingNaturalOutlined";
-import LibIuhDataTable, { type DataTableColumn } from "@/shared/LibIuhDataTable";
+import LibIuhDataTable from "@/shared/LibIuhDataTable";
 import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
 import { statusLabel, statusColor } from "@/lib/utils";
-import type { PatronPublic } from "@/lib/types";
 import { usePermission } from "@/lib/permission-context";
 
 const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "text.primary" } as const;
@@ -27,14 +29,6 @@ const typographyCaptionFontWeightColorSx = { fontWeight: 700, color: "error.main
 const chipHeightFontSizeSx = { height: 18, fontSize: "0.65rem", fontWeight: 700 } as const;
 const typographyCaptionFontWeightColorSx2 = { fontWeight: 700, color: "warning.main" } as const;
 const typographyBody2FontSizeFontWeightSx = { fontSize: "0.82rem", fontWeight: 500 } as const;
-
-interface PatronListViewProps {
-  patrons: PatronPublic[];
-  onEdit: (p: PatronPublic) => void;
-  onRenew: (p: PatronPublic) => void;
-  onDelete: (p: PatronPublic) => void;
-  onRestore: (p: PatronPublic) => void;
-}
 
 export default function PatronListView({ patrons, onEdit, onRenew, onDelete, onRestore }: PatronListViewProps) {
   const router = useRouter();

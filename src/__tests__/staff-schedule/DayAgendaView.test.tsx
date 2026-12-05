@@ -1,8 +1,8 @@
+import type { StaffScheduleAssignment, StaffShift } from "@/interface/Ischedule";
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import DayAgendaView from "@/app/(dashboard)/_components/staff-schedule/DayAgendaView";
-import type { StaffScheduleAssignment, StaffShift } from "@/lib/types";
 
 const mockDays = [
   new Date(2026, 10, 16), // Mon

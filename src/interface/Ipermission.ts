@@ -1,3 +1,6 @@
+import type React from "react";
+import type { ScheduleStaff } from "@/interface/Ischedule";
+
 export type SystemResource =
   | 'books'
   | 'patrons'
@@ -239,3 +242,97 @@ export const ALL_ROUTES: RoutePermissionInfo[] = [
     area: 'Báo cáo số liệu lưu lượng & Ấn phẩm',
   },
 ];
+
+export interface PermissionContextType {
+  permissions: EffectivePermissions | null;
+  loading: boolean;
+  can: (resource: SystemResource, action: CrudAction) => boolean;
+  canAccessPage: (path: string) => boolean;
+  refreshPermissions: () => Promise<void>;
+}
+
+export interface CanProps {
+  I?: CrudAction;
+  a?: SystemResource;
+  page?: string;
+  pass?: boolean;
+  fallback?: React.ReactNode;
+  children: React.ReactNode;
+}
+
+export interface CompactMetricBarProps {
+  loading: boolean;
+  selectedRole: string;
+  metrics: {
+    totalRoles: number;
+    allowedPagesCount: number;
+    totalRoutes: number;
+    activeCrudActionsCount: number;
+    totalStaff: number;
+  };
+}
+
+export interface RolePermissionsTabProps {
+  roles: Record<string, RolePermissionConfig>;
+  selectedRole: string;
+  setSelectedRole: (role: string) => void;
+  activeRoleConfig: RolePermissionConfig;
+  filteredRoutes: typeof ALL_ROUTES;
+  routeSearch: string;
+  setRouteSearch: (val: string) => void;
+  routeFilter: "all" | "allowed" | "blocked";
+  setRouteFilter: (val: "all" | "allowed" | "blocked") => void;
+  handleToggleRouteForRole: (path: string) => void;
+  handleToggleAllRoutesForRole: (enableAll: boolean) => void;
+  handleToggleCategoryRoutesForRole?: (category: string, enableAll: boolean) => void;
+  handleToggleCrudForRole: (resource: SystemResource, action: CrudAction) => void;
+  handleSetResourcePresetForRole: (resource: SystemResource, preset: "full" | "readonly") => void;
+  handleSaveRoleConfig: () => void;
+  handleApplyRoleTemplate?: (template: "circulation" | "cataloging" | "assistant") => void;
+  handleDeleteCustomRole?: (roleKey: string) => void;
+  saving: boolean;
+  setOpenNewRoleModal: (open: boolean) => void;
+}
+
+export interface UserOverridesTabProps {
+  staffList: ScheduleStaff[];
+  selectedUserId: string;
+  setSelectedUserId: (val: string) => void;
+  selectedStaffMember: ScheduleStaff | null;
+  userOverride: UserPermissionOverride;
+  roles: Record<string, RolePermissionConfig>;
+  handleToggleUserOverrideEnabled: (enabled: boolean) => void;
+  handleSetUserRouteState: (path: string, state: "inherit" | "grant" | "revoke") => void;
+  handleSetUserCrudState: (
+    resource: SystemResource,
+    action: CrudAction,
+    state: "inherit" | "grant" | "revoke"
+  ) => void;
+  handleSaveUserOverride: () => void;
+  handleResetUserOverride: () => void;
+  saving: boolean;
+}
+
+export interface EffectiveInspectorTabProps {
+  effectivePermissionsPreview: EffectivePermissions;
+  setToast: (toast: { open: boolean; message: string; severity: "success" | "error" | "info" }) => void;
+  inspectorMode?: "user" | "role";
+  setInspectorMode?: (mode: "user" | "role") => void;
+  roles?: Record<string, RolePermissionConfig>;
+  selectedRole?: string;
+  setSelectedRole?: (role: string) => void;
+  staffList?: ScheduleStaff[];
+  selectedUserId?: string;
+  setSelectedUserId?: (userId: string) => void;
+  selectedStaffMember?: ScheduleStaff | null;
+}
+
+export interface NewRoleDialogProps {
+  open: boolean;
+  onClose: () => void;
+  newRoleName: string;
+  setNewRoleName: (val: string) => void;
+  newRoleLabel: string;
+  setNewRoleLabel: (val: string) => void;
+  onCreate: () => void;
+}

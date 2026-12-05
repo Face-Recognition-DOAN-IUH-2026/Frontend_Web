@@ -2,6 +2,7 @@
 
 
 
+import type { FinesLedgerProps } from "@/interface/Ireturn";
 import { LIB_IUH_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhButton, LibIuhMenu, LibIuhMenuItem, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhSemiboldText, LibIuhBoldChip, LibIuhBoldTableCell } from "@/shared/primitives";
 import { useState } from "react";
@@ -15,15 +16,6 @@ const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: 
 const boxPyTextAlignSx = { py: 3, textAlign: "center" } as const;
 const typographyBody2FontWeightColorSx = { fontWeight: 700, color: "error.main" } as const;
 const qrCode2IconMrSx = { mr: 1 } as const;
-
-interface FinesLedgerProps {
-  items: any[];
-  payingFineId: string | null;
-  canUpdateBorrow: boolean;
-  onRefresh: () => void;
-  onPayCash: (recordId: string) => void;
-  onOpenQr: (item: any) => void;
-}
 
 export default function FinesLedger({
   items,

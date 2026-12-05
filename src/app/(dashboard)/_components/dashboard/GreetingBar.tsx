@@ -2,6 +2,7 @@
 
 
 
+import type { GreetingBarProps } from "@/interface/Idashboard";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhChip, LibIuhIconButton, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack } from "@/shared/primitives";
 import { useEffect, useState } from "react";
@@ -46,12 +47,6 @@ const boxWidthHeightSx2 = {
     "100%": { transform: "scale(2.2)", opacity: 0 },
   },
 } as const;
-
-interface GreetingBarProps {
-  userName: string;
-  onRefresh: () => void;
-  liveConnected: boolean;
-}
 
 function getTimeGreeting() {
   const hour = new Date().getHours();

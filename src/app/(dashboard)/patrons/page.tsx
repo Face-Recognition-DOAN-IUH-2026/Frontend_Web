@@ -1,5 +1,7 @@
 "use client";
-import LibIuhFilterTabs, { type LibIuhFilterOption } from "@/shared/LibIuhFilterTabs";
+import type { LibIuhFilterOption } from "@/interface/Inavigation";
+import type { PatronCreate, PatronPublic, PatronUpdate } from "@/interface/Ipatrons";
+import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
 import LibIuhSearchField from "@/shared/LibIuhSearchField";
 import FileDownloadIcon from "@mui/icons-material/FileDownloadOutlined";
@@ -31,7 +33,6 @@ import LibIuhConfirmDialog from "@/shared/LibIuhConfirmDialog";
 import PatronListView from "@/app/(dashboard)/_components/ui/PatronListView";
 import PatronImportWizard from "@/app/(dashboard)/_components/ui/PatronImportWizard";
 import CreatePatronDialog from "@/app/(dashboard)/_components/ui/CreatePatronDialog";
-import type { PatronCreate, PatronPublic, PatronUpdate } from "@/lib/types";
 import { LibIuhOtpPinInput } from "@/shared";
 
 const buttonContainedBgcolorFontWeightSx = {
@@ -233,14 +234,12 @@ export default function PatronsPage() {
     }
   };
 
-  const statBadges = `${patrons.length} độc giả · ${patrons.filter((p) => p.status === "active").length} đang hoạt động · ${patrons.filter((p) => p.has_face).length} đã đăng ký khuôn mặt`;
 
   return (
     <LibIuhStack spacing={3}>
       <LibIuhPageHeader
         title="Danh sách độc giả"
         icon={PeopleIcon}
-        statBadges={statBadges}
         actions={
           canCreatePatron ? (
             <LibIuhButton variant="contained" color="primary" data-appearance="solid" size="small" startIcon={<PersonAddOutlinedIcon />} onClick={() => setShowCreate(true)} sx={buttonContainedBgcolorFontWeightSx}

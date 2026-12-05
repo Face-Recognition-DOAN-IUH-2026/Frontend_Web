@@ -1,4 +1,5 @@
 "use client";
+import type { CategoryMetaItem, SystemConfigEntry } from "@/interface/Isettings";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
@@ -40,7 +41,6 @@ import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
-import type { SystemConfigEntry } from "@/lib/types";
 import { styled } from "@mui/material/styles";
 
 const switchAppearanceSx = {
@@ -205,14 +205,6 @@ const buttonTextFontSizeFontWeightSx = { fontSize: "0.78rem", fontWeight: 700 } 
 const dialogActionsPPtSx = { p: 2, pt: 1 } as const;
 
 const CATEGORIES = ["borrow", "fine", "smtp", "automation", "access"] as const;
-
-interface CategoryMetaItem {
-  label: string;
-  sublabel: string;
-  icon: React.ReactElement;
-  color: string;
-  gradient: string;
-}
 
 const CATEGORY_META: Record<string, CategoryMetaItem> = {
   borrow: {

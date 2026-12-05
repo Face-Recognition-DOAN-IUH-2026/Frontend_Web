@@ -1,4 +1,5 @@
 "use client";
+import type { AccessFrequencyDay, AccessLogPublic, CameraEvent } from "@/interface/Iaccess";
 import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhDateRangePicker from "@/shared/LibIuhDateRangePicker";
@@ -47,7 +48,6 @@ import {
 } from "recharts";
 
 import api from "@/lib/api-client";
-import type { AccessFrequencyDay, AccessLogPublic, CameraEvent } from "@/lib/types";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhStatCard from "@/shared/LibIuhStatCard";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
@@ -458,7 +458,6 @@ export default function HistoryPage() {
         title="Lịch sử ra vào cổng"
         subtitle="Theo dõi chi tiết lượt quét thẻ, nhận diện khuôn mặt sinh trắc học và thời gian di chuyển qua các cổng"
         icon={HistoryOutlinedIcon}
-        statBadges={`Tổng: ${total.toLocaleString("vi-VN")} lượt · ${entryTotal.toLocaleString("vi-VN")} vào · ${exitTotal.toLocaleString("vi-VN")} ra`}
         onRefresh={load}
         actions={
           <LibIuhStack direction="row" spacing={1.25} sx={historyStyles.centered}>

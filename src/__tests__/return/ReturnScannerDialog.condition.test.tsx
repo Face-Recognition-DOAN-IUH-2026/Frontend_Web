@@ -1,8 +1,8 @@
+import type { BorrowRecord, StaffPatronActiveBorrowsResponse } from "@/interface/Iborrow";
+import type { FineConfigDto } from "@/interface/Ireturn";
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import ReturnScannerDialog, { RETURN_CONDITION_OPTIONS } from '@/app/(dashboard)/_components/return/ReturnScannerDialog';
-import type { BorrowRecord, StaffPatronActiveBorrowsResponse } from '@/lib/types';
-import type { FineConfigDto } from '@/lib/fee-estimate';
 
 jest.mock('@/lib/api-client', () => ({
   staffReturnBorrowRecord: jest.fn(),

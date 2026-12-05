@@ -1,38 +1,13 @@
 "use client";
 
-import LibIuhMoreActions, { type LibIuhRowAction } from "./LibIuhMoreActions";
+import type { DataTableColumn, DataTableProps } from "@/interface/Itable";
+import type { LibIuhRowAction } from "@/interface/IMoreActions";
+export type { DataTableColumn } from "@/interface/Itable";
+import LibIuhMoreActions from "./LibIuhMoreActions";
 import { ReactNode } from "react";
 import LibIuhTableView from "@/shared/LibIuhTableView";
 import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
-
-export interface DataTableColumn<T = any> {
-  key: string;
-  label: string;
-  sortable?: boolean;
-  align?: "left" | "center" | "right";
-  width?: number | string;
-  fixed?: "left" | "right";
-  filterOptions?: { text: string; value: string }[];
-  render?: (value: any, row: T, index: number) => ReactNode;
-}
-
-interface DataTableProps<T = any> {
-  columns: DataTableColumn<T>[];
-  rowActions?: (row: T) => LibIuhRowAction[];
-  rows: T[];
-  loading?: boolean;
-  emptyTitle?: string;
-  emptyDescription?: string;
-  page?: number;
-  rowsPerPage?: number;
-  totalCount?: number;
-  onPageChange?: (page: number) => void;
-  onRowsPerPageChange?: (rowsPerPage: number) => void;
-  onRowClick?: (row: T) => void;
-  getRowId?: (row: T) => string | number;
-  scrollX?: number | string;
-}
 
 export default function LibIuhDataTable<T extends Record<string, any>>({
   columns,

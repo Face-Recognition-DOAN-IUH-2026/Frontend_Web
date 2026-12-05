@@ -3,6 +3,8 @@
 
 
 
+import type { ViewToggleProps } from "@/interface/Inavigation";
+export type { ViewToggleProps } from "@/interface/Inavigation";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTooltip } from "@/shared/primitives";
 import { styled } from "@mui/material/styles";
@@ -27,11 +29,6 @@ const LibIuhViewToggleGroup = styled(LibIuhToggleButtonGroup)(({ theme }) =>
     },
   }),
 );
-
-export interface ViewToggleProps {
-  value: "grid" | "list";
-  onChange: (v: "grid" | "list") => void;
-}
 
 export default function LibIuhViewToggle({ value, onChange }: ViewToggleProps) {
   return (

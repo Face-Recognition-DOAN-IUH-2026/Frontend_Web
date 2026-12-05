@@ -10,12 +10,13 @@ const book = { id: "book-1", isbn: "9780132350884", isbn13: "9780132350884", isb
 const copy = { id: "copy-1", book_id: "book-1", barcode: "COPY001", condition: "new", status: "available", is_available: true, imported_at: "2026-01-01" };
 beforeEach(() => { jest.clearAllMocks(); (api.getBookById as jest.Mock).mockResolvedValue(book); (api.getBookCopies as jest.Mock).mockResolvedValue([copy]); });
 
-test("book detail breadcrumb uses the book title and keeps its parent links", async () => {
+test("book detail breadcrumb matches the header title and keeps its parent links", async () => {
   render(<BookDetailPage />);
   const breadcrumb = within(await screen.findByRole("navigation", { name: "breadcrumb" }));
   expect(breadcrumb.getByRole("link", { name: "Bảng điều khiển" })).toHaveAttribute("href", "/dashboard");
   expect(breadcrumb.getByRole("link", { name: "Danh sách đầu sách" })).toHaveAttribute("href", "/books");
-  expect(breadcrumb.getByText(book.title)).toHaveAttribute("aria-current", "page");
+  const title = screen.getByRole("heading", { name: "Chi tiết đầu sách" });
+  expect(breadcrumb.getByText(title.textContent!)).toHaveAttribute("aria-current", "page");
   expect(breadcrumb.queryByText(book.id)).not.toBeInTheDocument();
 });
 

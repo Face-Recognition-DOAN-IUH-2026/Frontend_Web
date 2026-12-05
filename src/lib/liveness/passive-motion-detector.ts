@@ -8,51 +8,8 @@
  * 3. 3D Depth Parallax ratio (distinguishing 3D face curvature from flat 2D screen/print photos)
  */
 
-export interface LandmarkPoint {
-  x: number;
-  y: number;
-  z?: number;
-}
-
-export interface HeadPose {
-  yaw: number;
-  pitch: number;
-  roll: number;
-}
-
-export interface FrameMetrics {
-  timestamp: number;
-  landmarks: LandmarkPoint[];
-  ear: number;
-  pose: HeadPose;
-  center: { x: number; y: number };
-  noseZ: number;
-  cheekDistance: number;
-}
-
-export interface LivenessVerdict {
-  isLive: boolean;
-  verdict: "live" | "spoof" | "inconclusive";
-  confidence: number;
-  reasons: string[];
-  bestFrameIndex: number;
-  metrics: {
-    frameCount: number;
-    earVariance: number;
-    poseVariance: number;
-    displacement: number;
-    depthParallaxVariance: number;
-  };
-}
-
-export interface PassiveDetectorOptions {
-  windowDurationMs?: number;
-  minFramesRequired?: number;
-  earBlinkVarianceThreshold?: number;
-  poseVarianceThreshold?: number;
-  minPlanarDisplacement?: number;
-  minDepthParallaxVariance?: number;
-}
+import type { LandmarkPoint, HeadPose, FrameMetrics, LivenessVerdict, PassiveDetectorOptions } from "@/interface/Iface";
+export type { LandmarkPoint, HeadPose, FrameMetrics, LivenessVerdict, PassiveDetectorOptions } from "@/interface/Iface";
 
 function dist2D(p1: LandmarkPoint, p2: LandmarkPoint): number {
   const dx = p1.x - p2.x;

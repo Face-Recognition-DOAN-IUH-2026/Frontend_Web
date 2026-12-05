@@ -1,4 +1,5 @@
 "use client";
+import type { UserPublic } from "@/interface/Iauth";
 import LibIuhEditButton from "@/shared/LibIuhEditButton";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhPersonDetail from "@/shared/LibIuhPersonDetail";
@@ -36,7 +37,6 @@ import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import { initials, formatDate, formatDateTime, roleLabel, statusLabel, statusColor } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
-import type { UserPublic } from "@/lib/types";
 
 const stackAlignItemsPySx = { alignItems: "flex-start", py: 1 } as const;
 const boxColorMtSx = { color: "text.secondary", mt: 0.3, minWidth: 20 } as const;

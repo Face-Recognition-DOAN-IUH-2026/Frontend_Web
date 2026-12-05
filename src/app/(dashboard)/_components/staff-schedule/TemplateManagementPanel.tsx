@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { TemplateManagementPanelProps as Props, LibraryZone, StaffShift, ScheduleStaff } from "@/interface/Ischedule";
 import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDivider, LibIuhDrawer, LibIuhIconButton, LibIuhMenuItem, LibIuhStack, LibIuhTextField, LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTypography, LibIuhBoldText, LibIuhBlockText } from "@/shared/primitives";
 import { useEffect, useState } from "react";
 
@@ -10,7 +11,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
 import api from "@/lib/api-client";
-import type { LibraryZone, StaffShift, ScheduleStaff } from "@/lib/types";
 
 const drawerZIndexSx = { zIndex: 1300 } as const;
 const boxWidthHeightSx = { width: { xs: "100%", sm: 420 }, height: "100%", display: "flex", flexDirection: "column" } as const;
@@ -26,15 +26,6 @@ const typographyBody2FontStyleMtSx = { fontStyle: "italic", mt: 0.5 } as const;
 const stackMtSx = { mt: 0.5 } as const;
 const boxLayoutSx2 = { display: "flex", alignItems: "center", justifyContent: "space-between", px: 1.5, py: 1, borderRadius: 1, bgcolor: "background.paper", border: 1, borderColor: "divider" } as const;
 const typographyBody2FontWeightSx = { fontWeight: 500 } as const;
-
-interface Props {
-  open: boolean;
-  onClose: () => void;
-  zones: LibraryZone[];
-  shifts: StaffShift[];
-  staff: ScheduleStaff[];
-  onUpdated: () => void;
-}
 
 function getApiError(err: any): string {
   const data = err?.response?.data;

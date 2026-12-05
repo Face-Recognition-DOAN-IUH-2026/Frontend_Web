@@ -2,6 +2,7 @@
 
 
 
+import type { SidebarNavItem } from "@/interface/Inavigation";
 import { LIB_IUH_COLORS } from "@/constants/colors";
 import { LibIuhAvatar, LibIuhBox, LibIuhButtonBase, LibIuhChip, LibIuhDivider, LibIuhDrawer, LibIuhIconButton, LibIuhList, LibIuhListItemButton, LibIuhListItemIcon, LibIuhListItemText, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhFlexibleBox } from "@/shared/primitives";
 import { useState } from "react";
@@ -134,13 +135,6 @@ const aiItems = [
 const staffAiItems = [
   { href: "/ai-assistant", label: "Trợ lý AI Thư viện", icon: AssistantIcon },
 ];
-
-interface SidebarNavItem {
-  href: string;
-  label: string;
-  icon: any;
-  permission?: string;
-}
 
 const adminItems: SidebarNavItem[] = [
   { href: "/dashboard/admin", label: "Quản trị người dùng", icon: ShieldIcon, permission: "admin:users" },

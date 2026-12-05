@@ -1,10 +1,6 @@
+import type { AndroidReleaseManifest } from "@/interface/IappDownload";
 import { NextRequest } from "next/server";
 import { MOBILE_APP } from "@/lib/mobileApp";
-
-interface AndroidReleaseManifest {
-  version?: string;
-  download_url?: string;
-}
 
 async function resolveLatestApk(): Promise<{
   version: string;

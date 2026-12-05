@@ -1,5 +1,7 @@
 "use client";
 
+import type { LibIuhFilterOption } from "@/interface/Inavigation";
+export type { LibIuhFilterOption } from "@/interface/Inavigation";
 import { useId, type ReactNode } from "react";
 import { styled } from "@mui/material/styles";
 import { LibIuhBox, LibIuhTabs, LibIuhTab } from "./primitives";
@@ -7,13 +9,6 @@ import { LIB_IUH_COLORS as C } from "@/constants/colors";
 
 const boxLayoutSx = { display: "inline-flex", alignItems: "center", gap: 1, whiteSpace: "nowrap" } as const;
 
-export interface LibIuhFilterOption<Value extends string = string> {
-  value: Value;
-  label: ReactNode;
-  count?: number;
-  tone?: "primary" | "success" | "warning" | "error";
-  disabled?: boolean;
-}
 const LibIuhFilterRoot = styled(LibIuhTabs)(({ theme }) => ({
   "&&": { minHeight: 52, width: "100%", backgroundColor: theme.palette.background.paper},
   "& .MuiTabs-list, & .MuiTabs-flexContainer": { minWidth: "100%" },

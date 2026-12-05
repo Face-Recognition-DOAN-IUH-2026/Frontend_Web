@@ -1,7 +1,8 @@
 "use client";
 
+import type { LibIuhLegendItem } from "@/interface/IStatusLegend";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
-import LibIuhStatusLegend, { type LibIuhLegendItem } from "@/shared/LibIuhStatusLegend";
+import LibIuhStatusLegend from "@/shared/LibIuhStatusLegend";
 
 const ITEMS: LibIuhLegendItem[] = [
   {

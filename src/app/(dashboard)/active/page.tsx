@@ -1,4 +1,6 @@
 "use client";
+import type { DataTableColumn } from "@/interface/Itable";
+import type { ActivePatron, CameraEvent } from "@/interface/Iaccess";
 import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
@@ -36,10 +38,9 @@ import LibIuhStatCard from "@/shared/LibIuhStatCard";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
-import LibIuhDataTable, { type DataTableColumn } from "@/shared/LibIuhDataTable";
+import LibIuhDataTable from "@/shared/LibIuhDataTable";
 import LibIuhViewToggle from "@/shared/LibIuhViewToggle";
 import LibIuhSearchField from "@/shared/LibIuhSearchField";
-import type { ActivePatron, CameraEvent } from "@/lib/types";
 
 const typographyBody2FontWeightColorSx = {
   fontWeight: 700,
@@ -197,7 +198,6 @@ export default function ActivePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  const [lastUpdate, setLastUpdate] = useState<Date>(new Date());
   const [exitPatron, setExitPatron] = useState<ActivePatron | null>(null);
   const [exiting, setExiting] = useState(false);
   const [sseConnected, setSseConnected] = useState(false);
@@ -224,7 +224,6 @@ export default function ActivePage() {
         .filter((p) => !p.camera_id || ACTIVE_CAMERA_IDS.has(p.camera_id) || true)
         .sort((a, b) => new Date(b.entered_at).getTime() - new Date(a.entered_at).getTime());
       setPatrons(allowed);
-      setLastUpdate(new Date());
       hasLoadedRef.current = true;
     } catch (err) {
       setError("Không thể tải danh sách độc giả đang có mặt.");
@@ -252,7 +251,6 @@ export default function ActivePage() {
         toast.info(`Độc giả ${newPatron.full_name} (${newPatron.student_code}) vừa vào thư viện`);
         return [newPatron, ...prev];
       });
-      setLastUpdate(new Date());
     } else if (event.access_type === "exit" && event.status === "granted") {
       setPatrons((prev) => {
         const found = prev.find((p) => p.id === event.patron_id);
@@ -261,7 +259,6 @@ export default function ActivePage() {
         }
         return prev.filter((p) => p.id !== event.patron_id);
       });
-      setLastUpdate(new Date());
     }
   }, [toast]);
 
@@ -554,7 +551,6 @@ export default function ActivePage() {
         title="Độc giả đang có mặt"
         subtitle="Giám sát lưu lượng phòng đọc thời gian thực qua hệ thống Camera AI & Cổng kiểm soát"
         icon={PeopleIcon}
-        statBadges={`${patrons.length} độc giả đang ở trong thư viện · Cập nhật: ${lastUpdate.toLocaleTimeString("vi-VN")}`}
         onRefresh={load}
         actions={
           <LibIuhCenteredStack direction="row" spacing={1.5}>

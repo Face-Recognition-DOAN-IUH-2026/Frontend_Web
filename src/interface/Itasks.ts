@@ -33,3 +33,20 @@ export interface TaskResult {
   full_name?: string;
   access_type?: string;
 }
+
+export interface TaskSSEState {
+  /** Current task status: IDLE | CONNECTING | WAITING | SUCCESS | FAILURE | ERROR | TIMEOUT */
+  status: "IDLE" | "CONNECTING" | "WAITING" | "SUCCESS" | "FAILURE" | "ERROR" | "TIMEOUT";
+  /** Result data when status is SUCCESS */
+  result: Record<string, unknown> | null;
+  /** Error message when status is FAILURE or ERROR or TIMEOUT */
+  error: string | null;
+  /** Whether SSE is connected */
+  connected: boolean;
+}
+
+export interface JobPollProps {
+  jobId: string;
+  onComplete?: (result: any) => void;
+  onError?: (error: string) => void;
+}

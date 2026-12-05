@@ -1,4 +1,5 @@
 
+import type { UndoSnackbarProps } from "@/interface/Ifeedback";
 import { LibIuhButton, LibIuhSnackbar, LibIuhTypography, LibIuhBox, LibIuhLinearProgress } from "@/shared/primitives";
 
 import UndoIcon from "@mui/icons-material/Undo";
@@ -26,14 +27,6 @@ const linearProgressDeterminateFlexHeightSx = {
 } as const;
 const typographyCaptionColorMinWidthSx = { color: "grey.400", minWidth: 24, textAlign: "right" } as const;
 const buttonTextColorWhiteSpaceSx = { color: "primary.light", whiteSpace: "nowrap", fontWeight: 600 } as const;
-
-interface UndoSnackbarProps {
-  open: boolean;
-  message: string;
-  countdown: number;
-  onUndo: () => void;
-  onClose?: () => void;
-}
 
 export default function UndoSnackbar({ open, message, countdown, onUndo, onClose }: UndoSnackbarProps) {
   return (

@@ -1,3 +1,5 @@
+import type { ReportErrorParams } from "@/interface/Ierrors";
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:80';
 
 function getClientAuthToken(): string | null {
@@ -11,18 +13,6 @@ function getClientAuthToken(): string | null {
     if (match) return decodeURIComponent(match[1]);
   }
   return null;
-}
-
-interface ReportErrorParams {
-  title: string;
-  description?: string;
-  priority?: 'Highest' | 'High' | 'Medium' | 'Low';
-  labels?: string[];
-  service?: string;
-  endpoint?: string;
-  method?: string;
-  stacktrace?: string;
-  requestBody?: string;
 }
 
 export async function reportError(params: ReportErrorParams): Promise<void> {

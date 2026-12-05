@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { BookImportPreviewSectionProps, BookImportPreviewRow } from "@/interface/Ibooks";
+export type { BookImportPreviewSectionProps } from "@/interface/Ibooks";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCheckbox, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTextField, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhBoldChip, LibIuhWrappingStack, LibIuhSemiboldChip } from "@/shared/primitives";
 import React, { useState } from "react";
 
@@ -8,7 +10,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import AlertIcon from "@mui/icons-material/WarningAmberOutlined";
 import CheckIcon from "@mui/icons-material/CheckCircleOutlined";
 import DeleteIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import type { BookImportPreviewRow } from "@/lib/types";
 import { BarcodeRangeList } from "./BarcodeRangeList";
 
 const dialogTitleLayoutSx = {
@@ -118,18 +119,6 @@ const stackPyAlignItemsSx = { py: 0.5, alignItems: "center" } as const;
 const typographyBody2FontFamilyColorSx = { fontFamily: "'JetBrains Mono', monospace", color: "text.secondary", minWidth: 130 } as const;
 const typographyBody2FontWeightFlexSx = { fontWeight: 600, flex: 1 } as const;
 const typographyCaptionDisplayMtSx = { display: "block", mt: 1, textAlign: "center" } as const;
-
-export interface BookImportPreviewSectionProps {
-  previewFile: File | null;
-  previewData: BookImportPreviewRow[] | null;
-  setPreviewData: React.Dispatch<React.SetStateAction<BookImportPreviewRow[] | null>>;
-  selectedPreviewIndices: Set<number>;
-  setSelectedPreviewIndices: React.Dispatch<React.SetStateAction<Set<number>>>;
-  onCancel: () => void;
-  onImport: () => void;
-  importing: boolean;
-  showNotice: (severity: "success" | "error" | "warning" | "info", message: string) => void;
-}
 
 function statusColor(status: string): "success" | "info" | "warning" | "error" | "default" {
   if (["new", "imported"].includes(status)) return "success";

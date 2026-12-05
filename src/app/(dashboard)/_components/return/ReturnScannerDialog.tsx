@@ -2,6 +2,9 @@
 
 
 
+import type { ScannedReturnItem, ReturnScannerDialogProps, FineConfigDto } from "@/interface/Ireturn";
+import type { BorrowRecord, StaffPatronActiveBorrowsResponse } from "@/interface/Iborrow";
+export type { ScannedReturnItem } from "@/interface/Ireturn";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhIconButton, LibIuhMenuItem, LibIuhPaper, LibIuhSelect, LibIuhStack, LibIuhTextField, LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhSemiboldText, LibIuhSpacedStack, LibIuhStartAlignedStack, LibIuhCompactChip, LibIuhWrappingStack, LibIuhInlineRow } from "@/shared/primitives";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -15,9 +18,8 @@ import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScannerOutlined";
 import VideocamIcon from "@mui/icons-material/VideocamOutlined";
 import api from "@/lib/api-client";
-import type { BorrowRecord, StaffPatronActiveBorrowsResponse } from "@/lib/types";
 import { CONDITION_LABELS, CopyCondition, getConditionColor } from "@/lib/constants/copy";
-import { estimateOverdueFine, estimateDamageFee, FineConfigDto } from "@/lib/fee-estimate";
+import { estimateOverdueFine, estimateDamageFee } from "@/lib/fee-estimate";
 import { useBarcodeOCR } from "@/lib/hooks/useBarcodeOCR";
 
 const boxPositionWidthSx = { position: "relative", width: "100%", aspectRatio: "4/3", bgcolor: LIB_IUH_LEGACY_COLORS["#000"], borderRadius: 2, overflow: "hidden", boxShadow: 2 } as const;
@@ -89,12 +91,6 @@ const buttonContainedTextTransformFontWeightSx2 = { textTransform: "none", fontW
 const RAW_CAM_URL = process.env.NEXT_PUBLIC_BORROW_CAM_URL;
 const BORROW_CAM_URL = RAW_CAM_URL ? `/api/camera/proxy?url=${encodeURIComponent(RAW_CAM_URL)}` : undefined;
 
-export interface ScannedReturnItem {
-  isbn: string;
-  record: BorrowRecord;
-  condition: string;
-}
-
 export const RETURN_CONDITION_OPTIONS: Array<{
   value: CopyCondition;
   label: string;
@@ -140,15 +136,6 @@ function dueChip(record: BorrowRecord) {
   if (left < 0) return <LibIuhCompactChip size="small" color="error" label={`Quá hạn ${Math.abs(left)} ngày`} />;
   if (left <= 2) return <LibIuhCompactChip size="small" color="warning" label="Sắp đến hạn" />;
   return <LibIuhCompactChip size="small" color="success" label="Đúng hạn" />;
-}
-
-interface ReturnScannerDialogProps {
-  open: boolean;
-  onClose: () => void;
-  detail: StaffPatronActiveBorrowsResponse | null;
-  fineConfig?: FineConfigDto | null;
-  onBatchComplete: () => Promise<void>;
-  showNotice: (type: "success" | "warning" | "error" | "info", msg: string, duration?: number) => void;
 }
 
 export default function ReturnScannerDialog({

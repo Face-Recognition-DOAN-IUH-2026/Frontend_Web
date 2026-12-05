@@ -1,7 +1,7 @@
+import type { BorrowRecord } from "@/interface/Iborrow";
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import OverdueBooksCard from "@/app/(dashboard)/_components/dashboard/OverdueBooksCard";
-import type { BorrowRecord } from "@/lib/types";
 
 const DAY = 86400000;
 const HOUR = 3600000;

@@ -1,37 +1,20 @@
 "use client";
 
 
+import type { PaymentChoice, ReturnConfirmDialogProps, FineConfigDto } from "@/interface/Ireturn";
+import type { BorrowRecord, StaffPatronActiveBorrowsResponse } from "@/interface/Iborrow";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogContentText, LibIuhDialogTitle, LibIuhFormControl, LibIuhInputLabel, LibIuhMenuItem, LibIuhSelect, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhBoldText, LibIuhInlineRow } from "@/shared/primitives";
 import React from "react";
 
-import type { BorrowRecord, StaffPatronActiveBorrowsResponse } from "@/lib/types";
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import { CONDITION_CODES, CONDITION_LABELS, CopyCondition } from "@/lib/constants/copy";
-import { estimateOverdueFine, estimateDamageFee, FineConfigDto } from "@/lib/fee-estimate";
+import { estimateOverdueFine, estimateDamageFee } from "@/lib/fee-estimate";
 
 const dialogTitleFontWeightSx = { fontWeight: 700 } as const;
 const dialogContentTextMbSx = { mb: 2 } as const;
 const alertMbBorderRadiusSx = { mb: 2, borderRadius: 2 } as const;
 const typographyBody2FontSizeMtSx = { fontSize: "0.82rem", mt: 0.5 } as const;
 const boxDisplayFlexDirectionSx = { display: "flex", flexDirection: "column", gap: 2, mt: 1 } as const;
-
-interface PaymentChoice {
-  isPaidImmediately: boolean;
-  paymentMethod: "cash" | "qr_code";
-}
-
-interface ReturnConfirmDialogProps {
-  record: BorrowRecord | null;
-  detail: StaffPatronActiveBorrowsResponse | null;
-  condition: string;
-  note?: string;
-  fineConfig?: FineConfigDto | null;
-  onConditionChange: (val: string) => void;
-  onNoteChange?: (val: string) => void;
-  onClose: () => void;
-  onConfirm: (payment: PaymentChoice) => void;
-  loading: boolean;
-}
 
 export default function ReturnConfirmDialog({
   record,

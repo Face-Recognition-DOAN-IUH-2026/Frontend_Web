@@ -2,29 +2,19 @@
 
 
 
+import type { CompactMetricBarProps } from "@/interface/Ipermission";
+export type { CompactMetricBarProps } from "@/interface/Ipermission";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhPaper, LibIuhSkeleton, LibIuhTypography } from "@/shared/primitives";
 import React from "react";
 import { useTheme } from "@mui/material";
-import { ALL_RESOURCES } from "@/lib/types";
+import { ALL_RESOURCES } from "@/interface";
 
 const typographyCaptionColorFontWeightSx = { color: LIB_IUH_LEGACY_COLORS["#059669"], fontWeight: 700 } as const;
 const typographyCaptionColorFontWeightSx2 = { color: LIB_IUH_LEGACY_COLORS["#D97706"], fontWeight: 700 } as const;
 
 const boxLayoutSx = { display: "flex", alignItems: "baseline", gap: 1, mt: 0.5 } as const;
 const boxPSx = { p: 2 } as const;
-
-export interface CompactMetricBarProps {
-  loading: boolean;
-  selectedRole: string;
-  metrics: {
-    totalRoles: number;
-    allowedPagesCount: number;
-    totalRoutes: number;
-    activeCrudActionsCount: number;
-    totalStaff: number;
-  };
-}
 
 export function CompactMetricBar({
   loading,

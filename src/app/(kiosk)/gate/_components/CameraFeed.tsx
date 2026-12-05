@@ -2,6 +2,7 @@
 
 
 
+import type { CameraFeedProps } from "@/interface/Ikiosk";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhPaper, LibIuhStack, LibIuhTypography, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhBoldChip } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -54,20 +55,6 @@ const circularProgressColorSx = { color: "primary.light" } as const;
 const stackPositionInsetSx2 = { position: "absolute", inset: 0, bgcolor: "rgba(7, 11, 20, 0.85)", color: "common.white", alignItems: "center", justifyContent: "center" } as const;
 const laptopOutlinedIconFontSizeColorSx = { fontSize: 52, color: "error.light", opacity: 0.7 } as const;
 const typographyBody2ColorFontWeightSx = { color: "rgba(255,255,255,0.7)", fontWeight: 600 } as const;
-
-interface CameraFeedProps {
-  src: string;
-  cameraId?: string;
-  label: string;
-  useWebcam?: boolean;
-  onToggleWebcam?: () => void;
-  overlay?: {
-    bbox?: [number, number, number, number];
-    landmarks?: [number, number][];
-    status?: string;
-  } | null;
-  onStatusChange?: (ok: boolean) => void;
-}
 
 const OVERLAY_COLORS: Record<string, string> = {
   granted: LIB_IUH_LEGACY_COLORS["#10B981"],

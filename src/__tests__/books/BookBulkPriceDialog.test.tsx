@@ -1,9 +1,9 @@
+import type { BookWithStats } from "@/interface/Ibooks";
 import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BookBulkPriceDialog } from "@/app/(dashboard)/_components/books/BookBulkPriceDialog";
 import { api } from "@/lib/api-client";
-import type { BookWithStats } from "@/lib/types";
 
 jest.mock("@/lib/api-client", () => {
   const mockObj = {

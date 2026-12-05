@@ -2,6 +2,7 @@
 
 
 
+import type { ConditionDistribution } from "@/interface/Iborrow";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhStack, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhBoldChip } from "@/shared/primitives";
 import { useEffect, useMemo, useState } from "react";
@@ -17,7 +18,6 @@ import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibraryIcon from "@mui/icons-material/MenuBookOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { ConditionDistribution } from "@/lib/types";
 import { CONDITION_LABELS } from "@/lib/constants/copy";
 
 const libraryIconFontSizeColorSx = { fontSize: 40, color: "text.disabled" } as const;

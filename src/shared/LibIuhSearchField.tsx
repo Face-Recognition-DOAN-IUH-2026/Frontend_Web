@@ -1,5 +1,6 @@
 "use client";
 
+import type { SearchFieldProps } from "@/interface/ISearchField";
 import { styled } from "@mui/material/styles";
 import { LibIuhTextField, LibIuhInputAdornment, LibIuhIconButton } from "@/shared/primitives";
 import { LIB_IUH_COLORS as C } from "@/constants/colors";
@@ -33,15 +34,6 @@ const LibIuhSearchInput = styled(LibIuhTextField)(({ theme }) => ({
 }));
 
 const LibIuhSearchIcon = styled(SearchIcon)({ fontSize: D.search.iconSize });
-
-interface SearchFieldProps {
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-  onClear?: () => void;
-  size?: "small" | "medium";
-  className?: string;
-}
 
 export default function LibIuhSearchField({
   value,

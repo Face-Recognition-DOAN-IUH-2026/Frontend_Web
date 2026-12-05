@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { IPCameraStreamProps as Props } from "@/interface/Icamera";
 import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhIconButton, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -17,12 +18,6 @@ const stackPositionInsetSx = { position: "absolute", inset: 0, bgcolor: "rgba(0,
 const iconButtonPositionTopSx = { position: "absolute", top: 8, right: 8, bgcolor: "rgba(0,0,0,.55)", color: "common.white", "&:hover": { bgcolor: "rgba(0,0,0,.75)" } } as const;
 const boxPositionTopSx = { position: "absolute", top: 8, left: 8, px: 1, py: 0.5, bgcolor: "rgba(0,0,0,.6)", borderRadius: 0.5 } as const;
 const typographyCaptionColorFontSizeSx = { color: "common.white", fontSize: 11 } as const;
-
-interface Props {
-  cameraUrl: string;
-  onBarcodeDetected: (barcode: string) => void;
-  onError?: (error: string) => void;
-}
 
 const POLL_INTERVAL = 150;
 const DEBOUNCE_MS = 1200;

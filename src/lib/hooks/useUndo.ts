@@ -1,9 +1,5 @@
+import type { UseUndoOptions } from "@/interface/Ifeedback";
 import { useCallback, useEffect, useRef, useState } from 'react';
-
-interface UseUndoOptions<T> {
-  onConfirm: (item: T) => void | Promise<void>;
-  undoDuration?: number;
-}
 
 export default function useUndo<T>({ onConfirm, undoDuration = 5 }: UseUndoOptions<T>) {
   const [pendingDelete, setPendingDelete] = useState<T | null>(null);
