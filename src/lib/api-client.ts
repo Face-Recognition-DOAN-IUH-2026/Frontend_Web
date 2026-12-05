@@ -3,7 +3,7 @@ import type { BookImportPreviewResponse, BookImportResponse, BookWithStats, Book
 import type { LoginRequest, RegisterRequest, TokenResponse, UserListResponse, UserPublic } from "@/interface/Iauth";
 import type { PatronCreate, PatronImportPreviewResponse, PatronImportResponse, PatronLookupResult, PatronPublic, PatronUpdate } from "@/interface/Ipatrons";
 import type { TaskStatusResponse } from "@/interface/Itasks";
-import type { BorrowRecord, BorrowResponse, ReturnResponse, StaffActiveBorrowersResponse, StaffPatronActiveBorrowsResponse, StaffReturnRequest, FineLedgerItem, PendingPaymentOrder, ConditionAttentionReport, ConditionDistribution, FinanceStats, InventoryStats, PatronFineItem, PayFinesResponse, CreatePaymentOrderRequest, PaymentOrderResponse, PaymentOrderStatusResponse, CreateBorrowSlipRequest, CreateBorrowSlipResponse, LookupBorrowSlipRequest, LookupBorrowSlipResponse, ConfirmBorrowSlipRequest, QuickSearchCopy } from "@/interface/Iborrow";
+import type { BorrowRecord, BorrowResponse, ReturnResponse, StaffActiveBorrowersResponse, StaffPatronActiveBorrowsResponse, StaffReturnRequest, FineLedgerItem, PendingPaymentOrder, ConditionAttentionReport, ConditionDistribution, FinanceStats, InventoryStats, LibraryReportStats, PatronFineItem, PayFinesResponse, CreatePaymentOrderRequest, PaymentOrderResponse, PaymentOrderStatusResponse, CreateBorrowSlipRequest, CreateBorrowSlipResponse, LookupBorrowSlipRequest, LookupBorrowSlipResponse, ConfirmBorrowSlipRequest, QuickSearchCopy } from "@/interface/Iborrow";
 import type { LibraryZone, ScheduleAssignmentList, ScheduleStaff, StaffScheduleAssignment, StaffShift, ManualCheckInRequest, GeofenceConfig } from "@/interface/Ischedule";
 import type { SystemConfigEntry, SettingsByCategory } from "@/interface/Isettings";
 import type { AICommandCenterSummary, AIInsight, AIInsightExplanation, AIInsightList, AIChatResponse, AIBookRecommendationResponse, AIToolSummary, AIRagDocument } from "@/interface/Iai";
@@ -1200,6 +1200,14 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
 
   async getInventoryStats(): Promise<InventoryStats> {
     const response = await this.client.get<InventoryStats>("/api/borrow/stats/inventory");
+    return response.data;
+  }
+
+  async getLibraryReportStats(from?: string, to?: string): Promise<LibraryReportStats> {
+    const params: Record<string, string> = {};
+    if (from) params.from = from;
+    if (to) params.to = to;
+    const response = await this.client.get<LibraryReportStats>("/api/borrow/stats/report", { params });
     return response.data;
   }
 

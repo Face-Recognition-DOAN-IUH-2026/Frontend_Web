@@ -289,6 +289,27 @@ export interface InventoryStats {
   imports_last_30d: number;
 }
 
+export interface LibraryReportStats {
+  period: { from: string; to: string };
+  circulation: {
+    borrows_in_period: number;
+    returns_in_period: number;
+    active_borrows: number;
+    overdue_borrows: number;
+    overdue_rate_pct: number;
+  };
+  inventory_movement: {
+    imports_in_period: number;
+    damaged_count: number;
+    lost_count: number;
+    disposed_count: number;
+    maintenance_count: number;
+  };
+  top_borrowed_books: Array<{ book_id: string; title: string; author: string; borrow_count: number }>;
+  least_borrowed_books: Array<{ book_id: string; title: string; author: string; borrow_count: number }>;
+  patron_borrows: Array<{ patron_id: string; borrow_count: number; overdue_count: number }>;
+}
+
 export interface QuickSearchCopy {
   id: string;
   book_id: string;
