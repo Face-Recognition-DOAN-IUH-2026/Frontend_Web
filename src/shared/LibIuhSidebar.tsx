@@ -27,13 +27,11 @@ import FaceIcon from "@mui/icons-material/FaceRetouchingNaturalOutlined";
 import HistoryIcon from "@mui/icons-material/HistoryOutlined";
 import LibraryIcon from "@mui/icons-material/LocalLibraryOutlined";
 import MapIcon from "@mui/icons-material/MapOutlined";
-import SearchIcon from "@mui/icons-material/SearchOutlined";
 import ShieldIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
 import UserCheckIcon from "@mui/icons-material/HowToRegOutlined";
 import UsersIcon from "@mui/icons-material/GroupsOutlined";
 import SettingsIcon from "@mui/icons-material/SettingsOutlined";
 import DynamicFormOutlinedIcon from "@mui/icons-material/DynamicFormOutlined";
-import VisibilityIcon from "@mui/icons-material/VisibilityOutlined";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ActiveUserIcon from "@mui/icons-material/PersonPinCircleOutlined";
 
@@ -127,8 +125,6 @@ const staffItems = [
 const aiItems = [
   { href: "/enroll", label: "Đăng ký khuôn mặt", icon: FaceIcon },
   { href: "/verify", label: "Xác thực khuôn mặt (1:1)", icon: UserCheckIcon },
-  { href: "/identify", label: "Nhận diện bạn đọc (1:N)", icon: SearchIcon },
-  { href: "/liveness", label: "Kiểm tra thực thể sống", icon: VisibilityIcon },
 ];
 
 const staffAiItems = [
