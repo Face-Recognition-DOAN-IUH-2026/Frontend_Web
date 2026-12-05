@@ -1,12 +1,13 @@
 'use client';
 
 
+import type { NavigationArrowProps, SceneProps, Room, NavigationArrowData } from "@/interface/Ivr";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import React, { Suspense, useState, useEffect, useRef } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { libraryTourData, Room, NavigationArrowData } from '@/lib/vr/tourData';
+import { libraryTourData } from '@/lib/vr/tourData';
 import { 
   ChevronDown, 
   ChevronUp, 
@@ -44,10 +45,6 @@ function CameraManager({ fov }: { fov: number }) {
 }
 
 // Subcomponent: NavigationArrow handles its own hover previews and click actions
-interface NavigationArrowProps extends NavigationArrowData {
-  onNavigate: (roomId: string) => void;
-}
-
 function NavigationArrow({
   position,
   rotation,
@@ -130,15 +127,6 @@ function NavigationArrow({
 }
 
 // Subcomponent: VRScene handles mesh rendering, camera setups, loop renders, and memory-safe background texture loading
-interface SceneProps {
-  room: Room;
-  onNavigate: (roomId: string) => void;
-  gyroEnabled: boolean;
-  resetTrigger: number;
-  hotspotsVisible: boolean;
-  hideHotspots?: boolean;
-}
-
 function VRScene({ room, onNavigate, gyroEnabled, resetTrigger, hotspotsVisible, hideHotspots }: SceneProps) {
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);

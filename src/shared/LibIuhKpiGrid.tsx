@@ -2,6 +2,8 @@
 
 
 
+import type { KpiCardProps, KpiGridProps } from "@/interface/Istatistics";
+export type { KpiCardProps } from "@/interface/Istatistics";
 import { LibIuhBox } from "@/shared/primitives";
 import type { ReactNode } from "react";
 import type { SxProps, Theme } from "@mui/material/styles";
@@ -15,21 +17,6 @@ const LibIuhKpiLayout = styled(LibIuhBox)(({ theme }) =>
     gap: 2,
   }),
 );
-
-export interface KpiCardProps {
-  label: string;
-  value: string | number;
-  icon: ReactNode;
-  gradient: string;
-  delta?: string;
-  deltaColor?: "success" | "error" | "warning" | "info" | "default";
-  pct?: number;
-}
-
-interface KpiGridProps {
-  cards: KpiCardProps[];
-  sx?: SxProps<Theme>;
-}
 
 export default function LibIuhKpiGrid({ cards, sx }: KpiGridProps) {
   return (

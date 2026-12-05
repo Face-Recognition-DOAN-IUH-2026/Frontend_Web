@@ -1,4 +1,5 @@
 "use client";
+import type { AIRagDocument } from "@/interface/Iai";
 import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
@@ -17,7 +18,6 @@ import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import { useToast } from "@/lib/toast-context";
 import { useAuth } from "@/lib/auth-context";
 import api from "@/lib/api-client";
-import type { AIRagDocument } from "@/lib/types";
 
 // Icons
 import AutoStoriesOutlinedIcon from "@mui/icons-material/AutoStoriesOutlined";

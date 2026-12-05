@@ -2,6 +2,7 @@
 
 
 
+import type { Particle } from "@/interface/Ilanding";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox } from "@/shared/primitives";
 import React, { useEffect, useRef } from "react";
@@ -15,16 +16,6 @@ const canvasPositionTopStyle = {
   height: "100%",
   pointerEvents: "none",
 } as const;
-
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  baseAlpha: number;
-  color: string;
-}
 
 export default function TechLibraryBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);

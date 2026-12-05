@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { StatSectionSkeletonProps } from "@/interface/Istatistics";
 import { LibIuhBox, LibIuhPaper, LibIuhSkeleton, LibIuhStack } from "@/shared/primitives";
 import React from "react";
 
@@ -36,13 +37,6 @@ const skeletonRoundedBorderRadiusSx3 = { borderRadius: 4 } as const;
 const boxLayoutSx2 = { display: "grid", gridTemplateColumns: { xs: "1fr", md: "5fr 7fr" }, gap: 3 } as const;
 const skeletonRoundedBorderRadiusSx4 = { borderRadius: 2 } as const;
 const boxWidthPtSx = { width: "100%", pt: 1 } as const;
-
-interface StatSectionSkeletonProps {
-  title?: string;
-  chartHeight?: number;
-  chartLayout?: "single" | "split";
-  showChips?: boolean;
-}
 
 /**
  * Reusable Skeleton loader for dashboard stat sections.

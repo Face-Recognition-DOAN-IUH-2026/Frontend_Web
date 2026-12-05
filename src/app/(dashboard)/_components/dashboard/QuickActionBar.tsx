@@ -2,6 +2,7 @@
 
 
 
+import type { QuickActionItem } from "@/interface/Idashboard";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhPaper, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import Link from "next/link";
@@ -36,14 +37,6 @@ const typographyCaptionFontSizeDisplaySx = {
   lineHeight: 1.2,
   mt: 0.25,
 } as const;
-
-interface QuickActionItem {
-  title: string;
-  subtitle: string;
-  href: string;
-  icon: React.ReactNode;
-  color: string;
-}
 
 const QUICK_ACTIONS: QuickActionItem[] = [
   {

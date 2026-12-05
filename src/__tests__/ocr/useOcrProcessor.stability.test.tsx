@@ -5,14 +5,11 @@
  * inline arrows, so `runOcr` changed identity on every parent render and any
  * effect/decoder depending on it restarted in a loop.
  */
+import type { ProcessorProps } from "@/interface/Itests";
 import { renderHook, act, waitFor } from "@testing-library/react";
 import { useOcrProcessor } from "@/lib/ocr/useOcrProcessor";
 
 type ProcessorResult = ReturnType<typeof useOcrProcessor>;
-interface ProcessorProps {
-  onError: jest.Mock;
-}
-
 describe("useOcrProcessor — callback stability", () => {
   const originalFetch = global.fetch;
 

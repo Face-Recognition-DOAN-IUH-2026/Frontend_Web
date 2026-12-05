@@ -2,6 +2,8 @@
 
 
 
+import type { BorrowScannerDialogScannedBorrowItem as ScannedBorrowItem, QuickSearchCopy, BorrowCartItem, SlipReceiptItem } from "@/interface/Iborrow";
+import type { BookWithStats } from "@/interface/Ibooks";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhAutocomplete, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhInputAdornment, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSpacedStack, LibIuhCenteredStack, LibIuhBoldText, LibIuhStartAlignedStack, LibIuhCompactChip } from "@/shared/primitives";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -15,12 +17,9 @@ import ErrorIcon from "@mui/icons-material/ReportOutlined";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScannerOutlined";
 
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { BookWithStats, QuickSearchCopy } from "@/lib/types";
 import { getAlertSeverity } from "@/lib/alert-utils";
 import { slideInRight, successPop } from "@/lib/animations";
 import { useBarcodeOCR } from "@/lib/hooks/useBarcodeOCR";
-import type { BorrowCartItem } from "./borrow/types";
-import type { SlipReceiptItem } from "./borrow/BorrowSlipReceipt";
 import { toSlipReceiptItems } from "./borrow/BorrowSlipReceipt";
 import SelectBookCopyModal from "./borrow/SelectBookCopyModal";
 
@@ -124,18 +123,6 @@ const stackFlexMinWidthSx = { flex: 1, minWidth: 0 } as const;
 const typographyCaptionFontFamilyColorSx = { fontFamily: "monospace", color: "primary.main" } as const;
 const stackAlignItemsFlexWrapSx = { alignItems: "center", flexWrap: "wrap", mt: 0.5 } as const;
 const iconButtonMtSx = { mt: 0.5 } as const;
-
-interface ScannedBorrowItem {
-  barcode: string;
-  isbn: string;
-  loading: boolean;
-  can_borrow: boolean;
-  reason: string | null;
-  book: BookWithStats | null;
-  copy_id: string | null;
-  book_id: string | null;
-  copy_barcode: string | null;
-}
 
 function toScannedItem(item: BorrowCartItem): ScannedBorrowItem {
   return {

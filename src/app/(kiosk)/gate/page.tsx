@@ -2,6 +2,9 @@
 
 
 
+import type { TodayCounts } from "@/interface/Ikiosk";
+import type { AccessLogPublic, CameraEvent, KioskResult } from "@/interface/Iaccess";
+import type { PatronLookupResult } from "@/interface/Ipatrons";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDivider, LibIuhGrid, LibIuhIconButton, LibIuhInputAdornment, LibIuhLinearProgress, LibIuhPaper, LibIuhSnackbar, LibIuhStack, LibIuhTab, LibIuhTabs, LibIuhTextField, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhSemiboldText, LibIuhMonospaceText, LibIuhWrappingStack } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -39,7 +42,6 @@ import ResultCard from "@/app/(kiosk)/gate/_components/ResultCard";
 import LibIuhStatCard from "@/shared/LibIuhStatCard";
 import { useColorMode } from "@/lib/mui-theme";
 import { fadeInUp, slideInRight, successPop } from "@/lib/animations";
-import type { AccessLogPublic, CameraEvent, KioskResult, PatronLookupResult } from "@/lib/types";
 import { styled } from "@mui/material/styles";
 
 const typographyH5FontWeightColorSx = { fontWeight: 900, color: LIB_IUH_COLORS.white, letterSpacing: 0.5 } as const;
@@ -212,13 +214,6 @@ const typographyCaptionFontWeightColorSx2 = { fontWeight: 700, color: "text.seco
 const accessTimeOutlinedIconFontSizeColorSx = { fontSize: 14, color: "text.secondary" } as const;
 const typographyCaptionFontFamilyFontWeightSx2 = { fontFamily: "monospace", fontWeight: 700, color: "text.secondary" } as const;
 const alertFilledWidthBorderRadiusSx = { width: "100%", borderRadius: 2, fontWeight: 700, boxShadow: "0 8px 24px rgba(0,0,0,0.3)" } as const;
-
-interface TodayCounts {
-  entries: number;
-  exits: number;
-  no_match: number;
-  spoof: number;
-}
 
 type Step = "idle" | "verify" | "challenge" | "result";
 

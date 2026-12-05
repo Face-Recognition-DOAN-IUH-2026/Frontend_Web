@@ -2,6 +2,7 @@
 
 
 
+import type { FinanceStats } from "@/interface/Iborrow";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import dynamic from "next/dynamic";
@@ -13,7 +14,6 @@ import QrCode2Icon from "@mui/icons-material/QrCode2Outlined";
 import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { FinanceStats } from "@/lib/types";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhStatCard from "@/shared/LibIuhStatCard";

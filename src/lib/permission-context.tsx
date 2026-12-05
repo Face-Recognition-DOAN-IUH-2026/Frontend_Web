@@ -1,21 +1,9 @@
 "use client";
 
+import type { PermissionContextType, CanProps, SystemResource, CrudAction, EffectivePermissions } from "@/interface/Ipermission";
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import { useAuth } from './auth-context';
 import api from './api-client';
-import type {
-  SystemResource,
-  CrudAction,
-  EffectivePermissions,
-} from './types';
-
-interface PermissionContextType {
-  permissions: EffectivePermissions | null;
-  loading: boolean;
-  can: (resource: SystemResource, action: CrudAction) => boolean;
-  canAccessPage: (path: string) => boolean;
-  refreshPermissions: () => Promise<void>;
-}
 
 const PermissionContext = createContext<PermissionContextType | undefined>(undefined);
 
@@ -223,15 +211,6 @@ const DEFAULT_FALLBACK_CONTEXT: PermissionContextType = {
 export function usePermission() {
   const context = useContext(PermissionContext);
   return context || DEFAULT_FALLBACK_CONTEXT;
-}
-
-interface CanProps {
-  I?: CrudAction;
-  a?: SystemResource;
-  page?: string;
-  pass?: boolean;
-  fallback?: React.ReactNode;
-  children: React.ReactNode;
 }
 
 /**

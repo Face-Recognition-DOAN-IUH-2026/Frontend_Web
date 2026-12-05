@@ -2,6 +2,8 @@
 
 
 
+import type { FinanceStats } from "@/interface/Iborrow";
+import type { KpiCardProps } from "@/interface/Istatistics";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import dynamic from "next/dynamic";
@@ -13,13 +15,11 @@ import QrCode2Icon from "@mui/icons-material/QrCode2Outlined";
 import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { FinanceStats } from "@/lib/types";
 import LibIuhReportStatCard from "@/shared/LibIuhReportStatCard";
 import LibIuhChartCard from "@/shared/LibIuhChartCard";
 import LibIuhSectionLayout from "@/shared/LibIuhSectionLayout";
 import LibIuhTabNavigation from "@/shared/LibIuhTabNavigation";
 import LibIuhKpiGrid from "@/shared/LibIuhKpiGrid";
-import type { KpiCardProps } from "@/shared/LibIuhKpiGrid";
 
 const boxMtSx = { mt: 3 } as const;
 const typographyH6FontWeightMbSx = { fontWeight: 700, mb: 2 } as const;

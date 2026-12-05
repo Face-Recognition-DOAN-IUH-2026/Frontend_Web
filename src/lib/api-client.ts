@@ -1,82 +1,17 @@
+import type { AccessLogList, AccessLogPublic, ActivePatron, CameraEvent, CameraStatus, FaceResultEvent, KioskResult, LivenessActiveResult, AccessFrequencyResponse, StatsResponse, RecognitionStatItem, HourlyStatItem } from "@/interface/Iaccess";
+import type { BookImportPreviewResponse, BookImportResponse, BookWithStats, BooksListResponse, BookCopyData } from "@/interface/Ibooks";
+import type { LoginRequest, RegisterRequest, TokenResponse, UserListResponse, UserPublic } from "@/interface/Iauth";
+import type { PatronCreate, PatronImportPreviewResponse, PatronImportResponse, PatronLookupResult, PatronPublic, PatronUpdate } from "@/interface/Ipatrons";
+import type { TaskStatusResponse } from "@/interface/Itasks";
+import type { BorrowRecord, BorrowResponse, ReturnResponse, StaffActiveBorrowersResponse, StaffPatronActiveBorrowsResponse, StaffReturnRequest, FineLedgerItem, PendingPaymentOrder, ConditionAttentionReport, ConditionDistribution, FinanceStats, InventoryStats, PatronFineItem, PayFinesResponse, CreatePaymentOrderRequest, PaymentOrderResponse, PaymentOrderStatusResponse, CreateBorrowSlipRequest, CreateBorrowSlipResponse, LookupBorrowSlipRequest, LookupBorrowSlipResponse, ConfirmBorrowSlipRequest, QuickSearchCopy } from "@/interface/Iborrow";
+import type { LibraryZone, ScheduleAssignmentList, ScheduleStaff, StaffScheduleAssignment, StaffShift, ManualCheckInRequest, GeofenceConfig } from "@/interface/Ischedule";
+import type { SystemConfigEntry, SettingsByCategory } from "@/interface/Isettings";
+import type { AICommandCenterSummary, AIInsight, AIInsightExplanation, AIInsightList, AIChatResponse, AIBookRecommendationResponse, AIToolSummary, AIRagDocument } from "@/interface/Iai";
+import type { Notification, NotificationListResponse } from "@/interface/Inotification";
+import type { RolePermissionConfig, UserPermissionOverride, EffectivePermissions } from "@/interface/Ipermission";
 import axios, { AxiosInstance, AxiosError } from "axios";
 import { bus } from "./event-bus";
 import { translateError } from "./error-messages";
-import type {
-  AccessLogList,
-  AccessLogPublic,
-  ActivePatron,
-  BookImportPreviewResponse,
-  BookImportResponse,
-  BookWithStats,
-  BooksListResponse,
-  BookCopyData,
-  CameraEvent,
-  CameraStatus,
-  FaceResultEvent,
-  LoginRequest,
-  KioskResult,
-  LivenessActiveResult,
-  PatronCreate,
-  PatronImportPreviewResponse,
-  PatronImportResponse,
-  PatronLookupResult,
-  PatronPublic,
-  PatronUpdate,
-  AccessFrequencyResponse,
-  RegisterRequest,
-  StatsResponse,
-  TaskStatusResponse,
-  TokenResponse,
-  UserListResponse,
-  UserPublic,
-  BorrowRecord,
-  BorrowResponse,
-  ReturnResponse,
-  StaffActiveBorrowersResponse,
-  StaffPatronActiveBorrowsResponse,
-  StaffReturnRequest,
-  FineLedgerItem,
-  PendingPaymentOrder,
-  ConditionAttentionReport,
-  ConditionDistribution,
-  FinanceStats,
-  InventoryStats,
-  RecognitionStatItem,
-  HourlyStatItem,
-  PatronFineItem,
-  PayFinesResponse,
-  CreatePaymentOrderRequest,
-  PaymentOrderResponse,
-  PaymentOrderStatusResponse,
-  CreateBorrowSlipRequest,
-  CreateBorrowSlipResponse,
-  LookupBorrowSlipRequest,
-  LookupBorrowSlipResponse,
-  ConfirmBorrowSlipRequest,
-  QuickSearchCopy,
-  LibraryZone,
-  ScheduleAssignmentList,
-  ScheduleStaff,
-  StaffScheduleAssignment,
-  StaffShift,
-  ManualCheckInRequest,
-  GeofenceConfig,
-  SystemConfigEntry,
-  SettingsByCategory,
-  AICommandCenterSummary,
-  AIInsight,
-  AIInsightExplanation,
-  AIInsightList,
-  AIChatResponse,
-  AIBookRecommendationResponse,
-  AIToolSummary,
-  AIRagDocument,
-  Notification,
-  NotificationListResponse,
-  RolePermissionConfig,
-  UserPermissionOverride,
-  EffectivePermissions,
-} from "./types";
 
 const RAW_API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:80";
 const API_BASE_URL = RAW_API_BASE_URL.replace(/\/api\/?$/, "").replace(/\/$/, "");

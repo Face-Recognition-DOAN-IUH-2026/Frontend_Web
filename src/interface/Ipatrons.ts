@@ -99,3 +99,29 @@ export interface PatronImportResponse {
   skipped: number;
   errors: PatronImportErrorItem[];
 }
+
+export interface CreatePatronDialogProps {
+  open: boolean;
+  onClose: () => void;
+  onSuccess: () => void;
+}
+
+export interface PatronListViewProps {
+  patrons: PatronPublic[];
+  onEdit: (p: PatronPublic) => void;
+  onRenew: (p: PatronPublic) => void;
+  onDelete: (p: PatronPublic) => void;
+  onRestore: (p: PatronPublic) => void;
+}
+
+export interface PatronImportWizardProps {
+  open: boolean;
+  onClose: () => void;
+  onSuccess: () => void;
+}
+
+export interface PatronDebtSectionProps {
+  patronName?: string;
+  studentCode?: string;
+  onNotice?: (type: "success" | "warning" | "error" | "info", msg: string) => void;
+}

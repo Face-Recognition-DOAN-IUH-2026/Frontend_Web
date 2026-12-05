@@ -1,17 +1,6 @@
-export interface FineBracket {
-  from: number;
-  to: number | null;
-  amount: number;
-}
-
-export interface FineConfigDto {
-  fine_brackets?: FineBracket[];
-  fine_per_day?: number;
-  damage_fee_pct?: { minor: number; major: number; lost: number };
-  damage_fee_fixed?: { minor: number; major: number; lost: number };
-  fallback_book_price?: number;
-  fine_lock_threshold_days?: number;
-}
+import type { FineBracket, FineConfigDto } from "@/interface/Ireturn";
+export type { FineBracket } from "@/interface/Ireturn";
+export type { FineConfigDto } from "@/interface/Ireturn";
 
 export function estimateOverdueFine(overdueDays: number, fine?: FineConfigDto | null): number {
   if (overdueDays <= 0) return 0;

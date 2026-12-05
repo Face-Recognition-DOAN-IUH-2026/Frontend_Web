@@ -3,6 +3,8 @@
 
 
 
+import type { ResultCardProps } from "@/interface/Ikiosk";
+export type { ResultCardProps } from "@/interface/Ikiosk";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAvatar, LibIuhBox, LibIuhChip, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
@@ -41,18 +43,6 @@ const typographyBody2FontFamilyFontWeightSx = {
 } as const;
 const typographyBody2MtSx = { mt: 0.5 } as const;
 const stackAlignItemsJustifyContentSx2 = { alignItems: "center", justifyContent: "center", mt: 1 } as const;
-
-export interface ResultCardProps {
-  status: "success" | "error" | "unregistered" | "processing";
-  patronInfo?: {
-    fullName: string;
-    mssv: string;
-    faculty?: string;
-  };
-  message?: string;
-  accessType?: "entry" | "exit";
-  confidence?: number | null;
-}
 
 type PulseColor = "emerald" | "red" | "blue" | "none";
 

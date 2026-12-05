@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { DashboardCardProps } from "@/interface/Istatistics";
 import { LibIuhCard, LibIuhCardContent, LibIuhStack, LibIuhTypography, LibIuhSemiboldText, LibIuhSpacedStack } from "@/shared/primitives";
 import type { SxProps, Theme } from "@mui/material";
 import { styled } from "@mui/material/styles";
@@ -27,15 +28,6 @@ const LibIuhDashboardCardContent = styled(LibIuhCardContent)(({ theme }) => ({
     "&:last-child": { paddingBottom: 0 },
   },
 }));
-
-interface DashboardCardProps {
-  title?: string;
-  subtitle?: string;
-  actions?: ReactNode;
-  children?: ReactNode;
-  noPadding?: boolean;
-  sx?: SxProps<Theme>;
-}
 
 export default function LibIuhDashboardCard({
   title,

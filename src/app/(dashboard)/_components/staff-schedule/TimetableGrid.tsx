@@ -1,10 +1,10 @@
 "use client";
 
+import type { TimetableGridProps, StaffScheduleAssignment, StaffShift } from "@/interface/Ischedule";
 import { useMemo } from "react";
 import { styled } from "@mui/material/styles";
 import { LibIuhBox, LibIuhChip, LibIuhStack, LibIuhTypography, LibIuhSpacedStack } from "@/shared/primitives";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
-import type { StaffScheduleAssignment, StaffShift } from "@/lib/types";
 import TimetableCell from "./TimetableCell";
 
 const boxWidthOverflowXSx = { width: "100%", overflowX: "auto" } as const;
@@ -13,15 +13,6 @@ const boxPxPySx = { px: 1, py: 0.75, borderRadius: 1, bgcolor: "action.hover" } 
 const typographyBody2FontWeightSx = { fontWeight: 500 } as const;
 const typographyCaptionMtSx = { mt: "auto" } as const;
 
-interface TimetableGridProps {
-  days: Date[];
-  shifts: StaffShift[];
-  assignments: StaffScheduleAssignment[];
-  filter: string;
-  isAdmin?: boolean;
-  onCellClick?: (date: string, shiftId: string) => void;
-  onDeleteAssignment?: (id: string) => void;
-}
 const LibIuhCalendarGrid = styled(LibIuhBox)(({ theme }) => ({
   display: "grid",
   gridTemplateColumns: "repeat(7, minmax(140px, 1fr))",

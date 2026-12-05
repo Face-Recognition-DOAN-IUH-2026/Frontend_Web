@@ -2,6 +2,8 @@
 
 
 
+import type { DynamicQrPaymentDialogProps } from "@/interface/Ireturn";
+export type { DynamicQrPaymentDialogProps } from "@/interface/Ireturn";
 import { LIB_IUH_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhIconButton, LibIuhPaper, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhSpacedStack, LibIuhBoldText, LibIuhBlockText } from "@/shared/primitives";
 import React, { useEffect, useState, useRef, useCallback } from "react";
@@ -13,7 +15,7 @@ import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CheckIcon from "@mui/icons-material/Check";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import api from "@/lib/api-client";
-import type { PaymentOrderResponse } from "@/lib/types/borrow";
+import type { PaymentOrderResponse } from "@/interface/Iborrow";
 import { QRCodeSVG } from "qrcode.react";
 import { styled } from "@mui/material/styles";
 
@@ -49,16 +51,6 @@ const typographyCaptionFontStyleSx = { fontStyle: "italic" } as const;
 const dialogActionsJustifyContentPxSx = { justifyContent: "space-between", px: 3, pb: 2.5 } as const;
 const buttonTextTextTransformFontSizeSx = { textTransform: "none", fontSize: "0.8rem", color: "text.secondary" } as const;
 const buttonOutlinedMinWidthBorderRadiusSx = { minWidth: 100, borderRadius: 2 } as const;
-
-export interface DynamicQrPaymentDialogProps {
-  open: boolean;
-  order: PaymentOrderResponse | null;
-  patronName?: string;
-  studentCode?: string;
-  onClose: () => void;
-  onSuccess: (orderCode: string) => void;
-  onRegenerate?: () => void;
-}
 
 export default function LibIuhDynamicQrPaymentDialog({
   open,
@@ -331,7 +323,7 @@ export default function LibIuhDynamicQrPaymentDialog({
       </LibIuhDialogContent>
 
       <LibIuhDialogActions sx={dialogActionsJustifyContentPxSx}>
-        {status === "pending" ? (
+        {status === "pending" && process.env.NEXT_PUBLIC_ENABLE_PAYMENT_DEMO === "true" ? (
           <LibIuhButton
             size="small"
             color="secondary"

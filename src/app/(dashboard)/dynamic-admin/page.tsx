@@ -1,4 +1,6 @@
 "use client";
+import type { SystemResource, CrudAction, RolePermissionConfig, UserPermissionOverride, EffectivePermissions } from "@/interface/Ipermission";
+import type { ScheduleStaff } from "@/interface/Ischedule";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
@@ -19,17 +21,7 @@ import CodeOutlinedIcon from "@mui/icons-material/CodeOutlined";
 import { useAuth } from "@/lib/auth-context";
 import { usePermission } from "@/lib/permission-context";
 import api, { getErrorMessage } from "@/lib/api-client";
-import {
-  ALL_RESOURCES,
-  ALL_ACTIONS,
-  ALL_ROUTES,
-  type SystemResource,
-  type CrudAction,
-  type RolePermissionConfig,
-  type UserPermissionOverride,
-  type EffectivePermissions,
-  type ScheduleStaff,
-} from "@/lib/types";
+import { ALL_RESOURCES, ALL_ACTIONS, ALL_ROUTES } from "@/interface";
 
 import {
   RolePermissionsTab,

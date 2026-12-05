@@ -2,6 +2,7 @@
 
 
 
+import type { AccessLogPublic } from "@/interface/Iaccess";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTypography, LibIuhCenteredStack } from "@/shared/primitives";
 import { useEffect, useState } from "react";
@@ -32,7 +33,6 @@ import LibIuhConditionAttentionSection from "@/shared/LibIuhConditionAttentionSe
 import TodayScheduleCard from "@/app/(dashboard)/_components/dashboard/TodayScheduleCard";
 import RecentNotificationsCard from "@/app/(dashboard)/_components/dashboard/RecentNotificationsCard";
 import { useDashboardData } from "@/hooks/useDashboardData";
-import type { AccessLogPublic } from "@/lib/types";
 
 const chipHeightFontSizeSx3 = {
   height: 22,

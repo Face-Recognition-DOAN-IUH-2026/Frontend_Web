@@ -1,17 +1,10 @@
 
+import type { HoldButtonProps } from "@/interface/Ifeedback";
 import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhTypography, LibIuhInlineRow } from "@/shared/primitives";
 
 import useHold from "@/lib/hooks/useHold";
 
 const boxPositionDisplaySx = { position: "relative", display: "inline-flex" } as const;
-
-interface HoldButtonProps {
-  onHoldComplete: () => void;
-  duration?: number;
-  children: React.ReactNode;
-  disabled?: boolean;
-  color?: "primary" | "success" | "error" | "warning";
-}
 
 export default function HoldButton({ onHoldComplete, duration = 1000, children, disabled, color = "primary" }: HoldButtonProps) {
   const { holding, progress, onStart, onEnd } = useHold({ onHoldComplete, duration });

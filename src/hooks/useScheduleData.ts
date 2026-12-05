@@ -1,11 +1,13 @@
 "use client";
 
+import type { ScheduleDataResult, ScheduleData, ScheduleStaff, LibraryZone, StaffShift, StaffScheduleAssignment } from "@/interface/Ischedule";
+export type { ScheduleDataResult } from "@/interface/Ischedule";
+export type { ScheduleData } from "@/interface/Ischedule";
 import { useCallback, useMemo, useState } from "react";
 import useSWR from "swr";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { usePermission } from "@/lib/permission-context";
-import type { ScheduleStaff, LibraryZone, StaffShift, StaffScheduleAssignment } from "@/lib/types";
 
 export function startOfWeek(date = new Date()) {
   const value = new Date(date);
@@ -34,33 +36,6 @@ export function formatDateRange(days: Date[]) {
   const from = days[0].toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
   const to = days[6].toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
   return `${from} — ${to}`;
-}
-
-export interface ScheduleDataResult {
-  staff: ScheduleStaff[];
-  zones: LibraryZone[];
-  shifts: StaffShift[];
-  assignments: StaffScheduleAssignment[];
-}
-
-export interface ScheduleData {
-  staff: ScheduleStaff[];
-  zones: LibraryZone[];
-  shifts: StaffShift[];
-  assignments: StaffScheduleAssignment[];
-  loading: boolean;
-  assignmentsLoading?: boolean;
-  error: string | null;
-  weekStart: Date;
-  days: Date[];
-  from: string;
-  to: string;
-  goPrevWeek: () => void;
-  goNextWeek: () => void;
-  goToday: () => void;
-  jumpToDate: (targetDate: Date) => void;
-  loadData: () => Promise<void>;
-  setError: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
 export const fetchScheduleData = async (from: string, to: string, isAdmin: boolean): Promise<ScheduleDataResult> => {

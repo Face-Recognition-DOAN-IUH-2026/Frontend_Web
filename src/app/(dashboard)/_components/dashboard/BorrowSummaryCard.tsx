@@ -2,6 +2,8 @@
 
 
 
+import type { BorrowSummaryCardProps } from "@/interface/Idashboard";
+import type { BorrowRecord } from "@/interface/Iborrow";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTypography, LibIuhCenteredStack } from "@/shared/primitives";
 import Link from "next/link";
@@ -12,7 +14,6 @@ import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
-import type { BorrowRecord } from "@/lib/types";
 
 const stackPxPtSx = { px: 2.5, pt: 2, pb: 1 } as const;
 const chipFontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.75rem" } as const;
@@ -26,12 +27,6 @@ const boxMinWidthMaxWidthSx = { minWidth: 0, maxWidth: { xs: 120, sm: 180, md: 2
 const typographyBody2FontWeightFontSizeSx = { fontWeight: 700, fontSize: "0.82rem" } as const;
 const typographyCaptionFontSizeDisplaySx = { fontSize: "0.7rem", display: "block" } as const;
 const tableCellFontSizeColorSx = { fontSize: "0.78rem", color: "text.secondary" } as const;
-
-interface BorrowSummaryCardProps {
-  borrowStats: { total: number; active: number; overdue: number } | null;
-  borrows: BorrowRecord[];
-  loading: boolean;
-}
 
 export default function BorrowSummaryCard({ borrowStats, borrows, loading }: BorrowSummaryCardProps) {
   const theme = useTheme();

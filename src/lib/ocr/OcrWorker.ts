@@ -1,10 +1,6 @@
-type OcrWorkerStatus = "idle" | "processing" | "done" | "error";
+import type { OcrWorkerCallbacks } from "@/interface/Iface";
 
-interface OcrWorkerCallbacks {
-  onProgress?: (pct: number) => void;
-  onResult?: (preprocessed: string) => void;
-  onError?: (err: string) => void;
-}
+type OcrWorkerStatus = "idle" | "processing" | "done" | "error";
 
 const WORKER_CODE = `
 self.addEventListener("message", async (e) => {

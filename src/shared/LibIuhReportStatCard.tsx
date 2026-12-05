@@ -2,6 +2,8 @@
 
 
 
+import type { StatCardProps } from "@/interface/Istatistics";
+export type { StatCardProps } from "@/interface/Istatistics";
 import { LibIuhBox, LibIuhTypography, LibIuhAvatar, LibIuhFlexibleBox } from "@/shared/primitives";
 import { alpha } from "@mui/material";
 
@@ -21,18 +23,6 @@ const boxHeightBorderRadiusSx = {
   background: "action.hover",
   overflow: "hidden",
 } as const;
-
-export interface StatCardProps {
-  label: string;
-  value: string | number;
-  icon: React.ReactNode;
-  gradient: string;
-  delta?: string;
-  deltaColor?: "success" | "error" | "warning" | "info" | "default";
-  pct?: number;
-  index?: number;
-  sx?: object;
-}
 
 export default function LibIuhReportStatCard({
   label,

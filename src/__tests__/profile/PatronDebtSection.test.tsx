@@ -1,8 +1,8 @@
+import type { PatronFineItem, PaymentOrderResponse } from "@/interface/Iborrow";
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import PatronDebtSection from '@/app/(dashboard)/_components/profile/PatronDebtSection';
 import api from '@/lib/api-client';
-import type { PatronFineItem, PaymentOrderResponse } from '@/lib/types';
 
 jest.mock('@/lib/api-client', () => ({
   __esModule: true,

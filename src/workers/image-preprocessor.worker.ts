@@ -5,22 +5,7 @@
  * off the main thread to prevent UI blocking.
  */
 
-interface PreprocessMessage {
-  image: Blob;
-  maxWidth?: number;
-  maxHeight?: number;
-  quality?: number;
-  convertToGrayscale?: boolean;
-}
-
-interface PreprocessResult {
-  blob: Blob;
-  width: number;
-  height: number;
-  originalSize: number;
-  processedSize: number;
-  brightness: number;
-}
+import type { PreprocessMessage, PreprocessResult } from "@/interface/Iimage";
 
 self.onmessage = async (e: MessageEvent<PreprocessMessage>) => {
   const {

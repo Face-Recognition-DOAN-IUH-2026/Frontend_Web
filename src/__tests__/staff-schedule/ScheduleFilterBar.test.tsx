@@ -1,7 +1,7 @@
+import type { LibraryZone, StaffShift } from "@/interface/Ischedule";
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import ScheduleFilterBar from "@/app/(dashboard)/_components/staff-schedule/ScheduleFilterBar";
-import type { LibraryZone, StaffShift } from "@/lib/types";
 
 const mockZones: LibraryZone[] = [
   { id: "z1", zoneName: "Tầng 1 - Khu mượn trả", description: "" } as LibraryZone,

@@ -1,4 +1,6 @@
 "use client";
+import type { ScheduleFilterBarProps, LibraryZone, StaffShift } from "@/interface/Ischedule";
+export type { ScheduleFilterBarProps } from "@/interface/Ischedule";
 import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 
 
@@ -26,26 +28,10 @@ import {
 import PersonRoundedIcon from "@mui/icons-material/PersonRounded";
 import LibIuhSearchField from "@/shared/LibIuhSearchField";
 import { styled } from "@mui/material/styles";
-import type { LibraryZone, StaffShift } from "@/lib/types";
 
 const LibIuhScheduleStaffSearch = styled(LibIuhSearchField)(({ theme }) => ({
   [theme.breakpoints.up("sm")]: { flex: "0 0 190px", width: 190 },
 }));
-
-export interface ScheduleFilterBarProps {
-  filter: string;
-  setFilter: (val: string) => void;
-  zoneFilter: string;
-  setZoneFilter: (val: string) => void;
-  shiftFilter: string;
-  setShiftFilter: (val: string) => void;
-  staffSearch?: string;
-  setStaffSearch?: (value: string) => void;
-  myShiftsOnly?: boolean;
-  setMyShiftsOnly?: (value: boolean) => void;
-  zones: LibraryZone[];
-  shiftList: StaffShift[];
-}
 
 const STATUS_FILTERS = [
   { value: "all", label: "Tất cả" },

@@ -2,6 +2,7 @@
 
 
 
+import type { OverdueGuideModalProps } from "@/interface/IOverdueGuideModal";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhDialog, LibIuhDialogContent, LibIuhBox, LibIuhTypography, LibIuhIconButton, LibIuhStack, LibIuhDivider, LibIuhSemiboldText, LibIuhStartAlignedStack } from "@/shared/primitives";
 import React from 'react';
@@ -49,14 +50,6 @@ const boxBgcolorBorderSx = {
   p: 2,
 } as const;
 const typographyBody2ColorFontWeightSx = { color: 'text.primary', fontWeight: 500 } as const;
-
-interface OverdueGuideModalProps {
-  open: boolean;
-  onClose: () => void;
-  bookTitle?: string;
-  fineAmount?: number;
-  daysOverdue?: number;
-}
 
 const steps = [
   {

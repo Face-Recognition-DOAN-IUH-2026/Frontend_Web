@@ -2,6 +2,7 @@
 
 
 
+import type { CheckInMapModalProps } from "@/interface/Ischedule";
 import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhIconButton, LibIuhPaper, LibIuhStack, LibIuhTypography, LibIuhBoldText } from "@/shared/primitives";
 import CloseIcon from "@mui/icons-material/Close";
 import InfoIcon from "@mui/icons-material/InfoOutlined";
@@ -26,14 +27,6 @@ const myLocationIconFontSizeSx = { fontSize: 16 } as const;
 const buttonTextFontSizeTextTransformSx = { fontSize: "0.75rem", textTransform: "none" } as const;
 const infoIconFontSizeSx = { fontSize: 18 } as const;
 const buttonContainedMtBorderRadiusSx = { mt: 1, borderRadius: 2, fontWeight: 700 } as const;
-
-interface CheckInMapModalProps {
-  open: boolean;
-  onClose: () => void;
-  assignmentId: string;
-  zoneName: string;
-  onSuccess: () => void;
-}
 
 export default function CheckInMapModal({ open, onClose, assignmentId, zoneName, onSuccess }: CheckInMapModalProps) {
   const { toast } = useToast();

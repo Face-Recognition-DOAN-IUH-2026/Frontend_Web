@@ -2,6 +2,7 @@
 
 
 
+import type { LoginFormPasswordProps } from "@/interface/Iauth";
 import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhIconButton, LibIuhInputAdornment, LibIuhStack, LibIuhTextField } from "@/shared/primitives";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
@@ -28,18 +29,6 @@ const buttonContainedPyFontWeightSx = {
   borderRadius: 1,
   boxShadow: "0 4px 14px rgba(48, 79, 254, 0.25)",
 } as const;
-
-interface LoginFormPasswordProps {
-  email: string;
-  setEmail: (val: string) => void;
-  password: string;
-  setPassword: (val: string) => void;
-  showPassword: boolean;
-  setShowPassword: (val: boolean) => void;
-  onSubmit: (e: React.FormEvent) => void;
-  onForgotClick: () => void;
-  isLoading: boolean;
-}
 
 export default function LoginFormPassword({
   email,

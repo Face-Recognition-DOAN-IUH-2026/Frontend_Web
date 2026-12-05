@@ -1,5 +1,6 @@
 "use client";
 
+import type { MyShiftPanelProps, StaffScheduleAssignment } from "@/interface/Ischedule";
 import { LibIuhBox, LibIuhCircularProgress, LibIuhIconButton, LibIuhStack, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import { LibIuhShiftPanel as ShiftPanel } from "@/shared/LibIuhShiftPanel";
 import { useCallback, useEffect, useState } from "react";
@@ -11,7 +12,6 @@ import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { StaffScheduleAssignment } from "@/lib/types";
 import { useToast } from "@/lib/toast-context";
 
 /** BE mở cửa sổ check-in trước giờ bắt đầu ca 45 phút (ScheduleService.checkIn). */
@@ -54,13 +54,6 @@ function readBrowserLocation(): Promise<GeolocationPosition | null> {
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
     );
   });
-}
-
-interface MyShiftPanelProps {
-  /** Gọi sau khi check-in/out thành công để trang cha tải lại dữ liệu. */
-  onChanged?: () => void;
-  /** Mở bản đồ xác nhận vị trí cho ca này. */
-  onOpenMap?: (item: StaffScheduleAssignment) => void;
 }
 
 export default function MyShiftPanel({ onChanged, onOpenMap }: MyShiftPanelProps) {

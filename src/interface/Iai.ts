@@ -132,3 +132,16 @@ export interface AIRagDocument {
   fileSize?: string;
   createdAt?: string;
 }
+
+export interface Message {
+  id: string;
+  role: "user" | "assistant" | "system";
+  content: string;
+  toolResults?: ToolResult[];
+  timestamp: Date;
+}
+
+export interface ToolResult {
+  name: string;
+  result: { success: boolean; data?: any; error?: string };
+}

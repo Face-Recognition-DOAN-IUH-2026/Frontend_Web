@@ -2,6 +2,8 @@
 
 
 
+import type { CameraStatus, ActivePatron } from "@/interface/Iaccess";
+import type { KpiCardProps } from "@/interface/Istatistics";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTypography, LibIuhBoldText, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhMonospaceText, LibIuhSpacedStack, LibIuhJustifiedStack } from "@/shared/primitives";
 import { useCallback, useEffect, useState } from "react";
@@ -13,12 +15,10 @@ import PeopleIcon from "@mui/icons-material/HowToRegOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import SettingsInputAntennaIcon from "@mui/icons-material/SettingsInputAntennaOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { CameraStatus, ActivePatron } from "@/lib/types";
 import LibIuhReportStatCard from "@/shared/LibIuhReportStatCard";
 import LibIuhSectionLayout from "@/shared/LibIuhSectionLayout";
 import LibIuhTabNavigation from "@/shared/LibIuhTabNavigation";
 import LibIuhKpiGrid from "@/shared/LibIuhKpiGrid";
-import type { KpiCardProps } from "@/shared/LibIuhKpiGrid";
 
 const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 3 } as const;
 const typographyH6FontWeightMbSx = { fontWeight: 700, mb: 2 } as const;

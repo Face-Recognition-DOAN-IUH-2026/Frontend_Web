@@ -1,27 +1,12 @@
 "use client";
 
 
+import type { SelectOption, FormSelectProps } from "@/interface/Iforms";
 import { LibIuhTextField, LibIuhMenuItem } from "@/shared/primitives";
 import { Controller, Control, FieldValues, Path } from "react-hook-form";
 
 const textFieldAppearanceSx = { "& .MuiOutlinedInput-root": { borderRadius: 2 } } as const;
 
-
-interface SelectOption {
-  value: string | number;
-  label: string;
-}
-
-interface FormSelectProps<T extends FieldValues> {
-  name: Path<T>;
-  control: Control<T>;
-  label: string;
-  options: SelectOption[];
-  rules?: Record<string, any>;
-  fullWidth?: boolean;
-  disabled?: boolean;
-  size?: "small" | "medium";
-}
 
 export default function LibIuhFormSelect<T extends FieldValues>({
   name,

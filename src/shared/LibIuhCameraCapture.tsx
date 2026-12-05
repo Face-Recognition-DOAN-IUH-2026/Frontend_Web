@@ -2,6 +2,8 @@
 
 
 
+import type { CameraCaptureProps } from "@/interface/Icamera";
+export type { CameraCaptureProps } from "@/interface/Icamera";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhPaper, LibIuhStack, LibIuhTypography, LibIuhBoldText, LibIuhSemiboldText } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -118,18 +120,6 @@ const buttonOutlinedBorderRadiusFontWeightSx = { borderRadius: 2, fontWeight: 70
 const buttonContainedBorderRadiusFontWeightSx = { borderRadius: 2, fontWeight: 700, py: 1 } as const;
 const LibIuhButtonContainedBorderRadiusFontWeight = styled(LibIuhButton)(({ theme }) => theme.unstable_sx(buttonContainedBorderRadiusFontWeightSx)) as typeof LibIuhButton;
 const buttonOutlinedBorderRadiusFontWeightSx2 = { borderRadius: 2, fontWeight: 700, minWidth: 100 } as const;
-
-export interface CameraCaptureProps {
-  onCapture: (file: File, dataUrl: string) => void;
-  showManualFallback?: boolean;
-  manualLabel?: string;
-  manualPlaceholder?: string;
-  onManualSubmit?: (value: string) => void;
-  onFileUpload?: (file: File) => void;
-  overlayGuide?: "face" | "none";
-  onClear?: () => void;
-  title?: string;
-}
 
 export default function LibIuhCameraCapture({
   onCapture,

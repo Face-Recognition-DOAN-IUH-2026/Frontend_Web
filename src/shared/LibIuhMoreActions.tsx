@@ -1,5 +1,7 @@
 "use client";
 
+import type { LibIuhRowAction } from "@/interface/IMoreActions";
+export type { LibIuhRowAction } from "@/interface/IMoreActions";
 import { useId, useState, type ReactNode } from "react";
 import { styled } from "@mui/material/styles";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
@@ -12,15 +14,6 @@ import { LIB_IUH_COLORS as C } from "@/constants/colors";
 import MoreVertOutlinedIcon from "@mui/icons-material/MoreVertOutlined";
 import { LibIuhIconButton, LibIuhMenu, LibIuhMenuItem, LibIuhListItemIcon, LibIuhListItemText } from "./primitives";
 
-export interface LibIuhRowAction {
-  key: string;
-  label: string;
-  icon?: ReactNode;
-  onClick: () => void;
-  disabled?: boolean;
-  hidden?: boolean;
-  danger?: boolean;
-}
 const LibIuhActionsMenu = styled(LibIuhMenu)(({ theme }) => ({
   "& .MuiPaper-root": { border: "1px solid " + theme.palette.divider, borderRadius: 4, boxShadow: "none", backgroundColor: theme.palette.background.paper },
   "& .MuiMenu-list": { padding: "16px 20px", display: "flex", flexDirection: "column", gap: 16 },

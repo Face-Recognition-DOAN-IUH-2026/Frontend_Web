@@ -1,4 +1,5 @@
 "use client";
+import type { BorrowRecord, StaffActiveBorrowerSummary, StaffPatronActiveBorrowsResponse } from "@/interface/Iborrow";
 import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
@@ -17,9 +18,8 @@ import { usePermission } from "@/lib/permission-context";
 import { useToast } from "@/lib/toast-context";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhOverdueGuideModal from "@/shared/LibIuhOverdueGuideModal";
-import type { BorrowRecord, StaffActiveBorrowerSummary, StaffPatronActiveBorrowsResponse } from "@/lib/types";
-import type { PaymentOrderResponse } from "@/lib/types/borrow";
-import type { PendingPaymentOrder } from "@/lib/types/borrow";
+import type { PaymentOrderResponse } from "@/interface/Iborrow";
+import type { PendingPaymentOrder } from "@/interface/Iborrow";
 
 import {
   ReturnMetricsBar,
@@ -290,6 +290,32 @@ export default function ReturnPage() {
     }
   };
 
+  const openReturnPaymentOrder = async (records: BorrowRecord[]) => {
+    const payable = records.filter((record) => {
+      const total = Number(record.total_due ?? ((Number(record.fine_amount) || 0) + (Number(record.damage_fee) || 0)));
+      return !record.fine_paid && total > 0;
+    });
+    if (payable.length === 0) return false;
+
+    try {
+      const order = await api.createPaymentOrder({
+        patron_id: payable[0].patron_id,
+        record_ids: payable.map((record) => record.id),
+        payment_method: "sepay",
+      });
+      setQrPatronInfo({
+        name: detail?.patron.full_name || detail?.patron.student_code || undefined,
+        studentCode: detail?.patron.student_code || undefined,
+      });
+      setQrOrder(order);
+      return true;
+    } catch (err) {
+      const reason = getErrorMessage(err);
+      showNoticeRef.current("warning", "Đã trả sách nhưng không tạo được QR SePay. Có thể thử lại trong Sổ nợ." + (reason ? " " + reason : ""));
+      return false;
+    }
+  };
+
   const handleReturnRecord = async (payment?: { isPaidImmediately: boolean; paymentMethod: "cash" | "qr_code" }) => {
     if (!confirmRecord) return;
     setReturningId(confirmRecord.id);
@@ -306,26 +332,8 @@ export default function ReturnPage() {
       setConfirmRecord(null);
 
       const returnedRec = result.record;
-      const totalDue = Number(returnedRec?.total_due ?? ((Number(returnedRec?.fine_amount) || 0) + (Number(returnedRec?.damage_fee) || 0)));
-
-      if (isQr && returnedRec && totalDue > 0) {
-        try {
-          const order = await api.createPaymentOrder({
-            patron_id: returnedRec.patron_id,
-            record_ids: [returnedRec.id],
-            payment_method: "sepay",
-          });
-          setQrPatronInfo({
-            name: detail?.patron.full_name || detail?.patron.student_code || undefined,
-            studentCode: detail?.patron.student_code || undefined,
-          });
-          setQrOrder(order);
-        } catch {
-          showNoticeRef.current("warning", "Đã ghi nhận trả sách. Khoản phí đã được lưu vào sổ nợ.");
-          setReceiptPatron(detail?.patron ? { full_name: detail.patron.full_name, student_code: detail.patron.student_code } : null);
-          setReceiptRecord(returnedRec);
-        }
-      } else {
+      const openedQr = isQr && returnedRec ? await openReturnPaymentOrder([returnedRec]) : false;
+      if (!openedQr) {
         setReceiptPatron(detail?.patron ? { full_name: detail.patron.full_name, student_code: detail.patron.student_code } : null);
         setReceiptRecord(returnedRec ?? null);
       }
@@ -340,12 +348,15 @@ export default function ReturnPage() {
     }
   };
 
-  const handleBatchComplete = async () => {
+  const handleBatchComplete = async (qrRecords?: BorrowRecord[]) => {
+    if (qrRecords?.length) {
+      setScannerOpen(false);
+      await openReturnPaymentOrder(qrRecords);
+    }
+    void loadUnpaidFines();
     await loadBorrowers();
     if (selectedStudentCode) await loadPatronDetail(selectedStudentCode);
   };
-
-  const statBadges = `${totals.borrowers} độc giả | ${totals.books} sách đang mượn | ${totals.overdue} quá hạn`;
 
   const headerActions = selectedStudentCode ? (
     <LibIuhButton
@@ -363,7 +374,6 @@ export default function ReturnPage() {
       <LibIuhPageHeader
         title="Trả sách"
         icon={ReturnIcon}
-        statBadges={statBadges}
         onRefresh={loadBorrowers}
         actions={headerActions}
       />

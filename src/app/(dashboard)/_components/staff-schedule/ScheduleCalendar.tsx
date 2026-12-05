@@ -1,26 +1,15 @@
 "use client";
 
+import type { ScheduleCalendarProps, LibraryZone, StaffScheduleAssignment, StaffShift } from "@/interface/Ischedule";
 import { useState } from "react";
 import CurtainsClosedIcon from "@mui/icons-material/CurtainsClosed";
 import { getWeekDays, startOfWeek, toDateInput } from "@/hooks/useScheduleData";
-import type { LibraryZone, StaffScheduleAssignment, StaffShift } from "@/lib/types";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
 import {
   LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogActions,
   LibIuhDialogContent, LibIuhDialogTitle, LibIuhStack, LibIuhTypography,
 } from "@/shared/primitives";
-
-interface ScheduleCalendarProps {
-  month?: Date;
-  days: Date[];
-  shifts: StaffShift[];
-  zones: LibraryZone[];
-  assignments: StaffScheduleAssignment[];
-  statusFilter: string;
-  onAdd?: (date: string, shiftId?: string) => void;
-  onDelete?: (id: string) => void;
-}
 
 const weekdays = ["Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy", "Chủ nhật"];
 

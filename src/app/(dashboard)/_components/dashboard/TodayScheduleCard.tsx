@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { TodayScheduleCardProps } from "@/interface/Idashboard";
+import type { StaffScheduleAssignment } from "@/interface/Ischedule";
 import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhStack, LibIuhTypography, LibIuhBoldText } from "@/shared/primitives";
 import Link from "next/link";
 
@@ -8,7 +10,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CalendarIcon from "@mui/icons-material/CalendarMonthOutlined";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
-import type { StaffScheduleAssignment } from "@/lib/types";
 
 const calendarIconFontSizeColorSx = { fontSize: 40, color: "text.disabled" } as const;
 const stackPSx = { p: 2.5 } as const;
@@ -22,11 +23,6 @@ const stackAlignItemsJustifyContentSx = {
 } as const;
 const stackAlignItemsMinWidthSx = { alignItems: "center", minWidth: 0 } as const;
 const chipFontWeightFontSizeSx = { fontWeight: 600, fontSize: "0.72rem" } as const;
-
-interface TodayScheduleCardProps {
-  assignments: StaffScheduleAssignment[];
-  loading: boolean;
-}
 
 function formatShiftTime(startTime?: string, endTime?: string) {
   if (!startTime || !endTime) return "";

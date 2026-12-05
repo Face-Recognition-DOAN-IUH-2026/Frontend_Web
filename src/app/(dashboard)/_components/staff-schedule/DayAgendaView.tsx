@@ -1,5 +1,6 @@
 "use client";
 
+import type { DayAgendaViewProps, StaffScheduleAssignment, StaffShift } from "@/interface/Ischedule";
 import { useMemo, useState } from "react";
 import {
   Avatar,
@@ -23,7 +24,6 @@ import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import CalendarTodayRoundedIcon from "@mui/icons-material/CalendarTodayRounded";
-import type { StaffScheduleAssignment, StaffShift } from "@/lib/types";
 
 const stackOverflowXPySx = {
   overflowX: "auto",
@@ -95,16 +95,6 @@ const iconButtonColorSx = {
   "&:hover": { color: "error.main", bgcolor: "rgba(239,68,68,0.1)" },
 } as const;
 const deleteOutlineRoundedIconFontSizeSx = { fontSize: 16 } as const;
-
-interface DayAgendaViewProps {
-  days: Date[];
-  shifts: StaffShift[];
-  assignments: StaffScheduleAssignment[];
-  filter: string;
-  isAdmin?: boolean;
-  onCellClick?: (date: string, shiftId: string) => void;
-  onDeleteAssignment?: (id: string) => void;
-}
 
 const DAY_LABELS = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
 

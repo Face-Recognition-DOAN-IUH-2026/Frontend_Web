@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { BorrowStepPatronProps } from "@/interface/Iborrow";
+export type { BorrowStepPatronProps } from "@/interface/Iborrow";
 import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDivider, LibIuhGrid, LibIuhLinearProgress, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhFlexibleBox, LibIuhBoldText, LibIuhSemiboldText, LibIuhSemiboldChip, LibIuhBoldChip, LibIuhBlockText } from "@/shared/primitives";
 import React from "react";
 import { useTheme } from "@mui/material";
@@ -94,38 +96,6 @@ const buttonContainedBorderRadiusTextTransformSx = {
 const videoWidthHeightStyle = { width: "100%", height: "100%", objectFit: "contain", display: "block", transform: "scaleX(-1)" } as const;
 const stackPositionInsetSx = { position: "absolute", inset: 0, bgcolor: "rgba(0,0,0,.65)", color: "common.white", alignItems: "center", justifyContent: "center" } as const;
 const stackPositionBottomSx = { position: "absolute", bottom: 12, left: 12, right: 12, justifyContent: "center" } as const;
-
-export interface BorrowStepPatronProps {
-  patronCode: string;
-  setPatronCode: (val: string) => void;
-  patronId: string | null;
-  patronName: string;
-  activeCount: number;
-  overdueCount: number;
-  borrowConfig: {
-    max_borrow_books: number;
-    max_borrow_days?: number;
-    fine?: {
-      fine_brackets?: Array<{ from: number; to: number | null; amount: number }>;
-      fine_per_day?: number;
-    } | null;
-  };
-  remaining: number;
-  canBorrow: boolean;
-  faceVerifyDisabled: boolean;
-  handleLookupAndOpenCamera: () => void;
-  startWebcam: () => void;
-  stopWebcam: () => void;
-  handleFaceVerify: () => void;
-  setOverdueGuideOpen: (open: boolean) => void;
-  setCurrentStep: (step: number) => void;
-  videoRef: React.RefObject<HTMLVideoElement | null>;
-  cameraStarted: boolean;
-  cameraLoading: boolean;
-  cameraReady: boolean;
-  cameraError: string;
-  faceScanning: boolean;
-}
 
 export function BorrowStepPatron({
   patronCode,

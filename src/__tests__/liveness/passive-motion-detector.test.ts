@@ -1,9 +1,5 @@
-import {
-  calculateEAR,
-  estimateHeadPose,
-  PassiveMotionDetector,
-  type LandmarkPoint,
-} from "@/lib/liveness/passive-motion-detector";
+import type { LandmarkPoint } from "@/interface/Iface";
+import { calculateEAR, estimateHeadPose, PassiveMotionDetector } from "@/lib/liveness/passive-motion-detector";
 
 // Helper to generate a realistic synthetic 3D face mesh (478 points)
 function generateSyntheticFace(options?: {

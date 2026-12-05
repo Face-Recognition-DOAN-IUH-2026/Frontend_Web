@@ -1,3 +1,5 @@
+import type React from "react";
+
 import type { CopyCondition, CopyStatus } from "@/lib/constants/copy";
 
 export type { CopyCondition, CopyStatus };
@@ -140,4 +142,115 @@ export interface BookImportResponse {
 
 export interface UpdateBookQuantityRequest {
   quantity: number;
+}
+
+export interface BookQuantityDialogProps {
+  selectedBook: BookWithStats | null;
+  onClose: () => void;
+  editQuantity: number;
+  setEditQuantity: (q: number) => void;
+  quantityError: string;
+  setQuantityError: (err: string) => void;
+  onSave: () => void;
+  savingQuantity: boolean;
+}
+
+export interface BookBulkDeleteDialogProps {
+  open: boolean;
+  onClose: () => void;
+  selectedIds: Set<string>;
+  displayBooks: BookWithStats[];
+  deleteInput: string;
+  setDeleteInput: (val: string) => void;
+  deleteConfirmed: boolean;
+  deleting: boolean;
+  onDelete: () => void;
+}
+
+export interface BookBulkPriceDialogProps {
+  open: boolean;
+  onClose: () => void;
+  selectedIds: Set<string>;
+  displayBooks: BookWithStats[];
+  onSuccess: () => void;
+  showNotice: (severity: "success" | "error" | "warning" | "info", message: string) => void;
+}
+
+export interface BarcodeRangeListProps {
+  barcodes?: string[];
+}
+
+export interface BookImportPreviewSectionProps {
+  previewFile: File | null;
+  previewData: BookImportPreviewRow[] | null;
+  setPreviewData: React.Dispatch<React.SetStateAction<BookImportPreviewRow[] | null>>;
+  selectedPreviewIndices: Set<number>;
+  setSelectedPreviewIndices: React.Dispatch<React.SetStateAction<Set<number>>>;
+  onCancel: () => void;
+  onImport: () => void;
+  importing: boolean;
+  showNotice: (severity: "success" | "error" | "warning" | "info", message: string) => void;
+}
+
+export interface BookImportResultSectionProps {
+  showResults: boolean;
+  importResults: BookImportResultRow[] | null;
+  onPrintBarcodes: () => void;
+  canPrint?: boolean;
+  onClose?: () => void;
+}
+
+export interface BookCopiesTableProps {
+  bookId: string;
+  isbn?: string;
+  copies?: BookCopy[];
+  loading?: boolean;
+  onRefresh: () => void;
+  renderHeader?: (actions: React.ReactNode) => React.ReactNode;
+  showNotice: (
+    severity: "success" | "error" | "warning" | "info",
+    message: string
+  ) => void;
+}
+
+export interface BookImportChoiceDialogProps {
+  open: boolean;
+  onClose: () => void;
+  onSelectFile: (file: File, mode: "isbn" | "internal") => void;
+}
+
+export interface BookProps {
+  coverUrl: string;
+}
+
+export interface ScannedItem {
+  isbn: string;
+  quantity: number;
+  lookup: BookWithStats | null;
+  loading: boolean;
+}
+
+export interface BookCardData {
+  title: string;
+  author?: string;
+  isbn?: string;
+  categories?: string;
+  description?: string;
+  cover_url?: string;
+  publisher?: string;
+  published_date?: string;
+  page_count?: number;
+  language?: string;
+  source?: "database" | "google_books" | "not_found";
+}
+
+export interface BookCardProps {
+  data: BookCardData;
+  showActions?: boolean;
+  onConfirm?: () => void;
+  onCancel?: () => void;
+}
+
+export interface BookLocationCardProps {
+  data: BookCardData & { shelf_location?: string };
 }

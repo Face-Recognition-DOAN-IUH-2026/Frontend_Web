@@ -1,13 +1,15 @@
 "use client";
 
 
+import type { ReturnReceiptProps } from "@/interface/Ireturn";
+import type { BorrowRecord } from "@/interface/Iborrow";
+export type { ReturnReceiptProps } from "@/interface/Ireturn";
 import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import React from "react";
 
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import PrintIcon from "@mui/icons-material/Print";
 import { QRCodeSVG } from "qrcode.react";
-import type { BorrowRecord } from "@/lib/types";
 
 const dialogAppearanceSx = {
   "@media print": {
@@ -37,12 +39,6 @@ const typographyCaptionFontFamilyFontSizeSx = { fontFamily: "monospace", fontSiz
 const typographyBody2MySx = { my: 1 } as const;
 const typographyCaptionDisplayFontStyleSx = { display: "block", fontStyle: "italic", mt: 1 } as const;
 const dialogActionsJustifyContentPxSx = { justifyContent: "space-between", px: 3, pb: 2.5 } as const;
-
-export interface ReturnReceiptProps {
-  record: BorrowRecord | null;
-  patron?: { full_name?: string | null; student_code?: string | null } | null;
-  onClose: () => void;
-}
 
 export default function ReturnReceipt({ record, patron, onClose }: ReturnReceiptProps) {
   if (!record) return null;

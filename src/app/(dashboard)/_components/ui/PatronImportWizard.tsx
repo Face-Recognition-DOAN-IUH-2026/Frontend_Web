@@ -1,4 +1,6 @@
 "use client";
+import type { PatronImportErrorItem, PatronImportPreviewResponse, PatronImportPreviewRow, PatronImportResponse } from "@/interface/Ipatrons";
+import type { PatronImportWizardProps } from "@/interface/Ipatrons";
 import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 
 
@@ -25,12 +27,6 @@ import TableViewOutlinedIcon from "@mui/icons-material/TableViewOutlined";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type {
-  PatronImportErrorItem,
-  PatronImportPreviewResponse,
-  PatronImportPreviewRow,
-  PatronImportResponse,
-} from "@/lib/types";
 import { styled } from "@mui/material/styles";
 
 const tableViewOutlinedIconFontSizeSx = { fontSize: 26 } as const;
@@ -110,12 +106,6 @@ const buttonContainedBorderRadiusPxSx2 = {
   py: 1,
   fontWeight: 700,
 } as const;
-
-interface PatronImportWizardProps {
-  open: boolean;
-  onClose: () => void;
-  onSuccess: () => void;
-}
 
 const STEPS = ["Chọn file Excel", "Xem trước dữ liệu", "Báo cáo kết quả"];
 

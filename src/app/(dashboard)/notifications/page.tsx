@@ -1,4 +1,5 @@
 "use client";
+import type { NotificationTypeMeta, Notification } from "@/interface/Inotification";
 import LibIuhFilterTabs from "@/shared/LibIuhFilterTabs";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
@@ -48,7 +49,6 @@ import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 import api from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { useToast } from "@/lib/toast-context";
-import type { Notification } from "@/lib/types";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
@@ -172,15 +172,6 @@ const paginationAppearanceSx = {
 } as const;
 
 // ── Notification Configuration ────────────────────────────────────────────────
-interface NotificationTypeMeta {
-  icon: React.ReactNode;
-  color: string;
-  label: string;
-  category: "borrow" | "schedule" | "system";
-  route?: string;
-  routeLabel?: string;
-}
-
 const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
   borrow: {
     icon: <MenuBookOutlinedIcon fontSize="small" />,
@@ -630,7 +621,6 @@ export default function NotificationsPage() {
         title="Trung tâm Thông báo"
         subtitle="Quản lý và theo dõi thông tin mượn trả sách, lịch trực nhân sự và các cảnh báo hệ thống"
         icon={NotificationsOutlinedIcon}
-        statBadges={unreadCount > 0 ? `${unreadCount} thông báo mới` : undefined}
         onRefresh={() => fetchNotifications(true)}
         actions={
           <LibIuhCenteredStack direction="row" spacing={1.5}>

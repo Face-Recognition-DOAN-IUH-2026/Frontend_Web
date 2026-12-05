@@ -3,6 +3,7 @@
 
 
 
+import type { LoadingOverlayProps } from "@/interface/ILoadingOverlay";
 import { LibIuhBox, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 
 const stackAlignItemsJustifyContentSx = {
@@ -11,12 +12,6 @@ const stackAlignItemsJustifyContentSx = {
   py: 8,
   minHeight: 200,
 } as const;
-interface LoadingOverlayProps {
-  loading?: boolean;
-  message?: string;
-  children?: React.ReactNode;
-}
-
 export default function LibIuhLoadingOverlay({ loading = true, message, children }: LoadingOverlayProps) {
   if (!loading) return <>{children}</>;
 

@@ -2,6 +2,7 @@
 
 
 
+import type { InventoryStats } from "@/interface/Iborrow";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
 import dynamic from "next/dynamic";
@@ -13,7 +14,6 @@ import PriceCheckIcon from "@mui/icons-material/PriceCheckOutlined";
 import AddBusinessIcon from "@mui/icons-material/AddBusinessOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { InventoryStats } from "@/lib/types";
 import LibIuhReportStatCard from "@/shared/LibIuhReportStatCard";
 import LibIuhChartCard from "@/shared/LibIuhChartCard";
 import LibIuhSectionLayout from "@/shared/LibIuhSectionLayout";

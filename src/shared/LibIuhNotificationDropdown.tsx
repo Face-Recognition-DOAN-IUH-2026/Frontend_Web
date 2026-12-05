@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { NotificationDropdownProps, Notification } from "@/interface/Inotification";
 import { LibIuhBox, LibIuhCircularProgress, LibIuhPaper, LibIuhTypography, LibIuhBoldText, LibIuhFlexibleBox } from "@/shared/primitives";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -17,7 +18,6 @@ import {
   LocalFireDepartmentOutlined,
 } from "@mui/icons-material";
 import api from "@/lib/api-client";
-import type { Notification } from "@/lib/types";
 import { styled } from "@mui/material/styles";
 
 const paperPositionTopSx = {
@@ -83,12 +83,6 @@ function formatRelativeTime(isoString: string): string {
   if (diffHour < 24) return `${diffHour} giờ trước`;
   if (diffDay < 7) return `${diffDay} ngày trước`;
   return date.toLocaleDateString("vi-VN");
-}
-
-interface NotificationDropdownProps {
-  anchorEl: HTMLElement | null;
-  open: boolean;
-  onClose: () => void;
 }
 
 export default function LibIuhNotificationDropdown({ anchorEl, open, onClose }: NotificationDropdownProps) {

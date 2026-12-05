@@ -1,5 +1,6 @@
 "use client";
 
+import type { BookWithStats } from "@/interface/Ibooks";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { styled } from "@mui/material/styles";
@@ -11,7 +12,6 @@ import { LIB_IUH_COLORS as C } from "@/constants/colors";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { usePermission } from "@/lib/permission-context";
 import { useToast } from "@/lib/toast-context";
-import type { BookWithStats } from "@/lib/types";
 import LibIuhDetailImage from "@/shared/LibIuhDetailImage";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
@@ -313,7 +313,6 @@ export default function BookFormPage({ bookId }: { bookId?: string }) {
     <LibIuhStack spacing={2.5}>
       <LibIuhPageHeader
         title={pageTitle}
-        breadcrumbLabel={pageTitle}
         breadcrumbLabels={book ? { [returnHref]: book.title || "Chi tiết đầu sách" } : undefined}
         actions={
           <>

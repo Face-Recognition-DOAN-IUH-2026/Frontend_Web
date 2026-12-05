@@ -1,5 +1,6 @@
 "use client";
 
+import type { CopyWeekDialogProps, StaffScheduleAssignment } from "@/interface/Ischedule";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   LibIuhBox,
@@ -18,15 +19,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import EventRepeatRoundedIcon from "@mui/icons-material/EventRepeatRounded";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useToast } from "@/lib/toast-context";
-import type { StaffScheduleAssignment } from "@/lib/types";
-
-interface CopyWeekDialogProps {
-  open: boolean;
-  onClose: () => void;
-  currentWeekFrom: string; // YYYY-MM-DD (target week start - Monday)
-  currentWeekTo: string;   // YYYY-MM-DD (target week end - Sunday)
-  onCopied: () => void;
-}
 
 const DAY_NAMES = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
 

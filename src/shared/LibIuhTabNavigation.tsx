@@ -2,6 +2,8 @@
 
 
 
+import type { TabItem, TabNavigationProps } from "@/interface/Inavigation";
+export type { TabItem } from "@/interface/Inavigation";
 import { LIB_IUH_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhPaper, LibIuhTypography } from "@/shared/primitives";
 import Link from "next/link";
@@ -15,18 +17,6 @@ import RadioIcon from "@mui/icons-material/SettingsInputAntennaOutlined";
 
 const chartIconFontSizeSx = { fontSize: 18 } as const;
 const typographyBody2FontWeightFontSizeSx = { fontWeight: "inherit", fontSize: "inherit", color: "inherit" } as const;
-
-export interface TabItem {
-  label: string;
-  href: string;
-  icon?: React.ReactElement;
-}
-
-interface TabNavigationProps {
-  tabs: TabItem[];
-  variant?: "outlined" | "filled";
-  sx?: object;
-}
 
 const DEFAULT_ICONS: Record<string, React.ReactElement> = {
   "/stats": <ChartIcon sx={chartIconFontSizeSx} />,

@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { PageHeaderProps } from "@/interface/Inavigation";
 import { LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhIconButton, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack } from "@/shared/primitives";
 import { ReactNode } from "react";
 
@@ -30,31 +31,13 @@ const iconButtonBorderBorderColorSx = {
   "&:hover": { bgcolor: "action.hover" },
 } as const;
 
-interface PageHeaderProps {
-  title: string;
-  breadcrumbLabel?: string;
-  breadcrumbLabels?: Readonly<Record<string, string>>;
-  subtitle?: string;
-  actions?: ReactNode;
-  backHref?: string;
-  icon?: SvgIconComponent;
-  /** @deprecated gradient variant được bỏ — dùng flat header thực tế hơn */
-  gradient?: string;
-  gradientIconBg?: string;
-  gradientIconColor?: string;
-  statBadges?: string;
-  onRefresh?: () => void;
-}
-
 export default function LibIuhPageHeader({
   title,
-  breadcrumbLabel,
   breadcrumbLabels,
   subtitle,
   actions,
   icon: Icon,
   onRefresh,
-  statBadges,
 }: PageHeaderProps) {
 
   return (
@@ -68,10 +51,10 @@ export default function LibIuhPageHeader({
           <LibIuhTypography variant="h5" sx={typographyH5FontWeightFontSizeSx}>
             {title}
           </LibIuhTypography>
-          <LibIuhBreadcrumbsNav currentLabel={breadcrumbLabel} labels={breadcrumbLabels} />
-          {(subtitle || statBadges) && (
+          <LibIuhBreadcrumbsNav currentLabel={title} labels={breadcrumbLabels} />
+          {subtitle && (
             <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MtSx}>
-              {statBadges || subtitle}
+              {subtitle}
             </LibIuhTypography>
           )}
         </LibIuhBox>

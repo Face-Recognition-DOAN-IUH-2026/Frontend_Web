@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { ChallengeStepProps } from "@/interface/Ikiosk";
+export type { ChallengeStepProps } from "@/interface/Ikiosk";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhLinearProgress, LibIuhStack, LibIuhTypography, LibIuhBoldText } from "@/shared/primitives";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -10,19 +12,6 @@ const stackMaxWidthMxSx = { maxWidth: 420, mx: "auto", textAlign: "center" } as 
 const alertTextAlignSx = { textAlign: "left" } as const;
 const linearProgressDeterminateMtSx = { mt: 1 } as const;
 const buttonContainedMtSx = { mt: 2 } as const;
-
-export interface ChallengeStepProps {
-  studentCode: string;
-  patronId?: string | null;
-  captureFrame: () => Promise<File>;
-  frameCount?: number;
-  intervalMs?: number;
-  maxAttempts?: number;
-  onLive: (frames: File[]) => void;
-  onSpoof: (detail: string) => void;
-  onDisabled: () => void;
-  onCancel: () => void;
-}
 
 const INSTRUCTIONS = [
   "Quay đầu nhẹ sang trái rồi sang phải",

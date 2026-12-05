@@ -2,6 +2,9 @@
 
 
 
+import type { LibraryScheduleItem, LibraryScheduleData, LibraryHoursCardProps } from "@/interface/Ischedule";
+export type { LibraryScheduleItem } from "@/interface/Ischedule";
+export type { LibraryScheduleData } from "@/interface/Ischedule";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhCard, LibIuhCardContent, LibIuhChip, LibIuhDivider, LibIuhStack, LibIuhTypography, LibIuhSemiboldText, LibIuhInlineRow } from "@/shared/primitives";
 import React from "react";
@@ -13,20 +16,6 @@ import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 const typographySubtitle2FontWeightLetterSpacingSx = { fontWeight: 700, letterSpacing: 0.2 } as const;
 const cardContentPSx = { p: 2, "&:last-child": { pb: 2 } } as const;
 const dividerMySx = { my: 1.5 } as const;
-
-export interface LibraryScheduleItem {
-  days: string;
-  hours: string;
-}
-
-export interface LibraryScheduleData {
-  schedule: LibraryScheduleItem[];
-  note?: string;
-}
-
-interface LibraryHoursCardProps {
-  data: LibraryScheduleData;
-}
 
 function normalizeDays(days: string): string {
   return days

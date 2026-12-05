@@ -11,6 +11,7 @@
  * The fix keeps the latest callbacks in refs, so the hook's public callbacks
  * stay stable and always invoke the newest prop.
  */
+import type { ScannerProps } from "@/interface/Itests";
 import { renderHook, act } from "@testing-library/react";
 import { useFaceScanner } from "@/lib/ocr/useFaceScanner";
 
@@ -28,12 +29,6 @@ class FakeImage {
 const SCREENSHOT = "data:image/jpeg;base64,AAAA";
 
 type ScannerResult = ReturnType<typeof useFaceScanner>;
-interface ScannerProps {
-  onPhaseChange: jest.Mock;
-  onCapture: jest.Mock;
-  onError: jest.Mock;
-}
-
 function buildRefs() {
   return {
     webcamRef: {

@@ -2,6 +2,8 @@
 
 
 
+import type { PatronCreate } from "@/interface/Ipatrons";
+import type { CreatePatronDialogProps } from "@/interface/Ipatrons";
 import { LIB_IUH_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhGrid, LibIuhIconButton, LibIuhTextField, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
 import { useState } from "react";
@@ -10,7 +12,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import PersonAddOutlinedIcon from "@mui/icons-material/PersonAddOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useToast } from "@/lib/toast-context";
-import type { PatronCreate } from "@/lib/types";
 
 const boxLayoutSx = {
   width: 40,
@@ -34,12 +35,6 @@ const dialogTitleLayoutSx = { m: 0, p: 2.5, display: "flex", alignItems: "center
 const dialogContentPSx = { p: 3 } as const;
 const dialogActionsPxPySx = { px: 3, py: 2 } as const;
 const buttonOutlinedTextTransformBorderRadiusSx = { textTransform: "none", borderRadius: 2 } as const;
-
-interface CreatePatronDialogProps {
-  open: boolean;
-  onClose: () => void;
-  onSuccess: () => void;
-}
 
 function getDefaultExpiry(): string {
   const d = new Date();

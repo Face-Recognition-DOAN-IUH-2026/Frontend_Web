@@ -1,7 +1,7 @@
+import type { BookCopy } from "@/interface/Ibooks";
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { BookCopiesTable } from '@/app/(dashboard)/_components/books/BookCopiesTable';
-import type { BookCopy } from '@/lib/types';
 import api from '@/lib/api-client';
 
 jest.mock('@/lib/api-client', () => ({

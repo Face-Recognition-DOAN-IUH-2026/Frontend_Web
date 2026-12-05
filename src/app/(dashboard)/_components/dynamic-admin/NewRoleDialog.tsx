@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { NewRoleDialogProps } from "@/interface/Ipermission";
+export type { NewRoleDialogProps } from "@/interface/Ipermission";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
 import { LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhStack, LibIuhTextField } from "@/shared/primitives";
 import React from "react";
@@ -9,16 +11,6 @@ import { useTheme } from "@mui/material";
 const dialogTitleFontFamilyFontWeightSx = { fontFamily: "'Wix Madefor Display', sans-serif", fontWeight: 700 } as const;
 const stackMtSx = { mt: 1 } as const;
 const dialogActionsPSx = { p: 2 } as const;
-
-export interface NewRoleDialogProps {
-  open: boolean;
-  onClose: () => void;
-  newRoleName: string;
-  setNewRoleName: (val: string) => void;
-  newRoleLabel: string;
-  setNewRoleLabel: (val: string) => void;
-  onCreate: () => void;
-}
 
 export function NewRoleDialog({
   open,

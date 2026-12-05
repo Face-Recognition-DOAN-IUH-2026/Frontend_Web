@@ -1,4 +1,6 @@
 "use client";
+import type { AccessLogPublic, ActivePatron, CameraEvent, CameraStatus, StatsResponse, HourlyStatItem } from "@/interface/Iaccess";
+import type { BorrowRecord } from "@/interface/Iborrow";
 import { LibIuhChartLegendLabel } from "@/shared/LibIuhChart";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
@@ -43,15 +45,6 @@ import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhStatCard from "@/shared/LibIuhStatCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
-import type {
-  AccessLogPublic,
-  ActivePatron,
-  BorrowRecord,
-  CameraEvent,
-  CameraStatus,
-  StatsResponse,
-  HourlyStatItem,
-} from "@/lib/types";
 import BookConditionCard from "@/app/(dashboard)/_components/dashboard/BookConditionCard";
 import OverdueBooksCard from "@/app/(dashboard)/_components/dashboard/OverdueBooksCard";
 import LibIuhTabNavigation from "@/shared/LibIuhTabNavigation";

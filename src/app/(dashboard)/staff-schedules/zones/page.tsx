@@ -1,5 +1,7 @@
 "use client";
 
+import type { LibraryZone } from "@/interface/Ischedule";
+import type { DataTableColumn } from "@/interface/Itable";
 import Link from "next/link";
 import { useState } from "react";
 import useSWR, { useSWRConfig } from "swr";
@@ -8,8 +10,7 @@ import ScheduleIcon from "@mui/icons-material/ScheduleOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
 import { usePermission } from "@/lib/permission-context";
-import type { LibraryZone } from "@/lib/types";
-import LibIuhDataTable, { type DataTableColumn } from "@/shared/LibIuhDataTable";
+import LibIuhDataTable from "@/shared/LibIuhDataTable";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhSearchField from "@/shared/LibIuhSearchField";
@@ -82,7 +83,6 @@ export default function ScheduleZonesPage() {
     <LibIuhStack spacing={2.5}>
       <LibIuhPageHeader
         title="Danh sách khu vực"
-        breadcrumbLabel="Danh sách khu vực"
         breadcrumbLabels={{ "/staff-schedules": "Lịch trực", "staff-schedules": "Lịch trực" }}
         backHref="/staff-schedules"
         actions={<>

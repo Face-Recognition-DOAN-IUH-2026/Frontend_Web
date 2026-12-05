@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { ScannedBorrowItem, BorrowIPCameraDialogProps as Props, QuickSearchCopy, BorrowCartItem, SlipReceiptItem } from "@/interface/Iborrow";
+import type { BookWithStats } from "@/interface/Ibooks";
 import { LibIuhAlert, LibIuhAutocomplete, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhInputAdornment, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSpacedStack, LibIuhCenteredStack, LibIuhStartAlignedStack, LibIuhCompactChip } from "@/shared/primitives";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -12,12 +14,9 @@ import ErrorIcon from "@mui/icons-material/ReportOutlined";
 import QrCodeScannerIcon from "@mui/icons-material/QrCodeScannerOutlined";
 import SearchIcon from "@mui/icons-material/SearchOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { BookWithStats, QuickSearchCopy } from "@/lib/types";
 import { getAlertSeverity } from "@/lib/alert-utils";
 import { slideInRight, successPop } from "@/lib/animations";
 import IPCameraStream from "./IPCameraStream";
-import type { BorrowCartItem } from "./borrow/types";
-import type { SlipReceiptItem } from "./borrow/BorrowSlipReceipt";
 import { toSlipReceiptItems } from "./borrow/BorrowSlipReceipt";
 import SelectBookCopyModal from "./borrow/SelectBookCopyModal";
 
@@ -46,18 +45,6 @@ const dialogActionsFlexDirectionAlignItemsSx = { flexDirection: "column", alignI
 const textFieldAppearanceSx2 = { "& .MuiInputBase-root": { fontSize: 13 } } as const;
 const stackJustifyContentSx = { justifyContent: "flex-end" } as const;
 
-interface ScannedBorrowItem {
-  barcode: string;
-  isbn: string;
-  loading: boolean;
-  can_borrow: boolean;
-  reason: string | null;
-  book: BookWithStats | null;
-  copy_id: string | null;
-  book_id: string | null;
-  copy_barcode: string | null;
-}
-
 function toScannedItem(item: BorrowCartItem): ScannedBorrowItem {
   return {
     barcode: item.barcode,
@@ -72,17 +59,6 @@ function toScannedItem(item: BorrowCartItem): ScannedBorrowItem {
     book_id: item.book_id ?? null,
     copy_barcode: item.copy_barcode ?? null,
   };
-}
-
-interface Props {
-  open: boolean;
-  patronId: string;
-  patronName: string;
-  maxItems?: number;
-  cameraUrl: string;
-  initialItems?: BorrowCartItem[];
-  onClose: () => void;
-  onSuccess: (result: { message: string; count: number; items: SlipReceiptItem[] }) => void;
 }
 
 export default function BorrowIPCameraDialog({

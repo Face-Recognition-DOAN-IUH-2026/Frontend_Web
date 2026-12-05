@@ -1,4 +1,5 @@
 "use client";
+import type { BookCopiesTableProps, BookCopy } from "@/interface/Ibooks";
 import LibIuhMoreActions from "./LibIuhMoreActions";
 
 
@@ -10,7 +11,6 @@ import EditIcon from "@mui/icons-material/EditOutlined";
 import DeleteIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import QrCode2Icon from "@mui/icons-material/QrCode2";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { BookCopy } from "@/lib/types";
 import {
   CONDITION_CODES,
   CONDITION_LABELS,
@@ -30,19 +30,6 @@ const typographyBody2FontFamilyFontWeightSx = { fontFamily: "monospace", fontWei
 const dialogTitleFontWeightSx = { fontWeight: 700 } as const;
 const stackPtSx = { pt: 1 } as const;
 const dialogActionsPxPySx = { px: 3, py: 2 } as const;
-
-interface BookCopiesTableProps {
-  bookId: string;
-  isbn?: string;
-  copies?: BookCopy[];
-  loading?: boolean;
-  onRefresh: () => void;
-  renderHeader?: (actions: React.ReactNode) => React.ReactNode;
-  showNotice: (
-    severity: "success" | "error" | "warning" | "info",
-    message: string
-  ) => void;
-}
 
 export function LibIuhBookCopiesTable({
   bookId,

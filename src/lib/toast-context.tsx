@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { ToastState, ToastContextValue } from "@/interface/Ifeedback";
+export type { ToastContextValue } from "@/interface/Ifeedback";
 import { LibIuhAlert, LibIuhSnackbar } from "@/shared/primitives";
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 
@@ -8,12 +10,6 @@ const alertFilledWidthMinWidthSx = { width: "100%", minWidth: 280, borderRadius:
 
 
 export type ToastSeverity = "success" | "error" | "warning" | "info";
-
-interface ToastState {
-  id: number;
-  message: string;
-  severity: ToastSeverity;
-}
 
 export type ToastFn = {
   (message: string, severity?: ToastSeverity): void;
@@ -23,10 +19,6 @@ export type ToastFn = {
   warning: (message: string) => void;
   info: (message: string) => void;
 };
-
-export interface ToastContextValue {
-  toast: ToastFn;
-}
 
 const ToastContext = createContext<ToastContextValue | null>(null);
 

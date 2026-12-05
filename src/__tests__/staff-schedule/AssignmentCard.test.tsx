@@ -1,9 +1,9 @@
+import type { StaffScheduleAssignment } from "@/interface/Ischedule";
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import AssignmentCard from "@/app/(dashboard)/_components/staff-schedule/AssignmentCard";
 import TimetableCell from "@/app/(dashboard)/_components/staff-schedule/TimetableCell";
-import type { StaffScheduleAssignment } from "@/lib/types";
 
 const assignment = {
   id: "a1",

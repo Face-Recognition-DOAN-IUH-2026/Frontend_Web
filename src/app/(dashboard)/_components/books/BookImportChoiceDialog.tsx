@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { BookImportChoiceDialogProps } from "@/interface/Ibooks";
+export type { BookImportChoiceDialogProps } from "@/interface/Ibooks";
 import { LibIuhBox, LibIuhButton, LibIuhCard, LibIuhCardContent, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhIconButton, LibIuhStack, LibIuhTypography, LibIuhInlineRow } from "@/shared/primitives";
 import React, { useRef } from "react";
 import { alpha, useTheme } from "@mui/material";
@@ -32,12 +34,6 @@ const checkCircleOutlineRoundedIconFontSizeColorSx = { fontSize: 16, color: "suc
 const dividerMySx = { my: 1.5 } as const;
 const buttonOutlinedFlexTextTransformSx = { flex: 1, textTransform: "none", fontWeight: 600 } as const;
 const dialogActionsPxPbSx = { px: 3, pb: 2 } as const;
-
-export interface BookImportChoiceDialogProps {
-  open: boolean;
-  onClose: () => void;
-  onSelectFile: (file: File, mode: "isbn" | "internal") => void;
-}
 
 export function BookImportChoiceDialog({
   open,

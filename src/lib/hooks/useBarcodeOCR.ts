@@ -1,5 +1,6 @@
 "use client";
 
+import type { UseBarcodeOCRState, UseBarcodeOCROptions, UseBarcodeOCRReturn } from "@/interface/Iface";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import {
   extractBookCodeFromOcr,
@@ -7,40 +8,6 @@ import {
   normalizeIsbn,
   looksLikeBookCode,
 } from "../ocr/barcode-ocr";
-
-interface UseBarcodeOCRState {
-  status: "idle" | "loading" | "ready" | "error";
-  progress: number;
-  recognizedCode: string | null;
-  codeType: "copy" | "isbn" | null;
-  rawText: string | null;
-  error: string | null;
-}
-
-interface UseBarcodeOCROptions {
-  /** Ngôn ngữ OCR (vie+eng để nhận diện tốt chữ và số Việt Nam) */
-  lang?: string[] | readonly string[];
-  /** Whitelist ký tự để tăng tốc độ và độ chính xác */
-  charWhitelist?: string;
-  /** Callback khi nhận diện được mã sách */
-  onRecognized?: (code: string, type: "copy" | "isbn") => void;
-  /** Khoảng thời gian giữa các lần OCR (ms) */
-  intervalMs?: number;
-}
-
-interface UseBarcodeOCRReturn {
-  state: UseBarcodeOCRState;
-  /** Chạy OCR trên một khung hình video (HTMLVideoElement) */
-  runOcrOnVideo: (video: HTMLVideoElement) => Promise<{ type: "copy" | "isbn"; value: string } | null>;
-  /** Chạy OCR trên một canvas (HTMLCanvasElement) */
-  runOcrOnCanvas: (canvas: HTMLCanvasElement) => Promise<{ type: "copy" | "isbn"; value: string } | null>;
-  /** Chạy OCR trên một Blob/url ảnh */
-  runOcrOnImage: (imageSrc: string) => Promise<{ type: "copy" | "isbn"; value: string } | null>;
-  /** Khởi tạo Tesseract worker (gọi một lần khi mount) */
-  init: () => Promise<void>;
-  /** Dừng worker */
-  terminate: () => void;
-}
 
 /**
  * Hook OCR nhận diện mã sách từ camera web (Tesseract.js client-side).

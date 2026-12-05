@@ -1,13 +1,5 @@
-export interface ScannedCardData {
-  studentCode: string;
-  fullName: string;
-  className: string | null;
-  dateOfBirth: string | null;
-  course: string | null;
-  permanentAddress: string | null;
-  faculty: string | null;
-  rawText: string;
-}
+import type { ScannedCardData } from "@/interface/Iface";
+export type { ScannedCardData } from "@/interface/Iface";
 
 /**
  * Parse raw OCR text into structured card data using the backend LLM endpoint.

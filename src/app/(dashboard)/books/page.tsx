@@ -1,4 +1,5 @@
 "use client";
+import type { BookImportPreviewRow, BookImportResultRow, BookWithStats } from "@/interface/Ibooks";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
 import { LIB_IUH_COLORS } from "@/constants/colors";
 import { LibIuhBookManagement, LibIuhOutlinedActionButton } from "@/shared/LibIuhBookManagement";
@@ -30,7 +31,6 @@ import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhSearchField from "@/shared/LibIuhSearchField";
 import IsbnScannerDialog from "@/app/(dashboard)/_components/IsbnScannerDialog";
-import type { BookImportPreviewRow, BookImportResultRow, BookWithStats } from "@/lib/types";
 
 import {
   BookQuantityDialog,
@@ -376,7 +376,6 @@ export default function BooksPage() {
         title="Danh sách đầu sách"
         subtitle="Quản lý thông tin sách, bản sao và nhập kho tự động bằng Excel"
         icon={BookIcon}
-        statBadges={`${total} đầu sách trong hệ thống`}
         onRefresh={() => { setPage(0); setSearchQuery(""); loadBooks(); }}
         actions={
           <>

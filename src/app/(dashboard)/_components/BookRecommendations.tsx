@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { AIBookRecommendation, AIBookRecommendationResponse } from "@/interface/Iai";
 import { LibIuhAvatar, LibIuhBox, LibIuhCard, LibIuhCardContent, LibIuhChip, LibIuhCircularProgress, LibIuhIconButton, LibIuhLinearProgress, LibIuhPaper, LibIuhStack, LibIuhTypography, LibIuhCenteredStack, LibIuhSpacedStack, LibIuhFlexibleBox, LibIuhInlineRow } from "@/shared/primitives";
 import { useEffect, useState } from "react";
 
@@ -10,7 +11,6 @@ import CloseIcon from "@mui/icons-material/CloseOutlined";
 import LightbulbIcon from "@mui/icons-material/LightbulbOutlined";
 import OpenInNewIcon from "@mui/icons-material/OpenInNewOutlined";
 import api from "@/lib/api-client";
-import type { AIBookRecommendation, AIBookRecommendationResponse } from "@/lib/types";
 import { fadeInUp } from "@/lib/animations";
 
 const paperOutlinedPSx = { p: 3 } as const;

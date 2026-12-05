@@ -2,6 +2,7 @@
 
 
 
+import type { OtpPinInputProps } from "@/interface/IOtpPinInput";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhTextField } from "@/shared/primitives";
 import React, { useRef } from "react";
@@ -14,15 +15,6 @@ const boxLayoutSx = {
   alignItems: "center",
   my: 1,
 } as const;
-
-interface OtpPinInputProps {
-  length?: number;
-  value: string;
-  onChange: (value: string) => void;
-  disabled?: boolean;
-  autoFocus?: boolean;
-  error?: boolean;
-}
 
 export default function LibIuhOtpPinInput({
   length = 6,

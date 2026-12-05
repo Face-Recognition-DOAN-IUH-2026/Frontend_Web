@@ -1,7 +1,7 @@
+import type { BorrowCartItem } from "@/interface/Iborrow";
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { BorrowStepConfirm } from '@/app/(dashboard)/_components/borrow/BorrowStepConfirm';
-import type { BorrowCartItem } from '@/app/(dashboard)/_components/borrow/types';
 
 jest.mock('@/lib/permission-context', () => ({
   usePermission: () => ({ can: () => true }),

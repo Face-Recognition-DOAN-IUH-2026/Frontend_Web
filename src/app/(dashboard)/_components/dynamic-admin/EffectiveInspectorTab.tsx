@@ -2,6 +2,9 @@
 
 
 
+import type { EffectiveInspectorTabProps, EffectivePermissions, RolePermissionConfig, RouteCategory } from "@/interface/Ipermission";
+import type { ScheduleStaff } from "@/interface/Ischedule";
+export type { EffectiveInspectorTabProps } from "@/interface/Ipermission";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
 import React, { useState } from "react";
@@ -15,18 +18,7 @@ import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 
-import {
-  ALL_RESOURCES,
-  ALL_ACTIONS,
-  ALL_ROUTES,
-  RESOURCE_LABELS,
-  ACTION_LABELS,
-  CATEGORY_LABELS,
-  type EffectivePermissions,
-  type RolePermissionConfig,
-  type RouteCategory,
-  type ScheduleStaff,
-} from "@/lib/types";
+import { ALL_RESOURCES, ALL_ACTIONS, ALL_ROUTES, RESOURCE_LABELS, ACTION_LABELS, CATEGORY_LABELS } from "@/interface";
 import { roleLabel } from "@/lib/utils";
 import { styled } from "@mui/material/styles";
 
@@ -118,20 +110,6 @@ const boxLayoutSx3 = {
 } as const;
 const codeOutlinedIconFontSizeColorSx = { fontSize: 18, color: "primary.light" } as const;
 const checkFontSizeSx = { fontSize: 16 } as const;
-
-export interface EffectiveInspectorTabProps {
-  effectivePermissionsPreview: EffectivePermissions;
-  setToast: (toast: { open: boolean; message: string; severity: "success" | "error" | "info" }) => void;
-  inspectorMode?: "user" | "role";
-  setInspectorMode?: (mode: "user" | "role") => void;
-  roles?: Record<string, RolePermissionConfig>;
-  selectedRole?: string;
-  setSelectedRole?: (role: string) => void;
-  staffList?: ScheduleStaff[];
-  selectedUserId?: string;
-  setSelectedUserId?: (userId: string) => void;
-  selectedStaffMember?: ScheduleStaff | null;
-}
 
 export function EffectiveInspectorTab({
   effectivePermissionsPreview,

@@ -1,4 +1,5 @@
 "use client";
+import type { FaceResultEvent } from "@/interface/Iaccess";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
 
@@ -37,7 +38,6 @@ import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import { getAlertSeverity } from "@/lib/alert-utils";
 import { useToast } from "@/lib/toast-context";
-import type { FaceResultEvent } from "@/lib/types";
 import { preprocessImage, isImageTooDark, getImageSizeReduction } from "@/lib/image-preprocessor";
 import { styled } from "@mui/material/styles";
 

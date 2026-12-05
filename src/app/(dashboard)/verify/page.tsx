@@ -1,4 +1,6 @@
 "use client";
+import type { TaskResult } from "@/interface/Itasks";
+import type { PatronPublic } from "@/interface/Ipatrons";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
@@ -27,7 +29,6 @@ import LibIuhCameraCapture from "@/shared/LibIuhCameraCapture";
 import LibIuhJobPoll from "@/shared/LibIuhJobPoll";
 import { useAuth } from "@/lib/auth-context";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { TaskResult, PatronPublic } from "@/lib/types";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import { getAlertSeverity } from "@/lib/alert-utils";

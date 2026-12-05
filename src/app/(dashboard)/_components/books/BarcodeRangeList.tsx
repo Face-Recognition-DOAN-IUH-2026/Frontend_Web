@@ -1,5 +1,6 @@
 "use client";
 
+import type { BarcodeRangeListProps } from "@/interface/Ibooks";
 import React, { useState } from "react";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
@@ -35,10 +36,6 @@ const boxMtPSx = {
   fontSize: "0.75rem",
 } as const;
 const boxPySx = { py: 0.25 } as const;
-
-interface BarcodeRangeListProps {
-  barcodes?: string[];
-}
 
 function parseBarcodeSequence(barcodes: string[]) {
   if (!barcodes || barcodes.length === 0) return null;

@@ -2,6 +2,9 @@
 
 
 
+import type { UserOverridesTabProps, SystemResource, CrudAction, RouteCategory, SystemRoute, RolePermissionConfig, UserPermissionOverride } from "@/interface/Ipermission";
+import type { ScheduleStaff } from "@/interface/Ischedule";
+export type { UserOverridesTabProps } from "@/interface/Ipermission";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhFormControl, LibIuhIconButton, LibIuhInputLabel, LibIuhMenuItem, LibIuhPaper, LibIuhSelect, LibIuhStack, LibIuhSwitch, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhToggleButton, LibIuhToggleButtonGroup, LibIuhTooltip, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText, LibIuhWrappingStack, LibIuhSpacedStack, LibIuhStartAlignedStack } from "@/shared/primitives";
 import React, { useMemo } from "react";
@@ -21,21 +24,7 @@ import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
 import UnfoldLessIcon from "@mui/icons-material/UnfoldLess";
 import { RESOURCE_RELATED_ROUTES } from "./RolePermissionsTab";
 
-import {
-  ALL_RESOURCES,
-  ALL_ACTIONS,
-  ALL_ROUTES,
-  RESOURCE_LABELS,
-  ACTION_LABELS,
-  CATEGORY_LABELS,
-  type SystemResource,
-  type CrudAction,
-  type RouteCategory,
-  type SystemRoute,
-  type RolePermissionConfig,
-  type UserPermissionOverride,
-  type ScheduleStaff,
-} from "@/lib/types";
+import { ALL_RESOURCES, ALL_ACTIONS, ALL_ROUTES, RESOURCE_LABELS, ACTION_LABELS, CATEGORY_LABELS } from "@/interface";
 import { roleLabel } from "@/lib/utils";
 import { styled } from "@mui/material/styles";
 
@@ -133,25 +122,6 @@ const buttonContainedTextTransformFontWeightSx2 = {
   boxShadow: "0 2px 8px rgba(48, 79, 254,0.3)",
   whiteSpace: "nowrap",
 } as const;
-
-export interface UserOverridesTabProps {
-  staffList: ScheduleStaff[];
-  selectedUserId: string;
-  setSelectedUserId: (val: string) => void;
-  selectedStaffMember: ScheduleStaff | null;
-  userOverride: UserPermissionOverride;
-  roles: Record<string, RolePermissionConfig>;
-  handleToggleUserOverrideEnabled: (enabled: boolean) => void;
-  handleSetUserRouteState: (path: string, state: "inherit" | "grant" | "revoke") => void;
-  handleSetUserCrudState: (
-    resource: SystemResource,
-    action: CrudAction,
-    state: "inherit" | "grant" | "revoke"
-  ) => void;
-  handleSaveUserOverride: () => void;
-  handleResetUserOverride: () => void;
-  saving: boolean;
-}
 
 export function UserOverridesTab({
   staffList,

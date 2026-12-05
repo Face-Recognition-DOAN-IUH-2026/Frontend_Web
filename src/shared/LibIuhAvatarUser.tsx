@@ -2,6 +2,8 @@
 
 
 
+import type { AvatarUserProps } from "@/interface/IAvatarUser";
+export type { AvatarUserProps } from "@/interface/IAvatarUser";
 import { LIB_IUH_COLORS } from "@/constants/colors";
 import { LibIuhAvatar, LibIuhStack, LibIuhTypography, LibIuhFlexibleBox, LibIuhBlockText } from "@/shared/primitives";
 import { useState } from "react";
@@ -12,29 +14,6 @@ const stackAlignItemsMinWidthSx = { alignItems: "center", minWidth: 0 } as const
 const typographyBody2FontWeightLineHeightSx = { fontWeight: 700, lineHeight: 1.3 } as const;
 const typographyCaptionTextTransformDisplaySx = { textTransform: "capitalize", display: "block" } as const;
 
-
-export interface AvatarUserProps {
-  user?: {
-    full_name?: string | null;
-    fullName?: string | null;
-    name?: string | null;
-    email?: string | null;
-    avatar_url?: string | null;
-    avatarUrl?: string | null;
-    role?: string | null;
-  } | null;
-  name?: string | null;
-  email?: string | null;
-  avatarUrl?: string | null;
-  role?: string | null;
-  size?: number;
-  showName?: boolean;
-  showRole?: boolean;
-  border?: boolean | string;
-  sx?: SxProps<Theme>;
-  className?: string;
-  onClick?: () => void;
-}
 
 export default function LibIuhAvatarUser({
   user,

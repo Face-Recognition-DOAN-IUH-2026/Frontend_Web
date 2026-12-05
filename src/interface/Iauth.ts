@@ -93,3 +93,33 @@ export interface UserServiceAuthResponse {
   refresh_token?: string;
   require_password_change?: boolean;
 }
+
+export interface LoginFormPasswordProps {
+  email: string;
+  setEmail: (val: string) => void;
+  password: string;
+  setPassword: (val: string) => void;
+  showPassword: boolean;
+  setShowPassword: (val: boolean) => void;
+  onSubmit: (e: React.FormEvent) => void;
+  onForgotClick: () => void;
+  isLoading: boolean;
+}
+
+export interface LoginFormFaceProps {
+  onFaceLogin: (file: File) => Promise<void>;
+  isLoading: boolean;
+  onSwitchToPassword: (prefillEmail?: string) => void;
+  setError: (err: string) => void;
+}
+
+export interface ForgotPasswordDialogProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export interface ForcePasswordChangeDialogProps {
+  open: boolean;
+  initialOldPassword?: string;
+  onSuccess: () => void;
+}

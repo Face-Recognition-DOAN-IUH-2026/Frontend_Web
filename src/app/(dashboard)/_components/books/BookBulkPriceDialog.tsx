@@ -1,12 +1,13 @@
 "use client";
 
 
+import type { BookBulkPriceDialogProps, BookWithStats } from "@/interface/Ibooks";
+export type { BookBulkPriceDialogProps } from "@/interface/Ibooks";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhInputAdornment, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhSemiboldText, LibIuhSemiboldChip } from "@/shared/primitives";
 import React, { useState, useEffect } from "react";
 
 import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
 import SellOutlinedIcon from "@mui/icons-material/SellOutlined";
-import type { BookWithStats } from "@/lib/types";
 import api, { getErrorMessage } from "@/lib/api-client";
 
 const dialogTitleLayoutSx = { display: "flex", alignItems: "center", gap: 1, fontFamily: "'Wix Madefor Display', sans-serif" } as const;
@@ -20,15 +21,6 @@ const typographyBody2FontWeightFlexSx = { fontWeight: 600, flex: 1 } as const;
 const typographyCaptionDisplayMtSx = { display: "block", mt: 0.5, textAlign: "center" } as const;
 const stackFlexWrapGapSx = { flexWrap: "wrap", gap: 1 } as const;
 const dialogActionsPSx = { p: 2 } as const;
-
-export interface BookBulkPriceDialogProps {
-  open: boolean;
-  onClose: () => void;
-  selectedIds: Set<string>;
-  displayBooks: BookWithStats[];
-  onSuccess: () => void;
-  showNotice: (severity: "success" | "error" | "warning" | "info", message: string) => void;
-}
 
 const PRESET_PRICES = [50000, 80000, 100000, 120000, 150000, 200000];
 

@@ -1,4 +1,5 @@
 "use client";
+import type { BorrowCartItem, SlipReceiptItem } from "@/interface/Iborrow";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
@@ -20,15 +21,7 @@ import { staggerSx } from "@/lib/useStaggeredAnimation";
 import { getAlertSeverity, getAlertTitle } from "@/lib/alert-utils";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 
-import {
-  BorrowStepPatron,
-  BorrowStepScanBooks,
-  BorrowStepConfirm,
-  BorrowStepSuccess,
-  BorrowSlipReceipt,
-  type BorrowCartItem,
-  type SlipReceiptItem,
-} from "@/app/(dashboard)/_components/borrow";
+import { BorrowStepPatron, BorrowStepScanBooks, BorrowStepConfirm, BorrowStepSuccess, BorrowSlipReceipt } from "@/app/(dashboard)/_components/borrow";
 
 const stackHeightSx = { height: "calc(100vh - 120px)" } as const;
 const buttonOutlinedBorderRadiusBorderColorSx = {

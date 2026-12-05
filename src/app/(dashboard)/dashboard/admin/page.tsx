@@ -1,4 +1,6 @@
 "use client";
+import type { DataTableColumn } from "@/interface/Itable";
+import type { UserPublic } from "@/interface/Iauth";
 import LibIuhCreateButton from "@/shared/LibIuhCreateButton";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import { collectTablePages } from "@/lib/table-collections";
@@ -11,7 +13,7 @@ import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhC
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { CardActionArea, alpha, useTheme } from "@mui/material";
-import LibIuhDataTable, { type DataTableColumn } from "@/shared/LibIuhDataTable";
+import LibIuhDataTable from "@/shared/LibIuhDataTable";
 import { useToast } from "@/lib/toast-context";
 import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
 import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
@@ -46,7 +48,6 @@ import { useAuth } from "@/lib/auth-context";
 import { usePermission } from "@/lib/permission-context";
 import { shimmer } from "@/lib/animations";
 import { roleLabel } from "@/lib/utils";
-import type { UserPublic } from "@/lib/types";
 
 const typographyH4FontWeightColorSx = { fontWeight: 900, color: LIB_IUH_LEGACY_COLORS["#065F46"], my: 0.5 } as const;
 const typographyCaptionFontWeightColorSx5 = { fontWeight: 700, color: LIB_IUH_LEGACY_COLORS["#059669"] } as const;

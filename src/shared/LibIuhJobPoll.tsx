@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { JobPollProps } from "@/interface/Itasks";
 import { LibIuhAlert, LibIuhCircularProgress, LibIuhLinearProgress, LibIuhPaper, LibIuhTypography, LibIuhSemiboldText, LibIuhCenteredStack, LibIuhFlexibleBox, LibIuhBoldText } from "@/shared/primitives";
 import { useEffect, useRef } from "react";
 
@@ -11,12 +12,6 @@ import { useTaskSSE } from "@/lib/hooks/useTaskSSE";
 const paperOutlinedPSx = { p: 2.5 } as const;
 const typographyBody2FontFamilyWordBreakSx = { fontFamily: "monospace", wordBreak: "break-all" } as const;
 const linearProgressMtBorderRadiusSx = { mt: 1.5, borderRadius: 99 } as const;
-
-interface JobPollProps {
-  jobId: string;
-  onComplete?: (result: any) => void;
-  onError?: (error: string) => void;
-}
 
 function resultSummary(result: any) {
   if (!result) return "";

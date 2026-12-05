@@ -1,4 +1,5 @@
 "use client";
+import type { SectionLayoutProps } from "@/interface/Inavigation";
 import LibIuhPageBody from "./LibIuhPageBody";
 
 
@@ -22,17 +23,6 @@ const boxColorFontSizeSx = { color: "primary.main", fontSize: 24 } as const;
 const typographyH5FontWeightColorSx = { fontWeight: 600, color: "text.primary" } as const;
 const typographyBody2MtSx = { mt: 0.3 } as const;
 const boxFlexShrinkSx = { flexShrink: 0 } as const;
-
-interface SectionLayoutProps {
-  title: string;
-  subtitle?: string;
-  icon?: ReactNode;
-  actions?: ReactNode;
-  children: ReactNode;
-  kpiCards?: ReactNode;
-  navigation?: ReactNode;
-  sx?: object;
-}
 
 export default function LibIuhSectionLayout({
   title,

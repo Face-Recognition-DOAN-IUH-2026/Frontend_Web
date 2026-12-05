@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { LatLng, CheckInMapInnerProps } from "@/interface/Ischedule";
+export type { LatLng } from "@/interface/Ischedule";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { useEffect } from "react";
 import L from "leaflet";
@@ -9,19 +11,6 @@ import { Circle, MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
 const LibIuhCheckInMap = styled(MapContainer)({ height: "100%", width: "100%" });
-
-export interface LatLng {
-  lat: number;
-  lng: number;
-}
-
-interface CheckInMapInnerProps {
-  center: LatLng;
-  radiusMeters: number | null;
-  user: LatLng | null;
-  allowed: boolean;
-  style?: React.CSSProperties;
-}
 
 /* Hiệu ứng vòng tròn nhấp nháy xung quanh vị trí GPS của nhân viên (điểm nhấn trực quan). */
 let pulseStyle: HTMLStyleElement | null = null;

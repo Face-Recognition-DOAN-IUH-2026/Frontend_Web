@@ -1,4 +1,4 @@
-﻿/**
+/**
  * error-messages.ts
  *
  * Centralised lookup table that maps raw backend error strings
@@ -15,6 +15,8 @@
 // Exact-match table
 // Keys are lowercased and trimmed for comparison.
 // ---------------------------------------------------------------------------
+import type { ErrorPattern } from "@/interface/Ierrors";
+
 const EXACT_MAP: Record<string, string> = {
   // Auth / Token
   "invalid or expired token": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
@@ -100,11 +102,6 @@ const EXACT_MAP: Record<string, string> = {
 // ---------------------------------------------------------------------------
 // Pattern-match table  (order matters — first match wins)
 // ---------------------------------------------------------------------------
-interface ErrorPattern {
-  pattern: RegExp;
-  message: string | ((match: RegExpMatchArray) => string);
-}
-
 const PATTERNS: ErrorPattern[] = [
   // "Phiên làm việc đã hết hạn (Xh). Vui lòng vào lại qua cổng."
   {

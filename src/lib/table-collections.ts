@@ -1,4 +1,5 @@
-export interface PagedCollection<T> { items: T[]; total: number }
+import type { PagedCollection } from "@/interface/Itable";
+export type { PagedCollection } from "@/interface/Itable";
 
 /** Read complete matching collections so tab counts/filtering do not describe just one page. */
 export async function collectTablePages<R extends PagedCollection<{ id: string }>>(

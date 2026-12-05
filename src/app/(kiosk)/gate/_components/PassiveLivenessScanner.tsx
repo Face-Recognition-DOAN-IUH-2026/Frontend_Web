@@ -2,6 +2,9 @@
 
 
 
+import type { PassiveLivenessScannerProps } from "@/interface/Ikiosk";
+import type { LivenessVerdict, LandmarkPoint } from "@/interface/Iface";
+export type { PassiveLivenessScannerProps } from "@/interface/Ikiosk";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhChip, LibIuhTypography, LibIuhStack } from "@/shared/primitives";
 import React, { useEffect, useRef, useState, useCallback } from "react";
@@ -9,11 +12,7 @@ import { keyframes } from "@mui/material";
 import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 import CenterFocusWeakIcon from "@mui/icons-material/CenterFocusWeak";
-import {
-  PassiveMotionDetector,
-  type LivenessVerdict,
-  type LandmarkPoint,
-} from "@/lib/liveness/passive-motion-detector";
+import { PassiveMotionDetector } from "@/lib/liveness/passive-motion-detector";
 
 const checkCircleOutlineOutlinedIconColorFontSizeSx = { color: LIB_IUH_LEGACY_COLORS["#34D399"], fontSize: 18 } as const;
 const typographyColorFontSizeSx = {
@@ -54,13 +53,6 @@ const stackAlignItemsBgcolorSx = {
   borderRadius: 2,
   border: "1px solid rgba(255, 255, 255, 0.15)",
 } as const;
-
-export interface PassiveLivenessScannerProps {
-  videoRef: React.RefObject<HTMLVideoElement | null>;
-  active?: boolean;
-  onLivenessVerified?: (blob: Blob) => void;
-  onSpoofDetected?: (reason: string) => void;
-}
 
 const pulseGlow = keyframes`
   0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }

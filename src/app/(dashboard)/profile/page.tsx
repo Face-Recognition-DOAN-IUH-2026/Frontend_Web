@@ -1,4 +1,5 @@
 "use client";
+import type { UserPublic } from "@/interface/Iauth";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
@@ -30,7 +31,6 @@ import VisibilityOffIcon from "@mui/icons-material/VisibilityOffOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlined";
 import LibIuhOtpPinInput from "@/shared/LibIuhOtpPinInput";
 import api, { getErrorMessage } from "@/lib/api-client";
-import type { UserPublic } from "@/lib/types";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";

@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { DeleteWeekDialogProps as Props, StaffScheduleAssignment } from "@/interface/Ischedule";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { useCallback, useEffect, useState } from "react";
 import Modal from "antd/es/modal";
@@ -8,7 +9,6 @@ import Alert from "antd/es/alert";
 import Switch from "antd/es/switch";
 import { useColorMode } from "@/lib/mui-theme";
 import api from "@/lib/api-client";
-import type { StaffScheduleAssignment } from "@/lib/types";
 
 const divFontSizeColorStyle = { fontSize: "0.75rem", color: LIB_IUH_LEGACY_COLORS["#D97706"] } as const;
 const spanColorFontWeightStyle = { color: LIB_IUH_LEGACY_COLORS["#EF4444"], fontWeight: 700 } as const;
@@ -18,15 +18,6 @@ const alertMarginBottomStyle2 = { marginBottom: 12 } as const;
 const divLayoutStyle = { display: "flex", alignItems: "center", gap: 8, marginBottom: 8 } as const;
 const spanFontSizeFontWeightStyle = { fontSize: "0.75rem", fontWeight: 500 } as const;
 const alertMarginTopStyle = { marginTop: 12 } as const;
-
-interface Props {
-  open: boolean;
-  onClose: () => void;
-  weekFrom: string;
-  weekTo: string;
-  affectedCount?: number;
-  onDeleted: () => void;
-}
 
 function getApiError(err: any): string {
   const data = err?.response?.data;

@@ -1,6 +1,8 @@
 "use client";
 
 
+import type { BookCardData, BookCardProps } from "@/interface/Ibooks";
+export type { BookCardData } from "@/interface/Ibooks";
 import { LibIuhCard, LibIuhCardContent, LibIuhTypography, LibIuhBox, LibIuhChip, LibIuhDivider } from "@/shared/primitives";
 import { styled } from "@mui/material/styles";
 import { CardMedia } from "@mui/material";
@@ -60,27 +62,6 @@ const LibIuhBookDescription = styled(LibIuhTypography)(({ theme }) =>
 const LibIuhBookMetadata = styled(LibIuhBox)(({ theme }) =>
   theme.unstable_sx({ mt: 1, display: "flex", gap: 1, flexWrap: "wrap" }),
 );
-
-export interface BookCardData {
-  title: string;
-  author?: string;
-  isbn?: string;
-  categories?: string;
-  description?: string;
-  cover_url?: string;
-  publisher?: string;
-  published_date?: string;
-  page_count?: number;
-  language?: string;
-  source?: "database" | "google_books" | "not_found";
-}
-
-interface BookCardProps {
-  data: BookCardData;
-  showActions?: boolean;
-  onConfirm?: () => void;
-  onCancel?: () => void;
-}
 
 export default function BookCard({
   data,

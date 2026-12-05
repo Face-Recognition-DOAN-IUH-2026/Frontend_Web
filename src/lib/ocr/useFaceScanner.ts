@@ -1,30 +1,11 @@
 "use client";
 
+import type { UseFaceScannerOptions, UseFaceScannerReturn } from "@/interface/Iface";
 import { useState, useRef, useCallback, useEffect } from "react";
-import Webcam from "react-webcam";
-
-type ScannerPhase = "detecting" | "processing" | "confirm";
+import type Webcam from "react-webcam";
 
 const MAX_DETECT_ATTEMPTS = 10;
 const DETECT_INTERVAL_MS = 4000;
-
-interface UseFaceScannerOptions {
-  phase: ScannerPhase;
-  onPhaseChange: (phase: ScannerPhase) => void;
-  onCapture: (imageData: string) => Promise<boolean>;
-  onError?: (error: string) => void;
-  videoSource?: "webcam" | "ipcamera";
-  webcamRef: React.RefObject<Webcam | null>;
-  ipCamRef: React.RefObject<HTMLImageElement | null>;
-}
-
-interface UseFaceScannerReturn {
-  cameraReady: boolean;
-  setCameraReady: (v: boolean) => void;
-  detectAttempts: number;
-  startDetection: () => void;
-  stopDetection: () => void;
-}
 
 export function useFaceScanner({
   phase,

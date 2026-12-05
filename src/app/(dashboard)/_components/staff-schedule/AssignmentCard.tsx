@@ -2,6 +2,7 @@
 
 
 
+import type { AssignmentCardProps, StaffScheduleAssignment } from "@/interface/Ischedule";
 import { LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhBox, LibIuhChip, LibIuhIconButton, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import { useState } from "react";
@@ -10,7 +11,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import CancelIcon from "@mui/icons-material/CancelOutlined";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
-import type { StaffScheduleAssignment } from "@/lib/types";
 
 const typographyCaptionFontSizeFontWeightSx = { fontSize: "0.625rem", fontWeight: 500, color: "text.secondary", lineHeight: 1.2, display: "block", mb: 0.25 } as const;
 const chipMtHeightSx = {
@@ -22,12 +22,6 @@ const chipMtHeightSx = {
 } as const;
 const warningAmberIconFontSizeSx = { fontSize: 12 } as const;
 const closeIconFontSizeSx = { fontSize: 10 } as const;
-
-interface AssignmentCardProps {
-  assignment: StaffScheduleAssignment;
-  onDelete?: (id: string) => void;
-  understaffed?: boolean;
-}
 
 type StatusKey = "past" | "active" | "future" | "today" | "understaffed" | "cancelled" | "completed";
 

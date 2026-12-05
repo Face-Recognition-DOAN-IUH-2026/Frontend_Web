@@ -3,6 +3,7 @@
 
 
 
+import type { ChartCardProps } from "@/interface/Istatistics";
 import { LibIuhPaper, LibIuhTypography, LibIuhBox, LibIuhStack } from "@/shared/primitives";
 
 const stackAlignItemsJustifyContentSx = {
@@ -25,15 +26,6 @@ const boxLayoutSx = {
   display: "flex",
   alignItems: "stretch",
 } as const;
-interface ChartCardProps {
-  title: string;
-  subtitle?: string;
-  children: React.ReactNode;
-  height?: number;
-  actions?: React.ReactNode;
-  sx?: object;
-}
-
 export default function LibIuhChartCard({
   title,
   subtitle,

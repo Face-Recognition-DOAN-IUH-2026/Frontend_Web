@@ -1,6 +1,7 @@
 "use client";
 
 
+import type { QuickOption, ProposedItem, AutoScheduleDialogProps as Props } from "@/interface/Ischedule";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { useState, useMemo, useEffect } from "react";
 import Modal from "antd/es/modal";
@@ -61,13 +62,6 @@ function getEndOfMonth(year: number, month: number): Date {
   return new Date(year, month + 1, 0);
 }
 
-interface QuickOption {
-  label: string;
-  sub: string;
-  from: string;
-  to: string;
-}
-
 function getQuickOptions(): QuickOption[] {
   const now = new Date();
   const monday = getMonday(now);
@@ -95,29 +89,6 @@ function getQuickOptions(): QuickOption[] {
     { label: "Tháng sau", sub: `Tháng ${now.getMonth() + 2 > 12 ? 1 : now.getMonth() + 2}/${now.getMonth() + 2 > 12 ? now.getFullYear() + 1 : now.getFullYear()}`, from: toDateInput(nextMonthStart), to: toDateInput(nextMonthEnd) },
     { label: "Năm nay", sub: `${now.getFullYear()}`, from: toDateInput(yearStart), to: toDateInput(yearEnd) },
   ];
-}
-
-interface ProposedItem {
-  staffId: string;
-  shiftId: string;
-  zoneId: string;
-  workDate: string;
-  note: string;
-  staffName?: string;
-  shiftName?: string;
-  zoneName?: string;
-}
-
-interface Props {
-  open: boolean;
-  onClose: () => void;
-  onConfirm: (from: string, to: string) => void;
-  onConfirmFinal: (selected: ProposedItem[]) => void;
-  loading?: boolean;
-  step: "select" | "preview";
-  proposals: ProposedItem[];
-  skippedCount: number;
-  actualRange?: { from: string; to: string } | null;
 }
 
 export default function AutoScheduleDialog({ open, onClose, onConfirm, onConfirmFinal, loading, step, proposals, skippedCount, actualRange }: Props) {

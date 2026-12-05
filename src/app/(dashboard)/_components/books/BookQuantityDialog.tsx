@@ -1,11 +1,12 @@
 "use client";
 
 
+import type { BookQuantityDialogProps, BookWithStats } from "@/interface/Ibooks";
+export type { BookQuantityDialogProps } from "@/interface/Ibooks";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhPaper, LibIuhStack, LibIuhTextField, LibIuhTypography, LibIuhCenteredStack, LibIuhBoldText } from "@/shared/primitives";
 import React from "react";
 
 import BookIcon from "@mui/icons-material/MenuBookOutlined";
-import type { BookWithStats } from "@/lib/types";
 
 const dialogTitleFontFamilyFontWeightSx = { fontFamily: "'Wix Madefor Display', sans-serif", fontWeight: 700 } as const;
 const stackMtSx = { mt: 1 } as const;
@@ -15,17 +16,6 @@ const typographyCaptionFontFamilySx = { fontFamily: "'JetBrains Mono', monospace
 const boxLayoutSx = { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 1 } as const;
 const typographyBody2DisplayWebkitLineClampSx = { display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" } as const;
 const dialogActionsPSx = { p: 2 } as const;
-
-export interface BookQuantityDialogProps {
-  selectedBook: BookWithStats | null;
-  onClose: () => void;
-  editQuantity: number;
-  setEditQuantity: (q: number) => void;
-  quantityError: string;
-  setQuantityError: (err: string) => void;
-  onSave: () => void;
-  savingQuantity: boolean;
-}
 
 export function BookQuantityDialog({
   selectedBook,
