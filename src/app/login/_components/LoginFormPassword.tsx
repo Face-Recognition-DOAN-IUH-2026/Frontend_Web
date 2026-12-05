@@ -60,11 +60,15 @@ export default function LoginFormPassword({
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          autoComplete="email"
+          autoComplete="username"
           required
           fullWidth
           disabled={isLoading}
           slotProps={{
+            htmlInput: {
+              spellCheck: false,
+              enterKeyHint: "next",
+            },
             input: {
               startAdornment: (
                 <LibIuhInputAdornment position="start">
@@ -86,6 +90,9 @@ export default function LoginFormPassword({
           fullWidth
           disabled={isLoading}
           slotProps={{
+            htmlInput: {
+              enterKeyHint: "done",
+            },
             input: {
               startAdornment: (
                 <LibIuhInputAdornment position="start">
