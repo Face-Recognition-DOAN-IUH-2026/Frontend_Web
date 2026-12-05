@@ -1,11 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
+    color-scheme: light;
+    --scrollbar-thumb: #64748B;
+    --scrollbar-track: #E8EEF5;
     /* ── IUH Brand Identity — Single Source of Truth ── */
     --color-bg: 244 247 255;           /* #F0F6FB */
     --color-surface: 255 255 255;       /* #FFFFFF */
@@ -54,6 +55,9 @@
 
   /* Dark mode — IUH Navy-based dark theme */
   .dark {
+    color-scheme: dark;
+    --scrollbar-thumb: #4B6F8A;
+    --scrollbar-track: #0C1E32;
     --color-bg: 7 21 36;              /* #071524 - IUH Navy deep */
     --color-surface: 12 30 50;        /* #0C1E32 */
     --color-surface-2: 30 51 69;      /* #1E3347 */
@@ -110,23 +114,46 @@
   body {
     @apply bg-bg text-text antialiased;
     font-family: 'Wix Madefor Display', sans-serif;
+    font-size-adjust: from-font;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
   }
-  ::-webkit-scrollbar-track {
-    background: transparent;
+
+  /* Standard scrollbar with high-contrast support and WebKit fallback */
+  html, * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
-  ::-webkit-scrollbar-thumb {
-    background: #2A4A62;
-    border-radius: 3px;
+
+  @media (prefers-contrast: more) {
+    :root {
+      --scrollbar-thumb: #000000;
+      --scrollbar-track: #FFFFFF;
+    }
+    .dark {
+      --scrollbar-thumb: #FFFFFF;
+      --scrollbar-track: #000000;
+    }
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #3B6180;
+
+  @supports not (scrollbar-color: auto) {
+    html, * {
+      scrollbar-width: auto;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 3px;
+    }
   }
 }
 
@@ -489,12 +516,23 @@
 
 .font-heading {
   font-family: 'Wix Madefor Display', sans-serif !important;
+  text-wrap: balance;
 }
 
 .font-body {
   font-family: 'Wix Madefor Display', sans-serif !important;
+  font-size-adjust: from-font;
 }
 
 .font-mono, .font-mono-code {
   font-family: 'JetBrains Mono', monospace !important;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 400px;
 }

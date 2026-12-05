@@ -206,8 +206,6 @@ export const RESOURCE_RELATED_ROUTES: Record<SystemResource, { label: string; pa
     { label: "Kho tri thức RAG", path: "/knowledge-base" },
     { label: "Đăng ký mặt", path: "/enroll" },
     { label: "Xác thực 1:1", path: "/verify" },
-    { label: "Nhận diện 1:N", path: "/identify" },
-    { label: "Liveness", path: "/liveness" },
   ],
   settings: [
     { label: "Quản trị người dùng", path: "/dashboard/admin" },

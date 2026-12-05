@@ -83,8 +83,6 @@ function buildTheme(mode: PaletteMode, reducedMotion: ReducedMotionPreference) {
     components: {
       MuiCssBaseline: { styleOverrides: {
         body: { backgroundColor: dark ? C.darkBackground : C.background, fontFamily: LIB_IUH_FONT_FAMILY },
-        "::-webkit-scrollbar": { width: 6, height: 6 },
-        "::-webkit-scrollbar-thumb": { backgroundColor: C.borderStrong, borderRadius: 4 },
       } },
       MuiButton: { defaultProps: { disableElevation: true }, styleOverrides: { root: ({ theme }) => libIuhButtonStyles(theme) } },
       MuiTextField: { defaultProps: { variant: "outlined", fullWidth: true } },

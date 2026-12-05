@@ -624,22 +624,6 @@ export default function VerifyPage() {
           subtitle="So khớp ảnh chân dung trực tiếp với mẫu vector khuôn mặt của một bạn đọc hoặc nhân sự cụ thể."
           icon={VerifiedUserOutlinedIcon}
           gradient={`linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 40%, ${LIB_IUH_COLORS.primary} 100%)`}
-          actions={
-            <LibIuhStack direction="row" spacing={1}>
-              <LibIuhChip
-                icon={<CheckCircleOutlineOutlinedIcon sx={checkCircleOutlineOutlinedIconFontSizeSx2} />}
-                label="Độ chính xác 99.8%"
-                size="small"
-                sx={chipBgcolorColorSx}
-              />
-              <LibIuhChip
-                icon={<ShieldOutlinedIcon sx={checkCircleOutlineOutlinedIconFontSizeSx2} />}
-                label="Anti-Spoofing AI"
-                size="small"
-                sx={chipBgcolorColorSx2}
-              />
-            </LibIuhStack>
-          }
         />
       </LibIuhBox>
 <LibIuhPageBody>

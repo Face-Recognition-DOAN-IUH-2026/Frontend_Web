@@ -16,8 +16,8 @@ export default function LibIuhDetailImage({ src, alt, fit = "cover" }: { src?: s
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const hasImage = !!src && failedSrc !== src;
   return <LibIuhDetailImageRoot data-component="detail-image" data-has-image={hasImage}>
-    {hasImage ? <LibIuhDetailPhoto src={src!} alt={alt} data-fit={fit} onError={() => setFailedSrc(src!)} /> : <>
-      <img src={LIB_IUH_ASSETS.detailImagePlaceholder} alt="Chưa có ảnh" />
+    {hasImage ? <LibIuhDetailPhoto src={src!} alt={alt} data-fit={fit} loading="lazy" decoding="async" onError={() => setFailedSrc(src!)} /> : <>
+      <img src={LIB_IUH_ASSETS.detailImagePlaceholder} alt="Chưa có ảnh" loading="lazy" decoding="async" />
       <LibIuhDetailImageCaption>Chưa có ảnh</LibIuhDetailImageCaption>
     </>}
   </LibIuhDetailImageRoot>;
