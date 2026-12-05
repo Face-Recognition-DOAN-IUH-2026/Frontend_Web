@@ -323,7 +323,7 @@ export default function LibIuhDynamicQrPaymentDialog({
       </LibIuhDialogContent>
 
       <LibIuhDialogActions sx={dialogActionsJustifyContentPxSx}>
-        {status === "pending" ? (
+        {status === "pending" && process.env.NEXT_PUBLIC_ENABLE_PAYMENT_DEMO === "true" ? (
           <LibIuhButton
             size="small"
             color="secondary"
