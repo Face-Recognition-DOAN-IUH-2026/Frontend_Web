@@ -62,50 +62,10 @@ export interface PassiveDetectorOptions {
   minDepthParallaxVariance?: number;
 }
 
-export interface UseBarcodeOCRState {
-  status: "idle" | "loading" | "ready" | "error";
-  progress: number;
-  recognizedCode: string | null;
-  codeType: "copy" | "isbn" | null;
-  rawText: string | null;
-  error: string | null;
-}
-
-export interface UseBarcodeOCROptions {
-  /** Ngôn ngữ OCR (vie+eng để nhận diện tốt chữ và số Việt Nam) */
-  lang?: string[] | readonly string[];
-  /** Whitelist ký tự để tăng tốc độ và độ chính xác */
-  charWhitelist?: string;
-  /** Callback khi nhận diện được mã sách */
-  onRecognized?: (code: string, type: "copy" | "isbn") => void;
-  /** Khoảng thời gian giữa các lần OCR (ms) */
-  intervalMs?: number;
-}
-
-export interface UseBarcodeOCRReturn {
-  state: UseBarcodeOCRState;
-  /** Chạy OCR trên một khung hình video (HTMLVideoElement) */
-  runOcrOnVideo: (video: HTMLVideoElement) => Promise<{ type: "copy" | "isbn"; value: string } | null>;
-  /** Chạy OCR trên một canvas (HTMLCanvasElement) */
-  runOcrOnCanvas: (canvas: HTMLCanvasElement) => Promise<{ type: "copy" | "isbn"; value: string } | null>;
-  /** Chạy OCR trên một Blob/url ảnh */
-  runOcrOnImage: (imageSrc: string) => Promise<{ type: "copy" | "isbn"; value: string } | null>;
-  /** Khởi tạo Tesseract worker (gọi một lần khi mount) */
-  init: () => Promise<void>;
-  /** Dừng worker */
-  terminate: () => void;
-}
-
 export interface FailedAngle {
   angle: string;
   label: string;
   error: string | null;
-}
-
-export interface OcrWorkerCallbacks {
-  onProgress?: (pct: number) => void;
-  onResult?: (preprocessed: string) => void;
-  onError?: (err: string) => void;
 }
 
 export interface ScannedCardData {
@@ -125,18 +85,6 @@ export interface UseFaceScannerReturn {
   detectAttempts: number;
   startDetection: () => void;
   stopDetection: () => void;
-}
-
-export interface OcrProcessorState {
-  progress: number;
-  loading: boolean;
-  workerAvailable: boolean;
-}
-
-export interface UseOcrProcessorReturn {
-  state: OcrProcessorState;
-  runOcr: (imageData: string) => Promise<Partial<ScannedCardData> | null>;
-  terminate: () => void;
 }
 
 type ScannerPhase = "detecting" | "processing" | "confirm";

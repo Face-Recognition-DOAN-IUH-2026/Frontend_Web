@@ -6,7 +6,7 @@ import type { TaskStatusResponse } from "@/interface/Itasks";
 import type { BorrowRecord, BorrowResponse, ReturnResponse, StaffActiveBorrowersResponse, StaffPatronActiveBorrowsResponse, StaffReturnRequest, FineLedgerItem, PendingPaymentOrder, ConditionAttentionReport, ConditionDistribution, FinanceStats, InventoryStats, LibraryReportStats, PatronFineItem, PayFinesResponse, CreatePaymentOrderRequest, PaymentOrderResponse, PaymentOrderStatusResponse, CreateBorrowSlipRequest, CreateBorrowSlipResponse, LookupBorrowSlipRequest, LookupBorrowSlipResponse, ConfirmBorrowSlipRequest, QuickSearchCopy } from "@/interface/Iborrow";
 import type { LibraryZone, ScheduleAssignmentList, ScheduleStaff, StaffScheduleAssignment, StaffShift, ManualCheckInRequest, GeofenceConfig } from "@/interface/Ischedule";
 import type { SystemConfigEntry, SettingsByCategory } from "@/interface/Isettings";
-import type { AICommandCenterSummary, AIInsight, AIInsightExplanation, AIInsightList, AIChatResponse, AIBookRecommendationResponse, AIToolSummary, AIRagDocument } from "@/interface/Iai";
+import type { AIChatResponse, AIBookRecommendationResponse, AIToolSummary, AIRagDocument } from "@/interface/Iai";
 import type { Notification, NotificationListResponse } from "@/interface/Inotification";
 import type { RolePermissionConfig, UserPermissionOverride, EffectivePermissions } from "@/interface/Ipermission";
 import axios, { AxiosInstance, AxiosError } from "axios";
@@ -1496,41 +1496,6 @@ class ApiClient {
 
   async rejectManualCheckIn(attendanceId: string, reason: string): Promise<any> {
     const response = await this.client.put(`/api/schedules/attendance/${attendanceId}/reject-manual`, { reason });
-    return response.data;
-  }
-
-  async getAICommandCenterSummary(): Promise<AICommandCenterSummary> {
-    const response = await this.client.get<AICommandCenterSummary>("/api/ai/command-center/summary");
-    return response.data;
-  }
-
-  async refreshAiCommandCenter(): Promise<{ message: string }> {
-    const response = await this.client.post<{ message: string }>("/api/ai/command-center/refresh");
-    return response.data;
-  }
-
-  async getAIInsights(params?: { type?: string; status?: string; skip?: number; limit?: number }): Promise<AIInsightList> {
-    const query: any = {};
-    if (params?.type) query.type = params.type;
-    if (params?.status) query.status = params.status;
-    if (params?.skip !== undefined) query.skip = params.skip;
-    if (params?.limit !== undefined) query.limit = params.limit;
-    const response = await this.client.get<AIInsightList>("/api/ai/insights", { params: query });
-    return response.data;
-  }
-
-  async dismissAIInsight(id: string): Promise<{ message: string }> {
-    const response = await this.client.post<{ message: string }>(`/api/ai/insights/${id}/dismiss`);
-    return response.data;
-  }
-
-  async explainAIInsight(id: string): Promise<AIInsightExplanation> {
-    const response = await this.client.get<AIInsightExplanation>(`/api/ai/insights/${id}/explain`);
-    return response.data;
-  }
-
-  async askAiCommandCenter(question: string): Promise<AIChatResponse> {
-    const response = await this.client.post<AIChatResponse>("/api/ai/command-center/chat", { question }, { timeout: 60000 });
     return response.data;
   }
 
