@@ -381,31 +381,8 @@ class ApiClient {
     return response.data;
   }
 
-  async register(data: RegisterRequest): Promise<TokenResponse> {
-    const response = await this.client.post<TokenResponse>("/api/auth/register", data);
-    if (response.data.access_token) {
-      setStoredAccessToken(response.data.access_token, response.data.refresh_token);
-    }
-    return response.data;
-  }
-
   async adminCreateUser(data: RegisterRequest & { skip_verification?: boolean; phone?: string }): Promise<any> {
     const response = await this.client.post("/api/auth/register", data);
-    return response.data;
-  }
-
-  async verifyEmail(data: { email: string; code: string }): Promise<{ message: string }> {
-    const response = await this.client.post<{ message: string }>("/api/auth/verify-email", data);
-    return response.data;
-  }
-
-  async resendVerification(email: string): Promise<{ message: string }> {
-    const response = await this.client.post<{ message: string }>("/api/auth/resend-verification", { email });
-    return response.data;
-  }
-
-async requestEmailCorrection(data: { current_email: string; new_email: string }): Promise<{ message: string }> {
-    const response = await this.client.post<{ message: string }>("/api/auth/request-email-correction", data);
     return response.data;
   }
 
@@ -414,13 +391,6 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
       headers: { "Content-Type": "multipart/form-data" },
     });
   }
-
-  async verifyEmailCorrection(data: { current_email: string; new_email: string; code: string } | { otp: string; new_email: string; current_email?: string }): Promise<{ message: string }> {
-    const payload = "code" in data ? data : { current_email: data.current_email || "", new_email: data.new_email, code: (data as any).otp };
-    const response = await this.client.post<{ message: string }>("/api/auth/correct-email/verify", payload);
-    return response.data;
-  }
-
 
   async refreshAuthToken(refreshToken?: string): Promise<TokenResponse> {
     const tokenToUse = refreshToken || getStoredRefreshToken();
@@ -490,11 +460,6 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
     );
     const avatarUrl = response.data.avatarUrl || response.data.avatar_url || "";
     return { avatarUrl };
-  }
-
-  async deleteAvatar(): Promise<{ message: string }> {
-    const response = await this.client.delete<{ message: string }>("/users/me/avatar");
-    return response.data;
   }
 
   async updateProfile(data: { full_name?: string; phone?: string; address?: string }): Promise<UserPublic> {
@@ -580,11 +545,6 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
 
   async deleteUser(userId: string): Promise<{ message: string }> {
     const response = await this.client.delete<{ message: string }>(`/api/users/${userId}`);
-    return response.data;
-  }
-
-  async restoreUser(userId: string): Promise<{ message: string }> {
-    const response = await this.client.put<{ message: string }>(`/api/users/${userId}/restore`);
     return response.data;
   }
 
@@ -676,13 +636,6 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
 
   async deleteFaceData(userId: string): Promise<{ message: string }> {
     const response = await this.client.delete<{ message: string }>(`/api/face/${userId}`);
-    return response.data;
-  }
-
-  async processFaceImage(formData: FormData): Promise<{ task_id: string; status: string }> {
-    const response = await this.client.post<{ task_id: string; status: string }>("/api/face/process", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
     return response.data;
   }
 
@@ -917,18 +870,6 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
     };
   }
 
-  async enrollPatronFace(
-    patronId: string,
-    imageFile: File,
-    angle: string = "frontal"
-  ): Promise<{ success: boolean; job_id: string; message: string }> {
-    const formData = new FormData();
-    formData.append("image", imageFile);
-    formData.append("angle", angle);
-    const response = await this.client.post(`/api/patrons/${patronId}/enroll-face`, formData);
-    return response.data;
-  }
-
   async enrollPatronFaceBatch(
     patronId: string,
     files: { frontal: File; right: File; left: File; down: File },
@@ -955,53 +896,11 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
     return response.data;
   }
 
-  async kioskEnroll(
-    imageFile: File,
-    fullName: string,
-    studentCode: string,
-    membershipExpiry: string,
-    className?: string,
-    angle: string = "frontal"
-  ): Promise<KioskResult> {
-    const formData = new FormData();
-    formData.append("image", imageFile);
-    formData.append("full_name", fullName);
-    formData.append("student_code", studentCode);
-    formData.append("membership_expiry", membershipExpiry);
-    formData.append("angle", angle);
-    if (className) formData.append("class_name", className);
-    const response = await this.client.post<KioskResult>("/api/kiosk/enroll", formData);
-    return response.data;
-  }
-
   async kioskEnter(imageFile: File, studentCode: string): Promise<KioskResult> {
     const formData = new FormData();
     formData.append("image", imageFile);
     formData.append("student_code", studentCode);
     const response = await this.client.post<KioskResult>("/api/kiosk/enter", formData);
-    return response.data;
-  }
-
-  async kioskBatchEnroll(
-    imageFrontal: File,
-    imageRight: File,
-    imageLeft: File,
-    imageDown: File,
-    fullName: string,
-    studentCode: string,
-    membershipExpiry: string,
-    className?: string,
-  ): Promise<KioskResult> {
-    const formData = new FormData();
-    formData.append("image_frontal", imageFrontal);
-    formData.append("image_right", imageRight);
-    formData.append("image_left", imageLeft);
-    formData.append("image_down", imageDown);
-    formData.append("full_name", fullName);
-    formData.append("student_code", studentCode);
-    formData.append("membership_expiry", membershipExpiry);
-    if (className) formData.append("class_name", className);
-    const response = await this.client.post<KioskResult>("/api/kiosk/batch-enroll", formData);
     return response.data;
   }
 
@@ -1046,18 +945,6 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
 
   async rejectKioskRequest(code: string, approvedBy: string, reason?: string): Promise<{ status: string; event_code: string }> {
     const response = await this.client.post(`/api/access/kiosk/approval-requests/${code}/reject`, { approved_by: approvedBy, reason });
-    return response.data;
-  }
-
-  async kioskEnrollFace(
-    patronId: string,
-    imageFile: File,
-    angle: string = "frontal"
-  ): Promise<{ success: boolean; message: string }> {
-    const formData = new FormData();
-    formData.append("image", imageFile);
-    formData.append("angle", angle);
-    const response = await this.client.post(`/api/kiosk/enroll-face/${patronId}`, formData);
     return response.data;
   }
 
@@ -1379,11 +1266,6 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
     return response.data;
   }
 
-  async createBorrowSlip(data: CreateBorrowSlipRequest): Promise<CreateBorrowSlipResponse> {
-    const response = await this.client.post<CreateBorrowSlipResponse>("/api/borrow/slip/create", data);
-    return response.data;
-  }
-
   async lookupBorrowSlip(data: LookupBorrowSlipRequest): Promise<LookupBorrowSlipResponse> {
     const response = await this.client.post<LookupBorrowSlipResponse>("/api/borrow/slip/lookup", data);
     return response.data;
@@ -1675,20 +1557,6 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
     return response.data;
   }
 
-  async parseBookText(raw_text: string): Promise<{
-    title: string | null;
-    author: string | null;
-    isbn: string | null;
-    publisher: string | null;
-    publish_year: number | null;
-    categories: string | null;
-    ddc_code: string | null;
-    summary: string | null;
-  }> {
-    const response = await this.client.post("/api/ai/parse-book-text", { raw_text });
-    return response.data;
-  }
-
   async getAiTools(): Promise<AIToolSummary[]> {
     const response = await this.client.get<AIToolSummary[]>("/api/ai/tools");
     return response.data;
@@ -1729,65 +1597,6 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
       `/api/ai/rag/documents/${encodeURIComponent(source)}`
     );
     return response.data;
-  }
-
-  async streamCompanionChat(
-    message: string | undefined,
-    audioBase64: string | undefined,
-    sessionId: string | undefined,
-    onChunk: (chunk: any) => void,
-    onError?: (error: Error) => void,
-  ): Promise<void> {
-    const token =
-      _accessToken ||
-      getCookieValue("access_token") ||
-      (typeof window !== "undefined" ? localStorage.getItem("accessToken") || localStorage.getItem("token") : null);
-
-    const body: Record<string, any> = {};
-    if (message) body.message = message;
-    if (audioBase64) body.audioBase64 = audioBase64;
-    if (sessionId) body.sessionId = sessionId;
-
-    try {
-      const response = await fetch("/api/ai/companion/stream", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify(body),
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
-
-      const reader = response.body?.getReader();
-      if (!reader) throw new Error("No response body");
-
-      const decoder = new TextDecoder();
-      let buffer = "";
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split("\n");
-        buffer = lines.pop() || "";
-
-        for (const line of lines) {
-          if (line.startsWith("data: ")) {
-            try {
-              const data = JSON.parse(line.slice(6));
-              onChunk(data);
-            } catch {}
-          }
-        }
-      }
-    } catch (error) {
-      onError?.(error instanceof Error ? error : new Error(String(error)));
-    }
   }
 
   async getNotifications(params?: { unread_only?: boolean; skip?: number; limit?: number }): Promise<NotificationListResponse> {
