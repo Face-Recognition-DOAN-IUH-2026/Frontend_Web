@@ -721,6 +721,16 @@ class ApiClient {
     return response.data;
   }
 
+  async suspendPatronCard(id: string, reason: string): Promise<PatronPublic> {
+    const response = await this.client.post<any>(`/api/patrons/${id}/card/suspend`, { reason });
+    return normalizePatron(response.data);
+  }
+
+  async unlockPatronCard(id: string): Promise<PatronPublic> {
+    const response = await this.client.post<any>(`/api/patrons/${id}/card/renew`);
+    return normalizePatron(response.data);
+  }
+
   async getAccessLogs(
     params?: {
       patronId?: string;

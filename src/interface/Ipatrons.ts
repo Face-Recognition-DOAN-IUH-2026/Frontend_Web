@@ -110,6 +110,8 @@ export interface PatronListViewProps {
   patrons: PatronPublic[];
   onEdit: (p: PatronPublic) => void;
   onRenew: (p: PatronPublic) => void;
+  onSuspendCard: (p: PatronPublic) => void;
+  onUnlockCard: (p: PatronPublic) => void;
   onDelete: (p: PatronPublic) => void;
   onRestore: (p: PatronPublic) => void;
 }
