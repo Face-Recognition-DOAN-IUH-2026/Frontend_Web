@@ -539,9 +539,6 @@ export default function AdminPage() {
                 sx={{
                   borderRadius: 2,
                   fontWeight: 700,
-                  background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_LEGACY_COLORS["#A00000"]} 100%)`,
-                  boxShadow: "0 4px 14px rgba(48, 79, 254, 0.3)",
-                  "&:hover": { background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#7A0000"]} 0%, ${LIB_IUH_COLORS.primary} 100%)` },
                 }}
               ></LibIuhCreateButton>
 
@@ -1105,9 +1102,6 @@ export default function AdminPage() {
               sx={{
                 borderRadius: 1,
                 fontWeight: 700,
-                background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_LEGACY_COLORS["#A00000"]} 100%)`,
-                boxShadow: "0 4px 14px rgba(48, 79, 254, 0.3)",
-                "&:hover": { background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#7A0000"]} 0%, ${LIB_IUH_COLORS.primary} 100%)` },
               }}
             >{creating ? "Đang xử lý..." : "Thêm mới người dùng"}</LibIuhCreateButton>
           </LibIuhStack>
