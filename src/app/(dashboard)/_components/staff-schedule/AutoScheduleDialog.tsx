@@ -325,8 +325,8 @@ export default function AutoScheduleDialog({ open, onClose, onConfirm, onConfirm
                           {p.shiftName || "Ca"} — {p.zoneName || "Zone"} — {p.workDate}
                         </div>
                       </div>
-                      <Tag color={p.note?.includes("template") ? "blue" : p.note?.includes("preference") ? "purple" : "default"} style={tagFontSizeStyle}>
-                        {p.note?.includes("template") ? "template" : p.note?.includes("preference") ? "sở thích" : "auto"}
+                      <Tag color={p.note?.includes("template") ? "blue" : "default"} style={tagFontSizeStyle}>
+                        {p.note?.includes("template") ? "template" : "auto"}
                       </Tag>
                     </div>
                   );
