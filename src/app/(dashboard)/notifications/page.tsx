@@ -26,7 +26,6 @@ import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
-import LocalFireDepartmentOutlinedIcon from "@mui/icons-material/LocalFireDepartmentOutlined";
 import BarChartOutlinedIcon from "@mui/icons-material/BarChartOutlined";
 import PersonOffOutlinedIcon from "@mui/icons-material/PersonOffOutlined";
 import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
@@ -284,30 +283,6 @@ const NOTIFICATION_CONFIG: Record<string, NotificationTypeMeta> = {
     category: "system",
     route: "/history",
     routeLabel: "Lịch sử ra vào",
-  },
-  fire_hazard: {
-    icon: <LocalFireDepartmentOutlinedIcon fontSize="small" />,
-    color: LIB_IUH_LEGACY_COLORS["#DC2626"],
-    label: "Báo động cháy",
-    category: "system",
-  },
-  hazard_alert: {
-    icon: <LocalFireDepartmentOutlinedIcon fontSize="small" />,
-    color: LIB_IUH_LEGACY_COLORS["#DC2626"],
-    label: "Nguy cơ an toàn",
-    category: "system",
-  },
-  smoke_alert: {
-    icon: <ShieldOutlinedIcon fontSize="small" />,
-    color: LIB_IUH_LEGACY_COLORS["#EA580C"],
-    label: "Khói bất thường",
-    category: "system",
-  },
-  smoke_hazard: {
-    icon: <ShieldOutlinedIcon fontSize="small" />,
-    color: LIB_IUH_LEGACY_COLORS["#EA580C"],
-    label: "Phát hiện khói",
-    category: "system",
   },
   daily_report: {
     icon: <BarChartOutlinedIcon fontSize="small" />,
