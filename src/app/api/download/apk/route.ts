@@ -8,9 +8,12 @@ async function resolveLatestApk(): Promise<{
   fileName: string;
 }> {
   try {
-    const res = await fetch(MOBILE_APP.manifestUrl, {
-      next: { revalidate: 60 },
-      headers: { Accept: "application/json" },
+    const res = await fetch(`${MOBILE_APP.manifestUrl}?t=${Date.now()}`, {
+      cache: "no-store",
+      headers: {
+        Accept: "application/json",
+        "Cache-Control": "no-cache",
+      },
     });
     if (res.ok) {
       const data = (await res.json()) as AndroidReleaseManifest;
@@ -46,7 +49,7 @@ export async function GET(req: NextRequest) {
 
   if (req.nextUrl.searchParams.get("meta") === "1") {
     return Response.json(latest, {
-      headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" },
+      headers: { "Cache-Control": "no-store, max-age=0" },
     });
   }
 

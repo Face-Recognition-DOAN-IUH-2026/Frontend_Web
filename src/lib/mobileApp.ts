@@ -21,11 +21,11 @@ export const MOBILE_APP = {
     "https://github.com/Face-Recognition-DOAN-IUH-2026/Frontend_mobile/releases/download/latest-android/latest_android.json",
   /** URL GitHub fallback — dùng cho QR code khi chưa tải được manifest */
   apkUrl:
-    "https://github.com/Face-Recognition-DOAN-IUH-2026/Frontend_mobile/releases/download/latest-android/ThuVien-v1.0.0.1.apk",
+    "https://github.com/Face-Recognition-DOAN-IUH-2026/Frontend_mobile/releases/download/latest-android/ThuVien-v1.0.0.3.apk",
   releasesUrl:
     "https://github.com/Face-Recognition-DOAN-IUH-2026/Frontend_mobile/releases",
-  fileName: "ThuVien-v1.0.0.1.apk",
-  version: "1.0.0.1",
+  fileName: "ThuVien-v1.0.0.3.apk",
+  version: "1.0.0.3",
   sizeLabel: "197 MB",
   minAndroid: "7.0",
 } as const;
