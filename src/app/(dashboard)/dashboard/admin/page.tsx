@@ -202,6 +202,22 @@ export default function AdminPage() {
   }, [load]);
 
   useEffect(() => {
+    let lastSync = Date.now();
+    const refreshIfVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      if (Date.now() - lastSync < 2000) return;
+      lastSync = Date.now();
+      load();
+    };
+    window.addEventListener("focus", refreshIfVisible);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+    return () => {
+      window.removeEventListener("focus", refreshIfVisible);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
+    };
+  }, [load]);
+
+  useEffect(() => {
     setPage(0);
   }, [search, roleFilter, faceFilter, statusFilter]);
 
