@@ -50,7 +50,7 @@ const stackAlignItemsJustifyContentSx = { alignItems: "center", justifyContent: 
 const stackFlexOverflowSx = { flex: 1, overflow: "auto", px: 2.5, py: 2.5 } as const;
 const stackPxPySx = { px: 2.5, py: 2, borderTop: 1, borderColor: "divider" } as const;
 
-export type FilterValue = "all" | "active" | "inactive" | "expired" | "has_face" | "no_face" | "deleted";
+export type FilterValue = "all" | "active" | "inactive" | "suspended" | "expired" | "has_face" | "no_face" | "deleted";
 
 const STAT_GRADIENT = {
   total: `linear-gradient(135deg, ${LIB_IUH_COLORS.text} 0%, ${LIB_IUH_COLORS.textSecondary} 100%)`,
@@ -97,6 +97,10 @@ export default function PatronsPage() {
   const [renewTarget, setRenewTarget] = useState<PatronPublic | null>(null);
   const [renewMonths, setRenewMonths] = useState(12);
 
+  const [suspendTarget, setSuspendTarget] = useState<PatronPublic | null>(null);
+  const [suspendReason, setSuspendReason] = useState("");
+  const [suspendSaving, setSuspendSaving] = useState(false);
+
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -120,6 +124,7 @@ export default function PatronsPage() {
       all: patrons,
       active: patrons.filter((patron) => patron.status === "active"),
       inactive: patrons.filter((patron) => patron.status === "inactive"),
+      suspended: patrons.filter((patron) => patron.status === "suspended"),
       expired: patrons.filter((patron) => !!patron.membership_expiry && new Date(patron.membership_expiry) < now),
       has_face: patrons.filter((patron) => patron.has_face),
       no_face: patrons.filter((patron) => !patron.has_face),
@@ -129,6 +134,7 @@ export default function PatronsPage() {
       { value: "all", label: "Tất cả" },
       { value: "active", label: "Hoạt động", tone: "success" },
       { value: "inactive", label: "Tạm khóa", tone: "warning" },
+      { value: "suspended", label: "Bị khóa thẻ", tone: "error" },
       { value: "expired", label: "Hết hạn", tone: "warning" },
       { value: "has_face", label: "Có khuôn mặt", tone: "success" },
       { value: "no_face", label: "Chưa có khuôn mặt", tone: "warning" },
@@ -234,6 +240,32 @@ export default function PatronsPage() {
     }
   };
 
+  const handleSuspendCard = async () => {
+    if (!suspendTarget || !suspendReason.trim()) return;
+    setSuspendSaving(true);
+    try {
+      await api.suspendPatronCard(suspendTarget.id, suspendReason.trim());
+      toast.success(`Đã khóa thẻ độc giả ${suspendTarget.full_name}`);
+      setSuspendTarget(null);
+      setSuspendReason("");
+      await load();
+    } catch (err: any) {
+      toast.error(getErrorMessage(err) || "Khóa thẻ thất bại");
+    } finally {
+      setSuspendSaving(false);
+    }
+  };
+
+  const handleUnlockCard = async (patron: PatronPublic) => {
+    try {
+      await api.unlockPatronCard(patron.id);
+      toast.success(`Đã mở khóa thẻ độc giả ${patron.full_name}`);
+      await load();
+    } catch (err: any) {
+      toast.error(getErrorMessage(err) || "Mở khóa thẻ thất bại");
+    }
+  };
+
 
   return (
     <LibIuhStack spacing={3}>
@@ -295,6 +327,8 @@ export default function PatronsPage() {
             patrons={filtered}
             onEdit={openEdit}
             onRenew={(p) => { setRenewTarget(p); setRenewMonths(12); }}
+            onSuspendCard={(p) => { setSuspendTarget(p); setSuspendReason(""); }}
+            onUnlockCard={handleUnlockCard}
             onDelete={(p) => { setDeleteTarget(p); setDeleteConfirmText(""); }}
             onRestore={(p) => { setRestoreTarget(p); setRestoreConfirmText(""); }}
           />
@@ -458,6 +492,36 @@ export default function PatronsPage() {
               <span>
                 <LibIuhButton color="success" variant="contained" onClick={handleRestore} disabled={restoreConfirmText !== "KHÔI PHỤC" || !canUpdatePatron}>
                   Khôi phục
+                </LibIuhButton>
+              </span>
+            </LibIuhTooltip>
+          </LibIuhDialogActions>
+        </LibIuhDialog>
+
+        <LibIuhDialog open={!!suspendTarget} onClose={() => { if (!suspendSaving) { setSuspendTarget(null); setSuspendReason(""); } }}>
+          <LibIuhDialogTitle>Khóa thẻ độc giả?</LibIuhDialogTitle>
+          <LibIuhDialogContent>
+            <LibIuhStack spacing={2}>
+              <LibIuhTypography>
+                Khóa thẻ của <strong>{suspendTarget?.full_name}</strong> ({suspendTarget?.student_code})? Độc giả sẽ không thể mượn sách cho đến khi được mở khóa.
+              </LibIuhTypography>
+              <LibIuhTextField
+                label="Lý do khóa thẻ"
+                value={suspendReason}
+                onChange={(e) => setSuspendReason(e.target.value)}
+                placeholder="Ví dụ: Vi phạm nội quy thư viện"
+                size="small"
+                autoFocus
+                fullWidth
+              />
+            </LibIuhStack>
+          </LibIuhDialogContent>
+          <LibIuhDialogActions>
+            <LibIuhButton onClick={() => { setSuspendTarget(null); setSuspendReason(""); }} color="inherit" disabled={suspendSaving}>Hủy</LibIuhButton>
+            <LibIuhTooltip title={!canDeletePatron ? getPermissionDeniedReason("patrons", "delete") : ""}>
+              <span>
+                <LibIuhButton color="error" variant="contained" onClick={handleSuspendCard} disabled={!suspendReason.trim() || suspendSaving || !canDeletePatron}>
+                  {suspendSaving ? "Đang khóa..." : "Khóa thẻ"}
                 </LibIuhButton>
               </span>
             </LibIuhTooltip>
