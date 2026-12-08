@@ -12,7 +12,7 @@ export default function LibIuhCreateButton({
 }: ButtonProps & { moduleName: string }) {
   return (
     <LibIuhButton {...props} variant="contained" color="primary" data-appearance="solid" startIcon={startIcon}>
-      {children ?? `Th?m m?i ${moduleName}`}
+      {children ?? `Thêm mới ${moduleName}`}
     </LibIuhButton>
   );
 }
