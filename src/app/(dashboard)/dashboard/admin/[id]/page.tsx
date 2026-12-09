@@ -115,11 +115,20 @@ export default function UserDetailPage() {
 
   const [showDelete, setShowDelete] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [roleOptions, setRoleOptions] = useState(ROLE_OPTIONS);
 
   const loadUser = useCallback(async () => {
+    const matrixPromise = api.getPermissionMatrix().catch(() => null);
     try {
-      const data = await api.getUser(id);
+      const [data, matrixRes] = await Promise.all([api.getUser(id), matrixPromise]);
       setUser(data);
+      if (matrixRes?.roles) {
+        const baseValues = new Set(ROLE_OPTIONS.map((r) => r.value));
+        const customOpts = Object.entries(matrixRes.roles)
+          .filter(([key]) => !baseValues.has(key.toLowerCase()) && key.toLowerCase() !== "user")
+          .map(([key, cfg]) => ({ value: key, label: `${cfg?.label || key} (${key})` }));
+        setRoleOptions([...ROLE_OPTIONS, ...customOpts]);
+      }
     } catch {
       try {
         const list = await api.listUsers();
@@ -278,7 +287,7 @@ export default function UserDetailPage() {
                 <LibIuhTextField label="Hạn membership" type="date" value={editForm.membership_expiry} onChange={(e) => setEditForm({ ...editForm, membership_expiry: e.target.value })} fullWidth slotProps={{ inputLabel: { shrink: true } }} helperText={editForm.membership_expiry && new Date(editForm.membership_expiry) < new Date() ? "Đã hết hạn" : ""} />
 
                 <LibIuhTextField select label="Vai trò" value={editForm.role} onChange={(e) => setEditForm({ ...editForm, role: e.target.value })} fullWidth>
-                  {ROLE_OPTIONS.map((o) => (
+                  {roleOptions.map((o) => (
                     <LibIuhMenuItem key={o.value} value={o.value}>{o.label}</LibIuhMenuItem>
                   ))}
                 </LibIuhTextField>
