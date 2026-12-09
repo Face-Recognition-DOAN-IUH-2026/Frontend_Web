@@ -129,7 +129,7 @@ const chipOutlinedHeightFontSizeSx = {
   color: "text.secondary",
   "&:hover": { bgcolor: "action.hover" },
 } as const;
-const stackWidthSx = { width: { xs: "100%", sm: "auto" } } as const;
+const stackWidthSx = { width: { xs: "100%", lg: "auto" }, flexWrap: "wrap", gap: 1, alignItems: "center" } as const;
 const searchIconFontSizeColorSx = { fontSize: 16, color: "text.secondary" } as const;
 const selectHeightFontSizeSx = {
   height: 32,
@@ -853,9 +853,10 @@ export function RolePermissionsTab({
               borderColor: "divider",
               bgcolor: isDark ? "background.default" : LIB_IUH_LEGACY_COLORS["#F8FAFC"],
               display: "flex",
-              flexDirection: { xs: "column", sm: "row" },
+              flexDirection: { xs: "column", lg: "row" },
+              flexWrap: "wrap",
               justifyContent: "space-between",
-              alignItems: { xs: "flex-start", sm: "center" },
+              alignItems: { xs: "flex-start", lg: "center" },
               gap: 1.5,
             }}
           >
@@ -869,12 +870,13 @@ export function RolePermissionsTab({
             </LibIuhBox>
 
             {/* Filters & Actions */}
-            <LibIuhStack direction="row" spacing={1} sx={stackWidthSx}>
+            <LibIuhStack direction="row" sx={stackWidthSx}>
               <LibIuhTextField
                 size="small"
                 placeholder="Tìm màn hình..."
                 value={routeSearch}
                 onChange={(e) => setRouteSearch(e.target.value)}
+                sx={{ minWidth: { xs: "100%", sm: 170 } }}
                 slotProps={{
                   input: {
                     startAdornment: (
