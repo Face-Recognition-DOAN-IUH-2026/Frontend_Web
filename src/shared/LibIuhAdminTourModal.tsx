@@ -428,7 +428,7 @@ export default function LibIuhAdminTourModal({
                   textTransform: "none",
                   background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`,
                 }}
-              >Th?m m?i khu vực</LibIuhButton>
+              >Thêm mới khu vực</LibIuhButton>
             </LibIuhSpacedStack>
 
             <LibIuhGrid container spacing={2}>
@@ -649,7 +649,7 @@ export default function LibIuhAdminTourModal({
                   </LibIuhTypography>
                 </LibIuhBox>
                 <LibIuhButton variant="contained" color="primary" data-appearance="solid" size="small" startIcon={<AddIcon />} onClick={handleAddArrow}
-                >Th?m m?i mũi tên</LibIuhButton>
+                >Thêm mới mũi tên</LibIuhButton>
               </LibIuhStack>
 
               {formArrows.length === 0 ? (

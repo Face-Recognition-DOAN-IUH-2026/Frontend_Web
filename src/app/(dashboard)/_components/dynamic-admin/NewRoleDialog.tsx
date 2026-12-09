@@ -67,7 +67,7 @@ export function NewRoleDialog({
             bgcolor: theme.palette.primary.main,
             "&:hover": { bgcolor: theme.palette.primary.dark },
           }} startIcon={<AddOutlinedIcon />}
-        >Th?m m?i chức vụ</LibIuhButton>
+        >Thêm mới chức vụ</LibIuhButton>
       </LibIuhDialogActions>
     </LibIuhDialog>
   );
