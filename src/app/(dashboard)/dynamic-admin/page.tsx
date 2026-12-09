@@ -161,7 +161,16 @@ export default function DynamicAdminPage() {
       try {
         const matrixRes = await api.getPermissionMatrix();
         if (matrixRes && matrixRes.roles) {
-          setRoles(matrixRes.roles);
+          const HIDDEN_WEB_ROLES = new Set(["patron", "user"]);
+          const filteredRoles = Object.fromEntries(
+            Object.entries(matrixRes.roles).filter(([key]) => !HIDDEN_WEB_ROLES.has(key.toLowerCase()))
+          );
+          if (Object.keys(filteredRoles).length > 0) {
+            setRoles(filteredRoles);
+            setSelectedRole((prev) =>
+              filteredRoles[prev] ? prev : filteredRoles.staff ? "staff" : Object.keys(filteredRoles)[0]
+            );
+          }
         }
       } catch (err: any) {
         console.warn("[DynamicAdmin] Could not load permission matrix from API, using defaults:", err?.message);
