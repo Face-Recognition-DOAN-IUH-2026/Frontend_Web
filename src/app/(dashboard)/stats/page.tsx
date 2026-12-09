@@ -386,7 +386,7 @@ export default function StatsPage() {
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
+    const stamp = new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14);
     a.href = url;
     a.download = `thong_ke_van_hanh_${stamp}.csv`;
     document.body.appendChild(a);
