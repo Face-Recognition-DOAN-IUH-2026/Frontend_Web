@@ -3,7 +3,7 @@ import type { BookImportPreviewResponse, BookImportResponse, BookWithStats, Book
 import type { LoginRequest, RegisterRequest, TokenResponse, UserListResponse, UserPublic } from "@/interface/Iauth";
 import type { PatronCreate, PatronImportPreviewResponse, PatronImportResponse, PatronLookupResult, PatronPublic, PatronUpdate } from "@/interface/Ipatrons";
 import type { TaskStatusResponse } from "@/interface/Itasks";
-import type { BorrowRecord, BorrowResponse, ReturnResponse, StaffActiveBorrowersResponse, StaffPatronActiveBorrowsResponse, StaffReturnRequest, FineLedgerItem, PendingPaymentOrder, ConditionAttentionReport, ConditionDistribution, FinanceStats, InventoryStats, LibraryReportStats, PatronFineItem, PayFinesResponse, CreatePaymentOrderRequest, PaymentOrderResponse, PaymentOrderStatusResponse, CreateBorrowSlipRequest, CreateBorrowSlipResponse, LookupBorrowSlipRequest, LookupBorrowSlipResponse, ConfirmBorrowSlipRequest, QuickSearchCopy } from "@/interface/Iborrow";
+import type { BorrowRecord, BorrowResponse, ReturnResponse, StaffActiveBorrowersResponse, StaffPatronActiveBorrowsResponse, StaffReturnRequest, FineLedgerItem, PendingPaymentOrder, ReconcileOrdersResponse, ConditionAttentionReport, ConditionDistribution, FinanceStats, InventoryStats, LibraryReportStats, PatronFineItem, PayFinesResponse, CreatePaymentOrderRequest, PaymentOrderResponse, PaymentOrderStatusResponse, CreateBorrowSlipRequest, CreateBorrowSlipResponse, LookupBorrowSlipRequest, LookupBorrowSlipResponse, ConfirmBorrowSlipRequest, QuickSearchCopy } from "@/interface/Iborrow";
 import type { LibraryZone, ScheduleAssignmentList, ScheduleStaff, StaffScheduleAssignment, StaffShift, ManualCheckInRequest, GeofenceConfig } from "@/interface/Ischedule";
 import type { SystemConfigEntry, SettingsByCategory } from "@/interface/Isettings";
 import type { AIChatResponse, AIBookRecommendationResponse, AIToolSummary, AIRagDocument } from "@/interface/Iai";
@@ -1039,6 +1039,25 @@ class ApiClient {
 
   async simulatePaymentOrder(orderCode: string): Promise<{ success: boolean; orderCode: string; alreadyCompleted: boolean; activatedPatrons: string[] }> {
     const response = await this.client.post(`/api/borrow/payments/${encodeURIComponent(orderCode)}/simulate`);
+    return response.data;
+  }
+
+  async listReconcileOrders(
+    status: "reconcile_needed" | "refunded" = "reconcile_needed",
+    page = 1,
+    pageSize = 20,
+  ): Promise<ReconcileOrdersResponse> {
+    const response = await this.client.get<ReconcileOrdersResponse>("/api/borrow/payments/reconcile", {
+      params: { status, page, pageSize },
+    });
+    return response.data;
+  }
+
+  async acknowledgeReconcileOrder(
+    orderCode: string,
+    note: string,
+  ): Promise<{ orderCode: string; status: string; alreadyAcknowledged: boolean; reconcileAckBy: string | null; reconcileAckAt: string | null }> {
+    const response = await this.client.post(`/api/borrow/payments/${encodeURIComponent(orderCode)}/reconcile/ack`, { note });
     return response.data;
   }
 

@@ -7,7 +7,7 @@ import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
-import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhChip, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTypography, LibIuhBoldText, LibIuhSpacedStack, LibIuhMonospaceText, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhWrappingStack, LibIuhSemiboldChip, LibIuhJustifiedStack } from "@/shared/primitives";
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhPaper, LibIuhStack, LibIuhTable, LibIuhTableBody, LibIuhTableCell, LibIuhTableContainer, LibIuhTableHead, LibIuhTableRow, LibIuhTypography, LibIuhBoldText, LibIuhSpacedStack, LibIuhMonospaceText, LibIuhCenteredStack, LibIuhSemiboldText, LibIuhWrappingStack, LibIuhSemiboldChip, LibIuhJustifiedStack } from "@/shared/primitives";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -37,6 +37,7 @@ import EmojiEventsIcon from "@mui/icons-material/EmojiEventsOutlined";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoneyOutlined";
 import MenuBookIcon from "@mui/icons-material/MenuBookOutlined";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUserOutlined";
+import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import api from "@/lib/api-client";
 import { slideInRight, successPop } from "@/lib/animations";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
@@ -353,6 +354,47 @@ export default function StatsPage() {
   const onlineCameras = cameraStatuses.filter((c) => c.connected).length;
   const totalCameras = cameraStatuses.length;
 
+  const handleExportCsv = () => {
+    if (!stats) return;
+    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows: string[] = [
+      ["Nhóm chỉ số", "Chỉ tiêu", "Giá trị"].map(esc).join(","),
+      ["Tổng quan", "Tổng độc giả", stats.total_patrons ?? 0].map(esc).join(","),
+      ["Tổng quan", "Đang có mặt trong thư viện", stats.active_patrons ?? activePatrons.length].map(esc).join(","),
+      ["Tổng quan", "Lượt vào hôm nay", stats.today_entries ?? 0].map(esc).join(","),
+      ["Tổng quan", "Lượt ra hôm nay", stats.today_exits ?? 0].map(esc).join(","),
+      ["Mượn trả", "Tổng lượt mượn", borrowStats?.total ?? 0].map(esc).join(","),
+      ["Mượn trả", "Đang mượn", borrowStats?.active ?? activeBorrows.length].map(esc).join(","),
+      ["Mượn trả", "Quá hạn", borrowStats?.overdue ?? 0].map(esc).join(","),
+      ["Thiết bị", "Camera trực tuyến", `${onlineCameras}/${totalCameras}`].map(esc).join(","),
+    ];
+    if (weeklyData.thisWeek.length > 0) {
+      rows.push("");
+      rows.push(["Ngày trong tuần", "Tuần này", "Tuần trước"].map(esc).join(","));
+      weeklyDayLabels.forEach((day, idx) => {
+        rows.push([day, weeklyData.thisWeek[idx] ?? 0, weeklyData.lastWeek[idx] ?? 0].map(esc).join(","));
+      });
+    }
+    if (hourlyBuckets.length > 0) {
+      rows.push("");
+      rows.push(["Khung giờ", "Lượt vào", "Lượt ra"].map(esc).join(","));
+      hourlyBuckets.forEach((b) => {
+        rows.push([`${b.hour}:00`, b.entries ?? 0, b.exits ?? 0].map(esc).join(","));
+      });
+    }
+    const csvContent = "\uFEFF" + rows.join("\r\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const stamp = new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14);
+    a.href = url;
+    a.download = `thong_ke_van_hanh_${stamp}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <LibIuhLoadingOverlay loading={loading} message="Đang tải thống kê vận hành...">
       {!stats ? (
@@ -374,6 +416,14 @@ export default function StatsPage() {
                   icon={<RadioIcon sx={radioIconFontSizeSx} />}
                   label={realtimeLabel}
                 />
+                <LibIuhButton
+                  variant="outlined"
+                  size="small"
+                  startIcon={<FileDownloadOutlinedIcon />}
+                  onClick={handleExportCsv}
+                >
+                  Xuất CSV
+                </LibIuhButton>
               </LibIuhWrappingStack>
             }
           />

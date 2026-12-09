@@ -18,8 +18,7 @@ import { usePermission } from "@/lib/permission-context";
 import { useToast } from "@/lib/toast-context";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhOverdueGuideModal from "@/shared/LibIuhOverdueGuideModal";
-import type { PaymentOrderResponse } from "@/interface/Iborrow";
-import type { PendingPaymentOrder } from "@/interface/Iborrow";
+import type { PaymentOrderResponse, PendingPaymentOrder, ReconcilePaymentOrder } from "@/interface/Iborrow";
 
 import {
   ReturnMetricsBar,
@@ -32,6 +31,7 @@ import {
   DynamicQrPaymentDialog,
   FinesLedger,
   PendingPaymentOrders,
+  ReconcilePaymentOrders,
 } from "@/app/(dashboard)/_components/return";
 
 const buttonContainedColorFontWeightSx = {
@@ -87,10 +87,13 @@ export default function ReturnPage() {
   const [pendingOrders, setPendingOrders] = useState<PendingPaymentOrder[]>([]);
   const [loadingPending, setLoadingPending] = useState(false);
   const [confirmingCode, setConfirmingCode] = useState<string | null>(null);
+  const [reconcileOrders, setReconcileOrders] = useState<ReconcilePaymentOrder[]>([]);
+  const [loadingReconcile, setLoadingReconcile] = useState(false);
+  const [acknowledgingCode, setAcknowledgingCode] = useState<string | null>(null);
   const [qrSourceItem, setQrSourceItem] = useState<any | null>(null);
   const [qrOrder, setQrOrder] = useState<PaymentOrderResponse | null>(null);
   const [qrPatronInfo, setQrPatronInfo] = useState<{ name?: string; studentCode?: string }>({});
-  const [activeTab, setActiveTab] = useState<"counter" | "fines" | "payments">("counter");
+  const [activeTab, setActiveTab] = useState<"counter" | "fines" | "payments" | "reconcile">("counter");
 
   const showNotice = useCallback((type: "success" | "warning" | "error" | "info", msg: string, _duration?: number) => {
     toast(msg, type);
@@ -153,13 +156,26 @@ export default function ReturnPage() {
     }
   }, []);
 
+  const loadReconcileOrders = useCallback(async () => {
+    setLoadingReconcile(true);
+    try {
+      const res = await api.listReconcileOrders("reconcile_needed", 1, 50);
+      setReconcileOrders(res.items || []);
+    } catch {
+      setReconcileOrders([]);
+    } finally {
+      setLoadingReconcile(false);
+    }
+  }, []);
+
   useEffect(() => {
     api.getBorrowConfig()
       .then((cfg) => setFineConfig(cfg.fine ?? null))
       .catch(() => setFineConfig(null));
     void loadUnpaidFines();
     void loadPendingOrders();
-  }, [loadUnpaidFines, loadPendingOrders]);
+    void loadReconcileOrders();
+  }, [loadUnpaidFines, loadPendingOrders, loadReconcileOrders]);
 
   useEffect(() => {
     loadBorrowers();
@@ -290,6 +306,19 @@ export default function ReturnPage() {
     }
   };
 
+  const handleAcknowledgeReconcile = async (orderCode: string, noteText: string) => {
+    setAcknowledgingCode(orderCode);
+    try {
+      await api.acknowledgeReconcileOrder(orderCode, noteText);
+      showNoticeRef.current("success", `Đã xác nhận hoàn tiền đơn ${orderCode}`);
+      void loadReconcileOrders();
+    } catch (err: any) {
+      showNoticeRef.current("error", getErrorMessage(err) || "Xác nhận đối soát thất bại");
+    } finally {
+      setAcknowledgingCode(null);
+    }
+  };
+
   const openReturnPaymentOrder = async (records: BorrowRecord[]) => {
     const payable = records.filter((record) => {
       const total = Number(record.total_due ?? ((Number(record.fine_amount) || 0) + (Number(record.damage_fee) || 0)));
@@ -402,6 +431,7 @@ export default function ReturnPage() {
           { value: "counter", label: "Quầy trả sách" },
           { value: "fines", label: "Sổ nợ phí phạt", count: unpaidFines.length, tone: "error" },
           { value: "payments", label: "Đơn SePay chờ đối soát", count: pendingOrders.length, tone: "warning" },
+          { value: "reconcile", label: "Đối soát hoàn tiền", count: reconcileOrders.length, tone: "warning" },
         ]}
       />
 
@@ -507,6 +537,18 @@ export default function ReturnPage() {
           canUpdateBorrow={canUpdateBorrow}
           onRefresh={() => void loadPendingOrders()}
           onConfirm={(orderCode) => void handleConfirmOrder(orderCode)}
+        />
+      )}
+
+      {/* TAB 3: ĐỐI SOÁT HOÀN TIỀN */}
+      {activeTab === "reconcile" && (
+        <ReconcilePaymentOrders
+          items={reconcileOrders}
+          loading={loadingReconcile}
+          acknowledgingCode={acknowledgingCode}
+          canUpdateBorrow={canUpdateBorrow}
+          onRefresh={() => void loadReconcileOrders()}
+          onAcknowledge={(orderCode, noteText) => void handleAcknowledgeReconcile(orderCode, noteText)}
         />
       )}
 

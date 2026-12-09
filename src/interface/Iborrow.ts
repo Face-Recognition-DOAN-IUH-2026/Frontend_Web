@@ -189,6 +189,30 @@ export interface PendingPaymentOrder {
   patron: { id: string; full_name: string | null; student_code: string | null };
 }
 
+export interface ReconcilePaymentOrder {
+  orderCode: string;
+  patronId: string;
+  amount: number;
+  status: "reconcile_needed" | "refunded";
+  paymentMethod: string;
+  recordIds: string[];
+  reconcileReason: string | null;
+  reconcileAmount: number | null;
+  alreadyPaidRecordIds: string[];
+  settledRecordIds: string[];
+  paidAt: string | null;
+  reconcileAckBy: string | null;
+  reconcileAckAt: string | null;
+  createdAt: string;
+}
+
+export interface ReconcileOrdersResponse {
+  items: ReconcilePaymentOrder[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
 export interface BorrowSlipItem {
   barcode: string;
   isbn?: string;
