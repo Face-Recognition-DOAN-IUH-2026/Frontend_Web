@@ -16,6 +16,7 @@ import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
 import FaceRetouchingNaturalOutlinedIcon from "@mui/icons-material/FaceRetouchingNaturalOutlined";
 import ClearIcon from "@mui/icons-material/Clear";
 import api, { getErrorMessage } from "@/lib/api-client";
+import { buildAngleErrorMessage, extractFailedAngles, mapEnrollError } from "@/lib/face-enroll-errors";
 import { useTaskSSE } from "@/lib/hooks/useTaskSSE";
 import LibIuhMultiAngleCapture, { type CaptureAngle } from "@/shared/LibIuhMultiAngleCapture";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
@@ -90,7 +91,11 @@ export default function EnrollPage() {
     if (sseState.status === "SUCCESS") {
       const inner = sseState.result as Record<string, any> | null;
       if (inner?.status === "error") {
-        const msg = String(inner.error) || "Đăng ký thất bại.";
+        const failed = extractFailedAngles(inner);
+        const msg =
+          failed.length > 0
+            ? buildAngleErrorMessage(failed, "Đăng ký thất bại.")
+            : mapEnrollError(typeof inner.error === "string" ? inner.error : null, "Đăng ký thất bại.");
         setError(msg);
         toast.error(msg);
       } else {
@@ -334,7 +339,7 @@ export default function EnrollPage() {
                           <LibIuhChip
                             size="small"
                             color={item.status === "success" ? "success" : "error"}
-                            label={item.status === "success" ? "Đạt chuẩn" : `Lỗi: ${item.error || "Không hợp lệ"}`}
+                            label={item.status === "success" ? "Đạt chuẩn" : `Lỗi: ${mapEnrollError(item.error, "Không hợp lệ")}`}
                           />
                         </LibIuhSpacedStack>
                       );
