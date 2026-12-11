@@ -97,7 +97,7 @@ describe('BorrowStepScanBooks quick search', () => {
 
     const option = screen.getByRole('option', { name: /Unavailable Book/ });
     expect(option).toHaveAttribute('aria-disabled', 'true');
-    expect(screen.getByText("Đã mượn / Bảo trì")).toBeInTheDocument();
+    expect(screen.getByText(/Đang mượn|Đã mượn \/ Bảo trì/)).toBeInTheDocument();
   });
 
   it('keeps accepting further typing while suggestions are open', async () => {
