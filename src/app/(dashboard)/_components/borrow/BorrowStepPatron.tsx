@@ -358,7 +358,7 @@ export function BorrowStepPatron({
                       Camera xác minh đang ở chế độ chờ
                     </LibIuhBoldText>
                     <LibIuhTypography variant="body2" color="text.secondary" sx={typographyBody2MtMaxWidthSx}>
-                      Bấm nút bên dưới hoặc nhập MSSV để bật camera nhận diện độc giả
+                      Bấm Mở camera để quét khuôn mặt trực tiếp hoặc nhập MSSV để tra cứu
                     </LibIuhTypography>
                   </LibIuhBox>
                   <LibIuhButton
@@ -398,10 +398,10 @@ export function BorrowStepPatron({
                       size="large"
                       startIcon={<FaceIcon />}
                       onClick={handleFaceVerify}
-                      disabled={!cameraReady || faceScanning || !patronCode.trim()}
+                      disabled={!cameraReady || faceScanning}
                       sx={{ display: cameraReady ? undefined : "none", minWidth: 200, borderRadius: "4px", fontWeight: 700, textTransform: "none" }}
                     >
-                      {faceScanning ? "Đang xác minh..." : "Xác minh khuôn mặt"}
+                      {faceScanning ? "Đang nhận diện..." : patronCode.trim() ? "Xác minh khuôn mặt" : "Quét khuôn mặt"}
                     </LibIuhButton>
                     <LibIuhButton
                       variant="outlined"
