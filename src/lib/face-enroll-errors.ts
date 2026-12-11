@@ -20,6 +20,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   MULTIPLE_FACES: "Có nhiều hơn 1 khuôn mặt trong ảnh, vui lòng chụp lại.",
   LOW_QUALITY: "Ảnh quá mờ hoặc thiếu sáng, vui lòng chụp lại với ánh sáng tốt hơn.",
   FACE_DETECTION_FAILED: "Không thể trích xuất khuôn mặt, vui lòng thử lại.",
+  DUPLICATE_FACE: "Khuôn mặt đã được đăng ký cho tài khoản khác.",
 };
 
 /**
