@@ -222,12 +222,23 @@ export function BorrowStepScanBooks({
                             Kệ: {option.shelf_location || "Chưa xếp"}
                           </LibIuhTypography>
                         </LibIuhBox>
-                        <LibIuhChip
-                          size="small"
-                          label={option.is_available ? "Sẵn sàng" : "Đã mượn / Bảo trì"}
-                          color={option.is_available ? "success" : "default"}
-                          sx={chipFontSizeHeightSx}
-                        />
+                        <LibIuhStack direction="row" spacing={0.75} sx={{ flexShrink: 0, alignItems: "center" }}>
+                          {option.condition ? (
+                            <LibIuhChip
+                              size="small"
+                              variant="outlined"
+                              label={CONDITION_LABELS[option.condition as CopyCondition] || option.condition}
+                              color={getConditionColor(option.condition)}
+                              sx={chipOutlinedFontSizeHeightSx}
+                            />
+                          ) : null}
+                          <LibIuhChip
+                            size="small"
+                            label={option.is_available ? "Sẵn sàng" : "Đã mượn / Bảo trì"}
+                            color={option.is_available ? "success" : "default"}
+                            sx={chipFontSizeHeightSx}
+                          />
+                        </LibIuhStack>
                       </LibIuhBox>
                     );
                   }}
