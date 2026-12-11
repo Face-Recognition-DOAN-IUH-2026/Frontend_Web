@@ -40,6 +40,7 @@ import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
+import { usePermission } from "@/lib/permission-context";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import { styled } from "@mui/material/styles";
 
@@ -681,8 +682,12 @@ function EditableTable({
 export default function SettingsPage() {
   const theme = useTheme();
   const { user, isLoading, isAuthenticated } = useAuth();
+  const { can, canAccessPage, loading: permLoading } = usePermission();
   const router = useRouter();
   const { toast } = useToast();
+
+  const canViewSettings = user?.role === "admin" || (canAccessPage("/settings") && can("settings", "read"));
+  const canUpdateSettings = user?.role === "admin" || can("settings", "update");
 
   const [tab, setTab] = useState(0);
   const [settings, setSettings] = useState<Record<string, SystemConfigEntry[]> | null>(null);
@@ -715,8 +720,8 @@ export default function SettingsPage() {
   }, []);
 
   useEffect(() => {
-    if (user?.role === "admin") load();
-  }, [load, user?.role]);
+    if (!isLoading && !permLoading && isAuthenticated && canViewSettings) load();
+  }, [load, isLoading, permLoading, isAuthenticated, canViewSettings]);
 
   const currentCategory = CATEGORIES[tab] as TabCategory | undefined;
   const rawEntries = currentCategory && settings ? settings[currentCategory] || [] : [];
@@ -843,7 +848,7 @@ export default function SettingsPage() {
   const totalConfigs = settings ? Object.values(settings).reduce((sum, arr) => sum + arr.length, 0) : 0;
   const totalChangedCount = Object.values(modified).reduce((sum, m) => sum + Object.keys(m).length, 0);
 
-  if (isLoading) {
+  if (isLoading || permLoading) {
     return (
       <LibIuhStack sx={stackMinHeightAlignItemsSx}>
         <LibIuhCircularProgress size={32} sx={circularProgressColorSx} />
@@ -853,7 +858,7 @@ export default function SettingsPage() {
 
   if (!isAuthenticated) return null;
 
-  if (user?.role !== "admin") {
+  if (!canViewSettings) {
     return (
       <LibIuhStack spacing={3} sx={stackPbMaxWidthSx}>
         <LibIuhPaperBorderRadiusP
@@ -951,6 +956,13 @@ export default function SettingsPage() {
         />
       </LibIuhBox>
 <LibIuhPageBody>
+
+      {/* Thông báo chế độ chỉ xem nếu thiếu quyền settings:update */}
+      {!canUpdateSettings && (
+        <LibIuhAlert severity="info" sx={alertBorderRadiusSx}>
+          Bạn đang ở chế độ chỉ xem. Cần quyền cập nhật (settings:update) để chỉnh sửa hoặc lưu cấu hình.
+        </LibIuhAlert>
+      )}
 
       {/* Thông báo lỗi nếu có */}
       {error && (
@@ -1117,7 +1129,7 @@ export default function SettingsPage() {
           </LibIuhCenteredStack>
 
           <LibIuhCenteredStack direction="row" spacing={1.5}>
-            {currentCategory === "smtp" && (
+            {currentCategory === "smtp" && canUpdateSettings && (
               <LibIuhButton
                 variant="outlined"
                 size="small"
@@ -1138,26 +1150,28 @@ export default function SettingsPage() {
               </LibIuhButton>
             )}
 
-            <LibIuhButton
-              variant="outlined"
-              size="small"
-              startIcon={<RestartAltOutlinedIcon />}
-              disabled={!hasChanges}
-              onClick={handleReset}
-            >
-              Hoàn tác
-            </LibIuhButton>
+            {canUpdateSettings && (
+              <>
+                <LibIuhButton
+                  variant="outlined"
+                  size="small"
+                  startIcon={<RestartAltOutlinedIcon />}
+                  disabled={!hasChanges}
+                  onClick={handleReset}
+                >
+                  Hoàn tác
+                </LibIuhButton>
 
-            <LibIuhButton
-              variant="contained"
-              size="small"
-              startIcon={saving ? <LibIuhCircularProgress size={16} sx={circularProgressColorSx2} /> : <SaveOutlinedIcon />}
-              disabled={!hasChanges || saving}
-              onClick={handleSave}
-              sx={{
-                borderRadius: 2,
-                fontWeight: 700,
-                background: currentMeta.gradient,
+                <LibIuhButton
+                  variant="contained"
+                  size="small"
+                  startIcon={saving ? <LibIuhCircularProgress size={16} sx={circularProgressColorSx2} /> : <SaveOutlinedIcon />}
+                  disabled={!hasChanges || saving}
+                  onClick={handleSave}
+                  sx={{
+                    borderRadius: 2,
+                    fontWeight: 700,
+                    background: currentMeta.gradient,
                 boxShadow: `0 4px 14px ${alpha(currentMeta.color, 0.3)}`,
                 "&:hover": { opacity: 0.9 },
                 "&.Mui-disabled": { bgcolor: "action.disabledBackground" },
@@ -1165,6 +1179,8 @@ export default function SettingsPage() {
             >
               {saving ? "Đang lưu..." : `Lưu thay đổi (${currentModifiedCount})`}
             </LibIuhButton>
+              </>
+            )}
           </LibIuhCenteredStack>
         </LibIuhPaper>
       )}
@@ -1245,7 +1261,7 @@ export default function SettingsPage() {
       )}
 
       {/* 5. Thanh Thao tác Nổi (Sticky Floating Action Bar khi có thay đổi chưa lưu) */}
-      {hasChanges && (
+      {hasChanges && canUpdateSettings && (
         <LibIuhPaper
           elevation={6}
           sx={paperLayoutSx}

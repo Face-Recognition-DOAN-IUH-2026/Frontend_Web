@@ -36,6 +36,14 @@ jest.mock("@/lib/auth-context", () => ({
   }),
 }));
 
+jest.mock("@/lib/permission-context", () => ({
+  usePermission: () => ({
+    loading: false,
+    canAccessPage: () => mockUserRole === "admin",
+    can: () => mockUserRole === "admin",
+  }),
+}));
+
 jest.mock("next/navigation", () => ({
   useRouter: () => ({ push: jest.fn(), replace: jest.fn(), prefetch: jest.fn() }),
   usePathname: () => "",

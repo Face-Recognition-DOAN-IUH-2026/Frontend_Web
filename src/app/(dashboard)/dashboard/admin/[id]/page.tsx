@@ -29,6 +29,7 @@ import SchoolIcon from "@mui/icons-material/SchoolOutlined";
 import ShieldIcon from "@mui/icons-material/ShieldOutlined";
 import VerifiedIcon from "@mui/icons-material/VerifiedOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
+import { usePermission } from "@/lib/permission-context";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
@@ -80,20 +81,25 @@ export default function UserDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { user: currentUser, isLoading: isAuthLoading, isAuthenticated } = useAuth();
+  const { can, canAccessPage, loading: permLoading } = usePermission();
+
+  const canViewUsers = currentUser?.role === "admin" || (canAccessPage("/dashboard/admin") && can("settings", "read"));
+  const canUpdateUsers = currentUser?.role === "admin" || can("settings", "update");
+  const canDeleteUsers = currentUser?.role === "admin" || can("settings", "delete");
 
   const [user, setUser] = useState<UserPublic | null>(null);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState(0);
 
   useEffect(() => {
-    if (!isAuthLoading) {
+    if (!isAuthLoading && !permLoading) {
       if (!isAuthenticated) {
         router.push("/login");
-      } else if (currentUser?.role !== "admin") {
+      } else if (!canViewUsers) {
         router.push("/dashboard");
       }
     }
-  }, [isAuthLoading, isAuthenticated, currentUser, router]);
+  }, [isAuthLoading, permLoading, isAuthenticated, canViewUsers, router]);
 
   const [editForm, setEditForm] = useState({
     full_name: "",
@@ -142,13 +148,13 @@ export default function UserDetailPage() {
   }, [id]);
 
   useEffect(() => {
-    if (isAuthLoading || !isAuthenticated || currentUser?.role !== "admin") return;
+    if (isAuthLoading || permLoading || !isAuthenticated || !canViewUsers) return;
     (async () => {
       setLoading(true);
       await loadUser();
       setLoading(false);
     })();
-  }, [loadUser, isAuthLoading, isAuthenticated, currentUser?.role]);
+  }, [loadUser, isAuthLoading, permLoading, isAuthenticated, canViewUsers]);
 
   const openEdit = () => {
     if (!user) return;
@@ -225,12 +231,16 @@ export default function UserDetailPage() {
   const expired = !user ? false : user.membership_expiry != null && new Date(user.membership_expiry) < new Date();
   const isSuspended = user?.status === "suspended";
 
-  const headerActions = user ? (
+  const headerActions = user && (canUpdateUsers || canDeleteUsers) ? (
     <LibIuhStack direction="row" spacing={1} sx={stackFlexWrapSx}>
-      <LibIuhEditButton variant="outlined" startIcon={<EditOutlinedIcon />} onClick={openEdit}></LibIuhEditButton>
-      <LibIuhButton color="error" variant="outlined" startIcon={<DeleteOutlineOutlinedIcon />} onClick={() => setShowDelete(true)}>
-        Xóa
-      </LibIuhButton>
+      {canUpdateUsers && (
+        <LibIuhEditButton variant="outlined" startIcon={<EditOutlinedIcon />} onClick={openEdit}></LibIuhEditButton>
+      )}
+      {canDeleteUsers && (
+        <LibIuhButton color="error" variant="outlined" startIcon={<DeleteOutlineOutlinedIcon />} onClick={() => setShowDelete(true)}>
+          Xóa
+        </LibIuhButton>
+      )}
     </LibIuhStack>
   ) : null;
 
