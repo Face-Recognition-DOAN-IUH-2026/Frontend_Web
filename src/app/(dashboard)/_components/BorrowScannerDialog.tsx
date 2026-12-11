@@ -20,7 +20,9 @@ import api, { getErrorMessage } from "@/lib/api-client";
 import { getAlertSeverity } from "@/lib/alert-utils";
 import { slideInRight, successPop } from "@/lib/animations";
 import { toSlipReceiptItems } from "./borrow/BorrowSlipReceipt";
+import CopyStatusChips from "./borrow/CopyStatusChips";
 import SelectBookCopyModal from "./borrow/SelectBookCopyModal";
+import { CONDITION_LABELS, getConditionColor, type CopyCondition } from "@/lib/constants/copy";
 
 const boxPositionBottomSx = {
   position: "absolute",
@@ -311,6 +313,8 @@ export default function BorrowScannerDialog({
           copy_id: item.copy?.id || null,
           book_id: item.book?.id || null,
           copy_barcode: item.copy?.barcode || null,
+          condition: item.copy?.condition ?? null,
+          copy_status: item.copy?.status ?? null,
         } : i
       ));
       setScanToast(`✓ Đã nhận: ${item.book?.title || barcode}`);
@@ -862,11 +866,10 @@ export default function BorrowScannerDialog({
                           Kệ: {option.shelf_location || "Chưa xếp"}
                         </LibIuhTypography>
                       </LibIuhBox>
-                      <LibIuhChip
-                        size="small"
-                        label={option.is_available ? "Sẵn sàng" : "Đã mượn / Bảo trì"}
-                        color={option.is_available ? "success" : "default"}
-                        sx={chipFontSizeHeightSx}
+                      <CopyStatusChips
+                        condition={option.condition}
+                        status={option.status}
+                        isAvailable={option.is_available}
                       />
                     </LibIuhBox>
                   );
@@ -951,6 +954,14 @@ export default function BorrowScannerDialog({
                               <LibIuhStack direction="row" spacing={0.5} sx={stackAlignItemsFlexWrapSx}>
                                 <LibIuhCompactChip size="small" variant="outlined" label={`Kho: ${item.book.total_copies}`} />
                                 <LibIuhCompactChip size="small" variant="outlined" color="success" label={`Sẵn: ${item.book.available_copies}`} />
+                                {item.condition ? (
+                                  <LibIuhCompactChip
+                                    size="small"
+                                    variant="outlined"
+                                    color={getConditionColor(item.condition)}
+                                    label={CONDITION_LABELS[item.condition as CopyCondition] || item.condition}
+                                  />
+                                ) : null}
                               </LibIuhStack>
                             </>
                           ) : (

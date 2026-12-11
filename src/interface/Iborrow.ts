@@ -257,7 +257,15 @@ export interface LookupBorrowSlipItem {
   can_borrow: boolean;
   reason: string | null;
   book: BookWithStats | null;
-  copy: { id: string; book_id: string; barcode: string; is_available: boolean; shelf_location: string | null } | null;
+  copy: {
+    id: string;
+    book_id: string;
+    barcode: string;
+    is_available: boolean;
+    shelf_location: string | null;
+    condition?: string | null;
+    status?: string | null;
+  } | null;
 }
 
 export interface LookupBorrowSlipResponse {
@@ -492,4 +500,6 @@ export interface BorrowScannerDialogScannedBorrowItem {
   copy_id: string | null;
   book_id: string | null;
   copy_barcode: string | null;
+  condition?: string | null;
+  copy_status?: string | null;
 }
