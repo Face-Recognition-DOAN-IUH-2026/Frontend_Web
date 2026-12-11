@@ -149,15 +149,16 @@ export default function BorrowPage() {
     return () => stopCamera();
   }, [patronId, stopCamera]);
 
-  // Handle SSE result for face verification
+  // Handle SSE result for face verification (1:1) and face identification (1:N)
   useEffect(() => {
     if (sseState.status === "SUCCESS") {
       const taskResult = sseState.result;
-      if (taskResult?.verified) {
-        api.getActiveBorrowsByStudentCode(patronCode.trim())
+      const loadPatronBorrows = (code: string) => {
+        api.getActiveBorrowsByStudentCode(code)
           .then((data) => {
             stopCamera();
-            setPatron(patronCode.trim(), data.patron.id, data.patron.full_name || data.patron.student_code);
+            setPatronCode(code);
+            setPatron(code, data.patron.id, data.patron.full_name || data.patron.student_code);
             setActiveCount(data.total);
             setOverdueCount(data.overdue_count);
             showNotice("success", `Đã xác minh: ${data.patron.full_name || data.patron.student_code}`);
@@ -172,6 +173,54 @@ export default function BorrowPage() {
             }
             setFaceScanning(false);
           });
+      };
+
+      if (taskResult?.verified && patronCode.trim()) {
+        loadPatronBorrows(patronCode.trim());
+      } else if (Array.isArray(taskResult?.matches) || "best_match" in (taskResult || {})) {
+        const matchesList = Array.isArray(taskResult?.matches) ? (taskResult.matches as any[]) : [];
+        const bestMatch =
+          (taskResult as any)?.best_match ||
+          matchesList.find((m: any) => Number(m.score) >= 0.65);
+        if (!bestMatch) {
+          setError("Không nhận diện được khuôn mặt phù hợp. Vui lòng thử lại hoặc nhập MSSV.");
+          setFaceScanning(false);
+          return;
+        }
+        const matchedCode = String(bestMatch.student_code || bestMatch.email || "").trim();
+        if (!matchedCode) {
+          setError("Tài khoản nhận diện chưa có Mã số sinh viên để lập phiếu mượn.");
+          setFaceScanning(false);
+          return;
+        }
+        api.lookupPatron(matchedCode)
+          .then((lookup) => {
+            if (!lookup.exists || !lookup.patron) {
+              setError("Không tìm thấy độc giả trong hệ thống.");
+              setFaceScanning(false);
+              return;
+            }
+            if (lookup.is_expired) {
+              setError("Thẻ độc giả đã hết hạn. Vui lòng gia hạn thẻ.");
+              setFaceScanning(false);
+              return;
+            }
+            if (lookup.is_locked) {
+              setError("Thẻ độc giả đang bị khóa. Liên hệ quản trị viên.");
+              setFaceScanning(false);
+              return;
+            }
+            if (lookup.patron.status === "deleted") {
+              setError("Độc giả đã bị xóa. Không thể mượn sách.");
+              setFaceScanning(false);
+              return;
+            }
+            loadPatronBorrows(lookup.patron.student_code || matchedCode);
+          })
+          .catch((err: any) => {
+            setError(getErrorMessage(err) || "Không thể kiểm tra trạng thái thẻ độc giả");
+            setFaceScanning(false);
+          });
       } else {
         setError("Khuôn mặt không khớp với độc giả này");
         setFaceScanning(false);
@@ -183,7 +232,7 @@ export default function BorrowPage() {
   }, [sseState.status, sseState.result, sseState.error, patronCode, stopCamera, setPatron, showNotice]);
 
   const handleFaceVerify = useCallback(async () => {
-    if (!videoRef.current || !patronCode.trim()) return;
+    if (!videoRef.current) return;
     setFaceScanning(true);
     setError("");
 
@@ -203,16 +252,20 @@ export default function BorrowPage() {
       });
       const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
 
-      const lookupResult = await api.lookupPatron(patronCode.trim());
-      if (!lookupResult.exists || !lookupResult.patron) {
-        setError("Không tìm thấy độc giả"); setFaceScanning(false); return;
+      if (patronCode.trim()) {
+        const lookupResult = await api.lookupPatron(patronCode.trim());
+        if (!lookupResult.exists || !lookupResult.patron) {
+          setError("Không tìm thấy độc giả"); setFaceScanning(false); return;
+        }
+        if (lookupResult.is_expired) {
+          setError("Thẻ độc giả đã hết hạn"); setFaceScanning(false); return;
+        }
+        const verifyResult = await api.verifyFace(file, lookupResult.patron.id, true);
+        startSSE(verifyResult.job_id);
+      } else {
+        const identifyResult = await api.identifyFace(file, true);
+        startSSE(identifyResult.job_id);
       }
-      if (lookupResult.is_expired) {
-        setError("Thẻ độc giả đã hết hạn"); setFaceScanning(false); return;
-      }
-      const verifyResult = await api.verifyFace(file, lookupResult.patron.id, true);
-
-      startSSE(verifyResult.job_id);
     } catch (err) {
       setError(getErrorMessage(err) || "Lỗi xác minh khuôn mặt");
       setFaceScanning(false);
@@ -402,7 +455,7 @@ export default function BorrowPage() {
     }
   };
 
-  const faceVerifyDisabled = faceScanning || !patronCode.trim() || !!patronId;
+  const faceVerifyDisabled = faceScanning || !!patronId;
 
   // Date summaries for Step 3 — due date follows the configured max borrow days
   const borrowDateStr = useMemo(() => new Date().toLocaleDateString("vi-VN"), []);
