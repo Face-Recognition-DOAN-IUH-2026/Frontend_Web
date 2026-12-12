@@ -79,25 +79,59 @@ function getApiError(err: any): string {
 }
 
 const ACTION_CONFIG: Record<string, { label: string; color: string; icon: React.ReactNode; category: string }> = {
-  "assignment.created":                      { label: "Phân ca mới",        color: LIB_IUH_LEGACY_COLORS["#059669"], icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
-  "assignment.confirmed":                    { label: "Xác nhận ca",         color: LIB_IUH_COLORS.text, icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
-  "assignment.admin_confirmed":              { label: "Admin xác nhận",      color: LIB_IUH_COLORS.primary, icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
-  "assignment.cancelled":                    { label: "Hủy ca",              color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
-  "assignment.cancelled_by_config_delete":   { label: "Hủy (xóa ca/zone)",  color: LIB_IUH_LEGACY_COLORS["#D97706"], icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
-  "attendance.checked_in":                   { label: "Check-in",            color: LIB_IUH_LEGACY_COLORS["#059669"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
-  "attendance.checked_out":                  { label: "Check-out",           color: LIB_IUH_COLORS.text, icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
-  "attendance.auto_checkout":                { label: "Auto check-out",      color: LIB_IUH_LEGACY_COLORS["#D97706"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
-  "attendance.admin_fixed":                  { label: "Admin sửa điểm danh", color: LIB_IUH_COLORS.warning, icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
-  "attendance.removed_orphaned":             { label: "Xóa attendance mồ côi", color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />, category: "attendance" },
-  "zone.deactivated":                        { label: "Vô hiệu hóa zone",    color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <TuneIcon sx={assignmentIndIconFontSizeSx} />,         category: "config" },
-  "shift.deactivated":                       { label: "Vô hiệu hóa ca",      color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <ScheduleIcon sx={assignmentIndIconFontSizeSx} />,     category: "config" },
-  "template.deactivated":                    { label: "Vô hiệu hóa mẫu",     color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <EventIcon sx={assignmentIndIconFontSizeSx} />,        category: "config" },
+  // Phân ca
+  "assignment.created":                      { label: "Phân ca mới",              color: LIB_IUH_LEGACY_COLORS["#059669"], icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+  "assignment.force_created":                { label: "Ép phân ca mới",           color: LIB_IUH_LEGACY_COLORS["#D97706"], icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+  "assignment.updated":                      { label: "Cập nhật phân ca",         color: LIB_IUH_COLORS.text,              icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+  "assignment.force_updated":                { label: "Ép cập nhật phân ca",      color: LIB_IUH_LEGACY_COLORS["#D97706"], icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+  "assignment.moved":                        { label: "Di chuyển ca trực",        color: LIB_IUH_COLORS.text,              icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+  "assignment.confirmed":                    { label: "Xác nhận ca",              color: LIB_IUH_COLORS.text,              icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+  "assignment.admin_confirmed":              { label: "Admin xác nhận ca",        color: LIB_IUH_COLORS.primary,           icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+  "assignment.cancelled":                    { label: "Hủy ca",                   color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+  "assignment.bulk_cancelled":               { label: "Hủy ca hàng loạt",         color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+  "assignment.cancelled_by_config_delete":   { label: "Hủy (xóa ca/khu vực)",     color: LIB_IUH_LEGACY_COLORS["#D97706"], icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+  "auto_schedule.generated":                 { label: "Xếp lịch tự động",         color: LIB_IUH_LEGACY_COLORS["#059669"], icon: <AssignmentIndIcon sx={assignmentIndIconFontSizeSx} />, category: "assignment" },
+
+  // Điểm danh
+  "attendance.checked_in":                   { label: "Check-in",                 color: LIB_IUH_LEGACY_COLORS["#059669"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
+  "attendance.checked_out":                  { label: "Check-out",                color: LIB_IUH_COLORS.text,              icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
+  "attendance.auto_checkout":                { label: "Tự động check-out",        color: LIB_IUH_LEGACY_COLORS["#D97706"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
+  "attendance.admin_fixed":                  { label: "Admin sửa điểm danh",      color: LIB_IUH_COLORS.warning,           icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
+  "attendance.removed_orphaned":             { label: "Xóa điểm danh mồ côi",     color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
+  "attendance.manual_checkin_requested":     { label: "Yêu cầu chấm công tay",    color: LIB_IUH_LEGACY_COLORS["#D97706"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
+  "attendance.manual_checkin_approved":      { label: "Duyệt chấm công tay",      color: LIB_IUH_LEGACY_COLORS["#059669"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
+  "attendance.manual_checkin_rejected":      { label: "Từ chối chấm công tay",    color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
+  "attendance.check_in_unconfigured_geofence": { label: "Check-in (chưa cấu hình GPS)", color: LIB_IUH_LEGACY_COLORS["#D97706"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />, category: "attendance" },
+  "attendance.check_in_missing_location":    { label: "Check-in thiếu vị trí GPS", color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,  category: "attendance" },
+  "attendance.check_in_failed_geofence":     { label: "Check-in ngoài vùng GPS",  color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <FingerprintIcon sx={assignmentIndIconFontSizeSx} />,   category: "attendance" },
+
+  // Cấu hình
+  "geofence.created":                        { label: "Tạo vùng GPS",             color: LIB_IUH_LEGACY_COLORS["#059669"], icon: <TuneIcon sx={assignmentIndIconFontSizeSx} />,          category: "config" },
+  "geofence.updated":                        { label: "Cập nhật vùng GPS",        color: LIB_IUH_COLORS.text,              icon: <TuneIcon sx={assignmentIndIconFontSizeSx} />,          category: "config" },
+  "geofence.deleted":                        { label: "Xóa vùng GPS",             color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <TuneIcon sx={assignmentIndIconFontSizeSx} />,          category: "config" },
+  "zone.created":                            { label: "Tạo khu vực mới",          color: LIB_IUH_LEGACY_COLORS["#059669"], icon: <TuneIcon sx={assignmentIndIconFontSizeSx} />,          category: "config" },
+  "zone.updated":                            { label: "Cập nhật khu vực",         color: LIB_IUH_COLORS.text,              icon: <TuneIcon sx={assignmentIndIconFontSizeSx} />,          category: "config" },
+  "zone.deactivated":                        { label: "Vô hiệu hóa khu vực",      color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <TuneIcon sx={assignmentIndIconFontSizeSx} />,          category: "config" },
+  "shift.created":                           { label: "Tạo ca trực mới",          color: LIB_IUH_LEGACY_COLORS["#059669"], icon: <ScheduleIcon sx={assignmentIndIconFontSizeSx} />,      category: "config" },
+  "shift.updated":                           { label: "Cập nhật ca trực",         color: LIB_IUH_COLORS.text,              icon: <ScheduleIcon sx={assignmentIndIconFontSizeSx} />,      category: "config" },
+  "shift.deactivated":                       { label: "Vô hiệu hóa ca trực",      color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <ScheduleIcon sx={assignmentIndIconFontSizeSx} />,      category: "config" },
+  "template.created":                        { label: "Tạo mẫu lịch mới",         color: LIB_IUH_LEGACY_COLORS["#059669"], icon: <EventIcon sx={assignmentIndIconFontSizeSx} />,         category: "config" },
+  "template.updated":                        { label: "Cập nhật mẫu lịch",        color: LIB_IUH_COLORS.text,              icon: <EventIcon sx={assignmentIndIconFontSizeSx} />,         category: "config" },
+  "template.deactivated":                    { label: "Vô hiệu hóa mẫu lịch",     color: LIB_IUH_LEGACY_COLORS["#DC2626"], icon: <EventIcon sx={assignmentIndIconFontSizeSx} />,         category: "config" },
 };
 
+function inferCategory(action: string): string | undefined {
+  if (ACTION_CONFIG[action]?.category) return ACTION_CONFIG[action].category;
+  if (action.startsWith("assignment.") || action.startsWith("auto_schedule.")) return "assignment";
+  if (action.startsWith("attendance.")) return "attendance";
+  if (action.startsWith("geofence.") || action.startsWith("zone.") || action.startsWith("shift.") || action.startsWith("template.")) return "config";
+  return undefined;
+}
+
 const CATEGORY_ACTIONS: Record<string, string[]> = {
-  assignment: ["assignment.created", "assignment.confirmed", "assignment.admin_confirmed", "assignment.cancelled", "assignment.cancelled_by_config_delete"],
-  attendance: ["attendance.checked_in", "attendance.checked_out", "attendance.auto_checkout", "attendance.admin_fixed", "attendance.removed_orphaned"],
-  config: ["zone.deactivated", "shift.deactivated", "template.deactivated"],
+  assignment: Object.keys(ACTION_CONFIG).filter((k) => ACTION_CONFIG[k].category === "assignment"),
+  attendance: Object.keys(ACTION_CONFIG).filter((k) => ACTION_CONFIG[k].category === "attendance"),
+  config: Object.keys(ACTION_CONFIG).filter((k) => ACTION_CONFIG[k].category === "config"),
 };
 
 const CATEGORY_FILTERS = [
@@ -112,9 +146,17 @@ const METADATA_LABELS: Record<string, string> = {
   workDate: "Ngày làm", reason: "Lý do", note: "Ghi chú",
   status: "Trạng thái", previousStatus: "Trạng thái cũ", newStatus: "Trạng thái mới",
   oldStatus: "Trạng thái cũ", targetStaffName: "NV nhận",
-  distance: "Khoảng cách", required: "Yêu cầu", timestamp: "Thời gian",
+  distance: "Khoảng cách", distanceMeters: "Khoảng cách (m)", required: "Yêu cầu", timestamp: "Thời gian",
   auto: "Tự động", maxStaff: "Tối đa NV", minStaff: "Tối thiểu NV",
-  from: "Từ", to: "Đến", latitude: "Vĩ độ", longitude: "Kinh độ", radius: "Bán kính",
+  from: "Từ", to: "Đến", latitude: "Vĩ độ", longitude: "Kinh độ",
+  radius: "Bán kính", radiusMeters: "Bán kính (m)",
+  scheduleId: "Mã ca phân công", attendanceId: "Mã điểm danh",
+  checkInAt: "Giờ vào", checkOutAt: "Giờ ra", method: "Phương thức",
+  force: "Ép buộc", warnings: "Cảnh báo", changes: "Thay đổi",
+  isGlobal: "Cấu hình chung", source: "Nguồn",
+  proposed: "Số ca đề xuất", skipped: "Số ca bỏ qua",
+  notify: "Gửi thông báo", cancelledAssignments: "Số ca bị hủy",
+  adminId: "Quản trị viên", actorId: "Người thực hiện",
 };
 
 const SKIP_META_KEYS = new Set(["staffId", "targetStaffId", "shiftId", "zoneId"]);
@@ -132,8 +174,16 @@ function formatMetadata(metadata: Record<string, unknown> | null | undefined): {
 }
 
 const ENTITY_LABELS: Record<string, string> = {
-  staff_schedule: "Lịch làm việc", zone: "Khu vực",
-  shift: "Ca", template: "Mẫu lịch", attendance: "Điểm danh",
+  staff_schedule: "Lịch làm việc",
+  staff_attendance: "Điểm danh",
+  geofence_config: "Cấu hình GPS",
+  staff_shift: "Ca trực",
+  staff_schedule_template: "Mẫu lịch",
+  library_zone: "Khu vực",
+  zone: "Khu vực",
+  shift: "Ca trực",
+  template: "Mẫu lịch",
+  attendance: "Điểm danh",
 };
 
 function getDateKey(dateStr: string): string {
@@ -169,11 +219,12 @@ export default function AuditLogsPanel({ open, onClose }: Props) {
 
   const buildFilters = useCallback(() => {
     const f: any = { page, limit };
+    if (filterCategory !== "all") f.category = filterCategory;
     if (fromDate) f.fromDate = fromDate;
     if (toDate) f.toDate = toDate;
     if (search.trim()) f.search = search.trim();
     return f;
-  }, [page, limit, fromDate, toDate, search]);
+  }, [page, limit, filterCategory, fromDate, toDate, search]);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -221,7 +272,7 @@ export default function AuditLogsPanel({ open, onClose }: Props) {
   const groupedLogs = (() => {
     const filtered = filterCategory === "all"
       ? logs
-      : logs.filter((log) => ACTION_CONFIG[log.action]?.category === filterCategory);
+      : logs.filter((log) => inferCategory(log.action) === filterCategory);
     const map = new Map<string, any[]>();
     for (const log of filtered) {
       const dk = log.createdAt ? getDateKey(log.createdAt) : "unknown";

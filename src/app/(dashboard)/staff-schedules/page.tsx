@@ -22,6 +22,7 @@ import AutoAwesomeIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import SettingsIcon from "@mui/icons-material/SettingsOutlined";
 import ScheduleOutlined from "@mui/icons-material/ScheduleOutlined";
 import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
+import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 import { useAuth } from "@/lib/auth-context";
 import { usePermission } from "@/lib/permission-context";
 import { useScheduleData, formatDateRange, toDateInput } from "@/hooks/useScheduleData";
@@ -37,6 +38,9 @@ import AutoScheduleDialog from "@/app/(dashboard)/_components/staff-schedule/Aut
 import AuditLogsPanel from "@/app/(dashboard)/_components/staff-schedule/AuditLogsPanel";
 import GeofenceConfigPanel from "@/app/(dashboard)/_components/staff-schedule/GeofenceConfigPanel";
 import TemplateManagementPanel from "@/app/(dashboard)/_components/staff-schedule/TemplateManagementPanel";
+import ManualCheckInRequestsPanel from "@/app/(dashboard)/_components/staff-schedule/ManualCheckInRequestsPanel";
+import AdminFixAttendanceDialog from "@/app/(dashboard)/_components/staff-schedule/AdminFixAttendanceDialog";
+import type { StaffScheduleAssignment } from "@/interface/Ischedule";
 import DeleteWeekDialog from "@/app/(dashboard)/_components/staff-schedule/DeleteWeekDialog";
 import MyShiftPanel from "@/app/(dashboard)/_components/staff-schedule/MyShiftPanel";
 import CheckInMapModal from "@/app/(dashboard)/_components/staff-schedule/CheckInMapModal";
@@ -64,7 +68,8 @@ export default function StaffSchedulesPage() {
   const canCreate = isAdmin || can("schedules", "create");
   const canUpdate = isAdmin || can("schedules", "update");
   const canDelete = isAdmin || can("schedules", "delete");
-  const canManage = isAdmin || canCreate || canUpdate || canDelete;
+  const canApprove = isAdmin || can("schedules", "approve");
+  const canManage = isAdmin || canCreate || canUpdate || canDelete || canApprove;
 
   const [viewMode, setViewMode] = useState<"month" | "week">("month");
   const [month, setMonth] = useState(() => new Date());
@@ -89,6 +94,8 @@ export default function StaffSchedulesPage() {
   const [showCopyWeek, setShowCopyWeek] = useState(false);
   const [assignDialog, setAssignDialog] = useState<{ date: string; shiftId: string; shiftName: string } | null>(null);
   const [showAuditLogs, setShowAuditLogs] = useState(false);
+  const [showAttendancePanel, setShowAttendancePanel] = useState(false);
+  const [fixTarget, setFixTarget] = useState<StaffScheduleAssignment | null>(null);
   const [showGeofence, setShowGeofence] = useState(false);
   const [showTemplates, setShowTemplates] = useState(false);
   const [showDeleteWeek, setShowDeleteWeek] = useState(false);
@@ -173,6 +180,11 @@ export default function StaffSchedulesPage() {
             Ca trực
           </LibIuhButton>
         </>
+      )}
+      {(canApprove || canUpdate) && (
+        <LibIuhButton variant="outlined" startIcon={<FactCheckOutlinedIcon />} onClick={() => setShowAttendancePanel(true)}>
+          Chấm công
+        </LibIuhButton>
       )}
       {canUpdate && (
         <LibIuhButton variant="contained" color="warning" startIcon={<EditIcon />} onClick={() => setEditing(!editing)}>
@@ -325,6 +337,21 @@ export default function StaffSchedulesPage() {
       />
 
       <AuditLogsPanel open={showAuditLogs} onClose={() => setShowAuditLogs(false)} />
+      <ManualCheckInRequestsPanel
+        open={showAttendancePanel}
+        onClose={() => setShowAttendancePanel(false)}
+        assignments={assignments}
+        canApprove={canApprove}
+        canUpdate={canUpdate}
+        onChanged={loadData}
+        onFixAttendance={(assignment) => setFixTarget(assignment)}
+      />
+      <AdminFixAttendanceDialog
+        open={Boolean(fixTarget)}
+        assignment={fixTarget}
+        onClose={() => setFixTarget(null)}
+        onSaved={loadData}
+      />
       <GeofenceConfigPanel open={showGeofence} onClose={() => setShowGeofence(false)} zones={zones} onUpdated={loadData} />
       <TemplateManagementPanel open={showTemplates} onClose={() => setShowTemplates(false)} zones={zones} shifts={shifts} staff={staff} onUpdated={loadData} />
       <AutoScheduleDialog
