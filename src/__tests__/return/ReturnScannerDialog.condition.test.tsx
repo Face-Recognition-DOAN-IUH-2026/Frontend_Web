@@ -17,6 +17,13 @@ jest.mock('@/lib/api-client', () => ({
     listPendingPaymentOrders: jest.fn().mockResolvedValue([]),
     createPaymentOrder: jest.fn(),
     getPaymentOrderStatus: jest.fn().mockResolvedValue({ status: 'pending' }),
+    getMyOperatorPresence: jest.fn().mockResolvedValue({
+      inside: true,
+      is_expired: false,
+      last_entry_at: new Date().toISOString(),
+      max_entry_hours: 16,
+      message: 'Bạn đã xác nhận có mặt trong thư viện.',
+    }),
   },
   getErrorMessage: (error: Error) => error.message,
 }));
