@@ -1444,8 +1444,12 @@ class ApiClient {
     return response.data;
   }
 
-  async checkOutScheduleAssignment(id: string): Promise<any> {
-    const response = await this.client.post(`/api/schedules/assignments/${id}/check-out`);
+  async checkOutScheduleAssignment(id: string, options?: { method?: string; lat?: number; lng?: number }): Promise<any> {
+    const response = await this.client.post(`/api/schedules/assignments/${id}/check-out`, {
+      method: options?.method || "web",
+      lat: options?.lat,
+      lng: options?.lng,
+    });
     return response.data;
   }
 
