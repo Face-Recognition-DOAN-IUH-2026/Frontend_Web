@@ -10,7 +10,7 @@ import EditIcon from "@mui/icons-material/EditOutlined";
 import LibIuhSearchField from "@/shared/LibIuhSearchField";
 import LibIuhMoreActions from "@/shared/LibIuhMoreActions";
 import ScheduleCalendar from "@/app/(dashboard)/_components/staff-schedule/ScheduleCalendar";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import PrevIcon from "@mui/icons-material/ArrowBack";
 import NextIcon from "@mui/icons-material/ArrowForward";
 import TodayIcon from "@mui/icons-material/TodayOutlined";
@@ -102,6 +102,12 @@ export default function StaffSchedulesPage() {
   const [showCheckInMap, setShowCheckInMap] = useState(false);
   const [mapAssignmentId, setMapAssignmentId] = useState<string | null>(null);
   const [mapZoneName, setMapZoneName] = useState("");
+  const [myShiftRefreshKey, setMyShiftRefreshKey] = useState(0);
+
+  const refreshAll = useCallback(async () => {
+    await loadData();
+    setMyShiftRefreshKey((k) => k + 1);
+  }, [loadData]);
 
   const handleCellClick = (date: string, shiftId?: string) => {
     if (!shiftId) {
@@ -218,7 +224,7 @@ export default function StaffSchedulesPage() {
     <LibIuhStack spacing={3}>
       <LibIuhPageHeader
         title={monthTitle}
-        onRefresh={loadData}
+        onRefresh={refreshAll}
         actions={(
           <>
             <LibIuhIconButton aria-label="Tháng trước" onClick={() => moveMonth(-1)} size="small"><PrevIcon fontSize="small" /></LibIuhIconButton>
@@ -230,7 +236,7 @@ export default function StaffSchedulesPage() {
 <LibIuhPageBody>
 
       {mapAssignmentId && (
-        <CheckInMapModal open={showCheckInMap} onClose={() => setShowCheckInMap(false)} assignmentId={mapAssignmentId} zoneName={mapZoneName} onSuccess={loadData} />
+        <CheckInMapModal open={showCheckInMap} onClose={() => setShowCheckInMap(false)} assignmentId={mapAssignmentId} zoneName={mapZoneName} onSuccess={refreshAll} />
       )}
 
       <LibIuhStack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
@@ -291,7 +297,8 @@ export default function StaffSchedulesPage() {
       </LibIuhLoadingOverlay>
 
       <MyShiftPanel
-        onChanged={canManage ? loadData : undefined}
+        refreshKey={myShiftRefreshKey}
+        onChanged={loadData}
         onOpenMap={(item) => {
           setMapAssignmentId(item.id);
           setMapZoneName(item.shift?.name ?? item.zone?.zoneName ?? "Khu vực");
@@ -343,14 +350,14 @@ export default function StaffSchedulesPage() {
         assignments={assignments}
         canApprove={canApprove}
         canUpdate={canUpdate}
-        onChanged={loadData}
+        onChanged={refreshAll}
         onFixAttendance={(assignment) => setFixTarget(assignment)}
       />
       <AdminFixAttendanceDialog
         open={Boolean(fixTarget)}
         assignment={fixTarget}
         onClose={() => setFixTarget(null)}
-        onSaved={loadData}
+        onSaved={refreshAll}
       />
       <GeofenceConfigPanel open={showGeofence} onClose={() => setShowGeofence(false)} zones={zones} onUpdated={loadData} />
       <TemplateManagementPanel open={showTemplates} onClose={() => setShowTemplates(false)} zones={zones} shifts={shifts} staff={staff} onUpdated={loadData} />

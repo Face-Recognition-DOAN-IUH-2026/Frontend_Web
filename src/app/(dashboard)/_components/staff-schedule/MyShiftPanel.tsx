@@ -56,7 +56,7 @@ function readBrowserLocation(): Promise<GeolocationPosition | null> {
   });
 }
 
-export default function MyShiftPanel({ onChanged, onOpenMap }: MyShiftPanelProps) {
+export default function MyShiftPanel({ onChanged, onOpenMap, refreshKey = 0 }: MyShiftPanelProps) {
   const { toast } = useToast();
   const [items, setItems] = useState<StaffScheduleAssignment[]>([]);
   const [loading, setLoading] = useState(true);
@@ -100,7 +100,7 @@ export default function MyShiftPanel({ onChanged, onOpenMap }: MyShiftPanelProps
 
   useEffect(() => {
     load();
-  }, [load]);
+  }, [load, refreshKey]);
 
   const handleCheckIn = async (item: StaffScheduleAssignment) => {
     setActionId(`${item.id}:check-in`);

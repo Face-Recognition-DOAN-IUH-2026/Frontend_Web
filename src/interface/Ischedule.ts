@@ -318,6 +318,8 @@ export interface MyShiftPanelProps {
   onChanged?: () => void;
   /** Mở bản đồ xác nhận vị trí cho ca này. */
   onOpenMap?: (item: StaffScheduleAssignment) => void;
+  /** Tăng giá trị này từ trang cha để buộc panel tải lại ca trực hôm nay. */
+  refreshKey?: number;
 }
 
 export interface ScheduleCalendarProps {
