@@ -40,6 +40,43 @@ export interface StaffPatronSummary {
   current_status: string | null;
 }
 
+export type BorrowSlipEffectiveStatus = "active" | "returned" | "overdue";
+
+export interface BorrowSlipListItem {
+  id: string;
+  slip_code: string;
+  patron_id: string;
+  borrow_at: string;
+  due_at: string;
+  status: string;
+  effective_status: BorrowSlipEffectiveStatus;
+  created_by_email?: string | null;
+  total_items: number;
+  unreturned_count: number;
+  overdue_count: number;
+  note?: string | null;
+  created_at?: string;
+  updated_at?: string;
+  patron: StaffPatronSummary;
+}
+
+export interface BorrowSlipListResponse {
+  items: BorrowSlipListItem[];
+  total: number;
+  counts: {
+    all: number;
+    active: number;
+    returned: number;
+    overdue: number;
+  };
+}
+
+export interface BorrowSlipDetailResponse {
+  slip: Omit<BorrowSlipListItem, "patron">;
+  patron: StaffPatronSummary;
+  records: BorrowRecord[];
+}
+
 export interface StaffPatronActiveBorrowsResponse {
   patron: StaffPatronSummary;
   inside?: boolean;

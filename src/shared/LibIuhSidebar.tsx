@@ -115,6 +115,7 @@ const libraryItems = [
 
 const circulationItems = [
   { href: "/borrow", label: "Quản lý phiếu mượn", icon: BookPlusIcon },
+  { href: "/borrow-slips", label: "Danh sách phiếu mượn", icon: HistoryIcon },
   { href: "/return", label: "Quầy trả sách", icon: BookReturnIcon },
   { href: "/books", label: "Quản lý sách", icon: LibraryIcon },
 ];

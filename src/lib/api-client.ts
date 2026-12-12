@@ -988,6 +988,21 @@ class ApiClient {
     return response.data;
   }
 
+  async listBorrowSlips(params?: {
+    status?: "all" | "active" | "returned" | "overdue";
+    search?: string;
+    skip?: number;
+    limit?: number;
+  }): Promise<import("@/interface/Iborrow").BorrowSlipListResponse> {
+    const response = await this.client.get("/api/borrow/slips", { params });
+    return response.data;
+  }
+
+  async getBorrowSlipDetail(id: string): Promise<import("@/interface/Iborrow").BorrowSlipDetailResponse> {
+    const response = await this.client.get(`/api/borrow/slips/${encodeURIComponent(id)}`);
+    return response.data;
+  }
+
   async getActiveBorrowsByStudentCode(studentCode: string): Promise<StaffPatronActiveBorrowsResponse> {
     const response = await this.client.get<StaffPatronActiveBorrowsResponse>(
       `/api/borrow/patrons/${encodeURIComponent(studentCode)}/active`
