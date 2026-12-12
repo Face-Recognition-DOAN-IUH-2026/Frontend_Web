@@ -34,6 +34,7 @@ import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import api from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
+import { usePermission } from "@/lib/permission-context";
 import BookCard, { parseBookCard } from "@/app/(dashboard)/_components/BookCard";
 import LibraryHoursCard from "@/app/(dashboard)/_components/LibraryHoursCard";
 import { fadeInUp } from "@/lib/animations";
@@ -277,7 +278,9 @@ export default function AiAssistantPage() {
   const theme = useTheme();
   const router = useRouter();
   const { user } = useAuth();
+  const { can } = usePermission();
   const isAdmin = user?.role === "admin";
+  const canSendAi = isAdmin || can("ai_tools", "create");
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -372,6 +375,10 @@ export default function AiAssistantPage() {
   }, [messages]);
 
   const sendMessage = async (text?: string) => {
+    if (!canSendAi) {
+      setError("Bạn không có quyền gửi câu hỏi tới Trợ lý AI (ai_tools:create).");
+      return;
+    }
     const textToSend = (text || input).trim();
     if (!textToSend || loading) return;
 
