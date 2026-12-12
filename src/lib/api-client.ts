@@ -983,6 +983,17 @@ class ApiClient {
     return response.data;
   }
 
+  async getMyOperatorPresence(): Promise<{
+    inside: boolean;
+    is_expired: boolean;
+    last_entry_at: string | null;
+    max_entry_hours: number;
+    message: string;
+  }> {
+    const response = await this.client.get("/api/borrow/staff/my-presence");
+    return response.data;
+  }
+
   async getActiveBorrowers(): Promise<StaffActiveBorrowersResponse> {
     const response = await this.client.get<StaffActiveBorrowersResponse>("/api/borrow/active-borrowers");
     return response.data;
