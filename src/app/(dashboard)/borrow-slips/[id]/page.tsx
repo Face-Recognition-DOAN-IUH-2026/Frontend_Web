@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import type { BorrowSlipDetailResponse, BorrowSlipEffectiveStatus } from "@/interface/Iborrow";
 import api, { getErrorMessage } from "@/lib/api-client";
+import { usePermission } from "@/lib/permission-context";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
@@ -37,6 +38,8 @@ function formatVnd(value: number): string {
 
 export default function BorrowSlipDetailPage() {
   const params = useParams<{ id: string }>();
+  const { can, loading: permLoading } = usePermission();
+  const canReadBorrows = can("borrows", "read");
   const slipId = params?.id;
   const [detail, setDetail] = useState<BorrowSlipDetailResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -58,8 +61,20 @@ export default function BorrowSlipDetailPage() {
   }, [slipId]);
 
   useEffect(() => {
+    if (permLoading || !canReadBorrows) {
+      if (!permLoading) setLoading(false);
+      return;
+    }
     void loadDetail();
-  }, [loadDetail]);
+  }, [loadDetail, permLoading, canReadBorrows]);
+
+  if (!permLoading && !canReadBorrows) {
+    return (
+      <LibIuhPageErrorState
+        message="Bạn không có quyền xem chi tiết phiếu mượn (borrows:read)."
+      />
+    );
+  }
 
   if (loading) {
     return <LibIuhLoadingOverlay loading message="Đang tải chi tiết phiếu mượn..." />;

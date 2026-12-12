@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { BorrowSlipEffectiveStatus, BorrowSlipListItem, BorrowSlipListResponse } from "@/interface/Iborrow";
 import api, { getErrorMessage } from "@/lib/api-client";
+import { usePermission } from "@/lib/permission-context";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
@@ -49,6 +50,8 @@ function formatDate(value?: string | null): string {
 
 export default function BorrowSlipsPage() {
   const router = useRouter();
+  const { can, loading: permLoading } = usePermission();
+  const canReadBorrows = can("borrows", "read");
   const [statusTab, setStatusTab] = useState<SlipStatusTab>("all");
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -94,8 +97,12 @@ export default function BorrowSlipsPage() {
   }, [statusTab, debouncedSearch, page, rowsPerPage]);
 
   useEffect(() => {
+    if (permLoading || !canReadBorrows) {
+      if (!permLoading) setLoading(false);
+      return;
+    }
     void loadSlips();
-  }, [loadSlips]);
+  }, [loadSlips, permLoading, canReadBorrows]);
 
   const filterOptions = [
     { value: "all" as const, label: `Tất cả (${counts.all})` },
@@ -103,6 +110,16 @@ export default function BorrowSlipsPage() {
     { value: "returned" as const, label: `Đã trả (${counts.returned})` },
     { value: "overdue" as const, label: `Quá hạn (${counts.overdue})` },
   ];
+
+  if (!permLoading && !canReadBorrows) {
+    return (
+      <LibIuhEmptyState
+        icon={<ReceiptLongOutlinedIcon sx={{ fontSize: 56, opacity: 0.35 }} />}
+        title="Không có quyền xem phiếu mượn"
+        description="Bạn cần quyền xem mượn / trả sách (borrows:read) để truy cập màn hình này."
+      />
+    );
+  }
 
   return (
     <LibIuhStack spacing={3}>

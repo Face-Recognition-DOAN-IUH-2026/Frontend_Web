@@ -18,7 +18,7 @@ import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 
-import { ALL_RESOURCES, ALL_ACTIONS, ALL_ROUTES, RESOURCE_LABELS, ACTION_LABELS, CATEGORY_LABELS } from "@/interface";
+import { ALL_RESOURCES, ALL_ACTIONS, ALL_ROUTES, RESOURCE_LABELS, ACTION_LABELS, CATEGORY_LABELS, isActionSupported } from "@/interface";
 import { roleLabel } from "@/lib/utils";
 import { styled } from "@mui/material/styles";
 
@@ -160,17 +160,17 @@ export function EffectiveInspectorTab({
     return map;
   }, [effectivePermissionsPreview.allowedPages]);
 
-  // Count granted CRUD operations
+  // Count granted CRUD operations (only across actually supported actions)
   const crudStats = React.useMemo(() => {
     let granted = 0;
-    const total = ALL_RESOURCES.length * ALL_ACTIONS.length;
+    let total = 0;
     ALL_RESOURCES.forEach((res) => {
       const perms = effectivePermissionsPreview.crud?.[res];
-      if (perms) {
-        ALL_ACTIONS.forEach((act) => {
-          if (perms[act]) granted++;
-        });
-      }
+      ALL_ACTIONS.forEach((act) => {
+        if (!isActionSupported(res, act)) return;
+        total++;
+        if (perms?.[act]) granted++;
+      });
     });
     return { granted, total };
   }, [effectivePermissionsPreview.crud]);
@@ -250,7 +250,7 @@ export function EffectiveInspectorTab({
               {crudStats.granted}
             </LibIuhTypography>
             <LibIuhTypography variant="body2" color="text.secondary">
-              / {crudStats.total} tác vụ (6 thao tác x 7 phân hệ)
+              / {crudStats.total} tác vụ thực tế
             </LibIuhTypography>
           </LibIuhStack>
         </LibIuhPaperOutlinedPBorderRadius>
@@ -410,6 +410,15 @@ export function EffectiveInspectorTab({
                         </LibIuhTypography>
                       </LibIuhTableCell>
                       {ALL_ACTIONS.map((act) => {
+                        if (!isActionSupported(res, act)) {
+                          return (
+                            <LibIuhTableCell key={act} align="center" sx={tableCellPySx2}>
+                              <LibIuhTypography variant="caption" color="text.disabled" sx={{ userSelect: "none" }}>
+                                —
+                              </LibIuhTypography>
+                            </LibIuhTableCell>
+                          );
+                        }
                         const isGranted = Boolean(perms[act]);
                         return (
                           <LibIuhTableCell key={act} align="center" sx={tableCellPySx2}>

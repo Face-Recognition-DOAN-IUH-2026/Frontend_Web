@@ -39,6 +39,7 @@ import MenuBookIcon from "@mui/icons-material/MenuBookOutlined";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUserOutlined";
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import api from "@/lib/api-client";
+import { usePermission } from "@/lib/permission-context";
 import { slideInRight, successPop } from "@/lib/animations";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
@@ -188,6 +189,9 @@ function StatusChip({ status }: { status?: string }) {
 export default function StatsPage() {
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
+  const { can, loading: permLoading } = usePermission();
+  const canReadStats = can("stats", "read");
+  const canPrintStats = can("stats", "print");
   const [stats, setStats] = useState<StatsResponse | null>(null);
   const [todayLogs, setTodayLogs] = useState<AccessLogPublic[]>([]);
   const [activePatrons, setActivePatrons] = useState<ActivePatron[]>([]);
@@ -208,6 +212,10 @@ export default function StatsPage() {
   }, []);
 
   useEffect(() => {
+    if (permLoading || !canReadStats) {
+      if (!permLoading) setLoading(false);
+      return;
+    }
     (async () => {
       try {
         const today = toDateStr(new Date());
@@ -289,7 +297,7 @@ export default function StatsPage() {
       (connected) => setRealtimeState(connected ? "connected" : "disconnected"),
     );
     return cleanup;
-  }, [refreshActivePatrons]);
+  }, [refreshActivePatrons, permLoading, canReadStats]);
 
   const todayLabel = useMemo(() => new Date().toLocaleDateString("vi-VN", {
     weekday: "long",
@@ -395,6 +403,16 @@ export default function StatsPage() {
     URL.revokeObjectURL(url);
   };
 
+  if (!permLoading && !canReadStats) {
+    return (
+      <LibIuhEmptyState
+        icon={<AlertIcon sx={{ fontSize: 56, color: "warning.main" }} />}
+        title="Không có quyền xem thống kê"
+        description="Bạn cần quyền xem báo cáo thống kê (stats:read) để truy cập màn hình này."
+      />
+    );
+  }
+
   return (
     <LibIuhLoadingOverlay loading={loading} message="Đang tải thống kê vận hành...">
       {!stats ? (
@@ -416,14 +434,16 @@ export default function StatsPage() {
                   icon={<RadioIcon sx={radioIconFontSizeSx} />}
                   label={realtimeLabel}
                 />
-                <LibIuhButton
-                  variant="outlined"
-                  size="small"
-                  startIcon={<FileDownloadOutlinedIcon />}
-                  onClick={handleExportCsv}
-                >
-                  Xuất CSV
-                </LibIuhButton>
+                {canPrintStats ? (
+                  <LibIuhButton
+                    variant="outlined"
+                    size="small"
+                    startIcon={<FileDownloadOutlinedIcon />}
+                    onClick={handleExportCsv}
+                  >
+                    Xuất CSV
+                  </LibIuhButton>
+                ) : null}
               </LibIuhWrappingStack>
             }
           />

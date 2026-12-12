@@ -29,7 +29,7 @@ import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
 import UnfoldLessIcon from "@mui/icons-material/UnfoldLess";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
-import { ALL_RESOURCES, RESOURCE_LABELS, CATEGORY_LABELS, type ALL_ROUTES } from "@/interface";
+import { ALL_RESOURCES, RESOURCE_LABELS, CATEGORY_LABELS, isActionSupported, type ALL_ROUTES } from "@/interface";
 import { styled } from "@mui/material/styles";
 
 const autoAwesomeOutlinedIconColorFontSizeSx = { color: LIB_IUH_LEGACY_COLORS["#059669"], fontSize: 20 } as const;
@@ -733,74 +733,110 @@ export function RolePermissionsTab({
 
                       {/* Read */}
                       <LibIuhTableCell align="center" sx={tableCellPySx2}>
-                        <LibIuhCheckbox
-                          size="small"
-                          checked={isAdmin ? true : Boolean(crudPerms.read)}
-                          disabled={isAdmin}
-                          onChange={() => handleToggleCrudForRole(res, "read")}
-                          color="primary"
-                        />
+                        {isActionSupported(res, "read") ? (
+                          <LibIuhCheckbox
+                            size="small"
+                            checked={isAdmin ? true : Boolean(crudPerms.read)}
+                            disabled={isAdmin}
+                            onChange={() => handleToggleCrudForRole(res, "read")}
+                            color="primary"
+                          />
+                        ) : (
+                          <LibIuhTooltip title="Phân hệ này không hỗ trợ thao tác này" arrow placement="top">
+                            <LibIuhTypography variant="caption" color="text.disabled" sx={{ userSelect: "none" }}>—</LibIuhTypography>
+                          </LibIuhTooltip>
+                        )}
                       </LibIuhTableCell>
 
                       {/* Create */}
                       <LibIuhTableCell align="center" sx={tableCellPySx2}>
-                        <LibIuhCheckbox
-                          size="small"
-                          checked={isAdmin ? true : Boolean(crudPerms.create)}
-                          disabled={isAdmin}
-                          onChange={() => handleToggleCrudForRole(res, "create")}
-                          color="success"
-                        />
+                        {isActionSupported(res, "create") ? (
+                          <LibIuhCheckbox
+                            size="small"
+                            checked={isAdmin ? true : Boolean(crudPerms.create)}
+                            disabled={isAdmin}
+                            onChange={() => handleToggleCrudForRole(res, "create")}
+                            color="success"
+                          />
+                        ) : (
+                          <LibIuhTooltip title="Phân hệ này không hỗ trợ thao tác này" arrow placement="top">
+                            <LibIuhTypography variant="caption" color="text.disabled" sx={{ userSelect: "none" }}>—</LibIuhTypography>
+                          </LibIuhTooltip>
+                        )}
                       </LibIuhTableCell>
 
                       {/* Update */}
                       <LibIuhTableCell align="center" sx={tableCellPySx2}>
-                        <LibIuhCheckbox
-                          size="small"
-                          checked={isAdmin ? true : Boolean(crudPerms.update)}
-                          disabled={isAdmin}
-                          onChange={() => handleToggleCrudForRole(res, "update")}
-                          color="warning"
-                        />
+                        {isActionSupported(res, "update") ? (
+                          <LibIuhCheckbox
+                            size="small"
+                            checked={isAdmin ? true : Boolean(crudPerms.update)}
+                            disabled={isAdmin}
+                            onChange={() => handleToggleCrudForRole(res, "update")}
+                            color="warning"
+                          />
+                        ) : (
+                          <LibIuhTooltip title="Phân hệ này không hỗ trợ thao tác này" arrow placement="top">
+                            <LibIuhTypography variant="caption" color="text.disabled" sx={{ userSelect: "none" }}>—</LibIuhTypography>
+                          </LibIuhTooltip>
+                        )}
                       </LibIuhTableCell>
 
                       {/* Approve (Duyệt) */}
                       <LibIuhTableCell align="center" sx={tableCellPySx2}>
-                        <LibIuhCheckbox
-                          size="small"
-                          checked={isAdmin ? true : Boolean(crudPerms.approve)}
-                          disabled={isAdmin}
-                          onChange={() => handleToggleCrudForRole(res, "approve")}
-                          sx={{
-                            color: alpha(LIB_IUH_LEGACY_COLORS["#7C3AED"], 0.4),
-                            "&.Mui-checked": { color: LIB_IUH_LEGACY_COLORS["#7C3AED"] },
-                          }}
-                        />
+                        {isActionSupported(res, "approve") ? (
+                          <LibIuhCheckbox
+                            size="small"
+                            checked={isAdmin ? true : Boolean(crudPerms.approve)}
+                            disabled={isAdmin}
+                            onChange={() => handleToggleCrudForRole(res, "approve")}
+                            sx={{
+                              color: alpha(LIB_IUH_LEGACY_COLORS["#7C3AED"], 0.4),
+                              "&.Mui-checked": { color: LIB_IUH_LEGACY_COLORS["#7C3AED"] },
+                            }}
+                          />
+                        ) : (
+                          <LibIuhTooltip title="Phân hệ này không hỗ trợ thao tác này" arrow placement="top">
+                            <LibIuhTypography variant="caption" color="text.disabled" sx={{ userSelect: "none" }}>—</LibIuhTypography>
+                          </LibIuhTooltip>
+                        )}
                       </LibIuhTableCell>
 
                       {/* Print (In ấn) */}
                       <LibIuhTableCell align="center" sx={tableCellPySx2}>
-                        <LibIuhCheckbox
-                          size="small"
-                          checked={isAdmin ? true : Boolean(crudPerms.print)}
-                          disabled={isAdmin}
-                          onChange={() => handleToggleCrudForRole(res, "print")}
-                          sx={{
-                            color: alpha(LIB_IUH_LEGACY_COLORS["#0284C7"], 0.4),
-                            "&.Mui-checked": { color: LIB_IUH_LEGACY_COLORS["#0284C7"] },
-                          }}
-                        />
+                        {isActionSupported(res, "print") ? (
+                          <LibIuhCheckbox
+                            size="small"
+                            checked={isAdmin ? true : Boolean(crudPerms.print)}
+                            disabled={isAdmin}
+                            onChange={() => handleToggleCrudForRole(res, "print")}
+                            sx={{
+                              color: alpha(LIB_IUH_LEGACY_COLORS["#0284C7"], 0.4),
+                              "&.Mui-checked": { color: LIB_IUH_LEGACY_COLORS["#0284C7"] },
+                            }}
+                          />
+                        ) : (
+                          <LibIuhTooltip title="Phân hệ này không hỗ trợ thao tác này" arrow placement="top">
+                            <LibIuhTypography variant="caption" color="text.disabled" sx={{ userSelect: "none" }}>—</LibIuhTypography>
+                          </LibIuhTooltip>
+                        )}
                       </LibIuhTableCell>
 
                       {/* Delete */}
                       <LibIuhTableCell align="center" sx={tableCellPySx2}>
-                        <LibIuhCheckbox
-                          size="small"
-                          checked={isAdmin ? true : Boolean(crudPerms.delete)}
-                          disabled={isAdmin}
-                          onChange={() => handleToggleCrudForRole(res, "delete")}
-                          color="error"
-                        />
+                        {isActionSupported(res, "delete") ? (
+                          <LibIuhCheckbox
+                            size="small"
+                            checked={isAdmin ? true : Boolean(crudPerms.delete)}
+                            disabled={isAdmin}
+                            onChange={() => handleToggleCrudForRole(res, "delete")}
+                            color="error"
+                          />
+                        ) : (
+                          <LibIuhTooltip title="Phân hệ này không hỗ trợ thao tác này" arrow placement="top">
+                            <LibIuhTypography variant="caption" color="text.disabled" sx={{ userSelect: "none" }}>—</LibIuhTypography>
+                          </LibIuhTooltip>
+                        )}
                       </LibIuhTableCell>
 
                       {/* Quick Presets */}

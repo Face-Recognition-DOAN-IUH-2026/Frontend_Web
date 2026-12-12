@@ -24,7 +24,7 @@ import UnfoldMoreIcon from "@mui/icons-material/UnfoldMore";
 import UnfoldLessIcon from "@mui/icons-material/UnfoldLess";
 import { RESOURCE_RELATED_ROUTES } from "./RolePermissionsTab";
 
-import { ALL_RESOURCES, ALL_ACTIONS, ALL_ROUTES, RESOURCE_LABELS, ACTION_LABELS, CATEGORY_LABELS } from "@/interface";
+import { ALL_RESOURCES, ALL_ACTIONS, ALL_ROUTES, RESOURCE_LABELS, ACTION_LABELS, CATEGORY_LABELS, RESOURCE_SUPPORTED_ACTIONS, isActionSupported } from "@/interface";
 import { roleLabel } from "@/lib/utils";
 import { styled } from "@mui/material/styles";
 
@@ -412,7 +412,7 @@ export function UserOverridesTab({
                               size="small"
                               variant="text"
                               onClick={() => {
-                                ALL_ACTIONS.forEach((a) => handleSetUserCrudState(res, a, "grant"));
+                                (RESOURCE_SUPPORTED_ACTIONS[res] || []).forEach((a) => handleSetUserCrudState(res, a, "grant"));
                               }}
                               sx={{
                                 fontSize: "0.65rem",
@@ -427,7 +427,7 @@ export function UserOverridesTab({
                                 "&:hover": { bgcolor: alpha(LIB_IUH_LEGACY_COLORS["#059669"], 0.16) },
                               }}
                             >
-                              + Cấp đủ 6 quyền
+                              + Cấp đủ ({(RESOURCE_SUPPORTED_ACTIONS[res] || []).length} quyền)
                             </LibIuhButton>
                             <LibIuhButton
                               size="small"
@@ -452,6 +452,17 @@ export function UserOverridesTab({
                           </LibIuhStack>
                         </LibIuhTableCell>
                       {ALL_ACTIONS.map((act) => {
+                        if (!isActionSupported(res, act)) {
+                          return (
+                            <LibIuhTableCell key={act} align="center" sx={tableCellPySx2}>
+                              <LibIuhTooltip title="Phân hệ này không hỗ trợ thao tác này" arrow placement="top">
+                                <LibIuhTypography variant="caption" color="text.disabled" sx={{ userSelect: "none" }}>
+                                  —
+                                </LibIuhTypography>
+                              </LibIuhTooltip>
+                            </LibIuhTableCell>
+                          );
+                        }
                         const isGranted = userOverride.grantedCrud?.[res]?.[act] === true;
                         const isRevoked = userOverride.revokedCrud?.[res]?.[act] === true;
                         const currentVal: "inherit" | "grant" | "revoke" = isGranted

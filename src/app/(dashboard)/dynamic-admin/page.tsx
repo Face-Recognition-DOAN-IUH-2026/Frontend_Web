@@ -22,7 +22,7 @@ import CodeOutlinedIcon from "@mui/icons-material/CodeOutlined";
 import { useAuth } from "@/lib/auth-context";
 import { usePermission } from "@/lib/permission-context";
 import api, { getErrorMessage } from "@/lib/api-client";
-import { ALL_RESOURCES, ALL_ACTIONS, ALL_ROUTES } from "@/interface";
+import { ALL_RESOURCES, ALL_ACTIONS, ALL_ROUTES, isActionSupported } from "@/interface";
 
 import {
   RolePermissionsTab,
@@ -355,7 +355,14 @@ export default function DynamicAdminPage() {
       const current = prev[selectedRole] || activeRoleConfig;
       const newPerms =
         preset === "full"
-          ? { create: true, read: true, update: true, delete: true, approve: true, print: true }
+          ? {
+              create: isActionSupported(resource, "create"),
+              read: isActionSupported(resource, "read"),
+              update: isActionSupported(resource, "update"),
+              delete: isActionSupported(resource, "delete"),
+              approve: isActionSupported(resource, "approve"),
+              print: isActionSupported(resource, "print"),
+            }
           : { create: false, read: true, update: false, delete: false, approve: false, print: false };
       return {
         ...prev,
