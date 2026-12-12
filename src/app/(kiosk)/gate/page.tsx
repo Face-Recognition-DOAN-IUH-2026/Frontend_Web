@@ -163,6 +163,8 @@ const textFieldAppearanceSx = {
     bgcolor: "background.paper",
     minHeight: 48,
     "&:hover fieldset": { borderColor: "primary.main" },
+    "& input": { outline: "none" },
+    "& input:focus, & input:focus-visible": { outline: "none", boxShadow: "none" },
   },
 } as const;
 const stackAlignItemsPySx = { alignItems: "center", py: 1 } as const;
@@ -1207,6 +1209,7 @@ export default function GatePage() {
 
                     <LibIuhButton
                       variant="contained"
+                      color="primary"
                       onClick={() => handleLookup(mssvInput)}
                       disabled={loading || !mssvInput.trim()}
                       fullWidth
@@ -1214,14 +1217,9 @@ export default function GatePage() {
                         mt: 1.5,
                         minHeight: 46,
                         fontSize: "0.95rem",
-                        background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`,
                         borderRadius: 2,
                         fontWeight: 700,
                         textTransform: "none",
-                        boxShadow: "0 4px 14px rgba(48, 79, 254,0.3)",
-                        "&:hover": {
-                          background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primaryDark} 0%, ${LIB_IUH_LEGACY_COLORS["#500000"]} 100%)`,
-                        },
                       }}
                     >
                       Xác thực thủ công
@@ -1296,12 +1294,13 @@ export default function GatePage() {
                         sx={{
                           minHeight: 46,
                           fontSize: "0.95rem",
-                          background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#10B981"]} 0%, ${LIB_IUH_LEGACY_COLORS["#059669"]} 100%)`,
+                          bgcolor: LIB_IUH_LEGACY_COLORS["#059669"],
+                          color: "common.white",
                           borderRadius: 2,
                           fontWeight: 700,
                           textTransform: "none",
                           "&:hover": {
-                            background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#34D399"]} 0%, ${LIB_IUH_LEGACY_COLORS["#10B981"]} 100%)`,
+                            bgcolor: LIB_IUH_LEGACY_COLORS["#047857"],
                           },
                         }}
                       >
@@ -1378,20 +1377,16 @@ export default function GatePage() {
 
                   <LibIuhButton
                     variant="contained"
+                    color="primary"
                     startIcon={<RestartAltOutlinedIcon />}
                     onClick={reset}
                     fullWidth
                     sx={{
                       minHeight: 46,
                       fontSize: "0.95rem",
-                      background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`,
                       borderRadius: 2,
                       fontWeight: 700,
                       textTransform: "none",
-                      boxShadow: "0 4px 14px rgba(48, 79, 254,0.3)",
-                      "&:hover": {
-                        background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primaryDark} 0%, ${LIB_IUH_LEGACY_COLORS["#500000"]} 100%)`,
-                      },
                     }}
                   >
                     Thử lại
@@ -1442,7 +1437,6 @@ export default function GatePage() {
                     fullWidth
                     sx={{
                       minHeight: 46,
-                      background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_COLORS.primaryDark} 100%)`,
                       borderRadius: 2,
                       fontWeight: 700,
                       textTransform: "none",
