@@ -71,6 +71,7 @@ export default function ReturnPage() {
   const [filter, setFilter] = useState<BorrowerFilter>("all");
   const [loadingBorrowers, setLoadingBorrowers] = useState(true);
   const [loadingDetail, setLoadingDetail] = useState(false);
+  const [detailError, setDetailError] = useState<string | null>(null);
   const [returningId, setReturningId] = useState<string | null>(null);
   const [confirmRecord, setConfirmRecord] = useState<BorrowRecord | null>(null);
   const [condition, setCondition] = useState("");
@@ -123,13 +124,16 @@ export default function ReturnPage() {
 
   const loadPatronDetail = useCallback(async (studentCode: string) => {
     setLoadingDetail(true);
+    setDetailError(null);
     setError("");
     try {
       const data = await api.getActiveBorrowsByStudentCode(studentCode);
       setDetail(data);
     } catch (err: any) {
+      const msg = getErrorMessage(err) || "Không thể tải sách đang mượn của độc giả";
       setDetail(null);
-      setError(getErrorMessage(err) || "Không thể tải sách đang mượn của độc giả");
+      setDetailError(msg);
+      setError(msg);
     } finally {
       setLoadingDetail(false);
     }
@@ -186,6 +190,7 @@ export default function ReturnPage() {
       loadPatronDetail(selectedStudentCode);
     } else {
       setDetail(null);
+      setDetailError(null);
     }
   }, [selectedStudentCode, loadPatronDetail]);
 
@@ -503,6 +508,7 @@ export default function ReturnPage() {
               <ReturnActiveBorrows
                 selectedBorrower={selectedBorrower}
                 detail={detail}
+                detailError={detailError}
                 loadingDetail={loadingDetail}
                 returningId={returningId}
                 onConfirmReturn={(record) => {

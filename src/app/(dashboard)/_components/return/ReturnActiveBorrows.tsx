@@ -4,10 +4,11 @@
 
 import type { ReturnActiveBorrowsProps } from "@/interface/Ireturn";
 import type { BorrowRecord, StaffActiveBorrowerSummary, StaffPatronActiveBorrowsResponse } from "@/interface/Iborrow";
-import { LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhPaper, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhStartAlignedStack, LibIuhCompactChip, LibIuhBoldChip } from "@/shared/primitives";
+import { LibIuhAlert, LibIuhAvatar, LibIuhBox, LibIuhButton, LibIuhPaper, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhStartAlignedStack, LibIuhCompactChip, LibIuhBoldChip } from "@/shared/primitives";
 import BookIcon from "@mui/icons-material/MenuBookOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import UsersIcon from "@mui/icons-material/GroupsOutlined";
+import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
@@ -58,6 +59,7 @@ function dueChip(record: BorrowRecord) {
 export default function ReturnActiveBorrows({
   selectedBorrower,
   detail,
+  detailError,
   loadingDetail,
   returningId,
   onConfirmReturn,
@@ -84,7 +86,13 @@ export default function ReturnActiveBorrows({
     >
       {loadingDetail ? (
         <LibIuhLoadingOverlay loading message="Đang tải danh sách sách..." />
-      ) : !detail || detail.records.length === 0 ? (
+      ) : detailError || !detail ? (
+        <LibIuhEmptyState
+          icon={<WarningAmberIcon sx={{ fontSize: 56, color: "warning.main" }} />}
+          title="Không thể tải danh sách sách đang mượn"
+          description={detailError || "Đã xảy ra lỗi khi tải thông tin mượn sách của độc giả."}
+        />
+      ) : detail.records.length === 0 ? (
         <LibIuhEmptyState
           icon={<CheckCircleIcon sx={checkCircleIconFontSizeColorSx} />}
           title="Độc giả đã trả hết sách"
@@ -92,6 +100,11 @@ export default function ReturnActiveBorrows({
         />
       ) : (
         <LibIuhStack spacing={1.5}>
+          {detail.inside === false ? (
+            <LibIuhAlert severity="warning">
+              Độc giả hiện chưa quét vào cổng thư viện.
+            </LibIuhAlert>
+          ) : null}
           {detail.records.map((record) => (
             <LibIuhPaper
               key={record.id}
