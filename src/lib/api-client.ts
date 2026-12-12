@@ -1516,9 +1516,18 @@ class ApiClient {
     return response.data;
   }
 
-  async approveManualCheckIn(attendanceId: string, checkInAt?: string): Promise<any> {
-    const body: Record<string, string> = {};
-    if (checkInAt) body.checkInAt = checkInAt;
+  async approveManualCheckIn(
+    attendanceId: string,
+    checkInAtOrOptions?: string | { checkInAt?: string; lat?: number; lng?: number },
+  ): Promise<any> {
+    const body: Record<string, string | number> = {};
+    if (typeof checkInAtOrOptions === "string") {
+      if (checkInAtOrOptions) body.checkInAt = checkInAtOrOptions;
+    } else if (checkInAtOrOptions) {
+      if (checkInAtOrOptions.checkInAt) body.checkInAt = checkInAtOrOptions.checkInAt;
+      if (checkInAtOrOptions.lat !== undefined) body.lat = checkInAtOrOptions.lat;
+      if (checkInAtOrOptions.lng !== undefined) body.lng = checkInAtOrOptions.lng;
+    }
     const response = await this.client.put(`/api/schedules/attendance/${attendanceId}/approve-manual`, body);
     return response.data;
   }
