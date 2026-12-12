@@ -194,13 +194,17 @@ export default function ReturnConfirmDialog({
               color="success"
               onClick={() => {
                 if (!canUpdateBorrow) return;
-                onConfirm({
-                  isPaidImmediately,
-                  paymentMethod,
-                  isProxyReturn: isPatronOutside && isProxyReturn,
-                  proxyReturnerInfo: isPatronOutside && isProxyReturn ? proxyReturnerInfo.trim() : undefined,
-                  patronOutside: isPatronOutside,
-                });
+                onConfirm(
+                  isPatronOutside
+                    ? {
+                        isPaidImmediately,
+                        paymentMethod,
+                        isProxyReturn,
+                        proxyReturnerInfo: isProxyReturn ? proxyReturnerInfo.trim() : undefined,
+                        patronOutside: true,
+                      }
+                    : { isPaidImmediately, paymentMethod }
+                );
               }}
               disabled={loading || !canUpdateBorrow}
             >
