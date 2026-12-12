@@ -45,6 +45,39 @@ function getRecordStatusMeta(record: BorrowRecord): { label: string; color: "suc
   return { label: "Đang mượn", color: "warning" };
 }
 
+function renderReturnNoteChip(note?: string | null) {
+  if (!note) return null;
+  const trimmed = note.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("[TRẢ HỘ")) {
+    return (
+      <LibIuhChip
+        size="small"
+        color="warning"
+        variant="outlined"
+        label={trimmed}
+        sx={{ mt: 0.5, height: "auto", "& .MuiChip-label": { whiteSpace: "normal", py: 0.25 }, fontSize: "0.7rem", fontWeight: 600 }}
+      />
+    );
+  }
+  if (trimmed.startsWith("[TRẢ NGOÀI CỔNG]")) {
+    return (
+      <LibIuhChip
+        size="small"
+        color="info"
+        variant="outlined"
+        label={trimmed}
+        sx={{ mt: 0.5, height: "auto", "& .MuiChip-label": { whiteSpace: "normal", py: 0.25 }, fontSize: "0.7rem", fontWeight: 600 }}
+      />
+    );
+  }
+  return (
+    <LibIuhTypography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+      Ghi chú: {trimmed}
+    </LibIuhTypography>
+  );
+}
+
 /**
  * Component hiển thị danh sách sách trong một phiếu mượn.
  * - Khi chỉ có 1 bản ghi (layout single-row): hiển thị dạng card hàng ngang gọn gàng.
@@ -116,6 +149,7 @@ export default function BorrowSlipItemsList({ items }: BorrowSlipItemsListProps)
               </LibIuhTypography>
             ) : null}
           </LibIuhStack>
+          {renderReturnNoteChip(record.note)}
         </LibIuhBox>
 
         <LibIuhChip size="small" label={statusMeta.label} color={statusMeta.color} sx={{ fontWeight: 700, flexShrink: 0 }} />
@@ -162,6 +196,7 @@ export default function BorrowSlipItemsList({ items }: BorrowSlipItemsListProps)
                       <LibIuhTypography variant="caption" color="text.secondary" sx={{ display: "block", fontFamily: "JetBrains Mono, monospace" }}>
                         {record.copy?.barcode || record.book?.isbn || "—"}
                       </LibIuhTypography>
+                      {renderReturnNoteChip(record.note)}
                     </LibIuhBox>
                   </LibIuhStack>
                 </LibIuhTableCell>
