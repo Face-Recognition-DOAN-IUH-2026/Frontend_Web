@@ -135,7 +135,12 @@ export default function MyShiftPanel({ onChanged, onOpenMap }: MyShiftPanelProps
   const handleCheckOut = async (item: StaffScheduleAssignment) => {
     setActionId(`${item.id}:check-out`);
     try {
-      await api.checkOutScheduleAssignment(item.id);
+      const position = await readBrowserLocation();
+      await api.checkOutScheduleAssignment(item.id, {
+        method: "web",
+        lat: position?.coords.latitude,
+        lng: position?.coords.longitude,
+      });
       toast.success("Check-out thành công");
       await load();
       onChanged?.();
