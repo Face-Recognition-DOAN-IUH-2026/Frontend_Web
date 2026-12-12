@@ -18,6 +18,7 @@ import { usePermission } from "@/lib/permission-context";
 import { useToast } from "@/lib/toast-context";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhOverdueGuideModal from "@/shared/LibIuhOverdueGuideModal";
+import OperatorPresenceGate from "@/app/(dashboard)/_components/OperatorPresenceGate";
 import type { PaymentOrderResponse, PendingPaymentOrder, ReconcilePaymentOrder } from "@/interface/Iborrow";
 
 import {
@@ -421,6 +422,7 @@ export default function ReturnPage() {
         actions={headerActions}
       />
 <LibIuhPageBody>
+<OperatorPresenceGate>
 
       <ReturnMetricsBar totals={totals} />
 
@@ -613,6 +615,7 @@ export default function ReturnPage() {
         onClose={() => setOverdueGuideOpen(false)}
       />
 
+</OperatorPresenceGate>
     </LibIuhPageBody>
 </LibIuhStack>
   );

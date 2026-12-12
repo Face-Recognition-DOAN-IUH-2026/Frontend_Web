@@ -15,6 +15,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBackOutlined";
 import BorrowScannerDialog from "@/app/(dashboard)/_components/BorrowScannerDialog";
 import BorrowIPCameraDialog from "@/app/(dashboard)/_components/BorrowIPCameraDialog";
 import LibIuhOverdueGuideModal from "@/shared/LibIuhOverdueGuideModal";
+import OperatorPresenceGate from "@/app/(dashboard)/_components/OperatorPresenceGate";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useTaskSSE } from "@/lib/hooks/useTaskSSE";
 import { useToast } from "@/lib/toast-context";
@@ -507,6 +508,7 @@ export default function BorrowPage() {
         />
       </LibIuhBox>
 <LibIuhPageBody>
+<OperatorPresenceGate>
 
       {/* 3-Step Wizard Navigation */}
       <LibIuhBox sx={boxPxSx}>
@@ -721,6 +723,7 @@ export default function BorrowPage() {
         open={overdueGuideOpen}
         onClose={() => setOverdueGuideOpen(false)}
       />
+</OperatorPresenceGate>
     </LibIuhPageBody>
 </LibIuhStack>
   );
