@@ -10,12 +10,12 @@ test.describe("Borrow Flow", () => {
   });
 
   test("WEB-16: Navigate to borrow page", async ({ page }) => {
-    await page.goto("/borrow");
+    await page.goto("/borrow/new");
     await page.waitForTimeout(1000);
   });
 
   test("WEB-17: Borrow success shows confirmation", async ({ page }) => {
-    await page.goto("/borrow");
+    await page.goto("/borrow/new");
     await page.waitForTimeout(500);
 
     const barcodeInput = page.locator('input[placeholder*="barcode"], input[placeholder*="mã vạch"]');
@@ -40,12 +40,12 @@ test.describe("Borrow Flow", () => {
       }
     );
 
-    await page.goto("/borrow");
+    await page.goto("/borrow/new");
     await page.waitForTimeout(1000);
   });
 
   test("WEB-19: Borrow shows book info after scan", async ({ page }) => {
-    await page.goto("/borrow");
+    await page.goto("/borrow/new");
     await page.waitForTimeout(500);
   });
 });

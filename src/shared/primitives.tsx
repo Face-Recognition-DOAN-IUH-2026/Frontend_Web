@@ -2,11 +2,14 @@
 import { createContext, forwardRef, useContext } from "react";
 import type { TableBodyProps, TableCellProps, TableHeadProps } from "@mui/material";
 import { libIuhTableContent } from "./table-content";
+import LibIuhTypography from "./LibIuhTypography";
 import { styled } from "@mui/material/styles";
 import { Box, Stack, Button, IconButton, ButtonBase, Paper, Card, CardContent, CardActions, CardHeader, Typography, TextField, OutlinedInput, InputLabel, InputAdornment, FormControl, FormControlLabel, FormHelperText, Select, MenuItem, Checkbox, Radio, RadioGroup, Switch, Chip, Tabs, Tab, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TablePagination, TableSortLabel, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Divider, Avatar, AvatarGroup, Badge, Tooltip, Alert, AlertTitle, Snackbar, LinearProgress, CircularProgress, Skeleton, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Drawer, AppBar, Toolbar, Menu, Popover, Pagination, Autocomplete, Accordion, AccordionSummary, AccordionDetails, Link, Slider, ToggleButton, ToggleButtonGroup, Grid, Container } from "@mui/material";
 import { LIB_IUH_COLORS as C, LIB_IUH_FONT_FAMILY } from "@/constants/colors";
 import { LIB_IUH_DESIGN as D } from "@/constants/design";
 import { libIuhButtonStyles, libIuhTableStyles, libIuhTableCellStyles, libIuhTableHeadStyles, libIuhTablePaginationStyles } from "./lib-iuh-styles";
+
+export { LibIuhTypography };
 
 // Preserve the MUI polymorphic API, refs, slots and generic props.
 export const LibIuhBox = styled(Box, { name: "LibIuhBox", slot: "Root" })({minWidth: 0}) as typeof Box;
@@ -19,15 +22,6 @@ export const LibIuhCard = styled(Card, { name: "LibIuhCard", slot: "Root" })(({ 
 export const LibIuhCardContent = styled(CardContent, { name: "LibIuhCardContent", slot: "Root" })({}) as typeof CardContent;
 export const LibIuhCardActions = styled(CardActions, { name: "LibIuhCardActions", slot: "Root" })({}) as typeof CardActions;
 export const LibIuhCardHeader = styled(CardHeader, { name: "LibIuhCardHeader", slot: "Root" })({}) as typeof CardHeader;
-export const LibIuhTypography = styled(Typography, { name: "LibIuhTypography", slot: "Root" })({
-  fontFamily: LIB_IUH_FONT_FAMILY,
-  "&.MuiTypography-body1": { fontSize: D.fontSize.body, lineHeight: 1.5 },
-  "&.MuiTypography-body2": { fontSize: D.fontSize.small, lineHeight: 1.5 },
-  "&.MuiTypography-caption": { fontSize: D.fontSize.caption, lineHeight: 1.5 },
-  "&.MuiTypography-overline": { fontSize: D.fontSize.caption, lineHeight: 1.5, fontWeight: D.fontWeight.semiBold, letterSpacing: 0 },
-  "&.MuiTypography-h5, &.MuiTypography-h4": { fontSize: D.fontSize.title, lineHeight: 1.5 },
-  "&.MuiTypography-h6": { fontSize: D.fontSize.subtitle, lineHeight: 1.5 },
-}) as typeof Typography;
 export const LibIuhCenteredStack = styled(LibIuhStack)({ alignItems: "center" }) as typeof Stack;
 export const LibIuhSpacedStack = styled(LibIuhCenteredStack)({ justifyContent: "space-between" }) as typeof Stack;
 export const LibIuhStartAlignedStack = styled(LibIuhStack)({ alignItems: "flex-start" }) as typeof Stack;

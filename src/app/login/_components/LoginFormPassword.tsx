@@ -42,10 +42,11 @@ export default function LoginFormPassword({
   isLoading,
 }: LoginFormPasswordProps) {
   return (
-    <LibIuhBox component="form" onSubmit={onSubmit}>
+    <LibIuhBox component="form" method="post" onSubmit={onSubmit}>
       <LibIuhStack spacing={2.5}>
         <LibIuhTextField
           label="Email"
+          name="email"
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
@@ -72,6 +73,7 @@ export default function LoginFormPassword({
         <LibIuhTextField
           label="Mật khẩu"
           type={showPassword ? "text" : "password"}
+          name="password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           autoComplete="current-password"

@@ -40,6 +40,10 @@ export const libIuhButtonStyles = (theme: Theme) => ({
       color: theme.palette.primary.main, border: "1px solid " + theme.palette.primary.main,
       backgroundColor: "transparent", padding: "7px 11px",
     },
+    "&.MuiButton-containedWarning:not(.Mui-disabled)": {
+      color: C.white,
+      "& .MuiButton-startIcon, & .MuiButton-endIcon, & .MuiSvgIcon-root": { color: "inherit" },
+    },
     "& .MuiButton-startIcon, & .MuiButton-endIcon": { margin: 0 },
     "& .MuiButton-startIcon": { marginRight: 8 },
     "& .MuiButton-endIcon": { marginLeft: 8 },

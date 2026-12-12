@@ -3,6 +3,7 @@ import type { BookImportPreviewResponse, BookImportResponse, BookWithStats, Book
 import type { LoginRequest, RegisterRequest, TokenResponse, UserListResponse, UserPublic } from "@/interface/Iauth";
 import type { PatronCreate, PatronImportPreviewResponse, PatronImportResponse, PatronLookupResult, PatronPublic, PatronUpdate } from "@/interface/Ipatrons";
 import type { TaskStatusResponse } from "@/interface/Itasks";
+import type { BookCopyBorrowHistoryResponse } from "@/interface/Ibooks";
 import type { BorrowRecord, BorrowResponse, ReturnResponse, StaffActiveBorrowersResponse, StaffPatronActiveBorrowsResponse, StaffReturnRequest, FineLedgerItem, PendingPaymentOrder, ConditionAttentionReport, ConditionDistribution, FinanceStats, InventoryStats, PatronFineItem, PayFinesResponse, CreatePaymentOrderRequest, PaymentOrderResponse, PaymentOrderStatusResponse, CreateBorrowSlipRequest, CreateBorrowSlipResponse, LookupBorrowSlipRequest, LookupBorrowSlipResponse, ConfirmBorrowSlipRequest, QuickSearchCopy } from "@/interface/Iborrow";
 import type { LibraryZone, ScheduleAssignmentList, ScheduleStaff, StaffScheduleAssignment, StaffShift, ManualCheckInRequest, GeofenceConfig } from "@/interface/Ischedule";
 import type { SystemConfigEntry, SettingsByCategory } from "@/interface/Isettings";
@@ -1222,6 +1223,15 @@ async requestEmailCorrection(data: { current_email: string; new_email: string })
 
   async getAllActiveBorrows(): Promise<BorrowRecord[]> {
     const response = await this.client.get<BorrowRecord[]>("/api/borrow/active");
+    return response.data;
+  }
+
+  async getBookCopyBorrowHistory(bookId: string, copyId: string, params: { skip: number; limit: number; signal?: AbortSignal }): Promise<BookCopyBorrowHistoryResponse> {
+    const { signal, ...pagination } = params;
+    const response = await this.client.get<BookCopyBorrowHistoryResponse>(
+      `/api/borrow/books/${encodeURIComponent(bookId)}/copies/${encodeURIComponent(copyId)}/history`,
+      { params: pagination, signal },
+    );
     return response.data;
   }
 

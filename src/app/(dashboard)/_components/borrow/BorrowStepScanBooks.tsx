@@ -75,7 +75,7 @@ export function BorrowStepScanBooks({
   patronCode,
 }: BorrowStepScanBooksProps) {
   // Quick search state (autocomplete dropdown when barcode scan fails / manual entry)
-  const [inputVal, setInputVal] = useState("");
+  const [inputVal, setInputVal] = useState(manualIsbn);
   const [suggestions, setSuggestions] = useState<QuickSearchCopy[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [pendingIsbn, setPendingIsbn] = useState<string | null>(null);

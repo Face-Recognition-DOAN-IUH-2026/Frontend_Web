@@ -108,7 +108,9 @@ export default function ReturnPage() {
       const data = await api.getActiveBorrowers();
       setBorrowers(data.items);
       setSelectedStudentCode((current) => {
+        const requested = new URLSearchParams(window.location.search).get("studentCode");
         if (current && data.items.some((item) => item.patron.student_code === current)) return current;
+        if (requested) return data.items.find((item) => item.patron.student_code === requested)?.patron.student_code ?? null;
         return data.items[0]?.patron.student_code ?? null;
       });
     } catch (err: any) {

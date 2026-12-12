@@ -19,6 +19,23 @@ export interface BookCopy {
   updated_at?: string;
 }
 
+export interface BookCopyBorrowHistoryItem {
+  id: string;
+  barcode: string;
+  patron_name: string | null;
+  slip_id: string | null;
+  borrow_at: string;
+  due_at: string;
+  return_at: string | null;
+  status: string;
+  return_condition: string | null;
+}
+
+export interface BookCopyBorrowHistoryResponse {
+  items: BookCopyBorrowHistoryItem[];
+  total: number;
+}
+
 export interface BookInfo {
   id: string;
   isbn: string;

@@ -281,7 +281,7 @@ export default function PatronDetailPage() {
   const logsCurrentPage = Math.floor(logsSkip / logsLimit) + 1;
   const activeBorrowCount = useMemo(() => borrows.filter((item) => item.status === "borrowed").length, [borrows]);
   const overdueCount = useMemo(() => borrows.filter((item) => item.status === "borrowed" && new Date(item.due_at) < new Date()).length, [borrows]);
-  const expired = !patron ? false : new Date(patron.membership_expiry) < new Date();
+  const expired = !!patron?.membership_expiry && new Date(patron.membership_expiry) < new Date();
 
   const headerActions = patron ? (
     patron.status === "deleted" ? (
@@ -291,9 +291,11 @@ export default function PatronDetailPage() {
     ) : (
       <LibIuhStack direction="row" spacing={1} sx={stackFlexWrapSx}>
         <LibIuhButton variant="contained" color="warning" data-appearance="solid" startIcon={<EditOutlinedIcon />} onClick={openEdit}>Chỉnh sửa thông tin</LibIuhButton>
-        <LibIuhButton variant="outlined" startIcon={<UpdateOutlinedIcon />} onClick={handleRenew}>
-          Gia hạn
-        </LibIuhButton>
+        {expired && (
+          <LibIuhButton variant="outlined" startIcon={<UpdateOutlinedIcon />} onClick={handleRenew}>
+            Gia hạn
+          </LibIuhButton>
+        )}
         <LibIuhButton
           variant={patron.has_face ? "outlined" : "contained"}
           color={patron.has_face ? "primary" : "success"}

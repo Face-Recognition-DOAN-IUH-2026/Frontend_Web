@@ -198,7 +198,9 @@ export default function PatronListView({ patrons, onEdit, onRenew, onDelete, onR
           { key: "restore", label: "Khôi phục", disabled: !canUpdate, onClick: () => onRestore(row) },
         ] : [
           { key: "edit", label: "Chỉnh sửa thông tin", disabled: !canUpdate, onClick: () => onEdit(row) },
-          { key: "renew", label: "Gia hạn thẻ", disabled: !canApproveOrUpdate, onClick: () => onRenew(row) },
+          ...(row.membership_expiry && new Date(row.membership_expiry) < new Date() ? [
+            { key: "renew", label: "Gia hạn thẻ", disabled: !canApproveOrUpdate, onClick: () => onRenew(row) },
+          ] : []),
         ]),
         { key: "delete", label: "Xóa", danger: true, disabled: !canDelete, onClick: () => onDelete(row) },
       ]}

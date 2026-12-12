@@ -258,23 +258,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("user", JSON.stringify(userData));
     setUser(userData);
 
-    // Sync avatar_url and details immediately from backend
-    try {
-      const currentUser = await api.getCurrentUser();
-      if (currentUser) {
-        const enriched: AuthUser = {
-          ...userData,
-          full_name: currentUser.full_name || userData.full_name,
-          avatar_url: currentUser.avatar_url ?? null,
-          role: currentUser.role || userData.role,
-        };
-        localStorage.setItem("user", JSON.stringify(enriched));
-        setUser(enriched);
-      }
-    } catch {
-      // ignore
-    }
-
     return response;
   };
 

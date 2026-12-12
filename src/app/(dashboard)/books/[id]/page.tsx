@@ -26,6 +26,7 @@ import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import { LibIuhBookCopiesTable } from "@/shared/LibIuhBookCopiesTable";
+import BookCopyBorrowHistory from "./BookCopyBorrowHistory";
 import BookFormPage from "./BookFormPage";
 
 const Book3DViewer = dynamic(
@@ -123,7 +124,9 @@ function BookDetailPage({ bookId }: { bookId: string }) {
   const { toast } = useToast();
   const { can } = usePermission();
   const router = useRouter();
-  const [detailTab, setDetailTab] = useState("general");
+  const [detailTab, setDetailTab] = useState<"general" | "copies" | "history">("general");
+  const canReadBorrowHistory = can("borrows", "read");
+  const activeDetailTab = detailTab === "history" && !canReadBorrowHistory ? "general" : detailTab;
   useEffect(() => { setDetailTab("general"); }, [bookId]);
 
   const [book, setBook] = useState<BookWithStats | null>(null);
@@ -135,6 +138,7 @@ function BookDetailPage({ bookId }: { bookId: string }) {
 
   const [copies, setCopies] = useState<BookCopy[]>([]);
   const [copiesLoading, setCopiesLoading] = useState(false);
+  const [copiesError, setCopiesError] = useState<string | null>(null);
 
   const [showDelete, setShowDelete] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState("");
@@ -146,6 +150,7 @@ function BookDetailPage({ bookId }: { bookId: string }) {
   const fetchCopies = async () => {
     if (!bookId) return;
     setCopiesLoading(true);
+    setCopiesError(null);
     try {
       const data = await api.getBookCopies(bookId);
       const copyList = Array.isArray(data)
@@ -158,7 +163,9 @@ function BookDetailPage({ bookId }: { bookId: string }) {
       setCopies(copyList);
     } catch (err) {
       console.error("Failed to load copies", err);
-      toast.error(getErrorMessage(err) || "Không thể tải danh sách bản sao sách");
+      const message = getErrorMessage(err) || "Không thể tải danh sách bản sao sách";
+      setCopiesError(message);
+      toast.error(message);
       setCopies([]);
     } finally {
       setCopiesLoading(false);
@@ -225,11 +232,12 @@ function BookDetailPage({ bookId }: { bookId: string }) {
           />
 <LibIuhPageBody>
 
-          <LibIuhFilterTabs value={detailTab} onChange={setDetailTab} uppercase={false} label="Chi tiết sách" options={[
+          <LibIuhFilterTabs value={activeDetailTab} onChange={setDetailTab} uppercase={false} label="Chi tiết sách" options={[
             { value: "general", label: "Thông tin chung" },
             { value: "copies", label: "Danh sách bản sao" },
+            ...(canReadBorrowHistory ? [{ value: "history" as const, label: "Lịch sử mượn" }] : []),
           ]} />
-          {detailTab === "general" ? (
+          {activeDetailTab === "general" ? (
             <LibIuhStack role="tabpanel" aria-label="Thông tin chung" spacing={2.5}>
               <LibIuhDetailSectionHeader heading="Thông tin chung" subtitle={book.subtitle || "ISBN-" + (book.isbn13 || book.isbn)} />
               <LibIuhBookGeneralRow>
@@ -287,7 +295,7 @@ function BookDetailPage({ bookId }: { bookId: string }) {
                 </LibIuhBookInformation>
               </LibIuhBookGeneralRow>
             </LibIuhStack>
-          ) : (
+          ) : activeDetailTab === "copies" ? (
             <LibIuhBox role="tabpanel" aria-label="Danh sách bản sao">
               <LibIuhBookCopiesTable
                 renderHeader={(actions) => <LibIuhDetailSectionHeader heading="Danh sách bản sao" title={book.title} subtitle={book.isbn13 || book.isbn} actions={actions} />}
@@ -298,6 +306,11 @@ function BookDetailPage({ bookId }: { bookId: string }) {
                 onRefresh={() => { fetchCopies(); api.getBookById(bookId).then(setBook); }}
                 showNotice={showNotice}
               />
+            </LibIuhBox>
+          ) : (
+            <LibIuhBox role="tabpanel" aria-label="Lịch sử mượn">
+              <BookCopyBorrowHistory bookId={book.id} copies={copies} loading={copiesLoading}
+                error={copiesError} onRetry={() => void fetchCopies()} />
             </LibIuhBox>
           )}
 
