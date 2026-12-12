@@ -380,11 +380,14 @@ export default function BooksPage() {
         actions={
           <>
             <LibIuhButton variant="contained" color="primary" data-appearance="solid" disabled={!canCreateBook} onClick={() => router.push("/books/new")} startIcon={<AddOutlinedIcon />}>Thêm mới đầu sách</LibIuhButton>
-            <LibIuhTooltip title={!canReadBook ? getPermissionDeniedReason("books", "read") : "Xuất Excel"}>
+            <LibIuhTooltip title={!canPrintBook ? getPermissionDeniedReason("books", "print") : "Xuất Excel"}>
               <span>
                 <LibIuhOutlinedActionButton
-                  disabled={!canReadBook}
-                  onClick={() => api.exportBooks()}
+                  disabled={!canPrintBook}
+                  onClick={() => {
+                    if (!canPrintBook) return;
+                    api.exportBooks();
+                  }}
                   size="small"
 >
                   <TableChartIcon fontSize="small" />

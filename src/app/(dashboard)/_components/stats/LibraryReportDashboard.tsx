@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import api, { getErrorMessage } from "@/lib/api-client";
+import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import type { InventoryStats, LibraryReportStats } from "@/interface/Iborrow";
 import type { UserPublic } from "@/interface/Iauth";
 import type { StatsResponse } from "@/interface/Iaccess";
@@ -19,6 +20,7 @@ import {
   LibIuhTableHead,
   LibIuhTableRow,
   LibIuhTextField,
+  LibIuhTooltip,
   LibIuhTypography,
   LibIuhBoldText,
   LibIuhSpacedStack,
@@ -62,6 +64,8 @@ export default function LibraryReportDashboard() {
   const [accessStats, setAccessStats] = useState<StatsResponse | null>(null);
   const [users, setUsers] = useState<UserPublic[]>([]);
   const [actualCounts, setActualCounts] = useState<Record<string, string>>({});
+  const { can } = usePermission();
+  const canPrintStats = can("stats", "print");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -213,12 +217,38 @@ export default function LibraryReportDashboard() {
           </LibIuhStack>
 
           <LibIuhStack direction="row" spacing={1} className="no-print">
-            <LibIuhButton size="small" variant="outlined" startIcon={<FileDownloadIcon />} onClick={exportCsv}>
-              Xuất CSV
-            </LibIuhButton>
-            <LibIuhButton size="small" variant="contained" startIcon={<PrintIcon />} onClick={() => window.print()}>
-              In báo cáo
-            </LibIuhButton>
+            <LibIuhTooltip title={!canPrintStats ? getPermissionDeniedReason("stats", "print") : ""}>
+              <span>
+                <LibIuhButton
+                  size="small"
+                  variant="outlined"
+                  startIcon={<FileDownloadIcon />}
+                  disabled={!canPrintStats}
+                  onClick={() => {
+                    if (!canPrintStats) return;
+                    exportCsv();
+                  }}
+                >
+                  Xuất CSV
+                </LibIuhButton>
+              </span>
+            </LibIuhTooltip>
+            <LibIuhTooltip title={!canPrintStats ? getPermissionDeniedReason("stats", "print") : ""}>
+              <span>
+                <LibIuhButton
+                  size="small"
+                  variant="contained"
+                  startIcon={<PrintIcon />}
+                  disabled={!canPrintStats}
+                  onClick={() => {
+                    if (!canPrintStats) return;
+                    window.print();
+                  }}
+                >
+                  In báo cáo
+                </LibIuhButton>
+              </span>
+            </LibIuhTooltip>
           </LibIuhStack>
         </LibIuhSpacedStack>
       </LibIuhPaper>

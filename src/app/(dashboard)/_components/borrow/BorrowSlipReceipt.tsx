@@ -4,8 +4,9 @@
 import type { SlipReceiptItem, BorrowSlipReceiptProps } from "@/interface/Iborrow";
 export type { SlipReceiptItem } from "@/interface/Iborrow";
 export type { BorrowSlipReceiptProps } from "@/interface/Iborrow";
-import { LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhStack, LibIuhTypography, LibIuhBoldText, LibIuhFlexibleBox, LibIuhJustifiedStack, LibIuhBlockText } from "@/shared/primitives";
+import { LibIuhBox, LibIuhButton, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhBoldText, LibIuhFlexibleBox, LibIuhJustifiedStack, LibIuhBlockText } from "@/shared/primitives";
 import React from "react";
+import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 
 import PrintIcon from "@mui/icons-material/PrintOutlined";
 import LocalLibraryIcon from "@mui/icons-material/LocalLibraryOutlined";
@@ -47,6 +48,8 @@ export default function BorrowSlipReceipt({
   items,
   onClose,
 }: BorrowSlipReceiptProps) {
+  const { can } = usePermission();
+  const canPrintBorrow = can("borrows", "print");
   if (!open) return null;
 
   return (
@@ -126,13 +129,21 @@ export default function BorrowSlipReceipt({
         <LibIuhButton onClick={onClose} variant="outlined">
           Đóng
         </LibIuhButton>
-        <LibIuhButton
-          onClick={() => window.print()}
-          variant="contained"
-          startIcon={<PrintIcon />}
-        >
-          In phiếu
-        </LibIuhButton>
+        <LibIuhTooltip title={!canPrintBorrow ? getPermissionDeniedReason("borrows", "print") : ""}>
+          <span>
+            <LibIuhButton
+              onClick={() => {
+                if (!canPrintBorrow) return;
+                window.print();
+              }}
+              variant="contained"
+              startIcon={<PrintIcon />}
+              disabled={!canPrintBorrow}
+            >
+              In phiếu
+            </LibIuhButton>
+          </span>
+        </LibIuhTooltip>
       </LibIuhDialogActions>
     </LibIuhDialog>
   );

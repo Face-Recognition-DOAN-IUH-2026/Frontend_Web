@@ -50,10 +50,10 @@ export const ALL_ACTIONS: CrudAction[] = ['create', 'read', 'update', 'delete', 
 export const RESOURCE_SUPPORTED_ACTIONS: Record<SystemResource, CrudAction[]> = {
   books: ['read', 'create', 'update', 'print', 'delete'],
   patrons: ['read', 'create', 'update', 'approve', 'delete'],
-  borrows: ['read', 'create', 'update', 'approve'],
+  borrows: ['read', 'create', 'update', 'approve', 'print'],
   schedules: ['read', 'create', 'update', 'approve', 'delete'],
   ai_tools: ['read', 'create', 'delete'],
-  settings: ['read', 'create', 'update', 'delete'],
+  settings: ['read', 'create', 'update', 'print', 'delete'],
   stats: ['read', 'print'],
 };
 

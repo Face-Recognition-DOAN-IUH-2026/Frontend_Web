@@ -4,8 +4,9 @@
 import type { ReturnReceiptProps } from "@/interface/Ireturn";
 import type { BorrowRecord } from "@/interface/Iborrow";
 export type { ReturnReceiptProps } from "@/interface/Ireturn";
-import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhStack, LibIuhTypography } from "@/shared/primitives";
+import { LibIuhBox, LibIuhButton, LibIuhChip, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhDivider, LibIuhStack, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import React from "react";
+import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import PrintIcon from "@mui/icons-material/Print";
@@ -41,6 +42,8 @@ const typographyCaptionDisplayFontStyleSx = { display: "block", fontStyle: "ital
 const dialogActionsJustifyContentPxSx = { justifyContent: "space-between", px: 3, pb: 2.5 } as const;
 
 export default function ReturnReceipt({ record, patron, onClose }: ReturnReceiptProps) {
+  const { can } = usePermission();
+  const canPrintBorrow = can("borrows", "print");
   if (!record) return null;
 
   const totalDue = Number(
@@ -186,13 +189,21 @@ export default function ReturnReceipt({ record, patron, onClose }: ReturnReceipt
         <LibIuhButton onClick={onClose} variant="outlined">
           Đóng
         </LibIuhButton>
-        <LibIuhButton
-          onClick={() => window.print()}
-          variant="contained"
-          startIcon={<PrintIcon />}
-        >
-          In biên lai
-        </LibIuhButton>
+        <LibIuhTooltip title={!canPrintBorrow ? getPermissionDeniedReason("borrows", "print") : ""}>
+          <span>
+            <LibIuhButton
+              onClick={() => {
+                if (!canPrintBorrow) return;
+                window.print();
+              }}
+              variant="contained"
+              startIcon={<PrintIcon />}
+              disabled={!canPrintBorrow}
+            >
+              In biên lai
+            </LibIuhButton>
+          </span>
+        </LibIuhTooltip>
       </LibIuhDialogActions>
     </LibIuhDialog>
   );

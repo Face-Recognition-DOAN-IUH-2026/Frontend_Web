@@ -45,7 +45,7 @@ import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import { staggerSx } from "@/lib/useStaggeredAnimation";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-context";
-import { usePermission } from "@/lib/permission-context";
+import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import { shimmer } from "@/lib/animations";
 import { roleLabel } from "@/lib/utils";
 
@@ -141,6 +141,7 @@ export default function AdminPage() {
   const { user, isLoading, isAuthenticated } = useAuth();
   const { can, canAccessPage, loading: permLoading } = usePermission();
   const canCreateUser = user?.role === "admin" || can("settings", "create");
+  const canExportUsers = user?.role === "admin" || can("settings", "print");
   const router = useRouter();
   const { toast } = useToast();
 
@@ -552,14 +553,22 @@ export default function AdminPage() {
           icon={AdminPanelSettingsOutlinedIcon}
           actions={
             <LibIuhStack direction="row" spacing={1.5} sx={stackFlexWrapGapSx}>
-              <LibIuhButton
-                variant="outlined"
-                startIcon={<FileDownloadOutlinedIcon />}
-                onClick={handleExportCSV}
-                sx={buttonOutlinedBorderRadiusFontWeightSx2}
-              >
-                Xuất CSV
-              </LibIuhButton>
+              <LibIuhTooltip title={!canExportUsers ? getPermissionDeniedReason("settings", "print") : ""}>
+                <span>
+                  <LibIuhButton
+                    variant="outlined"
+                    startIcon={<FileDownloadOutlinedIcon />}
+                    disabled={!canExportUsers}
+                    onClick={() => {
+                      if (!canExportUsers) return;
+                      handleExportCSV();
+                    }}
+                    sx={buttonOutlinedBorderRadiusFontWeightSx2}
+                  >
+                    Xuất CSV
+                  </LibIuhButton>
+                </span>
+              </LibIuhTooltip>
 
               {canCreateUser && (
                 <LibIuhCreateButton moduleName="người dùng"
