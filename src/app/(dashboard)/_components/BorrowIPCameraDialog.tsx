@@ -18,6 +18,7 @@ import { getAlertSeverity } from "@/lib/alert-utils";
 import { slideInRight, successPop } from "@/lib/animations";
 import IPCameraStream from "./IPCameraStream";
 import { toSlipReceiptItems } from "./borrow/BorrowSlipReceipt";
+import CopyStatusChips from "./borrow/CopyStatusChips";
 import SelectBookCopyModal from "./borrow/SelectBookCopyModal";
 
 const typographyH6FontWeightSx = { fontWeight: 900 } as const;
@@ -416,11 +417,10 @@ export default function BorrowIPCameraDialog({
                           Kệ: {option.shelf_location || "Chưa xếp"}
                         </LibIuhTypography>
                       </LibIuhBox>
-                      <LibIuhChip
-                        size="small"
-                        label={option.is_available ? "Sẵn sàng" : "Đã mượn / Bảo trì"}
-                        color={option.is_available ? "success" : "default"}
-                        sx={chipFontSizeHeightSx}
+                      <CopyStatusChips
+                        condition={option.condition}
+                        status={option.status}
+                        isAvailable={option.is_available}
                       />
                     </LibIuhBox>
                   );

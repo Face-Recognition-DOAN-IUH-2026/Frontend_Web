@@ -17,6 +17,7 @@ import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
 import LibIuhEmptyState from "@/shared/LibIuhEmptyState";
 import { useToast } from "@/lib/toast-context";
 import { useAuth } from "@/lib/auth-context";
+import { usePermission } from "@/lib/permission-context";
 import api from "@/lib/api-client";
 
 // Icons
@@ -92,8 +93,10 @@ export default function KnowledgeBasePage() {
   const theme = useTheme();
   const router = useRouter();
   const { user } = useAuth();
+  const { can, canAccessPage } = usePermission();
   const { toast } = useToast();
-  const isAdmin = user?.role === "admin";
+  const canUploadRag = user?.role === "admin" || (canAccessPage("/knowledge-base") && can("settings", "update"));
+  const canDeleteRag = user?.role === "admin" || (canAccessPage("/knowledge-base") && can("settings", "delete"));
 
   const [documents, setDocuments] = useState<AIRagDocument[]>([]);
   const [loading, setLoading] = useState(false);
@@ -421,8 +424,8 @@ export default function KnowledgeBasePage() {
         </LibIuhDashboardCard>
       </LibIuhBox>
 
-      {/* Upload Section (Admin Only) */}
-      {isAdmin && (
+      {/* Upload Section */}
+      {canUploadRag && (
         <LibIuhDashboardCard
           title="Nạp Tài Liệu Tri Thức Mới"
           subtitle="Hệ thống tự động trích xuất nội dung, phân đoạn (chunking 700 ký tự) và tạo vector embedding qua NVIDIA NIM"
@@ -790,7 +793,7 @@ export default function KnowledgeBasePage() {
                       </LibIuhTableCell>
 
                       <LibIuhTableCell align="right">
-                        <LibIuhMoreActions actions={[{ key: "delete", label: "Xóa tài liệu", disabled: !isAdmin, danger: true, icon: <DeleteOutlineOutlinedIcon />, onClick: () => setDeleteTarget(doc) }]} />
+                        <LibIuhMoreActions actions={[{ key: "delete", label: "Xóa tài liệu", disabled: !canDeleteRag, danger: true, icon: <DeleteOutlineOutlinedIcon />, onClick: () => setDeleteTarget(doc) }]} />
                       </LibIuhTableCell>
                     </LibIuhTableRow>
                   );

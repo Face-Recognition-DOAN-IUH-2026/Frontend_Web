@@ -11,6 +11,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import WarningAmberIcon from "@mui/icons-material/WarningAmberOutlined";
 import CancelIcon from "@mui/icons-material/CancelOutlined";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import { getAttendanceStatusMeta } from "./attendanceMeta";
 
 const typographyCaptionFontSizeFontWeightSx = { fontSize: "0.625rem", fontWeight: 500, color: "text.secondary", lineHeight: 1.2, display: "block", mb: 0.25 } as const;
 const chipMtHeightSx = {
@@ -132,6 +133,34 @@ export default function AssignmentCard({ assignment, onDelete, understaffed }: A
         variant={isGround ? "outlined" : "filled"}
         sx={chipMtHeightSx}
       />
+
+      {assignment.attendance?.checkInAt ||
+      assignment.attendance?.status === "pending_manual" ||
+      assignment.attendance?.status === "rejected_manual" ? (
+        <LibIuhTypography
+          variant="caption"
+          sx={{
+            display: "block",
+            mt: 0.25,
+            fontSize: "0.6rem",
+            fontWeight: 700,
+            color:
+              assignment.attendance?.status === "pending_manual" || assignment.attendance?.status === "late"
+                ? "warning.dark"
+                : assignment.attendance?.status === "rejected_manual"
+                ? "error.main"
+                : "success.dark",
+          }}
+        >
+          {assignment.attendance?.status === "pending_manual"
+            ? getAttendanceStatusMeta("pending_manual").label
+            : assignment.attendance?.status === "rejected_manual"
+            ? getAttendanceStatusMeta("rejected_manual").label
+            : assignment.attendance?.checkOutAt
+            ? `Ra ${formatAttendanceTime(assignment.attendance.checkOutAt)}`
+            : `Vào ${formatAttendanceTime(assignment.attendance.checkInAt)}`}
+        </LibIuhTypography>
+      ) : null}
 
       {onDelete ? (
         <LibIuhTooltip title="Xóa ca trực">

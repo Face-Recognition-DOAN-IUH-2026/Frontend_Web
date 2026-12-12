@@ -18,27 +18,6 @@ jest.mock("@/lib/api-client", () => ({
   },
 }));
 
-const mockStableOcrHook = {
-  state: {
-    status: "idle",
-    progress: 0,
-    recognizedCode: null,
-    codeType: null,
-    rawText: null,
-    error: null,
-  },
-  runOcrOnVideo: jest.fn(),
-  runOcrOnCanvas: jest.fn(),
-  runOcrOnImage: jest.fn(),
-  init: jest.fn(),
-  terminate: jest.fn(),
-};
-
-jest.mock("@/lib/hooks/useBarcodeOCR", () => ({
-  __esModule: true,
-  useBarcodeOCR: () => mockStableOcrHook,
-}));
-
 const mockDecodeFromVideoElement = jest.fn();
 
 jest.mock("@zxing/browser", () => ({

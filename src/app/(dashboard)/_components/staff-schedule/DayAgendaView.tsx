@@ -18,6 +18,8 @@ import {
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import { getAttendanceStatusMeta } from "./attendanceMeta";
 import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded";
 import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
 import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
@@ -129,7 +131,8 @@ export default function DayAgendaView({
   isAdmin,
   onCellClick,
   onDeleteAssignment,
-}: DayAgendaViewProps) {
+  onFixAttendance,
+}: DayAgendaViewProps & { onFixAttendance?: (assignment: StaffScheduleAssignment) => void }) {
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
 
@@ -449,33 +452,52 @@ export default function DayAgendaView({
                                           </Box>
 
                                           {/* Attendance Badge */}
-                                          {hasCheckedIn ? (
-                                            <Typography
-                                              variant="caption"
-                                              sx={{
-                                                fontSize: "0.65rem",
-                                                fontWeight: 700,
-                                                color: hasCheckedOut ? "text.secondary" : "#059669",
-                                              }}
-                                            >
-                                              • {hasCheckedOut ? `Ra ${formatAttendanceTime(a.attendance?.checkOutAt)}` : `Vào ${formatAttendanceTime(a.attendance?.checkInAt)}`}
-                                            </Typography>
-                                          ) : null}
+                                          {(() => {
+                                            const attMeta = getAttendanceStatusMeta(a.attendance?.status);
+                                            const timeText = hasCheckedOut
+                                              ? `Ra ${formatAttendanceTime(a.attendance?.checkOutAt)}`
+                                              : hasCheckedIn
+                                              ? `Vào ${formatAttendanceTime(a.attendance?.checkInAt)}`
+                                              : "";
+                                            return (
+                                              <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", flexWrap: "wrap" }}>
+                                                <Chip
+                                                  size="small"
+                                                  label={timeText ? `${attMeta.label} • ${timeText}` : attMeta.label}
+                                                  color={attMeta.color}
+                                                  variant={a.attendance ? "filled" : "outlined"}
+                                                  sx={{ height: 18, fontSize: "0.62rem", fontWeight: 700 }}
+                                                />
+                                              </Stack>
+                                            );
+                                          })()}
                                         </Stack>
                                       </Box>
                                     </Stack>
 
-                                    {isAdmin && onDeleteAssignment && (
-                                      <Tooltip title="Xóa ca trực">
-                                        <IconButton
-                                          size="small"
-                                          onClick={() => onDeleteAssignment(a.id)}
-                                          sx={iconButtonColorSx}
-                                        >
-                                          <DeleteOutlineRoundedIcon sx={deleteOutlineRoundedIconFontSizeSx} />
-                                        </IconButton>
-                                      </Tooltip>
-                                    )}
+                                    <Stack direction="row" spacing={0.25} sx={{ alignItems: "center" }}>
+                                      {isAdmin && onFixAttendance ? (
+                                        <Tooltip title="Sửa chấm công">
+                                          <IconButton
+                                            size="small"
+                                            onClick={() => onFixAttendance(a)}
+                                          >
+                                            <EditOutlinedIcon sx={deleteOutlineRoundedIconFontSizeSx} />
+                                          </IconButton>
+                                        </Tooltip>
+                                      ) : null}
+                                      {isAdmin && onDeleteAssignment && (
+                                        <Tooltip title="Xóa ca trực">
+                                          <IconButton
+                                            size="small"
+                                            onClick={() => onDeleteAssignment(a.id)}
+                                            sx={iconButtonColorSx}
+                                          >
+                                            <DeleteOutlineRoundedIcon sx={deleteOutlineRoundedIconFontSizeSx} />
+                                          </IconButton>
+                                        </Tooltip>
+                                      )}
+                                    </Stack>
                                   </Paper>
                                 );
                               })}

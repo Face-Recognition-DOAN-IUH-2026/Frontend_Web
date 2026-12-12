@@ -8,6 +8,7 @@ import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhPaper, LibIuhSkeleton, LibIuhStack, LibIuhTypography, LibIuhCenteredStack } from "@/shared/primitives";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { alpha, useTheme } from "@mui/material";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import { useToast } from "@/lib/toast-context";
@@ -114,8 +115,11 @@ export default function DynamicAdminPage() {
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
   const primaryColor = theme.palette.primary.main;
-  const { user } = useAuth();
-  const { refreshPermissions } = usePermission();
+  const router = useRouter();
+  const { user, isLoading: authLoading, isAuthenticated } = useAuth();
+  const { can, canAccessPage, loading: permLoading, refreshPermissions } = usePermission();
+  const canViewDynamicAdmin =
+    user?.role === "admin" || (canAccessPage("/dynamic-admin") && can("settings", "read"));
 
   const [activeTab, setActiveTab] = useState<number>(0);
   const [inspectorMode, setInspectorMode] = useState<"user" | "role">("role");
@@ -161,7 +165,16 @@ export default function DynamicAdminPage() {
       try {
         const matrixRes = await api.getPermissionMatrix();
         if (matrixRes && matrixRes.roles) {
-          setRoles(matrixRes.roles);
+          const HIDDEN_WEB_ROLES = new Set(["patron", "user"]);
+          const filteredRoles = Object.fromEntries(
+            Object.entries(matrixRes.roles).filter(([key]) => !HIDDEN_WEB_ROLES.has(key.toLowerCase()))
+          );
+          if (Object.keys(filteredRoles).length > 0) {
+            setRoles(filteredRoles);
+            setSelectedRole((prev) =>
+              filteredRoles[prev] ? prev : filteredRoles.staff ? "staff" : Object.keys(filteredRoles)[0]
+            );
+          }
         }
       } catch (err: any) {
         console.warn("[DynamicAdmin] Could not load permission matrix from API, using defaults:", err?.message);
@@ -182,8 +195,20 @@ export default function DynamicAdminPage() {
   }, []);
 
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    if (!authLoading && !permLoading) {
+      if (!isAuthenticated) {
+        router.push("/login");
+      } else if (!canViewDynamicAdmin) {
+        router.push("/dashboard");
+      }
+    }
+  }, [authLoading, permLoading, isAuthenticated, canViewDynamicAdmin, router]);
+
+  useEffect(() => {
+    if (!authLoading && !permLoading && isAuthenticated && canViewDynamicAdmin) {
+      loadData();
+    }
+  }, [loadData, authLoading, permLoading, isAuthenticated, canViewDynamicAdmin]);
 
   // Load user override when selectedUserId changes
   useEffect(() => {

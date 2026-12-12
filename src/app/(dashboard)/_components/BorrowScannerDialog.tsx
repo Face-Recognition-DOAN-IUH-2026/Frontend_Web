@@ -19,9 +19,10 @@ import QrCodeScannerIcon from "@mui/icons-material/QrCodeScannerOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { getAlertSeverity } from "@/lib/alert-utils";
 import { slideInRight, successPop } from "@/lib/animations";
-import { useBarcodeOCR } from "@/lib/hooks/useBarcodeOCR";
 import { toSlipReceiptItems } from "./borrow/BorrowSlipReceipt";
+import CopyStatusChips from "./borrow/CopyStatusChips";
 import SelectBookCopyModal from "./borrow/SelectBookCopyModal";
+import { CONDITION_LABELS, getConditionColor, type CopyCondition } from "@/lib/constants/copy";
 
 const boxPositionBottomSx = {
   position: "absolute",
@@ -206,12 +207,6 @@ export default function BorrowScannerDialog({
     }, 300);
   }, []);
 
-  // OCR fallback state
-  const [ocrMode, setOcrMode] = useState(false);
-  const [ocrStatus, setOcrStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
-  const ocrFallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const ocrVideoRef = useRef<HTMLVideoElement | null>(null);
-
   const stopCamera = useCallback(() => {
     if (animIdRef.current) {
       cancelAnimationFrame(animIdRef.current);
@@ -318,6 +313,8 @@ export default function BorrowScannerDialog({
           copy_id: item.copy?.id || null,
           book_id: item.book?.id || null,
           copy_barcode: item.copy?.barcode || null,
+          condition: item.copy?.condition ?? null,
+          copy_status: item.copy?.status ?? null,
         } : i
       ));
       setScanToast(`✓ Đã nhận: ${item.book?.title || barcode}`);
@@ -383,40 +380,6 @@ export default function BorrowScannerDialog({
     addScanned(item.barcode);
   }, [addScanned]);
 
-  // OCR recognized handler (stable callback)
-  const handleOcrRecognized = useCallback(
-    (code: string, type: "copy" | "isbn") => {
-      setOcrStatus("ready");
-      setOcrMode(false);
-      if (ocrFallbackTimerRef.current) {
-        clearTimeout(ocrFallbackTimerRef.current);
-        ocrFallbackTimerRef.current = null;
-      }
-      // Thêm mã đã nhận diện vào danh sách quét
-      addScanned(code);
-      setScanToast(`✓ OCR nhận diện: ${code}`);
-    },
-    [addScanned],
-  );
-
-  // OCR options (định nghĩa ổn định)
-  const ocrOptions = useMemo(
-    () => ({
-      lang: ["vie", "eng"] as const,
-      charWhitelist: "LIB0123456789-",
-      intervalMs: 2000,
-      onRecognized: handleOcrRecognized,
-    }),
-    [handleOcrRecognized],
-  );
-
-  const {
-    state: ocrState,
-    runOcrOnVideo,
-    init: initOcr,
-    terminate: terminateOcr,
-  } = useBarcodeOCR(ocrOptions);
-
   const validateIsbn13 = (digits: string): boolean => {
     if (!digits.startsWith('978') && !digits.startsWith('979')) return false;
     let sum = 0;
@@ -444,11 +407,6 @@ export default function BorrowScannerDialog({
     return false;
   };
 
-  // Khởi tạo OCR worker khi component mount (chạy 1 lần)
-  useEffect(() => {
-    void initOcr();
-  }, [initOcr]);
-
   useEffect(() => {
     if (!open) {
       stopCamera();
@@ -459,13 +417,6 @@ export default function BorrowScannerDialog({
       setSuccessResult(null);
       lastScannedRef.current = null;
       initializedRef.current = false;
-      setOcrMode(false);
-      setOcrStatus("idle");
-      if (ocrFallbackTimerRef.current) {
-        clearTimeout(ocrFallbackTimerRef.current);
-        ocrFallbackTimerRef.current = null;
-      }
-      terminateOcr();
       setInputVal("");
       setManualIsbn("");
       setSuggestions([]);
@@ -485,12 +436,8 @@ export default function BorrowScannerDialog({
 
     return () => {
       stopCamera();
-      if (ocrFallbackTimerRef.current) {
-        clearTimeout(ocrFallbackTimerRef.current);
-        ocrFallbackTimerRef.current = null;
-      }
     };
-  }, [open, stopCamera, startCamera, terminateOcr]);
+  }, [open, stopCamera, startCamera]);
 
   // Decode barcode from Webcam video
   useEffect(() => {
@@ -499,23 +446,6 @@ export default function BorrowScannerDialog({
     let animId: number | null = null;
     let cooldownUntil = 0;
 
-    // Gán video element cho OCR
-    ocrVideoRef.current = videoRef.current;
-
-    // Auto-fallback OCR: sau 8s nếu chưa quét được barcode nào thì kích hoạt OCR
-    if (!scanned.length) {
-      ocrFallbackTimerRef.current = setTimeout(() => {
-        if (active && !scanned.length && videoRef.current) {
-          setOcrMode(true);
-          setOcrStatus("loading");
-          void runOcrOnVideo(videoRef.current).catch(() => {
-            setOcrStatus("error");
-            setOcrMode(false);
-          });
-        }
-      }, 8000);
-    }
-
     const onDetected = (rawText: string) => {
       if (!active) return;
       if (Date.now() < cooldownUntil) return;
@@ -523,13 +453,6 @@ export default function BorrowScannerDialog({
       const clean = rawText.replace(/[\u0000-\u001f\u007f]/g, "").trim();
       setDebugRaw(clean);
       console.debug("[Scanner] decoded:", clean);
-
-      // Hủy OCR fallback nếu barcode decode được
-      if (ocrFallbackTimerRef.current) {
-        clearTimeout(ocrFallbackTimerRef.current);
-        ocrFallbackTimerRef.current = null;
-        setOcrMode(false);
-      }
 
       if (isValidCode(clean)) {
         cooldownUntil = Date.now() + 2000;
@@ -623,12 +546,8 @@ export default function BorrowScannerDialog({
         try { readerRef.current.reset(); } catch {}
         readerRef.current = null;
       }
-      if (ocrFallbackTimerRef.current) {
-        clearTimeout(ocrFallbackTimerRef.current);
-        ocrFallbackTimerRef.current = null;
-      }
     };
-  }, [open, cameraReady, addScanned, runOcrOnVideo]);
+  }, [open, cameraReady, addScanned]);
 
   const removeItem = (barcode: string) => {
     setScanned((prev) => prev.filter((item) => item.barcode !== barcode));
@@ -824,30 +743,6 @@ export default function BorrowScannerDialog({
                         {"📷"} {debugRaw}
                       </LibIuhBox>
                     )}
-                    {ocrMode && (
-                      <LibIuhBox
-                        sx={{
-                          position: "absolute",
-                          top: 8,
-                          right: 8,
-                          bgcolor: "rgba(0,0,0,0.75)",
-                          color: ocrState.status === "loading" ? LIB_IUH_LEGACY_COLORS["#FFEB3B"] : ocrState.status === "ready" ? LIB_IUH_LEGACY_COLORS["#4CAF50"] : LIB_IUH_LEGACY_COLORS["#F44336"],
-                          borderRadius: 1,
-                          px: 1,
-                          py: 0.5,
-                          fontFamily: "monospace",
-                          fontSize: 11,
-                          zIndex: 10,
-                          pointerEvents: "none",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 0.5,
-                        }}
-                      >
-                        {ocrState.status === "loading" && <LibIuhCircularProgress size={14} sx={circularProgressStrokeWidthSx} />}
-                        <span>{ocrState.status === "loading" ? "OCR..." : ocrState.status === "ready" ? "OCR sẵn sàng" : "OCR lỗi"}</span>
-                      </LibIuhBox>
-                    )}
                   </>
                 )}
               </LibIuhPaper>
@@ -971,11 +866,10 @@ export default function BorrowScannerDialog({
                           Kệ: {option.shelf_location || "Chưa xếp"}
                         </LibIuhTypography>
                       </LibIuhBox>
-                      <LibIuhChip
-                        size="small"
-                        label={option.is_available ? "Sẵn sàng" : "Đã mượn / Bảo trì"}
-                        color={option.is_available ? "success" : "default"}
-                        sx={chipFontSizeHeightSx}
+                      <CopyStatusChips
+                        condition={option.condition}
+                        status={option.status}
+                        isAvailable={option.is_available}
                       />
                     </LibIuhBox>
                   );
@@ -1001,31 +895,6 @@ export default function BorrowScannerDialog({
                   />
                 )}
               />
-              {ocrVideoRef.current && (
-                <LibIuhButton
-                  size="small"
-                  variant={ocrMode ? "contained" : "outlined"}
-                  color="primary"
-                  disabled={ocrState.status === "loading"}
-                  onClick={() => {
-                    setOcrMode((prev) => {
-                      const next = !prev;
-                      if (next) {
-                        setOcrStatus("loading");
-                        void runOcrOnVideo(ocrVideoRef.current!).catch(() => {
-                          setOcrStatus("error");
-                        });
-                      } else {
-                        setOcrStatus("idle");
-                      }
-                      return next;
-                    });
-                  }}
-                  sx={buttonTextTransformFontWeightSx}
-                >
-                  {ocrMode ? "Tắt OCR" : "Bật OCR"}
-                </LibIuhButton>
-              )}
 
               {scanned.length === 0 ? (
                 <LibIuhAlert severity="info" sx={alertLayoutSx}>
@@ -1085,6 +954,14 @@ export default function BorrowScannerDialog({
                               <LibIuhStack direction="row" spacing={0.5} sx={stackAlignItemsFlexWrapSx}>
                                 <LibIuhCompactChip size="small" variant="outlined" label={`Kho: ${item.book.total_copies}`} />
                                 <LibIuhCompactChip size="small" variant="outlined" color="success" label={`Sẵn: ${item.book.available_copies}`} />
+                                {item.condition ? (
+                                  <LibIuhCompactChip
+                                    size="small"
+                                    variant="outlined"
+                                    color={getConditionColor(item.condition)}
+                                    label={CONDITION_LABELS[item.condition as CopyCondition] || item.condition}
+                                  />
+                                ) : null}
                               </LibIuhStack>
                             </>
                           ) : (

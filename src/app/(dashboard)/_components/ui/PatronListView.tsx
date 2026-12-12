@@ -30,7 +30,7 @@ const chipHeightFontSizeSx = { height: 18, fontSize: "0.65rem", fontWeight: 700 
 const typographyCaptionFontWeightColorSx2 = { fontWeight: 700, color: "warning.main" } as const;
 const typographyBody2FontSizeFontWeightSx = { fontSize: "0.82rem", fontWeight: 500 } as const;
 
-export default function PatronListView({ patrons, onEdit, onRenew, onDelete, onRestore }: PatronListViewProps) {
+export default function PatronListView({ patrons, onEdit, onRenew, onSuspendCard, onUnlockCard, onDelete, onRestore }: PatronListViewProps) {
   const router = useRouter();
   const { can } = usePermission();
   const canUpdate = can("patrons", "update");

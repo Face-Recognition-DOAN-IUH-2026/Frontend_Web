@@ -169,6 +169,7 @@ export default function AdminPage() {
   });
   const [createError, setCreateError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [customRoleOptions, setCustomRoleOptions] = useState<Array<{ role: string; label: string; desc: string }>>([]);
 
   useEffect(() => {
     if (!isLoading && !permLoading) {
@@ -183,12 +184,26 @@ export default function AdminPage() {
   const load = useCallback(async () => {
     try {
       setLoading(true);
-      const data = await collectTablePages(async (skip, limit) => {
-        const response = await api.listUsers({ skip, limit });
-        return { items: response.users || [], total: response.total ?? response.users.length };
-      });
+      const [data, matrixRes] = await Promise.all([
+        collectTablePages(async (skip, limit) => {
+          const response = await api.listUsers({ skip, limit });
+          return { items: response.users || [], total: response.total ?? response.users.length };
+        }),
+        api.getPermissionMatrix().catch(() => null),
+      ]);
       setUsers(data.items);
       setTotal(data.first.total);
+      if (matrixRes?.roles) {
+        const BUILTIN_HIDDEN = new Set(["staff", "admin", "patron", "user"]);
+        const extras = Object.entries(matrixRes.roles)
+          .filter(([key]) => !BUILTIN_HIDDEN.has(key.toLowerCase()))
+          .map(([key, cfg]) => ({
+            role: key,
+            label: `${cfg?.label || key} (${key})`,
+            desc: `Vai trò tùy biến (${Array.isArray(cfg?.allowedPages) ? cfg.allowedPages.length : 0} trang) — cấu hình tại /dynamic-admin.`,
+          }));
+        setCustomRoleOptions(extras);
+      }
     } catch (err: any) {
       const msg = getErrorMessage(err) || "Không thể tải danh sách người dùng.";
       toast.error(msg);
@@ -199,6 +214,22 @@ export default function AdminPage() {
 
   useEffect(() => {
     load();
+  }, [load]);
+
+  useEffect(() => {
+    let lastSync = Date.now();
+    const refreshIfVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      if (Date.now() - lastSync < 2000) return;
+      lastSync = Date.now();
+      load();
+    };
+    window.addEventListener("focus", refreshIfVisible);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+    return () => {
+      window.removeEventListener("focus", refreshIfVisible);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
+    };
   }, [load]);
 
   useEffect(() => {
@@ -539,9 +570,6 @@ export default function AdminPage() {
                 sx={{
                   borderRadius: 2,
                   fontWeight: 700,
-                  background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_LEGACY_COLORS["#A00000"]} 100%)`,
-                  boxShadow: "0 4px 14px rgba(48, 79, 254, 0.3)",
-                  "&:hover": { background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#7A0000"]} 0%, ${LIB_IUH_COLORS.primary} 100%)` },
                 }}
               ></LibIuhCreateButton>
 
@@ -1038,6 +1066,13 @@ export default function AdminPage() {
                     icon: <SupervisorAccountOutlinedIcon sx={badgeOutlinedIconFontSizeSx} />,
                     color: LIB_IUH_COLORS.primary,
                   },
+                  ...customRoleOptions.map((c) => ({
+                    role: c.role,
+                    label: c.label,
+                    desc: c.desc,
+                    icon: <ShieldOutlinedIcon sx={badgeOutlinedIconFontSizeSx} />,
+                    color: LIB_IUH_COLORS.primary,
+                  })),
                 ].map((opt) => {
                   const selected = createForm.role === opt.role;
 
@@ -1105,9 +1140,6 @@ export default function AdminPage() {
               sx={{
                 borderRadius: 1,
                 fontWeight: 700,
-                background: `linear-gradient(135deg, ${LIB_IUH_COLORS.primary} 0%, ${LIB_IUH_LEGACY_COLORS["#A00000"]} 100%)`,
-                boxShadow: "0 4px 14px rgba(48, 79, 254, 0.3)",
-                "&:hover": { background: `linear-gradient(135deg, ${LIB_IUH_LEGACY_COLORS["#7A0000"]} 0%, ${LIB_IUH_COLORS.primary} 100%)` },
               }}
             >{creating ? "Đang xử lý..." : "Thêm mới người dùng"}</LibIuhCreateButton>
           </LibIuhStack>

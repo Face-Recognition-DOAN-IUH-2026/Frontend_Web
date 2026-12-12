@@ -1,7 +1,7 @@
 "use client";
 
 import type { MyShiftPanelProps, StaffScheduleAssignment } from "@/interface/Ischedule";
-import { LibIuhBox, LibIuhCircularProgress, LibIuhIconButton, LibIuhStack, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
+import { LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhDialog, LibIuhDialogActions, LibIuhDialogContent, LibIuhDialogTitle, LibIuhIconButton, LibIuhStack, LibIuhTextField, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import { LibIuhShiftPanel as ShiftPanel } from "@/shared/LibIuhShiftPanel";
 import { useCallback, useEffect, useState } from "react";
 import { Collapse } from "@mui/material";
@@ -63,6 +63,26 @@ export default function MyShiftPanel({ onChanged, onOpenMap }: MyShiftPanelProps
   const [error, setError] = useState<string | null>(null);
   const [actionId, setActionId] = useState<string | null>(null);
   const [collapsed, setCollapsed] = useState(false);
+  const [manualTarget, setManualTarget] = useState<StaffScheduleAssignment | null>(null);
+  const [manualNote, setManualNote] = useState("");
+  const [manualSubmitting, setManualSubmitting] = useState(false);
+
+  const handleSubmitManualCheckIn = async () => {
+    if (!manualTarget || !manualNote.trim()) return;
+    setManualSubmitting(true);
+    try {
+      await api.requestManualCheckIn(manualTarget.id, manualNote.trim());
+      toast.success("Đã gửi yêu cầu chấm công thủ công. Chờ quản lý duyệt.");
+      setManualTarget(null);
+      setManualNote("");
+      await load();
+      onChanged?.();
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    } finally {
+      setManualSubmitting(false);
+    }
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -290,6 +310,20 @@ export default function MyShiftPanel({ onChanged, onOpenMap }: MyShiftPanelProps
                       </span>
                     </LibIuhTooltip>
                   ) : null}
+
+                  {canCheckIn ? (
+                    <ShiftPanel.ActionButton
+                      size="small"
+                      variant="outlined"
+                      color="warning"
+                      onClick={() => {
+                        setManualTarget(item);
+                        setManualNote("");
+                      }}
+                    >
+                      Chấm công thủ công
+                    </ShiftPanel.ActionButton>
+                  ) : null}
                 </LibIuhStack>
               </ShiftPanel.Shift>
             );
@@ -297,6 +331,45 @@ export default function MyShiftPanel({ onChanged, onOpenMap }: MyShiftPanelProps
         </ShiftPanel.List>
       )}
       </Collapse>
+
+      <LibIuhDialog
+        open={Boolean(manualTarget)}
+        onClose={() => !manualSubmitting && setManualTarget(null)}
+        maxWidth="xs"
+        fullWidth
+      >
+        <LibIuhDialogTitle>Yêu cầu chấm công thủ công</LibIuhDialogTitle>
+        <LibIuhDialogContent>
+          <LibIuhStack spacing={1.5} sx={{ pt: 1 }}>
+            <LibIuhTypography variant="body2" color="text.secondary">
+              Dùng khi gặp lỗi GPS / ngoài vùng geofence hoặc không thể check-in tự động cho ca{" "}
+              <strong>{manualTarget?.shift?.name ?? "ca trực"}</strong>.
+            </LibIuhTypography>
+            <LibIuhTextField
+              label="Lý do / ghi chú"
+              placeholder="VD: Điện thoại lỗi GPS, đang có mặt tại quầy mượn trả..."
+              fullWidth
+              multiline
+              minRows={2}
+              value={manualNote}
+              onChange={(e) => setManualNote(e.target.value)}
+            />
+          </LibIuhStack>
+        </LibIuhDialogContent>
+        <LibIuhDialogActions>
+          <LibIuhButton onClick={() => setManualTarget(null)} disabled={manualSubmitting}>
+            Hủy
+          </LibIuhButton>
+          <LibIuhButton
+            variant="contained"
+            color="warning"
+            onClick={handleSubmitManualCheckIn}
+            disabled={manualSubmitting || !manualNote.trim()}
+          >
+            {manualSubmitting ? "Đang gửi..." : "Gửi yêu cầu"}
+          </LibIuhButton>
+        </LibIuhDialogActions>
+      </LibIuhDialog>
     </ShiftPanel.Surface>
   );
 }

@@ -59,10 +59,14 @@ export default function ReturnReceipt({ record, patron, onClose }: ReturnReceipt
       : "Miễn phí";
 
   const returnConditionLabel =
-    record.return_condition === "good"
+    record.return_condition === "new"
+      ? "Mới"
+      : record.return_condition === "good"
       ? "Tốt / Bình thường"
-      : record.return_condition === "damaged"
-      ? "Hư hỏng / Rách"
+      : record.return_condition === "minor_damage"
+      ? "Hư hỏng nhẹ"
+      : record.return_condition === "major_damage" || record.return_condition === "damaged"
+      ? "Hư hỏng nặng / Rách"
       : record.return_condition === "lost"
       ? "Mất sách"
       : record.return_condition || "Bình thường";
@@ -167,11 +171,11 @@ export default function ReturnReceipt({ record, patron, onClose }: ReturnReceipt
             {refCode}
           </LibIuhTypography>
         </LibIuhStack>
-        ) : (
+        ) : totalDue > 0 && !isPaid ? (
         <LibIuhTypography variant="body2" color="text.secondary" align="center" sx={typographyBody2MySx}>
           Chưa thanh toán — vui lòng thanh toán sau tại quầy hoặc qua SePay ở sổ nợ.
         </LibIuhTypography>
-        )}
+        ) : null}
 
         <LibIuhTypography variant="caption" color="text.secondary" align="center" sx={typographyCaptionDisplayFontStyleSx}>
           Cảm ơn bạn đã sử dụng dịch vụ Thư viện IUH!

@@ -20,7 +20,6 @@ import VideocamIcon from "@mui/icons-material/VideocamOutlined";
 import api from "@/lib/api-client";
 import { CONDITION_LABELS, CopyCondition, getConditionColor } from "@/lib/constants/copy";
 import { estimateOverdueFine, estimateDamageFee } from "@/lib/fee-estimate";
-import { useBarcodeOCR } from "@/lib/hooks/useBarcodeOCR";
 
 const boxPositionWidthSx = { position: "relative", width: "100%", aspectRatio: "4/3", bgcolor: LIB_IUH_LEGACY_COLORS["#000"], borderRadius: 2, overflow: "hidden", boxShadow: 2 } as const;
 
@@ -175,11 +174,6 @@ export default function ReturnScannerDialog({
   const loadingRef = useRef(false);
   const pollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // OCR fallback state
-  const [ocrMode, setOcrMode] = useState(false);
-  const [ocrStatus, setOcrStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
-  const ocrFallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   // Stop camera & polling
   const stopWebcam = useCallback(() => {
     if (readerRef.current) {
@@ -264,14 +258,6 @@ export default function ReturnScannerDialog({
     if (normalized === lastScannedRef.current) return;
     lastScannedRef.current = normalized;
 
-    // Hủy OCR fallback khi barcode được quét thành công
-    if (ocrFallbackTimerRef.current) {
-      clearTimeout(ocrFallbackTimerRef.current);
-      ocrFallbackTimerRef.current = null;
-      setOcrMode(false);
-      setOcrStatus("idle");
-    }
-
     let toast = "";
     let toastType: "success" | "warning" = "warning";
     setScannedReturns((prev) => {
@@ -338,44 +324,6 @@ export default function ReturnScannerDialog({
     }, 1200);
   }, [detail]);
 
-  // OCR recognized handler (stable callback)
-  const handleOcrRecognized = useCallback(
-    (code: string, type: "copy" | "isbn") => {
-      setOcrStatus("ready");
-      setOcrMode(false);
-      if (ocrFallbackTimerRef.current) {
-        clearTimeout(ocrFallbackTimerRef.current);
-        ocrFallbackTimerRef.current = null;
-      }
-      handleScanned(code);
-      showNoticeRef.current("success", `OCR nhận diện: ${code}`, 2);
-    },
-    [handleScanned],
-  );
-
-  // OCR options (định nghĩa ổn định để tránh tạo mới mỗi render)
-  const ocrOptions = useMemo(
-    () => ({
-      lang: ["vie", "eng"] as const,
-      charWhitelist: "LIB0123456789-",
-      intervalMs: 2000,
-      onRecognized: handleOcrRecognized,
-    }),
-    [handleOcrRecognized],
-  );
-
-  const {
-    state: ocrState,
-    runOcrOnVideo,
-    init: initOcr,
-    terminate: terminateOcr,
-  } = useBarcodeOCR(ocrOptions);
-
-  // Khởi tạo OCR worker khi component mount (chạy 1 lần)
-  useEffect(() => {
-    void initOcr();
-  }, [initOcr]);
-
   // Dialog open/close lifecycle
   useEffect(() => {
     if (!open) {
@@ -385,32 +333,11 @@ export default function ReturnScannerDialog({
       setScannedReturns([]);
       setManualCode("");
       lastScannedRef.current = null;
-      setOcrMode(false);
-      setOcrStatus("idle");
-      if (ocrFallbackTimerRef.current) {
-        clearTimeout(ocrFallbackTimerRef.current);
-        ocrFallbackTimerRef.current = null;
-      }
-      terminateOcr();
       return;
     }
 
     if (camMode === "webcam") {
       startWebcam();
-
-      // Auto-fallback OCR: nếu không quét được barcode nào trong 3 giây, bật OCR
-      if (!scannedReturns.length) {
-        ocrFallbackTimerRef.current = setTimeout(() => {
-          if (videoRef.current) {
-            setOcrMode(true);
-            setOcrStatus("loading");
-            void runOcrOnVideo(videoRef.current).catch(() => {
-              setOcrStatus("error");
-              setOcrMode(false);
-            });
-          }
-        }, 3000);
-      }
     } else {
       setImgReady(false);
       setCameraError("");
@@ -419,12 +346,8 @@ export default function ReturnScannerDialog({
 
     return () => {
       stopAll();
-      if (ocrFallbackTimerRef.current) {
-        clearTimeout(ocrFallbackTimerRef.current);
-        ocrFallbackTimerRef.current = null;
-      }
     };
-  }, [open, camMode, stopAll, startWebcam, loadNextFrame, runOcrOnVideo]);
+  }, [open, camMode, stopAll, startWebcam, loadNextFrame]);
 
   // Decode barcode from Webcam video
   useEffect(() => {
@@ -702,32 +625,6 @@ export default function ReturnScannerDialog({
                 />
               ) : null}
 
-              {/* OCR Status Indicator */}
-              {ocrMode && videoRef.current && (
-                <LibIuhBox
-                  sx={{
-                    position: "absolute",
-                    top: 8,
-                    right: 8,
-                    bgcolor: "rgba(0,0,0,0.75)",
-                    color: ocrState.status === "loading" ? LIB_IUH_LEGACY_COLORS["#FFEB3B"] : ocrState.status === "ready" ? LIB_IUH_LEGACY_COLORS["#4CAF50"] : LIB_IUH_LEGACY_COLORS["#F44336"],
-                    borderRadius: 1,
-                    px: 1,
-                    py: 0.5,
-                    fontFamily: "monospace",
-                    fontSize: 11,
-                    zIndex: 10,
-                    pointerEvents: "none",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 0.5,
-                  }}
-                >
-                  {ocrState.status === "loading" && <LibIuhCircularProgress size={14} sx={circularProgressStrokeWidthSx} />}
-                  <span>{ocrState.status === "loading" ? "OCR..." : ocrState.status === "ready" ? "OCR sẵn sàng" : "OCR lỗi"}</span>
-                </LibIuhBox>
-              )}
-
               {/* Badge Top Left */}
               <LibIuhBox sx={boxPositionTopSx}>
                 <LibIuhTypography variant="caption" sx={typographyCaptionColorFontSizeSx}>
@@ -769,31 +666,6 @@ export default function ReturnScannerDialog({
                 >
                   Nhận sách
                 </LibIuhButton>
-                {videoRef.current && (
-                  <LibIuhButton
-                    size="small"
-                    variant={ocrMode ? "contained" : "outlined"}
-                    color="primary"
-                    disabled={ocrState.status === "loading"}
-                    onClick={() => {
-                      setOcrMode((prev) => {
-                        const next = !prev;
-                        if (next) {
-                          setOcrStatus("loading");
-                          void runOcrOnVideo(videoRef.current!).catch(() => {
-                            setOcrStatus("error");
-                          });
-                        } else {
-                          setOcrStatus("idle");
-                        }
-                        return next;
-                      });
-                    }}
-                    sx={buttonTextTransformFontWeightSx}
-                  >
-                    {ocrMode ? "Tắt OCR" : "Bật OCR"}
-                  </LibIuhButton>
-                )}
               </LibIuhStack>
             </LibIuhPaper>
           </LibIuhBox>

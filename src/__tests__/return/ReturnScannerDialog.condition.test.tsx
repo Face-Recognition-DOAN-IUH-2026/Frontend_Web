@@ -27,27 +27,6 @@ jest.mock('@/lib/permission-context', () => ({
   getPermissionDeniedReason: () => '',
 }));
 
-const mockStableOcrHook = {
-  state: {
-    status: "idle",
-    progress: 0,
-    recognizedCode: null,
-    codeType: null,
-    rawText: null,
-    error: null,
-  },
-  runOcrOnVideo: jest.fn(),
-  runOcrOnCanvas: jest.fn(),
-  runOcrOnImage: jest.fn(),
-  init: jest.fn(),
-  terminate: jest.fn(),
-};
-
-jest.mock("@/lib/hooks/useBarcodeOCR", () => ({
-  __esModule: true,
-  useBarcodeOCR: () => mockStableOcrHook,
-}));
-
 const mockRecord: BorrowRecord = {
   id: 'rec-1',
   patron_id: 'pat-1',
