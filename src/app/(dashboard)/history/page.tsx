@@ -48,6 +48,7 @@ import {
 } from "recharts";
 
 import api from "@/lib/api-client";
+import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhStatCard from "@/shared/LibIuhStatCard";
 import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
@@ -92,6 +93,8 @@ function formatRelativeTime(timestamp: string) {
 export default function HistoryPage() {
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
+  const { can } = usePermission();
+  const canPrintBorrow = can("borrows", "print");
 
   const [logs, setLogs] = useState<AccessLogPublic[]>([]);
   const [total, setTotal] = useState(0);
@@ -247,7 +250,7 @@ export default function HistoryPage() {
 
   // CSV Export for librarians
   const handleExportCsv = () => {
-    if (logs.length === 0) return;
+    if (!canPrintBorrow || logs.length === 0) return;
     const headers = [
       "Thời gian",
       "Mã sinh viên",
@@ -461,16 +464,20 @@ export default function HistoryPage() {
         onRefresh={load}
         actions={
           <LibIuhStack direction="row" spacing={1.25} sx={historyStyles.centered}>
-            <LibIuhButton
-              variant="outlined"
-              size="small"
-              startIcon={<FileDownloadOutlinedIcon sx={historyStyles.exportIcon} />}
-              onClick={handleExportCsv}
-              disabled={logs.length === 0}
-              sx={historyStyles.exportButton}
-            >
-              Xuất CSV
-            </LibIuhButton>
+            <LibIuhTooltip title={!canPrintBorrow ? getPermissionDeniedReason("borrows", "print") : ""}>
+              <span>
+                <LibIuhButton
+                  variant="outlined"
+                  size="small"
+                  startIcon={<FileDownloadOutlinedIcon sx={historyStyles.exportIcon} />}
+                  onClick={handleExportCsv}
+                  disabled={!canPrintBorrow || logs.length === 0}
+                  sx={historyStyles.exportButton}
+                >
+                  Xuất CSV
+                </LibIuhButton>
+              </span>
+            </LibIuhTooltip>
 
             {/* SSE Live Real-time Status Switch */}
             <LibIuhChip
