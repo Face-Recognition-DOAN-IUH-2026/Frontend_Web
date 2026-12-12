@@ -42,6 +42,7 @@ export interface ReturnBorrowerListProps {
 export interface ReturnActiveBorrowsProps {
   selectedBorrower: StaffActiveBorrowerSummary | null;
   detail: StaffPatronActiveBorrowsResponse | null;
+  detailError?: string | null;
   loadingDetail: boolean;
   returningId: string | null;
   onConfirmReturn: (record: BorrowRecord) => void;
