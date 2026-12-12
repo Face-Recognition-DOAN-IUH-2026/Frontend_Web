@@ -240,6 +240,16 @@ export default function ManualCheckInRequestsPanel({
                     const isPending = req.status === "pending_manual";
                     const staffName = req.staff?.fullName || req.staff?.email || "Nhân viên";
                     const reasonText = stripManualReasonPrefix(req.invalidatedReason);
+                    const fallbackAssignment = assignments.find((a) => a.id === req.scheduleId);
+                    const sched = req.schedule ?? (req as { assignment?: typeof fallbackAssignment }).assignment ?? fallbackAssignment;
+                    const shiftName = sched?.shift?.name || fallbackAssignment?.shift?.name || "Ca trực";
+                    const shiftTime = sched?.shift
+                      ? ` (${sched.shift.startTime.slice(0, 5)}–${sched.shift.endTime.slice(0, 5)})`
+                      : fallbackAssignment?.shift
+                        ? ` (${fallbackAssignment.shift.startTime.slice(0, 5)}–${fallbackAssignment.shift.endTime.slice(0, 5)})`
+                        : "";
+                    const zoneName = sched?.zone?.zoneName || fallbackAssignment?.zone?.zoneName || "Khu vực";
+                    const workDate = sched?.workDate || fallbackAssignment?.workDate || "—";
                     return (
                       <LibIuhPaper key={req.id} variant="outlined" sx={{ p: 1.5, borderRadius: 2 }}>
                         <LibIuhStack spacing={0.75}>
@@ -250,7 +260,7 @@ export default function ManualCheckInRequestsPanel({
                             <LibIuhChip size="small" label={meta.label} color={meta.color} />
                           </LibIuhBox>
                           <LibIuhTypography variant="caption" color="text.secondary">
-                            {req.schedule?.workDate || "—"} • {req.schedule?.shift?.name || "Ca trực"} • {req.schedule?.zone?.zoneName || "Khu vực"}
+                            {workDate} • {shiftName}{shiftTime} • {zoneName}
                           </LibIuhTypography>
                           {reasonText ? (
                             <LibIuhTypography variant="body2" color="text.secondary">
