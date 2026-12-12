@@ -5,9 +5,11 @@ import type { BorrowStepSuccessProps } from "@/interface/Iborrow";
 export type { BorrowStepSuccessProps } from "@/interface/Iborrow";
 import { LibIuhBox, LibIuhButton, LibIuhStack, LibIuhTooltip, LibIuhTypography } from "@/shared/primitives";
 import React from "react";
+import Link from "next/link";
 import { alpha, useTheme } from "@mui/material";
 import PrintIcon from "@mui/icons-material/PrintOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
+import ListAltOutlinedIcon from "@mui/icons-material/ListAltOutlined";
 import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
@@ -79,7 +81,7 @@ export function BorrowStepSuccess({
             </LibIuhTypography>
           </LibIuhBox>
 
-          <LibIuhStack direction="row" spacing={2} sx={stackPtSx}>
+          <LibIuhStack direction="row" spacing={2} useFlexGap sx={{ ...stackPtSx, flexWrap: "wrap", justifyContent: "center" }}>
             <LibIuhButton
               variant="contained"
               size="large"
@@ -88,6 +90,17 @@ export function BorrowStepSuccess({
               sx={buttonContainedBorderRadiusFontWeightSx}
             >
               Tạo lượt mượn mới
+            </LibIuhButton>
+
+            <LibIuhButton
+              component={Link}
+              href="/borrow-slips"
+              variant="outlined"
+              size="large"
+              startIcon={<ListAltOutlinedIcon />}
+              sx={buttonOutlinedBorderRadiusFontWeightSx}
+            >
+              Xem danh sách phiếu
             </LibIuhButton>
 
             <LibIuhTooltip title={!canPrintBorrow ? getPermissionDeniedReason("borrows", "print") : ""}>

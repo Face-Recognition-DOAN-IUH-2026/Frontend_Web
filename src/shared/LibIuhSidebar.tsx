@@ -114,8 +114,12 @@ const libraryItems = [
 ];
 
 const circulationItems = [
-  { href: "/borrow", label: "Quản lý phiếu mượn", icon: BookPlusIcon },
-  { href: "/borrow-slips", label: "Danh sách phiếu mượn", icon: HistoryIcon },
+  {
+    href: "/borrow-slips",
+    label: "Quản lý phiếu mượn",
+    icon: BookPlusIcon,
+    matchPrefixes: ["/borrow-slips", "/borrow"],
+  },
   { href: "/return", label: "Quầy trả sách", icon: BookReturnIcon },
   { href: "/books", label: "Quản lý sách", icon: LibraryIcon },
 ];
@@ -145,7 +149,7 @@ function NavSection({
   title, items, onClose,
 }: {
   title: string;
-  items: Array<{ href: string; label: string; icon: any }>;
+  items: Array<{ href: string; label: string; icon: any; matchPrefixes?: string[] }>;
   onClose?: () => void;
 }) {
   const pathname = usePathname();
@@ -154,7 +158,9 @@ function NavSection({
     <LibIuhList disablePadding>
       {items.map(item => {
         const Icon = item.icon;
-        const selected = item.href === "/dashboard" ? pathname === item.href : pathname.startsWith(item.href);
+        const selected = item.href === "/dashboard"
+          ? pathname === item.href
+          : (item.matchPrefixes?.some((p) => pathname.startsWith(p)) ?? pathname.startsWith(item.href));
         return <LibIuhSidebarNavItem key={item.href} component={Link} href={item.href}
           selected={selected} aria-current={selected ? "page" : undefined} onClick={onClose}>
           <LibIuhListItemIcon><Icon /></LibIuhListItemIcon>

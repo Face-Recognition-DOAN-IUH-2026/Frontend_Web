@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { BorrowSlipEffectiveStatus, BorrowSlipListItem, BorrowSlipListResponse } from "@/interface/Iborrow";
 import api, { getErrorMessage } from "@/lib/api-client";
-import { usePermission } from "@/lib/permission-context";
+import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
@@ -28,6 +28,7 @@ import {
   LibIuhTablePagination,
   LibIuhTablePrimaryText,
   LibIuhTableRow,
+  LibIuhTooltip,
   LibIuhTypography,
 } from "@/shared/primitives";
 import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
@@ -52,6 +53,7 @@ export default function BorrowSlipsPage() {
   const router = useRouter();
   const { can, loading: permLoading } = usePermission();
   const canReadBorrows = can("borrows", "read");
+  const canCreateBorrow = can("borrows", "create");
   const [statusTab, setStatusTab] = useState<SlipStatusTab>("all");
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -129,14 +131,19 @@ export default function BorrowSlipsPage() {
         icon={ReceiptLongOutlinedIcon}
         onRefresh={loadSlips}
         actions={
-          <LibIuhButton
-            component={Link}
-            href="/borrow"
-            variant="contained"
-            startIcon={<AddOutlinedIcon />}
-          >
-            Tạo phiếu mượn
-          </LibIuhButton>
+          <LibIuhTooltip title={!canCreateBorrow ? getPermissionDeniedReason("borrows", "create") : ""}>
+            <span>
+              <LibIuhButton
+                component={canCreateBorrow ? Link : "button"}
+                href={canCreateBorrow ? "/borrow" : undefined}
+                disabled={!canCreateBorrow}
+                variant="contained"
+                startIcon={<AddOutlinedIcon />}
+              >
+                Tạo phiếu mượn
+              </LibIuhButton>
+            </span>
+          </LibIuhTooltip>
         }
       />
 
@@ -176,6 +183,18 @@ export default function BorrowSlipsPage() {
                 icon={<ReceiptLongOutlinedIcon sx={{ fontSize: 56, opacity: 0.3 }} />}
                 title="Không có phiếu mượn nào"
                 description="Không tìm thấy phiếu mượn phù hợp với bộ lọc hiện tại."
+                action={
+                  canCreateBorrow ? (
+                    <LibIuhButton
+                      component={Link}
+                      href="/borrow"
+                      variant="contained"
+                      startIcon={<AddOutlinedIcon />}
+                    >
+                      Tạo phiếu mượn
+                    </LibIuhButton>
+                  ) : undefined
+                }
               />
             ) : (
               <>

@@ -7,8 +7,10 @@ import { LibIuhAlert, LibIuhAlertTitle, LibIuhBox, LibIuhButton, LibIuhPaper, Li
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "@mui/material";
 import { LibIuhSlide as Slide, LibIuhStep as Step, LibIuhStepButton as StepButton, LibIuhStepLabel as StepLabel, LibIuhStepper as Stepper } from "@/shared/primitives";
+import Link from "next/link";
 import BorrowIcon from "@mui/icons-material/AssignmentIndOutlined";
 import RefreshIcon from "@mui/icons-material/RefreshOutlined";
+import ArrowBackIcon from "@mui/icons-material/ArrowBackOutlined";
 
 import BorrowScannerDialog from "@/app/(dashboard)/_components/BorrowScannerDialog";
 import BorrowIPCameraDialog from "@/app/(dashboard)/_components/BorrowIPCameraDialog";
@@ -470,7 +472,7 @@ export default function BorrowPage() {
     <LibIuhStack spacing={3} sx={stackHeightSx}>
       <LibIuhBox sx={staggerSx(0)}>
         <LibIuhPageHeader
-          title="Mượn sách"
+          title="Tạo phiếu mượn"
           subtitle={
             patronId
               ? `Đang phục vụ độc giả: ${patronName} (${patronCode}) — Đang mượn ${activeCount}/${borrowConfig.max_borrow_books} sách`
@@ -478,17 +480,29 @@ export default function BorrowPage() {
           }
           icon={BorrowIcon}
           actions={
-            patronId ? (
+            <LibIuhStack direction="row" spacing={1}>
               <LibIuhButton
+                component={Link}
+                href="/borrow-slips"
                 variant="outlined"
                 size="small"
-                startIcon={<RefreshIcon />}
-                onClick={handleClearSession}
+                startIcon={<ArrowBackIcon />}
                 sx={buttonOutlinedBorderRadiusBorderColorSx}
               >
-                Làm mới phiên
+                Quay lại danh sách
               </LibIuhButton>
-            ) : null
+              {patronId ? (
+                <LibIuhButton
+                  variant="outlined"
+                  size="small"
+                  startIcon={<RefreshIcon />}
+                  onClick={handleClearSession}
+                  sx={buttonOutlinedBorderRadiusBorderColorSx}
+                >
+                  Làm mới phiên
+                </LibIuhButton>
+              ) : null}
+            </LibIuhStack>
           }
         />
       </LibIuhBox>
