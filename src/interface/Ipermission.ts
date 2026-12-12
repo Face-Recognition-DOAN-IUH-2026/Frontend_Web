@@ -146,6 +146,12 @@ export const ALL_ROUTES: RoutePermissionInfo[] = [
     area: 'Quầy phục vụ mượn sách & Giao dịch',
   },
   {
+    path: '/borrow-slips',
+    label: 'Danh sách phiếu mượn',
+    category: 'circulation',
+    area: 'Theo dõi & xem chi tiết phiếu mượn',
+  },
+  {
     path: '/return',
     label: 'Quầy trả sách',
     category: 'circulation',
