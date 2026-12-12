@@ -139,7 +139,8 @@ const buttonOutlinedBorderRadiusFontWeightSx3 = { borderRadius: 1, fontWeight: 7
 export default function AdminPage() {
   const theme = useTheme();
   const { user, isLoading, isAuthenticated } = useAuth();
-  const { canAccessPage, loading: permLoading } = usePermission();
+  const { can, canAccessPage, loading: permLoading } = usePermission();
+  const canCreateUser = user?.role === "admin" || can("settings", "create");
   const router = useRouter();
   const { toast } = useToast();
 
@@ -560,18 +561,20 @@ export default function AdminPage() {
                 Xuất CSV
               </LibIuhButton>
 
-              <LibIuhCreateButton moduleName="người dùng"
-                variant="contained"
-                startIcon={<AddOutlinedIcon />}
-                onClick={() => {
-                  setCreateError("");
-                  setShowCreate(true);
-                }}
-                sx={{
-                  borderRadius: 2,
-                  fontWeight: 700,
-                }}
-              ></LibIuhCreateButton>
+              {canCreateUser && (
+                <LibIuhCreateButton moduleName="người dùng"
+                  variant="contained"
+                  startIcon={<AddOutlinedIcon />}
+                  onClick={() => {
+                    setCreateError("");
+                    setShowCreate(true);
+                  }}
+                  sx={{
+                    borderRadius: 2,
+                    fontWeight: 700,
+                  }}
+                ></LibIuhCreateButton>
+              )}
 
               <LibIuhIconButton
                 onClick={load}

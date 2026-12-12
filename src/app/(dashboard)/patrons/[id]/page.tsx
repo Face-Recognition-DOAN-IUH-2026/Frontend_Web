@@ -31,6 +31,7 @@ import PersonIcon from "@mui/icons-material/PersonOutlined";
 import LocationOnIcon from "@mui/icons-material/LocationOnOutlined";
 import VerifiedIcon from "@mui/icons-material/VerifiedOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
+import { usePermission, getPermissionDeniedReason } from "@/lib/permission-context";
 import LibIuhMultiAngleCapture from "@/shared/LibIuhMultiAngleCapture";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
@@ -94,6 +95,12 @@ function MetaRow({ icon, label, value }: { icon: React.ReactNode; label: string;
 export default function PatronDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
+  const { can, loading: permLoading } = usePermission();
+  const canReadPatron = can("patrons", "read");
+  const canUpdatePatron = can("patrons", "update");
+  const canDeletePatron = can("patrons", "delete");
+  const canApproveOrUpdatePatron = can("patrons", "approve") || canUpdatePatron;
+  const canEnrollFace = can("ai_tools", "create");
 
   const [patron, setPatron] = useState<PatronPublic | null>(null);
   const [loading, setLoading] = useState(true);
@@ -148,12 +155,18 @@ export default function PatronDetailPage() {
   }, [id]);
 
   useEffect(() => {
+    if (permLoading) return;
+    if (!canReadPatron) {
+      setPatron(null);
+      setLoading(false);
+      return;
+    }
     (async () => {
       setLoading(true);
       await loadPatron();
       setLoading(false);
     })();
-  }, [loadPatron]);
+  }, [loadPatron, permLoading, canReadPatron]);
 
   const openEdit = () => {
     if (!patron) return;
@@ -285,24 +298,26 @@ export default function PatronDetailPage() {
 
   const headerActions = patron ? (
     patron.status === "deleted" ? (
-      <LibIuhButton variant="contained" color="success" onClick={() => setShowRestore(true)}>
+      <LibIuhButton variant="contained" color="success" disabled={!canUpdatePatron} title={!canUpdatePatron ? getPermissionDeniedReason("patrons", "update") : undefined} onClick={() => setShowRestore(true)}>
         Khôi phục
       </LibIuhButton>
     ) : (
       <LibIuhStack direction="row" spacing={1} sx={stackFlexWrapSx}>
-        <LibIuhButton variant="contained" color="warning" data-appearance="solid" startIcon={<EditOutlinedIcon />} onClick={openEdit}>Chỉnh sửa thông tin</LibIuhButton>
-        <LibIuhButton variant="outlined" startIcon={<UpdateOutlinedIcon />} onClick={handleRenew}>
+        <LibIuhButton variant="contained" color="warning" data-appearance="solid" startIcon={<EditOutlinedIcon />} disabled={!canUpdatePatron} title={!canUpdatePatron ? getPermissionDeniedReason("patrons", "update") : undefined} onClick={openEdit}>Chỉnh sửa thông tin</LibIuhButton>
+        <LibIuhButton variant="outlined" startIcon={<UpdateOutlinedIcon />} disabled={!canApproveOrUpdatePatron} title={!canApproveOrUpdatePatron ? getPermissionDeniedReason("patrons", "approve") : undefined} onClick={handleRenew}>
           Gia hạn
         </LibIuhButton>
         <LibIuhButton
           variant={patron.has_face ? "outlined" : "contained"}
           color={patron.has_face ? "primary" : "success"}
           startIcon={<PhotoCameraOutlinedIcon />}
+          disabled={!canEnrollFace}
+          title={!canEnrollFace ? getPermissionDeniedReason("ai_tools", "create") : undefined}
           onClick={() => setShowEnroll(true)}
         >
           {patron.has_face ? "Cập nhật khuôn mặt" : "Đăng ký khuôn mặt"}
         </LibIuhButton>
-        <LibIuhButton color="error" variant="outlined" startIcon={<DeleteOutlineOutlinedIcon />} onClick={() => setShowDelete(true)}>
+        <LibIuhButton color="error" variant="outlined" startIcon={<DeleteOutlineOutlinedIcon />} disabled={!canDeletePatron} title={!canDeletePatron ? getPermissionDeniedReason("patrons", "delete") : undefined} onClick={() => setShowDelete(true)}>
           Xóa
         </LibIuhButton>
       </LibIuhStack>

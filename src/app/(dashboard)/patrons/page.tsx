@@ -61,8 +61,9 @@ const STAT_GRADIENT = {
 
 export default function PatronsPage() {
   const router = useRouter();
-  const { can } = usePermission();
+  const { can, loading: permLoading } = usePermission();
   const { toast } = useToast();
+  const canReadPatron = can("patrons", "read");
   const canCreatePatron = can("patrons", "create");
   const canUpdatePatron = can("patrons", "update");
   const canDeletePatron = can("patrons", "delete");
@@ -116,7 +117,10 @@ export default function PatronsPage() {
     }
   }, [debouncedQuery, toast]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (permLoading || !canReadPatron) return;
+    load();
+  }, [load, permLoading, canReadPatron]);
 
   const { filtered, filterOptions } = useMemo(() => {
     const now = new Date();
@@ -314,7 +318,13 @@ export default function PatronsPage() {
           </LibIuhTooltip>
         </LibIuhCenteredStack>
 
-        {loading && filtered.length === 0 ? (
+        {!permLoading && !canReadPatron ? (
+          <LibIuhEmptyState
+            icon={<PeopleIcon sx={peopleIconFontSizeSx} />}
+            title="Bạn không có quyền xem danh sách độc giả"
+            description={getPermissionDeniedReason("patrons", "read")}
+          />
+        ) : loading && filtered.length === 0 ? (
           <LibIuhLoadingOverlay loading message="Đang tải danh sách độc giả..." />
         ) : filtered.length === 0 ? (
           <LibIuhEmptyState

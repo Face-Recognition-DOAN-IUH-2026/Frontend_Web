@@ -43,6 +43,24 @@ export const ACTION_LABELS: Record<CrudAction, string> = {
 
 export const ALL_ACTIONS: CrudAction[] = ['create', 'read', 'update', 'delete', 'approve', 'print'];
 
+/**
+ * Single Source of Truth: các hành động thực sự tồn tại trên từng phân hệ nghiệp vụ.
+ * UI /dynamic-admin dùng bảng này để ẩn/khóa các ô không áp dụng.
+ */
+export const RESOURCE_SUPPORTED_ACTIONS: Record<SystemResource, CrudAction[]> = {
+  books: ['read', 'create', 'update', 'print', 'delete'],
+  patrons: ['read', 'create', 'update', 'approve', 'delete'],
+  borrows: ['read', 'create', 'update', 'approve'],
+  schedules: ['read', 'create', 'update', 'approve', 'delete'],
+  ai_tools: ['read', 'create', 'delete'],
+  settings: ['read', 'create', 'update', 'delete'],
+  stats: ['read', 'print'],
+};
+
+export function isActionSupported(resource: SystemResource, action: CrudAction): boolean {
+  return (RESOURCE_SUPPORTED_ACTIONS[resource] || []).includes(action);
+}
+
 export interface ResourceCrudPermission {
   create: boolean;
   read: boolean;
