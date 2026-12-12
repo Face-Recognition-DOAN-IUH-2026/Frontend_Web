@@ -311,7 +311,7 @@ export default function MyShiftPanel({ onChanged, onOpenMap }: MyShiftPanelProps
                     </LibIuhTooltip>
                   ) : null}
 
-                  {!isCancelled && !isPendingManual && !hasCheckedIn && !hasCheckedOut && item.status !== "completed" ? (
+                  {canCheckIn ? (
                     <ShiftPanel.ActionButton
                       size="small"
                       variant="outlined"
