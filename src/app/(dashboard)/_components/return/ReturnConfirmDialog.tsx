@@ -31,8 +31,18 @@ export default function ReturnConfirmDialog({
   const { can } = usePermission();
   const canUpdateBorrow = can("borrows", "update");
   const patronName = detail?.patron.full_name || detail?.patron.student_code || "độc giả";
+  const isPatronOutside = detail?.inside === false;
   const [isPaidImmediately, setIsPaidImmediately] = React.useState(true);
   const [paymentMethod, setPaymentMethod] = React.useState<"cash" | "qr_code">("cash");
+  const [isProxyReturn, setIsProxyReturn] = React.useState(false);
+  const [proxyReturnerInfo, setProxyReturnerInfo] = React.useState("");
+
+  React.useEffect(() => {
+    if (!record) {
+      setIsProxyReturn(false);
+      setProxyReturnerInfo("");
+    }
+  }, [record]);
 
   const selectedCondition = condition || record?.copy?.condition || "good";
 
@@ -52,6 +62,17 @@ export default function ReturnConfirmDialog({
         <LibIuhDialogContentText sx={dialogContentTextMbSx}>
           Xác nhận nhận lại sách &quot;<strong>{record?.book?.title || record?.book_id}</strong>&quot; từ độc giả {patronName}?
         </LibIuhDialogContentText>
+
+        {isPatronOutside ? (
+          <LibIuhAlert severity="warning" sx={alertMbBorderRadiusSx}>
+            <LibIuhBoldText variant="subtitle2">
+              Độc giả chưa quét cổng vào thư viện
+            </LibIuhBoldText>
+            <LibIuhTypography variant="body2" sx={typographyBody2FontSizeMtSx}>
+              Bạn vẫn có thể xác nhận trả sách (trường hợp trả hộ hoặc độc giả quên quét cổng). Hệ thống sẽ gửi thông báo tương ứng cho độc giả.
+            </LibIuhTypography>
+          </LibIuhAlert>
+        ) : null}
 
         {record && overdueDays > 0 ? (
           <LibIuhAlert severity="warning" sx={alertMbBorderRadiusSx}>
@@ -124,7 +145,33 @@ export default function ReturnConfirmDialog({
             </LibIuhFormControl>
           )}
 
-          {hasFee ? (
+          {isPatronOutside ? (
+            <LibIuhBox sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+              <LibIuhInlineRow>
+                <input
+                  type="checkbox"
+                  id="proxy-return"
+                  checked={isProxyReturn}
+                  onChange={(e) => setIsProxyReturn(e.target.checked)}
+                />
+                <LibIuhTypography component="label" htmlFor="proxy-return" variant="body2">
+                  Trả hộ (người khác mang trả thay)
+                </LibIuhTypography>
+              </LibIuhInlineRow>
+              {isProxyReturn ? (
+                <LibIuhTextField
+                  label="Tên / MSSV người trả hộ (tuỳ chọn)"
+                  value={proxyReturnerInfo}
+                  onChange={(e) => setProxyReturnerInfo(e.target.value)}
+                  fullWidth
+                  size="small"
+                  placeholder="Ví dụ: Nguyễn Văn A - 22680012"
+                />
+              ) : null}
+            </LibIuhBox>
+          ) : null}
+
+          {hasFee || isPatronOutside || isProxyReturn ? (
           <LibIuhTextField
             label="Ghi chú thêm (tuỳ chọn)"
             value={note}
@@ -133,7 +180,7 @@ export default function ReturnConfirmDialog({
             size="small"
             multiline
             rows={2}
-            placeholder="Ghi chú thêm nếu sách có hư hỏng..."
+            placeholder={isProxyReturn ? "Ghi chú thêm về người trả hộ..." : isPatronOutside ? "Ví dụ: Độc giả quên quét cổng..." : "Ghi chú thêm nếu sách có hư hỏng..."}
           />
           ) : null}
         </LibIuhBox>
@@ -147,7 +194,17 @@ export default function ReturnConfirmDialog({
               color="success"
               onClick={() => {
                 if (!canUpdateBorrow) return;
-                onConfirm({ isPaidImmediately, paymentMethod });
+                onConfirm(
+                  isPatronOutside
+                    ? {
+                        isPaidImmediately,
+                        paymentMethod,
+                        isProxyReturn,
+                        proxyReturnerInfo: isProxyReturn ? proxyReturnerInfo.trim() : undefined,
+                        patronOutside: true,
+                      }
+                    : { isPaidImmediately, paymentMethod }
+                );
               }}
               disabled={loading || !canUpdateBorrow}
             >

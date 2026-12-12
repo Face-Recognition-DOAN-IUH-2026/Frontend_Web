@@ -350,7 +350,13 @@ export default function ReturnPage() {
     }
   };
 
-  const handleReturnRecord = async (payment?: { isPaidImmediately: boolean; paymentMethod: "cash" | "qr_code" }) => {
+  const handleReturnRecord = async (payment?: {
+    isPaidImmediately: boolean;
+    paymentMethod: "cash" | "qr_code";
+    isProxyReturn?: boolean;
+    proxyReturnerInfo?: string;
+    patronOutside?: boolean;
+  }) => {
     if (!confirmRecord) return;
     setReturningId(confirmRecord.id);
     setError("");
@@ -359,6 +365,9 @@ export default function ReturnPage() {
       const result = await api.staffReturnBorrowRecord(confirmRecord.id, note || null, condition || "good", {
         is_paid_immediately: isQr ? false : (payment?.isPaidImmediately ?? true),
         payment_method: payment?.paymentMethod ?? "cash",
+        is_proxy_return: payment?.isProxyReturn ?? false,
+        proxy_returner_info: payment?.proxyReturnerInfo || null,
+        patron_outside: payment?.patronOutside ?? (detail?.inside === false),
       });
       showNoticeRef.current("success", "Trả sách thành công");
       setCondition("");

@@ -66,6 +66,9 @@ export interface ReturnScannerDialogProps {
 export interface PaymentChoice {
   isPaidImmediately: boolean;
   paymentMethod: "cash" | "qr_code";
+  isProxyReturn?: boolean;
+  proxyReturnerInfo?: string;
+  patronOutside?: boolean;
 }
 
 export interface ReturnConfirmDialogProps {

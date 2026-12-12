@@ -1010,7 +1010,18 @@ class ApiClient {
     return response.data;
   }
 
-  async staffReturnBorrowRecord(recordId: string, note?: string | null, condition?: string | null, payment?: { is_paid_immediately?: boolean; payment_method?: "cash" | "qr_code" }): Promise<ReturnResponse> {
+  async staffReturnBorrowRecord(
+    recordId: string,
+    note?: string | null,
+    condition?: string | null,
+    payment?: {
+      is_paid_immediately?: boolean;
+      payment_method?: "cash" | "qr_code";
+      is_proxy_return?: boolean;
+      proxy_returner_info?: string | null;
+      patron_outside?: boolean;
+    }
+  ): Promise<ReturnResponse> {
     const response = await this.client.post<ReturnResponse>(`/api/borrow/return/record/${recordId}`, { note, condition, ...payment });
     return response.data;
   }
