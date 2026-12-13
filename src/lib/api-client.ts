@@ -565,13 +565,35 @@ class ApiClient {
     return response.data;
   }
 
+  private getDeviceId(): string | undefined {
+    if (typeof window === "undefined") return undefined;
+    try {
+      const key = "iuh_device_id";
+      let id = window.localStorage.getItem(key);
+      if (!id) {
+        id =
+          typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+            ? crypto.randomUUID()
+            : `dev-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        window.localStorage.setItem(key, id);
+      }
+      return id;
+    } catch {
+      return undefined;
+    }
+  }
+
   async verifyFace(imageFile: File, targetUserId: string, consent: boolean): Promise<{ job_id: string }> {
     const formData = new FormData();
     formData.append("file", imageFile);
     formData.append("target_user_id", targetUserId);
     formData.append("consent_given", String(consent));
+    const deviceId = this.getDeviceId();
     const response = await this.client.post<{ job_id: string }>("/api/face/verify", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
+      headers: {
+        "Content-Type": "multipart/form-data",
+        ...(deviceId ? { "X-Device-Id": deviceId } : {}),
+      },
     });
     return response.data;
   }
@@ -583,8 +605,12 @@ class ApiClient {
     if (targetRole) {
       formData.append("target_role", targetRole);
     }
+    const deviceId = this.getDeviceId();
     const response = await this.client.post<{ job_id: string }>("/api/face/identify", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
+      headers: {
+        "Content-Type": "multipart/form-data",
+        ...(deviceId ? { "X-Device-Id": deviceId } : {}),
+      },
     });
     return response.data;
   }
