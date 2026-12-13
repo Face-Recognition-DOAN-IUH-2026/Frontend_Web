@@ -78,6 +78,9 @@ export default function LoginPage() {
     try {
       const perms = await api.getMyPermissions();
       const pages = Array.isArray(perms?.allowedPages) ? perms.allowedPages : [];
+      if (perms?.dashboardMode === "kiosk_borrow" && pages.includes("/kiosk-borrow")) {
+        return "/kiosk-borrow";
+      }
       if (perms?.dashboardMode === "kiosk_borrow" && pages.includes("/borrow")) {
         return "/borrow";
       }

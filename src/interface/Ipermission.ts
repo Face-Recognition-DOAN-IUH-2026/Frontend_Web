@@ -170,6 +170,12 @@ export const ALL_ROUTES: RoutePermissionInfo[] = [
     area: 'Quầy phục vụ mượn sách & Giao dịch',
   },
   {
+    path: '/kiosk-borrow',
+    label: 'Trạm tự mượn (Kiosk)',
+    category: 'circulation',
+    area: 'Máy trạm tự mượn sách cho độc giả đã vào thư viện',
+  },
+  {
     path: '/borrow-slips',
     label: 'Danh sách phiếu mượn',
     category: 'circulation',

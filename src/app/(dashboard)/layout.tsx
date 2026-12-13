@@ -102,7 +102,9 @@ function DashboardShell({ user, children }: { user: any; children: React.ReactNo
   const { permissions } = usePermission();
   const isSinglePageKiosk =
     permissions?.dashboardMode === "kiosk_borrow" ||
-    (permissions?.allowedPages?.length === 1 && permissions.allowedPages[0] === "/borrow");
+    (permissions?.allowedPages?.length === 1 &&
+      (permissions.allowedPages[0] === "/kiosk-borrow" ||
+        permissions.allowedPages[0] === "/borrow"));
 
   return (
     <LibIuhBox sx={boxDisplayMinHeightSx}>
