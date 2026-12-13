@@ -44,9 +44,9 @@ export async function proxy(request: NextRequest) {
         (payload.roles as string[])?.[0] ||
         (payload.role as string) ||
         null;
-      if (role !== "admin" && role !== "staff") {
+      if (!role || !String(role).trim()) {
         const loginUrl = new URL("/login", request.url);
-        loginUrl.searchParams.set("reason", "staff-only");
+        loginUrl.searchParams.set("reason", "session-expired");
         const response = NextResponse.redirect(loginUrl);
         response.cookies.delete("access_token");
         response.cookies.delete("refresh_token");
@@ -72,9 +72,9 @@ export async function proxy(request: NextRequest) {
         (payload.roles as string[])?.[0] ||
         (payload.role as string) ||
         null;
-      if (role !== "admin" && role !== "staff") {
+      if (!role || !String(role).trim()) {
         const loginUrl = new URL("/login", request.url);
-        loginUrl.searchParams.set("reason", "staff-only");
+        loginUrl.searchParams.set("reason", "session-expired");
         const response = NextResponse.redirect(loginUrl);
         response.cookies.delete("access_token");
         response.cookies.delete("refresh_token");
