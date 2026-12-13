@@ -20,6 +20,7 @@ import LocationOnIcon from "@mui/icons-material/LocationOnOutlined";
 import DeleteIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import ViewInArIcon from "@mui/icons-material/ViewInArOutlined";
 import api, { getErrorMessage } from "@/lib/api-client";
+import { useAuth } from "@/lib/auth-context";
 import { usePermission } from "@/lib/permission-context";
 import { useToast } from "@/lib/toast-context";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
@@ -121,7 +122,10 @@ function BookRoute() {
 
 function BookDetailPage({ bookId }: { bookId: string }) {
   const { toast } = useToast();
+  const { user } = useAuth();
   const { can } = usePermission();
+  const isPatron = String(user?.role || "").toLowerCase() === "patron";
+  const canSelfBorrow = isPatron && can("borrows", "create");
   const router = useRouter();
   const [detailTab, setDetailTab] = useState("general");
   useEffect(() => { setDetailTab("general"); }, [bookId]);
@@ -138,6 +142,30 @@ function BookDetailPage({ bookId }: { bookId: string }) {
 
   const [showDelete, setShowDelete] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [showSelfBorrow, setShowSelfBorrow] = useState(false);
+  const [selfBorrowBarcode, setSelfBorrowBarcode] = useState("");
+  const [selfBorrowing, setSelfBorrowing] = useState(false);
+
+  const handleSelfBorrow = async () => {
+    const code = selfBorrowBarcode.trim();
+    if (!code) {
+      toast("Vui lòng nhập hoặc quét mã vạch bản sao sách (LIB-...).", "warning");
+      return;
+    }
+    setSelfBorrowing(true);
+    try {
+      const res = await api.borrowBook(code);
+      toast(res.message || "Tự mượn sách thành công!", "success");
+      setShowSelfBorrow(false);
+      setSelfBorrowBarcode("");
+      void fetchCopies();
+      api.getBookById(bookId).then(setBook).catch(() => {});
+    } catch (err) {
+      toast(getErrorMessage(err) || "Không thể tự mượn sách.", "error");
+    } finally {
+      setSelfBorrowing(false);
+    }
+  };
 
   const showNotice = useCallback((type: "success" | "warning" | "error" | "info", msg: string) => {
     toast(msg, type);
@@ -236,6 +264,11 @@ function BookDetailPage({ bookId }: { bookId: string }) {
                 <LibIuhBookCoverColumn spacing={2.5}>
                   <LibIuhDetailImage src={book.cover_url} alt={book.title} fit="contain" />
                   <LibIuhBookActionRow direction="row" spacing={1}>
+                    {canSelfBorrow && (book.available_copies ?? 0) > 0 && (
+                      <LibIuhButton variant="contained" startIcon={<MenuBookIcon />} onClick={() => setShowSelfBorrow(true)}>
+                        Tự mượn sách
+                      </LibIuhButton>
+                    )}
                     <LibIuhButton variant="outlined" startIcon={<ViewInArIcon />} onClick={() => setShow3D(true)}>Góc nhìn 3D</LibIuhButton>
                     {book.shelf_location && <LibIuhButton variant="outlined" startIcon={<LocationOnIcon />} onClick={() => setShowVR(true)}>Chỉ đường đến kệ</LibIuhButton>}
                   </LibIuhBookActionRow>
@@ -323,6 +356,40 @@ function BookDetailPage({ bookId }: { bookId: string }) {
             <LibIuhBookViewerDialogContent dividers>
               {showVR ? <LibIuhVRViewer /> : null}
             </LibIuhBookViewerDialogContent>
+          </LibIuhDialog>
+
+          <LibIuhDialog open={showSelfBorrow} onClose={() => { setShowSelfBorrow(false); setSelfBorrowBarcode(""); }} fullWidth maxWidth="xs">
+            <LibIuhDialogTitle>Tự mượn sách</LibIuhDialogTitle>
+            <LibIuhDialogContent>
+              <LibIuhStack spacing={2} sx={{ pt: 1 }}>
+                <LibIuhTypography variant="body2" color="text.secondary">
+                  Nhập hoặc quét <strong>mã vạch bản sao</strong> (<code>LIB-...</code>) bạn đang cầm trên tay cho sách <strong>{book.title}</strong>.
+                  Hệ thống sẽ kiểm tra hiện diện tại thư viện và hạn mức mượn của bạn.
+                </LibIuhTypography>
+                <LibIuhTextField
+                  label="Mã vạch bản sao (bắt buộc)"
+                  placeholder="VD: LIB-978604...-001"
+                  value={selfBorrowBarcode}
+                  onChange={(e) => setSelfBorrowBarcode(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && selfBorrowBarcode.trim() && !selfBorrowing) {
+                      void handleSelfBorrow();
+                    }
+                  }}
+                  autoFocus
+                  fullWidth
+                  size="small"
+                />
+              </LibIuhStack>
+            </LibIuhDialogContent>
+            <LibIuhBookDialogActions>
+              <LibIuhButton onClick={() => { setShowSelfBorrow(false); setSelfBorrowBarcode(""); }} disabled={selfBorrowing}>
+                Hủy
+              </LibIuhButton>
+              <LibIuhButton variant="contained" onClick={() => void handleSelfBorrow()} disabled={selfBorrowing || !selfBorrowBarcode.trim()}>
+                {selfBorrowing ? "Đang xử lý..." : "Xác nhận mượn"}
+              </LibIuhButton>
+            </LibIuhBookDialogActions>
           </LibIuhDialog>
 
           <LibIuhDialog open={showDelete} onClose={() => { setShowDelete(false); setDeleteConfirmText(""); }} fullWidth maxWidth="xs">

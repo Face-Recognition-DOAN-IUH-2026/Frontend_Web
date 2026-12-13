@@ -413,6 +413,7 @@ export interface BorrowCartItem {
 }
 
 export interface BorrowStepPatronProps {
+  faceOnly?: boolean;
   patronCode: string;
   setPatronCode: (val: string) => void;
   patronId: string | null;

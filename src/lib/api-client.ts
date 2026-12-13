@@ -950,6 +950,27 @@ class ApiClient {
     return response.data;
   }
 
+  async getTrendingBooks(days = 30, limit = 12): Promise<{
+    days: number;
+    items: Array<{
+      id: string;
+      isbn: string;
+      title: string;
+      author: string | null;
+      cover_url: string | null;
+      categories: string | null;
+      shelf_location: string | null;
+      available_copies: number;
+      total_copies: number;
+      borrow_count: number;
+    }>;
+  }> {
+    const response = await this.client.get("/api/borrow/books/trending", {
+      params: { days, limit },
+    });
+    return response.data;
+  }
+
   async borrowBook(barcode: string): Promise<BorrowResponse> {
     const response = await this.client.post<BorrowResponse>("/api/borrow/", { barcode });
     return response.data;

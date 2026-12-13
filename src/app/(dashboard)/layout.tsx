@@ -52,6 +52,13 @@ function DashboardGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   const isAllowed = canAccessPage(pathname);
+  const fallbackPage = permissions?.allowedPages?.[0] || "/dashboard";
+
+  useEffect(() => {
+    if (!loading && permissions && !isAllowed && fallbackPage && fallbackPage !== pathname) {
+      router.replace(fallbackPage);
+    }
+  }, [loading, permissions, isAllowed, fallbackPage, pathname, router]);
 
   if (loading && !permissions) {
     return (
@@ -79,16 +86,36 @@ function DashboardGuard({ children }: { children: React.ReactNode }) {
         </LibIuhTypography>
         <LibIuhButton
           variant="contained"
-          onClick={() => router.push("/dashboard")}
+          onClick={() => router.replace(fallbackPage)}
           sx={buttonContainedTextTransformBorderRadiusSx}
         >
-          Quay lại Bảng điều khiển
+          {fallbackPage === "/borrow" ? "Về trang Tự mượn sách" : "Quay lại trang được phép"}
         </LibIuhButton>
       </LibIuhBox>
     );
   }
 
   return <>{children}</>;
+}
+
+function DashboardShell({ user, children }: { user: any; children: React.ReactNode }) {
+  const { permissions } = usePermission();
+  const isSinglePageKiosk =
+    (permissions?.allowedPages?.length === 1 && permissions.allowedPages[0] === "/borrow") ||
+    String(user?.role || "").toLowerCase() === "kiosk_borrow";
+
+  return (
+    <LibIuhBox sx={boxDisplayMinHeightSx}>
+      {!isSinglePageKiosk && <LibIuhSidebar />}
+      <LibIuhBox sx={boxFlexMinWidthSx}>
+        <LibIuhTopbar user={user} />
+        <LibIuhBox component="main" sx={boxFlexDisplaySx2}>
+          <DashboardGuard>{children}</DashboardGuard>
+        </LibIuhBox>
+      </LibIuhBox>
+      <ScrollToTop />
+    </LibIuhBox>
+  );
 }
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -116,16 +143,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <PermissionProvider>
-      <LibIuhBox sx={boxDisplayMinHeightSx}>
-        <LibIuhSidebar />
-        <LibIuhBox sx={boxFlexMinWidthSx}>
-          <LibIuhTopbar user={user} />
-          <LibIuhBox component="main" sx={boxFlexDisplaySx2}>
-            <DashboardGuard>{children}</DashboardGuard>
-          </LibIuhBox>
-        </LibIuhBox>
-        <ScrollToTop />
-      </LibIuhBox>
+      <DashboardShell user={user}>{children}</DashboardShell>
     </PermissionProvider>
   );
 }

@@ -98,6 +98,7 @@ const stackPositionInsetSx = { position: "absolute", inset: 0, bgcolor: "rgba(0,
 const stackPositionBottomSx = { position: "absolute", bottom: 12, left: 12, right: 12, justifyContent: "center" } as const;
 
 export function BorrowStepPatron({
+  faceOnly = false,
   patronCode,
   setPatronCode,
   patronId,
@@ -137,29 +138,49 @@ export function BorrowStepPatron({
             }
           >
             <LibIuhStack spacing={2}>
-              <LibIuhTextField
-                value={patronCode}
-                onChange={(e) => setPatronCode(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") handleLookupAndOpenCamera();
-                }}
-                label="Mã số sinh viên (MSSV)"
-                placeholder="Nhập mã số sinh viên (MSSV)..."
-                size="small"
-                fullWidth
-                disabled={!!patronId}
-                sx={textFieldAppearanceSx}
-              />
-              <LibIuhButton
-                variant="contained"
-                fullWidth
-                onClick={handleLookupAndOpenCamera}
-                disabled={faceVerifyDisabled}
-                startIcon={<FaceIcon />}
-                sx={buttonContainedBorderRadiusFontWeightSx}
-              >
-                Kiểm tra & Bật camera
-              </LibIuhButton>
+              {faceOnly ? (
+                <>
+                  <LibIuhAlert severity="info" sx={alertPyBorderRadiusSx}>
+                    Chế độ trạm tự mượn chỉ xác minh bằng <strong>quét khuôn mặt</strong>. Vui lòng bật camera và nhìn thẳng vào màn hình.
+                  </LibIuhAlert>
+                  <LibIuhButton
+                    variant="contained"
+                    fullWidth
+                    onClick={startWebcam}
+                    disabled={!!patronId || cameraLoading}
+                    startIcon={<FaceIcon />}
+                    sx={buttonContainedBorderRadiusFontWeightSx}
+                  >
+                    {cameraStarted ? "Camera đang sẵn sàng" : "Bật camera quét khuôn mặt"}
+                  </LibIuhButton>
+                </>
+              ) : (
+                <>
+                  <LibIuhTextField
+                    value={patronCode}
+                    onChange={(e) => setPatronCode(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") handleLookupAndOpenCamera();
+                    }}
+                    label="Mã số sinh viên (MSSV)"
+                    placeholder="Nhập mã số sinh viên (MSSV)..."
+                    size="small"
+                    fullWidth
+                    disabled={!!patronId}
+                    sx={textFieldAppearanceSx}
+                  />
+                  <LibIuhButton
+                    variant="contained"
+                    fullWidth
+                    onClick={handleLookupAndOpenCamera}
+                    disabled={faceVerifyDisabled}
+                    startIcon={<FaceIcon />}
+                    sx={buttonContainedBorderRadiusFontWeightSx}
+                  >
+                    Kiểm tra & Bật camera
+                  </LibIuhButton>
+                </>
+              )}
             </LibIuhStack>
           </LibIuhDashboardCard>
         </LibIuhBox>
