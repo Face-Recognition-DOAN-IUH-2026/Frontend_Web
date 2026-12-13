@@ -597,14 +597,14 @@ export default function DynamicAdminPage() {
         : preset === "borrow_only"
           ? new Set(["/dashboard", "/borrow", "/borrow-slips", "/return", "/profile", "/notifications"])
           : preset === "kiosk_borrow"
-            ? new Set(["/borrow"])
+            ? new Set(["/kiosk-borrow"])
             : new Set(allPaths.filter((p) => !["/dynamic-admin", "/settings", "/dashboard/admin"].includes(p)));
 
     const grantedPages = Array.from(keepPaths);
     const revokedPages = allPaths.filter((p) => !keepPaths.has(p));
     const dashboardMode: DashboardMode =
       preset === "kiosk_borrow" ? "kiosk_borrow" : preset === "books_only" || preset === "borrow_only" ? "compact" : "standard";
-    const landingPage = preset === "kiosk_borrow" ? "/borrow" : "/dashboard";
+    const landingPage = preset === "kiosk_borrow" ? "/kiosk-borrow" : "/dashboard";
 
     const grantedCrud: UserPermissionOverride["grantedCrud"] = {};
     const revokedCrud: UserPermissionOverride["revokedCrud"] = {};

@@ -4,7 +4,7 @@ import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
 import { LibIuhAlert, LibIuhAlertTitle, LibIuhBox, LibIuhButton, LibIuhPaper, LibIuhStack } from "@/shared/primitives";
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "@mui/material";
 import { LibIuhSlide as Slide, LibIuhStep as Step, LibIuhStepButton as StepButton, LibIuhStepLabel as StepLabel, LibIuhStepper as Stepper } from "@/shared/primitives";
 import Link from "next/link";
@@ -25,8 +25,6 @@ import { getAlertSeverity, getAlertTitle } from "@/lib/alert-utils";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 
 import { useAuth } from "@/lib/auth-context";
-import { usePermission } from "@/lib/permission-context";
-import { LibIuhTab, LibIuhTabs } from "@/shared/primitives";
 import {
   BorrowStepPatron,
   BorrowStepScanBooks,
@@ -34,9 +32,11 @@ import {
   BorrowStepSuccess,
   BorrowSlipReceipt,
   PatronSelfBorrowPanel,
-  KioskTrendingHome,
-  KioskPatronChatbot,
 } from "@/app/(dashboard)/_components/borrow";
+import {
+  NON_PATRON_FACE_MESSAGE,
+  pickPatronMatch,
+} from "@/app/(dashboard)/_components/borrow/patron-match";
 
 const stackHeightSx = { height: "calc(100vh - 120px)" } as const;
 const buttonOutlinedBorderRadiusBorderColorSx = {
@@ -59,22 +59,15 @@ const buttonOutlinedTextTransformFontWeightSx = { textTransform: "none", fontWei
 
 export default function BorrowPage() {
   const { user } = useAuth();
-  const { permissions } = usePermission();
   const role = String(user?.role || "").toLowerCase();
-  const isKioskStation =
-    permissions?.dashboardMode === "kiosk_borrow" ||
-    (permissions?.allowedPages?.length === 1 && permissions.allowedPages[0] === "/borrow");
 
-  if (role === "patron" && !isKioskStation) {
+  if (role === "patron") {
     return <PatronSelfBorrowPanel />;
   }
-  return <StaffBorrowPage isKioskStation={isKioskStation} />;
+  return <StaffBorrowPage />;
 }
 
-function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean }) {
-  const [kioskTab, setKioskTab] = useState<0 | 1 | 2>(0);
-  const [chatResetToken, setChatResetToken] = useState(0);
-  const PresenceWrapper = isKioskStation ? Fragment : OperatorPresenceGate;
+function StaffBorrowPage() {
   const theme = useTheme();
   const { toast } = useToast();
 
@@ -210,33 +203,21 @@ function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean 
       if (taskResult?.verified && patronCode.trim()) {
         loadPatronBorrows(patronCode.trim());
       } else if (Array.isArray(taskResult?.matches) || "best_match" in (taskResult || {})) {
-        const matchesList = Array.isArray(taskResult?.matches) ? (taskResult.matches as any[]) : [];
-        const bestMatch =
-          (taskResult as any)?.best_match ||
-          matchesList.find((m: any) => Number(m.score) >= 0.65);
-        if (!bestMatch) {
+        const picked = pickPatronMatch(taskResult);
+        if (picked.status === "not_found") {
           setError("Không nhận diện được khuôn mặt phù hợp. Vui lòng thử lại hoặc nhập MSSV.");
           setFaceScanning(false);
           return;
         }
-        const matchedStudentCode = String(bestMatch.student_code || "").trim();
-        const matchedUserId = String(bestMatch.user_id || "").trim();
-        const matchedEmail = String(bestMatch.email || "").trim();
-        if (!matchedStudentCode && !matchedUserId && !matchedEmail) {
-          setError("Tài khoản nhận diện chưa có thông tin định danh để lập phiếu mượn.");
+        if (picked.status === "non_patron") {
+          setError(NON_PATRON_FACE_MESSAGE);
           setFaceScanning(false);
           return;
         }
-        api.lookupPatron(
-          matchedStudentCode || undefined,
-          undefined,
-          matchedUserId || undefined,
-          matchedEmail || undefined,
-        )
+        api.lookupPatron(picked.studentCode)
           .then((lookup) => {
             if (!lookup.exists || !lookup.patron) {
-              const who = bestMatch.full_name || matchedStudentCode || matchedEmail || matchedUserId;
-              setError(`Không tìm thấy hồ sơ độc giả trong hệ thống (${who}).`);
+              setError(`Không tìm thấy hồ sơ độc giả trong hệ thống (${picked.studentCode}).`);
               setFaceScanning(false);
               return;
             }
@@ -255,7 +236,7 @@ function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean 
               setFaceScanning(false);
               return;
             }
-            loadPatronBorrows(lookup.patron.student_code || matchedStudentCode || lookup.patron.email || lookup.patron.id);
+            loadPatronBorrows(lookup.patron.student_code || picked.studentCode);
           })
           .catch((err: any) => {
             setError(getErrorMessage(err) || "Không thể kiểm tra trạng thái thẻ độc giả");
@@ -303,7 +284,7 @@ function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean 
         const verifyResult = await api.verifyFace(file, lookupResult.patron.id, true);
         startSSE(verifyResult.job_id);
       } else {
-        const identifyResult = await api.identifyFace(file, true);
+        const identifyResult = await api.identifyFace(file, true, "patron");
         startSSE(identifyResult.job_id);
       }
     } catch (err) {
@@ -510,46 +491,34 @@ function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean 
     <LibIuhStack spacing={3} sx={stackHeightSx}>
       <LibIuhBox sx={staggerSx(0)}>
         <LibIuhPageHeader
-          title={isKioskStation ? "Trạm tự mượn sách" : "Tạo phiếu mượn"}
+          title="Tạo phiếu mượn"
           subtitle={
-            isKioskStation
-              ? patronId
-                ? `Đang phục vụ: ${patronName} (${patronCode}) — Đang mượn ${activeCount}/${borrowConfig.max_borrow_books} sách`
-                : "Khám phá sách xu hướng, quét khuôn mặt tự mượn và hỏi đáp AI"
-              : patronId
-                ? `Đang phục vụ độc giả: ${patronName} (${patronCode}) — Đang mượn ${activeCount}/${borrowConfig.max_borrow_books} sách`
-                : "Quy trình lập phiếu mượn sách 3 bước trực quan cho Thủ thư"
+            patronId
+              ? `Đang phục vụ độc giả: ${patronName} (${patronCode}) — Đang mượn ${activeCount}/${borrowConfig.max_borrow_books} sách`
+              : "Quy trình lập phiếu mượn sách 3 bước trực quan cho Thủ thư"
           }
           icon={BorrowIcon}
           actions={
             <LibIuhStack direction="row" spacing={1}>
-              {!isKioskStation && (
-                <LibIuhButton
-                  component={Link}
-                  href="/borrow-slips"
-                  variant="outlined"
-                  size="small"
-                  startIcon={<ArrowBackIcon />}
-                  sx={buttonOutlinedBorderRadiusBorderColorSx}
-                >
-                  Quay lại danh sách
-                </LibIuhButton>
-              )}
-              {(patronId || isKioskStation) ? (
+              <LibIuhButton
+                component={Link}
+                href="/borrow-slips"
+                variant="outlined"
+                size="small"
+                startIcon={<ArrowBackIcon />}
+                sx={buttonOutlinedBorderRadiusBorderColorSx}
+              >
+                Quay lại danh sách
+              </LibIuhButton>
+              {patronId ? (
                 <LibIuhButton
                   variant="outlined"
                   size="small"
                   startIcon={<RefreshIcon />}
-                  onClick={() => {
-                    handleClearSession();
-                    if (isKioskStation) {
-                      setChatResetToken((t) => t + 1);
-                      setKioskTab(0);
-                    }
-                  }}
+                  onClick={handleClearSession}
                   sx={buttonOutlinedBorderRadiusBorderColorSx}
                 >
-                  {isKioskStation ? "Hoàn tất / Người tiếp theo" : "Làm mới phiên"}
+                  Làm mới phiên
                 </LibIuhButton>
               ) : null}
             </LibIuhStack>
@@ -557,29 +526,7 @@ function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean 
         />
       </LibIuhBox>
 <LibIuhPageBody>
-      {isKioskStation && (
-        <LibIuhPaper variant="outlined" sx={{ mb: 2, px: 1.5, borderRadius: 2 }}>
-          <LibIuhTabs
-            value={kioskTab}
-            onChange={(_, v) => setKioskTab(v as 0 | 1 | 2)}
-            aria-label="Trạm tự mượn sách"
-          >
-            <LibIuhTab label="Trang chủ xu hướng" />
-            <LibIuhTab label="Tự mượn sách" />
-            <LibIuhTab label="Trợ lý AI Độc giả" />
-          </LibIuhTabs>
-        </LibIuhPaper>
-      )}
-
-      {isKioskStation && kioskTab === 0 ? (
-        <KioskTrendingHome
-          onStartBorrow={() => setKioskTab(1)}
-          onOpenChatbot={() => setKioskTab(2)}
-        />
-      ) : isKioskStation && kioskTab === 2 ? (
-        <KioskPatronChatbot resetToken={chatResetToken} />
-      ) : (
-<PresenceWrapper>
+<OperatorPresenceGate>
 
       {/* 3-Step Wizard Navigation */}
       <LibIuhBox sx={boxPxSx}>
@@ -661,7 +608,6 @@ function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean 
       {/* STEP 1: XÁC MINH ĐỘC GIẢ (Verify Patron) */}
       {currentStep === 0 && !slipSuccess && (
         <BorrowStepPatron
-          faceOnly={isKioskStation}
           patronCode={patronCode}
           setPatronCode={setPatronCode}
           patronId={patronId}
@@ -795,8 +741,7 @@ function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean 
         open={overdueGuideOpen}
         onClose={() => setOverdueGuideOpen(false)}
       />
-</PresenceWrapper>
-      )}
+</OperatorPresenceGate>
     </LibIuhPageBody>
 </LibIuhStack>
   );

@@ -576,10 +576,13 @@ class ApiClient {
     return response.data;
   }
 
-  async identifyFace(imageFile: File, consent: boolean): Promise<{ job_id: string }> {
+  async identifyFace(imageFile: File, consent: boolean, targetRole?: string): Promise<{ job_id: string }> {
     const formData = new FormData();
     formData.append("file", imageFile);
     formData.append("consent_given", String(consent));
+    if (targetRole) {
+      formData.append("target_role", targetRole);
+    }
     const response = await this.client.post<{ job_id: string }>("/api/face/identify", formData, {
       headers: { "Content-Type": "multipart/form-data" },
     });

@@ -183,7 +183,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (permissions?.dashboardMode === "kiosk_borrow") {
-      router.replace("/borrow");
+      router.replace("/kiosk-borrow");
     }
   }, [permissions?.dashboardMode, router]);
 
