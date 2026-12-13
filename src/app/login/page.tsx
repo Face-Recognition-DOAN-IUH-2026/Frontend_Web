@@ -78,6 +78,12 @@ export default function LoginPage() {
     try {
       const perms = await api.getMyPermissions();
       const pages = Array.isArray(perms?.allowedPages) ? perms.allowedPages : [];
+      if (perms?.dashboardMode === "kiosk_borrow" && pages.includes("/borrow")) {
+        return "/borrow";
+      }
+      if (perms?.landingPage && pages.includes(perms.landingPage)) {
+        return perms.landingPage;
+      }
       if (pages.includes("/dashboard")) return "/dashboard";
       if (pages.length > 0) return pages[0];
       throw new Error("Tài khoản của bạn chưa được cấp quyền truy cập trang nào trên Web. Vui lòng liên hệ Quản trị viên.");

@@ -18,6 +18,7 @@ import HistoryIcon from "@mui/icons-material/HistoryOutlined";
 import MenuBookIcon from "@mui/icons-material/MenuBookOutlined";
 import VideocamIcon from "@mui/icons-material/VideocamOutlined";
 import { useAuth } from "@/lib/auth-context";
+import { usePermission } from "@/lib/permission-context";
 import { slideInRight, successPop } from "@/lib/animations";
 import LibIuhStatCard from "@/shared/LibIuhStatCard";
 import LibIuhDashboardCard from "@/shared/LibIuhDashboardCard";
@@ -166,12 +167,25 @@ function accessTypeChip(type?: string) {
 
 export default function DashboardPage() {
   const { user, isLoading, isAuthenticated } = useAuth();
+  const { can, canAccessPage, permissions } = usePermission();
   const router = useRouter();
   const data = useDashboardData();
+
+  const canSeeBorrows = can("borrows", "read") || can("stats", "read");
+  const canSeeBooks = can("books", "read");
+  const canSeeSchedules = can("schedules", "read");
+  const canSeeAccess = canAccessPage("/active") || canAccessPage("/gate") || canAccessPage("/history");
+  const isCompactMode = permissions?.dashboardMode === "compact";
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) router.push("/login");
   }, [isLoading, isAuthenticated, router]);
+
+  useEffect(() => {
+    if (permissions?.dashboardMode === "kiosk_borrow") {
+      router.replace("/borrow");
+    }
+  }, [permissions?.dashboardMode, router]);
 
   const stats = data.stats;
   const borrowStats = data.borrowStats;
@@ -273,8 +287,8 @@ export default function DashboardPage() {
           index={3}
         />
       </LibIuhBox>
-<BorrowSummaryCard borrowStats={data.borrowStats} borrows={data.activeBorrows} loading={data.loading} /></LibIuhStack>
-<LibIuhStack spacing={2.5}><TodayScheduleCard assignments={data.todaySchedule} loading={data.loading} />
+{(canSeeBorrows || canSeeBooks) && <BorrowSummaryCard borrowStats={data.borrowStats} borrows={data.activeBorrows} loading={data.loading} />}</LibIuhStack>
+<LibIuhStack spacing={2.5}>{canSeeSchedules && <TodayScheduleCard assignments={data.todaySchedule} loading={data.loading} />}
 <RecentNotificationsCard notifications={data.notifications} loading={data.loading} /></LibIuhStack>
 </LibIuhBox>
 
@@ -286,7 +300,7 @@ export default function DashboardPage() {
 
 
       {/* Cảnh báo quá hạn có lối xử lý: KPI chỉ báo, banner này dẫn đi thu hồi */}
-      {hasOverdue ? (
+      {hasOverdue && canSeeBorrows ? (
         <LibIuhPaper
           variant="outlined"
           sx={{
@@ -329,14 +343,16 @@ export default function DashboardPage() {
       ) : null}
 
       {/* Hàng 2: Trọng tâm giám sát mật độ cao điểm & Tác nghiệp mượn trả */}
-      <LibIuhBox sx={boxLayoutSx3}>
-        <HourlyActivityChart logs={data.hourlyLogs} loading={data.loading} />
-
-      </LibIuhBox>
+      {!isCompactMode && canSeeAccess && (
+        <LibIuhBox sx={boxLayoutSx3}>
+          <HourlyActivityChart logs={data.hourlyLogs} loading={data.loading} />
+        </LibIuhBox>
+      )}
 
       {/* Hàng 3: Giám sát chi tiết Camera & Nhật ký ra vào thời gian thực */}
-      <LibIuhBox sx={boxLayoutSx4}>
-        <CameraStatusGrid cameras={data.cameraStatuses} loading={data.loading} />
+      {!isCompactMode && canSeeAccess && (
+        <LibIuhBox sx={boxLayoutSx4}>
+          <CameraStatusGrid cameras={data.cameraStatuses} loading={data.loading} />
 
         <LibIuhDashboardCard
           title="Hoạt động gần đây"
@@ -408,11 +424,12 @@ export default function DashboardPage() {
           </LibIuhLoadingOverlay>
         </LibIuhDashboardCard>
       </LibIuhBox>
+      )}
 
 
 
       {/* Sách cần xử lý: sửa chữa / thanh lý (Bảo trì kho) */}
-      <LibIuhConditionAttentionSection />
+      {canSeeBooks && <LibIuhConditionAttentionSection />}
     </LibIuhStack>
   );
 }
