@@ -37,7 +37,6 @@ import RadioButtonCheckedIcon from "@mui/icons-material/RadioButtonChecked";
 import api, { getErrorMessage } from "@/lib/api-client";
 import { useTaskSSE } from "@/lib/hooks/useTaskSSE";
 import CameraFeed from "@/app/(kiosk)/gate/_components/CameraFeed";
-import ChallengeStep from "@/app/(kiosk)/gate/_components/ChallengeStep";
 import ResultCard from "@/app/(kiosk)/gate/_components/ResultCard";
 import LibIuhStatCard from "@/shared/LibIuhStatCard";
 import { useColorMode } from "@/lib/mui-theme";
@@ -217,7 +216,7 @@ const accessTimeOutlinedIconFontSizeColorSx = { fontSize: 14, color: "text.secon
 const typographyCaptionFontFamilyFontWeightSx2 = { fontFamily: "monospace", fontWeight: 700, color: "text.secondary" } as const;
 const alertFilledWidthBorderRadiusSx = { width: "100%", borderRadius: 2, fontWeight: 700, boxShadow: "0 8px 24px rgba(0,0,0,0.3)" } as const;
 
-type Step = "idle" | "verify" | "challenge" | "result";
+type Step = "idle" | "verify" | "result";
 
 const ENTRY_CAM: string = process.env.NEXT_PUBLIC_ENTRY_CAM || "";
 const EXIT_CAM: string = process.env.NEXT_PUBLIC_EXIT_CAM || "";
@@ -557,63 +556,6 @@ export default function GatePage() {
     }
   };
 
-  const handleChallengeLive = useCallback(() => {
-    stopCamera();
-    setResult({
-      success: true,
-      message: "Xác thực thành công (qua kiểm tra sống liveness) - Vào thư viện",
-      patron: lookup?.patron || null,
-      job_id: null,
-    });
-    setStep("result");
-    setLoading(false);
-    setStatusText("");
-    playGateSound("granted", isMuted);
-    if (lookup?.patron?.id) {
-      api.confirmEntry(lookup.patron.id).catch(() => {});
-    }
-  }, [lookup, stopCamera, isMuted]);
-
-  const handleChallengeSpoof = useCallback((detail: string) => {
-    stopCamera();
-    playGateSound("denied", isMuted);
-    if (lookup?.patron?.id) {
-      api.createKioskApprovalRequest({
-        device_id: "kiosk-1",
-        patron_id: lookup.patron.id,
-        student_code: mssv,
-      }).then((approval) => setApprovalEventCode(approval.event_code)).catch(() => {});
-    }
-    setTodayCounts((prev) => ({ ...prev, spoof: prev.spoof + 1 }));
-    setResult({
-      success: false,
-      message: `Phát hiện khuôn mặt giả (${detail}). Vui lòng chờ nhân viên hỗ trợ.`,
-      patron: lookup?.patron || null,
-      job_id: null,
-    });
-    setStep("result");
-    setLoading(false);
-    setStatusText("");
-    showToast("error", "Phát hiện khuôn mặt giả mạo.");
-  }, [lookup, mssv, stopCamera, showToast, isMuted]);
-
-  const handleChallengeDisabled = useCallback(() => {
-    stopCamera();
-    setResult({
-      success: true,
-      message: "Xác thực thành công - Vào thư viện",
-      patron: lookup?.patron || null,
-      job_id: null,
-    });
-    setStep("result");
-    setLoading(false);
-    setStatusText("");
-    playGateSound("granted", isMuted);
-    if (lookup?.patron?.id) {
-      api.confirmEntry(lookup.patron.id).catch(() => {});
-    }
-  }, [lookup, stopCamera, isMuted]);
-
   useEffect(() => {
     if (!approvalEventCode) return;
     if (approvalTimer <= 0) return;
@@ -869,7 +811,7 @@ export default function GatePage() {
                   />
                 </LibIuhWrappingStack>
                 <LibIuhTypography variant="body2" sx={typographyBody2ColorMtSx}>
-                  Nhận diện khuôn mặt AI tự động · Đối chiếu Geofence & Liveness Passive
+                  Nhận diện khuôn mặt AI tự động tại cổng thư viện
                 </LibIuhTypography>
               </LibIuhBox>
             </LibIuhStack>
@@ -1237,8 +1179,8 @@ export default function GatePage() {
                 </LibIuhStack>
               )}
 
-              {/* Trạng thái VERIFY / CHALLENGE: Camera xác thực thủ công */}
-              {(step === "verify" || step === "challenge") && (
+              {/* Trạng thái VERIFY: Camera xác thực thủ công */}
+              {step === "verify" && (
                 <LibIuhStack spacing={2}>
                   <LibIuhBox sx={stackTextAlignSx}>
                     <LibIuhTypography variant="h6" sx={typographyH6FontWeightSx}>
@@ -1282,45 +1224,33 @@ export default function GatePage() {
                     )}
                   </LibIuhPaper>
 
-                  {step === "verify" ? (
-                    <LibIuhStack spacing={1.25}>
-                      <LibIuhButton
-                        variant="contained"
-                        size="large"
-                        startIcon={<CheckCircleOutlineOutlinedIcon />}
-                        onClick={handleVerify}
-                        disabled={loading}
-                        fullWidth
-                        sx={{
-                          minHeight: 46,
-                          fontSize: "0.95rem",
-                          bgcolor: LIB_IUH_LEGACY_COLORS["#059669"],
-                          color: "common.white",
-                          borderRadius: 2,
-                          fontWeight: 700,
-                          textTransform: "none",
-                          "&:hover": {
-                            bgcolor: LIB_IUH_LEGACY_COLORS["#047857"],
-                          },
-                        }}
-                      >
-                        Xác thực khuôn mặt
-                      </LibIuhButton>
-                      <LibIuhButton onClick={reset} disabled={loading} fullWidth sx={buttonMinHeightBorderRadiusSx}>
-                        Hủy bỏ
-                      </LibIuhButton>
-                    </LibIuhStack>
-                  ) : (
-                    <ChallengeStep
-                      studentCode={mssv}
-                      patronId={lookup?.patron?.id ?? null}
-                      captureFrame={captureImage}
-                      onLive={handleChallengeLive}
-                      onSpoof={handleChallengeSpoof}
-                      onDisabled={handleChallengeDisabled}
-                      onCancel={reset}
-                    />
-                  )}
+                  <LibIuhStack spacing={1.25}>
+                    <LibIuhButton
+                      variant="contained"
+                      size="large"
+                      startIcon={<CheckCircleOutlineOutlinedIcon />}
+                      onClick={handleVerify}
+                      disabled={loading}
+                      fullWidth
+                      sx={{
+                        minHeight: 46,
+                        fontSize: "0.95rem",
+                        bgcolor: LIB_IUH_LEGACY_COLORS["#059669"],
+                        color: "common.white",
+                        borderRadius: 2,
+                        fontWeight: 700,
+                        textTransform: "none",
+                        "&:hover": {
+                          bgcolor: LIB_IUH_LEGACY_COLORS["#047857"],
+                        },
+                      }}
+                    >
+                      Xác thực khuôn mặt
+                    </LibIuhButton>
+                    <LibIuhButton onClick={reset} disabled={loading} fullWidth sx={buttonMinHeightBorderRadiusSx}>
+                      Hủy bỏ
+                    </LibIuhButton>
+                  </LibIuhStack>
                 </LibIuhStack>
               )}
 

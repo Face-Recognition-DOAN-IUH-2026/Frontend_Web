@@ -1,18 +1,5 @@
 import type React from "react";
 
-export interface ChallengeStepProps {
-  studentCode: string;
-  patronId?: string | null;
-  captureFrame: () => Promise<File>;
-  frameCount?: number;
-  intervalMs?: number;
-  maxAttempts?: number;
-  onLive: (frames: File[]) => void;
-  onSpoof: (detail: string) => void;
-  onDisabled: () => void;
-  onCancel: () => void;
-}
-
 export interface CameraFeedProps {
   src: string;
   cameraId?: string;

@@ -34,7 +34,6 @@ const ROUTE_NAME_MAP: Record<string, string> = {
   enroll: "Đăng ký khuôn mặt",
   verify: "Xác thực khuôn mặt (1:1)",
   identify: "Nhận diện bạn đọc (1:N)",
-  liveness: "Kiểm tra thực thể sống",
   profile: "Hồ sơ & Tài khoản cá nhân",
   notifications: "Trung tâm thông báo",
 };

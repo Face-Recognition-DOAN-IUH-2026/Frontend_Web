@@ -78,7 +78,6 @@ const DEFAULT_FALLBACK_ROLES: Record<string, RolePermissionConfig> = {
       "/enroll",
       "/verify",
       "/identify",
-      "/liveness",
       "/library/vr-tour",
       "/profile",
       "/notifications",
