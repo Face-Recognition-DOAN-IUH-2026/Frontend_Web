@@ -633,10 +633,17 @@ class ApiClient {
     };
   }
 
-  async lookupPatron(studentCode?: string, cardNumber?: string): Promise<PatronLookupResult> {
+  async lookupPatron(
+    studentCode?: string,
+    cardNumber?: string,
+    userId?: string,
+    email?: string,
+  ): Promise<PatronLookupResult> {
     const params: any = {};
     if (studentCode) params.student_code = studentCode;
     if (cardNumber) params.card_number = cardNumber;
+    if (userId) params.user_id = userId;
+    if (email) params.email = email;
     const response = await this.client.get<any>("/api/patrons/lookup", { params });
     const d = response.data;
     return {

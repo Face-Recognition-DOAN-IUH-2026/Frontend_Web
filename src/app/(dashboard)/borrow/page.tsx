@@ -219,16 +219,24 @@ function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean 
           setFaceScanning(false);
           return;
         }
-        const matchedCode = String(bestMatch.student_code || bestMatch.email || "").trim();
-        if (!matchedCode) {
-          setError("Tài khoản nhận diện chưa có Mã số sinh viên để lập phiếu mượn.");
+        const matchedStudentCode = String(bestMatch.student_code || "").trim();
+        const matchedUserId = String(bestMatch.user_id || "").trim();
+        const matchedEmail = String(bestMatch.email || "").trim();
+        if (!matchedStudentCode && !matchedUserId && !matchedEmail) {
+          setError("Tài khoản nhận diện chưa có thông tin định danh để lập phiếu mượn.");
           setFaceScanning(false);
           return;
         }
-        api.lookupPatron(matchedCode)
+        api.lookupPatron(
+          matchedStudentCode || undefined,
+          undefined,
+          !matchedStudentCode ? matchedUserId || undefined : undefined,
+          !matchedStudentCode ? matchedEmail || undefined : undefined,
+        )
           .then((lookup) => {
             if (!lookup.exists || !lookup.patron) {
-              setError("Không tìm thấy độc giả trong hệ thống.");
+              const who = bestMatch.full_name || matchedStudentCode || matchedEmail || matchedUserId;
+              setError(`Không tìm thấy hồ sơ độc giả trong hệ thống (${who}).`);
               setFaceScanning(false);
               return;
             }
@@ -247,7 +255,7 @@ function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean 
               setFaceScanning(false);
               return;
             }
-            loadPatronBorrows(lookup.patron.student_code || matchedCode);
+            loadPatronBorrows(lookup.patron.student_code || matchedStudentCode || lookup.patron.email || lookup.patron.id);
           })
           .catch((err: any) => {
             setError(getErrorMessage(err) || "Không thể kiểm tra trạng thái thẻ độc giả");
