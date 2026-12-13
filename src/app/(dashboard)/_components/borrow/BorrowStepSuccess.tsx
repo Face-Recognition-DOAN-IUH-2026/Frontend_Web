@@ -47,6 +47,7 @@ export function BorrowStepSuccess({
   dueDateStr,
   handleClearSession,
   onPrintReceipt,
+  hideSecondaryActions = false,
 }: BorrowStepSuccessProps) {
   const theme = useTheme();
   const { can } = usePermission();
@@ -92,34 +93,38 @@ export function BorrowStepSuccess({
               Tạo lượt mượn mới
             </LibIuhButton>
 
-            <LibIuhButton
-              component={Link}
-              href="/borrow-slips"
-              variant="outlined"
-              size="large"
-              startIcon={<ListAltOutlinedIcon />}
-              sx={buttonOutlinedBorderRadiusFontWeightSx}
-            >
-              Xem danh sách phiếu
-            </LibIuhButton>
-
-            <LibIuhTooltip title={!canPrintBorrow ? getPermissionDeniedReason("borrows", "print") : ""}>
-              <span>
+            {!hideSecondaryActions && (
+              <>
                 <LibIuhButton
+                  component={Link}
+                  href="/borrow-slips"
                   variant="outlined"
                   size="large"
-                  disabled={!canPrintBorrow}
-                  startIcon={<PrintIcon />}
-                  onClick={() => {
-                    if (!canPrintBorrow) return;
-                    onPrintReceipt();
-                  }}
+                  startIcon={<ListAltOutlinedIcon />}
                   sx={buttonOutlinedBorderRadiusFontWeightSx}
                 >
-                  In biên nhận
+                  Xem danh sách phiếu
                 </LibIuhButton>
-              </span>
-            </LibIuhTooltip>
+
+                <LibIuhTooltip title={!canPrintBorrow ? getPermissionDeniedReason("borrows", "print") : ""}>
+                  <span>
+                    <LibIuhButton
+                      variant="outlined"
+                      size="large"
+                      disabled={!canPrintBorrow}
+                      startIcon={<PrintIcon />}
+                      onClick={() => {
+                        if (!canPrintBorrow) return;
+                        onPrintReceipt();
+                      }}
+                      sx={buttonOutlinedBorderRadiusFontWeightSx}
+                    >
+                      In biên nhận
+                    </LibIuhButton>
+                  </span>
+                </LibIuhTooltip>
+              </>
+            )}
           </LibIuhStack>
         </LibIuhStack>
       </LibIuhDashboardCard>

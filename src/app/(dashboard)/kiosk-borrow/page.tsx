@@ -415,7 +415,6 @@ export default function KioskBorrowPage() {
             author: (item.book?.author as string) ?? null,
           })),
         );
-        setReceiptOpen(true);
         setSlipSuccess({
           message: confirmResult.message || "Tạo phiếu mượn thành công!",
           count: validItems.length,
@@ -619,6 +618,7 @@ export default function KioskBorrowPage() {
                 dueDateStr={dueDateStr}
                 handleClearSession={handleClearSession}
                 onPrintReceipt={() => setReceiptOpen(true)}
+                hideSecondaryActions
               />
             )}
 
@@ -642,7 +642,6 @@ export default function KioskBorrowPage() {
                 setWebcamScannerOpen(false);
                 setCartItems([]);
                 setSlipReceiptItems(result.items);
-                setReceiptOpen(true);
                 if (patronCode.trim()) {
                   api
                     .getActiveBorrowsByStudentCode(patronCode.trim())
@@ -669,7 +668,6 @@ export default function KioskBorrowPage() {
                   setIpScannerOpen(false);
                   setCartItems([]);
                   setSlipReceiptItems(result.items);
-                  setReceiptOpen(true);
                   if (patronCode.trim()) {
                     api
                       .getActiveBorrowsByStudentCode(patronCode.trim())

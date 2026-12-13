@@ -488,6 +488,7 @@ export interface BorrowStepSuccessProps {
   dueDateStr: string;
   handleClearSession: () => void;
   onPrintReceipt: () => void;
+  hideSecondaryActions?: boolean;
 }
 
 export interface SlipReceiptItem {
