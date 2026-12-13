@@ -5,3 +5,6 @@ export * from "./BorrowStepConfirm";
 export * from "./BorrowStepSuccess";
 export { default as BorrowSlipReceipt } from "./BorrowSlipReceipt";
 export type { SlipReceiptItem, BorrowSlipReceiptProps } from "./BorrowSlipReceipt";
+export { default as PatronSelfBorrowPanel } from "./PatronSelfBorrowPanel";
+export { KioskTrendingHome } from "./KioskTrendingHome";
+export { KioskPatronChatbot } from "./KioskPatronChatbot";

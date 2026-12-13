@@ -5,6 +5,7 @@ import api from "@/lib/api-client";
 
 jest.mock("next/navigation", () => ({ useParams: () => ({ id: "book-1" }), useRouter: () => ({ push: jest.fn() }), usePathname: () => "/books/book-1", useSearchParams: () => new URLSearchParams() }));
 jest.mock("next/dynamic", () => ({ __esModule: true, default: () => () => null }));
+jest.mock("@/lib/auth-context", () => ({ useAuth: () => ({ user: { id: "staff-1", role: "staff" }, isAuthenticated: true, isLoading: false }) }));
 jest.mock("@/lib/api-client", () => ({ __esModule: true, default: { getBookById: jest.fn(), getBookCopies: jest.fn(), createBookCopy: jest.fn(), updateBookCopy: jest.fn(), deleteBookCopy: jest.fn() }, getErrorMessage: (error: Error) => error.message }));
 const book = { id: "book-1", isbn: "9780132350884", isbn13: "9780132350884", isbn10: "0132350882", title: "Clean Code", author: "Robert Martin", language: "vi", price: 150000, total_copies: 7, available_copies: 0, is_available: true, description: "Mô tả sách", publisher: "NXB", categories: "Tin học", page_count: 400 };
 const copy = { id: "copy-1", book_id: "book-1", barcode: "COPY001", condition: "new", status: "available", is_available: true, imported_at: "2026-01-01" };
