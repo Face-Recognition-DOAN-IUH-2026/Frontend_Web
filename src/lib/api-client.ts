@@ -1573,9 +1573,37 @@ class ApiClient {
     return response.data;
   }
 
-  async getBookRecommendations(studentCode: string): Promise<AIBookRecommendationResponse> {
-    const response = await this.client.get<AIBookRecommendationResponse>(`/api/ai/recommendations/patron/${studentCode}`);
+  async getBookRecommendations(
+    studentCode: string,
+    opts?: { limit?: number; offset?: number; excludeIds?: string[] },
+  ): Promise<AIBookRecommendationResponse> {
+    const params: Record<string, string | number> = {};
+    if (opts?.limit) params.limit = opts.limit;
+    if (opts?.offset) params.offset = opts.offset;
+    if (opts?.excludeIds?.length) params.excludeIds = opts.excludeIds.join(",");
+    const response = await this.client.get<AIBookRecommendationResponse>(
+      `/api/ai/recommendations/patron/${studentCode}`,
+      { params },
+    );
     return response.data;
+  }
+
+  async trackRecommendationEvent(payload: {
+    student_code: string;
+    book_id: string;
+    isbn?: string;
+    event_type: "impression" | "view" | "dwell" | "click" | "waitlist" | "like" | "dismiss" | "borrow";
+    dwell_ms?: number;
+    slot_type?: "personalized" | "cohort" | "trending" | "explore";
+  }): Promise<void> {
+    try {
+      await this.client.post("/api/ai/recommendations/events", {
+        ...payload,
+        source: "web",
+      });
+    } catch {
+      // Non-blocking telemetry
+    }
   }
 
   async getAiTools(): Promise<AIToolSummary[]> {
