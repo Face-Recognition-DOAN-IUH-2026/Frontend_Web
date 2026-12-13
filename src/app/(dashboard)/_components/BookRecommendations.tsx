@@ -1,17 +1,25 @@
 "use client";
 
 
-import type { AIBookRecommendation, AIBookRecommendationResponse } from "@/interface/Iai";
+import type { AIBookRecommendation, AIBookRecommendationResponse, RecommendationSlotType } from "@/interface/Iai";
 import { LibIuhAvatar, LibIuhBox, LibIuhCard, LibIuhCardContent, LibIuhChip, LibIuhCircularProgress, LibIuhIconButton, LibIuhLinearProgress, LibIuhPaper, LibIuhStack, LibIuhTypography, LibIuhCenteredStack, LibIuhSpacedStack, LibIuhFlexibleBox, LibIuhInlineRow } from "@/shared/primitives";
 import { useEffect, useState } from "react";
 
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import BookIcon from "@mui/icons-material/MenuBookOutlined";
 import CloseIcon from "@mui/icons-material/CloseOutlined";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorderOutlined";
+import FavoriteIcon from "@mui/icons-material/Favorite";
 import LightbulbIcon from "@mui/icons-material/LightbulbOutlined";
-import OpenInNewIcon from "@mui/icons-material/OpenInNewOutlined";
 import api from "@/lib/api-client";
 import { fadeInUp } from "@/lib/animations";
+
+const SLOT_LABEL: Record<RecommendationSlotType, { label: string; color: "primary" | "info" | "warning" | "secondary" }> = {
+  personalized: { label: "Dành cho bạn", color: "primary" },
+  cohort: { label: "Cùng đọc", color: "info" },
+  trending: { label: "Xu hướng", color: "warning" },
+  explore: { label: "Khám phá", color: "secondary" },
+};
 
 const paperOutlinedPSx = { p: 3 } as const;
 const autoAwesomeIconColorSx = { color: "primary.main" } as const;
@@ -47,6 +55,8 @@ export default function BookRecommendations({
   onClose?: () => void;
 }) {
   const [data, setData] = useState<AIBookRecommendationResponse | null>(null);
+  const [likedIds, setLikedIds] = useState<Set<string>>(new Set());
+  const [dismissedIds, setDismissedIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -54,12 +64,44 @@ export default function BookRecommendations({
     if (!studentCode) return;
     setLoading(true);
     setError("");
+    setLikedIds(new Set());
+    setDismissedIds(new Set());
     api
-      .getBookRecommendations(studentCode)
+      .getBookRecommendations(studentCode, { limit: 10 })
       .then(setData)
       .catch(() => setError("Không thể tải gợi ý sách"))
       .finally(() => setLoading(false));
   }, [studentCode]);
+
+  const handleLike = (book: AIBookRecommendation) => {
+    setLikedIds((prev) => {
+      const next = new Set(prev);
+      next.add(book.book_id);
+      return next;
+    });
+    void api.trackRecommendationEvent({
+      student_code: studentCode,
+      book_id: book.book_id,
+      isbn: book.isbn,
+      event_type: "like",
+      slot_type: book.slot_type,
+    });
+  };
+
+  const handleDismiss = (book: AIBookRecommendation) => {
+    setDismissedIds((prev) => {
+      const next = new Set(prev);
+      next.add(book.book_id);
+      return next;
+    });
+    void api.trackRecommendationEvent({
+      student_code: studentCode,
+      book_id: book.book_id,
+      isbn: book.isbn,
+      event_type: "dismiss",
+      slot_type: book.slot_type,
+    });
+  };
 
   if (loading) {
     return (
@@ -74,7 +116,8 @@ export default function BookRecommendations({
 
   if (error) return null;
 
-  if (!data || !data.recommendations.length) return null;
+  const visible = (data?.recommendations || []).filter((b) => !dismissedIds.has(b.book_id)).slice(0, 5);
+  if (!data || !visible.length) return null;
 
   return (
     <LibIuhPaper variant="outlined" sx={{ p: 2, borderColor: "primary.light", bgcolor: (t) => t.palette.mode === "dark" ? "rgba(48, 79, 254,0.05)" : "rgba(48, 79, 254,0.02)" }}>
@@ -85,7 +128,7 @@ export default function BookRecommendations({
             <LibIuhTypography variant="subtitle1" sx={typographySubtitle1FontWeightSx}>
               Gợi ý sách cho {data.patron_name}
             </LibIuhTypography>
-            <LibIuhChip size="small" variant="outlined" label="AI đề xuất" color="primary" />
+            <LibIuhChip size="small" variant="outlined" label="For You" color="primary" />
           </LibIuhCenteredStack>
           {onClose && (
             <LibIuhIconButton size="small" onClick={onClose}><CloseIcon fontSize="small" /></LibIuhIconButton>
@@ -93,8 +136,15 @@ export default function BookRecommendations({
         </LibIuhSpacedStack>
 
         <LibIuhBox sx={boxLayoutSx}>
-          {data.recommendations.slice(0, 5).map((book, idx) => (
-            <RecommendationCard key={book.book_id || book.isbn} book={book} index={idx} />
+          {visible.map((book, idx) => (
+            <RecommendationCard
+              key={book.book_id || book.isbn}
+              book={book}
+              index={idx}
+              liked={likedIds.has(book.book_id)}
+              onLike={() => handleLike(book)}
+              onDismiss={() => handleDismiss(book)}
+            />
           ))}
         </LibIuhBox>
       </LibIuhStack>
@@ -105,15 +155,17 @@ export default function BookRecommendations({
 function RecommendationCard({
   book,
   index,
+  liked,
+  onLike,
+  onDismiss,
 }: {
   book: AIBookRecommendation;
   index: number;
+  liked: boolean;
+  onLike: () => void;
+  onDismiss: () => void;
 }) {
-  const isHighMatch = (book.relevance_score || 0) >= 70;
-  const matchColor = isHighMatch ? "#059669" : "#1E6091";
-  const matchBg = isHighMatch
-    ? "rgba(5,150,105,0.1)"
-    : "rgba(30,96,145,0.1)";
+  const slotMeta = book.slot_type ? SLOT_LABEL[book.slot_type] : null;
 
   return (
     <LibIuhCard
@@ -138,6 +190,19 @@ function RecommendationCard({
     >
       <LibIuhCardContent sx={cardContentPSx}>
         <LibIuhStack spacing={1}>
+          <LibIuhSpacedStack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+            {slotMeta ? (
+              <LibIuhChip size="small" color={slotMeta.color} variant="outlined" label={slotMeta.label} sx={{ height: 19, fontSize: 10, fontWeight: 700 }} />
+            ) : <span />}
+            <LibIuhStack direction="row" spacing={0.25}>
+              <LibIuhIconButton size="small" aria-label="Quan tâm" color={liked ? "error" : "default"} onClick={onLike}>
+                {liked ? <FavoriteIcon sx={{ fontSize: 15 }} /> : <FavoriteBorderIcon sx={{ fontSize: 15 }} />}
+              </LibIuhIconButton>
+              <LibIuhIconButton size="small" aria-label="Không quan tâm" onClick={onDismiss}>
+                <CloseIcon sx={{ fontSize: 15 }} />
+              </LibIuhIconButton>
+            </LibIuhStack>
+          </LibIuhSpacedStack>
           <LibIuhBox sx={boxLayoutSx2}>
             {book.cover_url ? (
               <LibIuhBox

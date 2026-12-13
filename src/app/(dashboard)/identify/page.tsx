@@ -1151,16 +1151,6 @@ export default function IdentifyPage() {
                 >
                   Xác minh 1:1 theo Mã sinh viên
                 </LibIuhButtonOutlinedJustifyContentBorderRadius>
-                <LibIuhButtonOutlinedJustifyContentBorderRadius
-                  fullWidth
-                  variant="outlined"
-                  size="small"
-                  startIcon={<VisibilityOutlinedIcon />}
-                  endIcon={<ArrowForwardIcon />}
-                  onClick={() => router.push("/liveness")}
-                >
-                  Kiểm tra thực thể sống (Anti-Spoofing)
-                </LibIuhButtonOutlinedJustifyContentBorderRadius>
               </LibIuhStack>
             </LibIuhPaper>
           </LibIuhStack>

@@ -1,4 +1,4 @@
-import type { AccessLogList, AccessLogPublic, ActivePatron, CameraEvent, CameraStatus, FaceResultEvent, KioskResult, LivenessActiveResult, AccessFrequencyResponse, StatsResponse, RecognitionStatItem, HourlyStatItem } from "@/interface/Iaccess";
+import type { AccessLogList, AccessLogPublic, ActivePatron, CameraEvent, CameraStatus, FaceResultEvent, KioskResult, AccessFrequencyResponse, StatsResponse, RecognitionStatItem, HourlyStatItem } from "@/interface/Iaccess";
 import type { BookImportPreviewResponse, BookImportResponse, BookWithStats, BooksListResponse, BookCopyData } from "@/interface/Ibooks";
 import type { LoginRequest, RegisterRequest, TokenResponse, UserListResponse, UserPublic } from "@/interface/Iauth";
 import type { PatronCreate, PatronImportPreviewResponse, PatronImportResponse, PatronLookupResult, PatronPublic, PatronUpdate } from "@/interface/Ipatrons";
@@ -581,29 +581,6 @@ class ApiClient {
     formData.append("file", imageFile);
     formData.append("consent_given", String(consent));
     const response = await this.client.post<{ job_id: string }>("/api/face/identify", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
-    return response.data;
-  }
-
-  async livenessCheck(imageFile: File, consent: boolean): Promise<{ job_id: string }> {
-    const formData = new FormData();
-    formData.append("file", imageFile);
-    formData.append("consent_given", String(consent));
-    const response = await this.client.post<{ job_id: string }>("/api/face/liveness", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
-    return response.data;
-  }
-
-  async kioskLivenessActive(files: File[], studentCode?: string, patronId?: string): Promise<LivenessActiveResult> {
-    const formData = new FormData();
-    for (const file of files) {
-      formData.append("frames", file);
-    }
-    if (studentCode) formData.append("student_code", studentCode);
-    if (patronId) formData.append("patron_id", patronId);
-    const response = await this.client.post<LivenessActiveResult>("/api/kiosk/liveness-active", formData, {
       headers: { "Content-Type": "multipart/form-data" },
     });
     return response.data;
@@ -1596,9 +1573,37 @@ class ApiClient {
     return response.data;
   }
 
-  async getBookRecommendations(studentCode: string): Promise<AIBookRecommendationResponse> {
-    const response = await this.client.get<AIBookRecommendationResponse>(`/api/ai/recommendations/patron/${studentCode}`);
+  async getBookRecommendations(
+    studentCode: string,
+    opts?: { limit?: number; offset?: number; excludeIds?: string[] },
+  ): Promise<AIBookRecommendationResponse> {
+    const params: Record<string, string | number> = {};
+    if (opts?.limit) params.limit = opts.limit;
+    if (opts?.offset) params.offset = opts.offset;
+    if (opts?.excludeIds?.length) params.excludeIds = opts.excludeIds.join(",");
+    const response = await this.client.get<AIBookRecommendationResponse>(
+      `/api/ai/recommendations/patron/${studentCode}`,
+      { params },
+    );
     return response.data;
+  }
+
+  async trackRecommendationEvent(payload: {
+    student_code: string;
+    book_id: string;
+    isbn?: string;
+    event_type: "impression" | "view" | "dwell" | "click" | "waitlist" | "like" | "dismiss" | "borrow";
+    dwell_ms?: number;
+    slot_type?: "personalized" | "cohort" | "trending" | "explore";
+  }): Promise<void> {
+    try {
+      await this.client.post("/api/ai/recommendations/events", {
+        ...payload,
+        source: "web",
+      });
+    } catch {
+      // Non-blocking telemetry
+    }
   }
 
   async getAiTools(): Promise<AIToolSummary[]> {

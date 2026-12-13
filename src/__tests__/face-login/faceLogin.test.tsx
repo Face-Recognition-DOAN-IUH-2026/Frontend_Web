@@ -12,7 +12,6 @@ jest.mock("@/lib/api-client", () => {
     enrollFaceBatch: jest.fn(),
     verifyFace: jest.fn(),
     identifyFace: jest.fn(),
-    livenessCheck: jest.fn(),
     deleteFaceData: jest.fn(),
     kioskLookup: jest.fn(),
     kioskEnter: jest.fn(),

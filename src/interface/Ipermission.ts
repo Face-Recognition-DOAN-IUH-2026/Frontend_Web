@@ -233,12 +233,6 @@ export const ALL_ROUTES: RoutePermissionInfo[] = [
     category: 'ai_vision',
     area: 'Quét camera tìm kiếm hồ sơ bạn đọc 1:N',
   },
-  {
-    path: '/liveness',
-    label: 'Kiểm tra thực thể sống',
-    category: 'ai_vision',
-    area: 'Anti-spoofing kiểm tra khuôn mặt thật',
-  },
 
   // 5. Quản trị hệ thống
   {
