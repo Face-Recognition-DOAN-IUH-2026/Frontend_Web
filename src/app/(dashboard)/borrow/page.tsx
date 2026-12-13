@@ -230,8 +230,8 @@ function StaffBorrowPage({ isKioskStation = false }: { isKioskStation?: boolean 
         api.lookupPatron(
           matchedStudentCode || undefined,
           undefined,
-          !matchedStudentCode ? matchedUserId || undefined : undefined,
-          !matchedStudentCode ? matchedEmail || undefined : undefined,
+          matchedUserId || undefined,
+          matchedEmail || undefined,
         )
           .then((lookup) => {
             if (!lookup.exists || !lookup.patron) {
