@@ -24,8 +24,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 function assertWebRole(role: string) {
   const normalized = (role || "").trim().toLowerCase();
-  if (!normalized || normalized === "patron" || normalized === "user") {
-    throw new Error("Web quản trị chỉ dành cho cán bộ thư viện (admin/staff/vai trò nghiệp vụ). Độc giả vui lòng đăng nhập trên ứng dụng mobile.");
+  if (!normalized) {
+    throw new Error("Không xác định được vai trò tài khoản. Vui lòng liên hệ Quản trị viên.");
   }
 }
 

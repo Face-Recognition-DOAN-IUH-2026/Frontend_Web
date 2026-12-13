@@ -74,6 +74,21 @@ export default function LoginPage() {
 
   const faceFailCountRef = useRef(0);
 
+  const resolveLandingPage = useCallback(async (): Promise<string> => {
+    try {
+      const perms = await api.getMyPermissions();
+      const pages = Array.isArray(perms?.allowedPages) ? perms.allowedPages : [];
+      if (pages.includes("/dashboard")) return "/dashboard";
+      if (pages.length > 0) return pages[0];
+      throw new Error("Tài khoản của bạn chưa được cấp quyền truy cập trang nào trên Web. Vui lòng liên hệ Quản trị viên.");
+    } catch (err: any) {
+      if (err?.message?.includes("chưa được cấp quyền")) {
+        throw err;
+      }
+      return "/dashboard";
+    }
+  }, []);
+
   const handlePasswordSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError("");
@@ -85,7 +100,8 @@ export default function LoginPage() {
         setForcePasswordChange(true);
         return;
       }
-      window.location.href = "/dashboard";
+      const target = await resolveLandingPage();
+      window.location.href = target;
     } catch (err: any) {
       setError(getErrorMessage(err) || "Đăng nhập thất bại.");
     } finally {
@@ -103,11 +119,12 @@ export default function LoginPage() {
       const userEmail = payload?.email || "";
       const role = ((payload?.roles as string[])?.[0]) || "user";
       setAuthFromToken(res.access_token, res.refresh_token, userEmail, role);
+      const target = await resolveLandingPage();
       setSuccess(true);
       setIsLoading(false);
       faceFailCountRef.current = 0;
       setTimeout(() => {
-        window.location.href = "/dashboard";
+        window.location.href = target;
       }, 500);
     } catch (err: any) {
       const msg = getErrorMessage(err) || "Đăng nhập thất bại.";
@@ -274,8 +291,14 @@ export default function LoginPage() {
       <ForcePasswordChangeDialog
         open={forcePasswordChange}
         initialOldPassword={submittedPassword}
-        onSuccess={() => {
-          window.location.href = "/dashboard";
+        onSuccess={async () => {
+          try {
+            const target = await resolveLandingPage();
+            window.location.href = target;
+          } catch (err: any) {
+            setForcePasswordChange(false);
+            setError(getErrorMessage(err) || "Tài khoản chưa được cấp quyền truy cập Web.");
+          }
         }}
       />
     </>
