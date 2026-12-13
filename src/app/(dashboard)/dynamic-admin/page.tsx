@@ -1,5 +1,5 @@
 "use client";
-import type { SystemResource, CrudAction, RolePermissionConfig, UserPermissionOverride, EffectivePermissions } from "@/interface/Ipermission";
+import type { SystemResource, CrudAction, DashboardMode, RolePermissionConfig, UserPermissionOverride, EffectivePermissions } from "@/interface/Ipermission";
 import type { ScheduleStaff } from "@/interface/Ischedule";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
@@ -9,7 +9,7 @@ import { LIB_IUH_COLORS, LIB_IUH_LEGACY_COLORS } from "@/constants/colors";
 import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhChip, LibIuhCircularProgress, LibIuhPaper, LibIuhSkeleton, LibIuhStack, LibIuhTypography, LibIuhCenteredStack } from "@/shared/primitives";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { alpha, useTheme } from "@mui/material";
+import { FormControl, InputLabel, MenuItem, Select, alpha, useTheme } from "@mui/material";
 import LibIuhPageHeader from "@/shared/LibIuhPageHeader";
 import { useToast } from "@/lib/toast-context";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
@@ -589,6 +589,54 @@ export default function DynamicAdminPage() {
     return staffList.find((s) => s.id === selectedUserId) || null;
   }, [staffList, selectedUserId]);
 
+  const handleApplyUserPreset = (preset: "librarian" | "books_only" | "borrow_only" | "kiosk_borrow") => {
+    const allPaths = ALL_ROUTES.map((r) => r.path);
+    const keepPaths =
+      preset === "books_only"
+        ? new Set(["/dashboard", "/books", "/profile", "/notifications"])
+        : preset === "borrow_only"
+          ? new Set(["/dashboard", "/borrow", "/borrow-slips", "/return", "/profile", "/notifications"])
+          : preset === "kiosk_borrow"
+            ? new Set(["/borrow"])
+            : new Set(allPaths.filter((p) => !["/dynamic-admin", "/settings", "/dashboard/admin"].includes(p)));
+
+    const grantedPages = Array.from(keepPaths);
+    const revokedPages = allPaths.filter((p) => !keepPaths.has(p));
+    const dashboardMode: DashboardMode =
+      preset === "kiosk_borrow" ? "kiosk_borrow" : preset === "books_only" || preset === "borrow_only" ? "compact" : "standard";
+    const landingPage = preset === "kiosk_borrow" ? "/borrow" : "/dashboard";
+
+    const grantedCrud: UserPermissionOverride["grantedCrud"] = {};
+    const revokedCrud: UserPermissionOverride["revokedCrud"] = {};
+    if (preset === "kiosk_borrow") {
+      grantedCrud.borrows = { read: true, create: true };
+      grantedCrud.ai_tools = { read: true, create: true };
+      revokedCrud.books = { create: true, update: true, delete: true, approve: true, print: true };
+      revokedCrud.patrons = { create: true, update: true, delete: true, approve: true, print: true };
+      revokedCrud.borrows = { update: true, delete: true, approve: true, print: true };
+      revokedCrud.schedules = { create: true, read: true, update: true, delete: true, approve: true, print: true };
+      revokedCrud.settings = { create: true, read: true, update: true, delete: true, approve: true, print: true };
+      revokedCrud.stats = { create: true, read: true, update: true, delete: true, approve: true, print: true };
+    } else if (preset === "books_only") {
+      grantedCrud.books = { read: true, create: true, update: true, print: true };
+      revokedCrud.borrows = { create: true, update: true, delete: true, approve: true };
+      revokedCrud.patrons = { create: true, update: true, delete: true, approve: true };
+    } else if (preset === "borrow_only") {
+      grantedCrud.borrows = { read: true, create: true, update: true, approve: true, print: true };
+      revokedCrud.books = { create: true, update: true, delete: true };
+    }
+
+    setUserOverride({
+      enabled: true,
+      grantedPages,
+      revokedPages,
+      grantedCrud,
+      revokedCrud,
+      dashboardMode,
+      landingPage,
+    });
+  };
+
   const handleToggleUserOverrideEnabled = (enabled: boolean) => {
     setUserOverride((prev) => ({
       ...prev,
@@ -958,20 +1006,74 @@ export default function DynamicAdminPage() {
 
           {/* TAB 1: USER OVERRIDES */}
           {activeTab === 1 && (
-            <UserOverridesTab
-              staffList={staffList}
-              selectedUserId={selectedUserId}
-              setSelectedUserId={setSelectedUserId}
-              selectedStaffMember={selectedStaffMember}
-              userOverride={userOverride}
-              roles={roles}
-              handleToggleUserOverrideEnabled={handleToggleUserOverrideEnabled}
-              handleSetUserRouteState={handleSetUserRouteState}
-              handleSetUserCrudState={handleSetUserCrudState}
-              handleSaveUserOverride={handleSaveUserOverride}
-              handleResetUserOverride={handleResetUserOverride}
-              saving={saving}
-            />
+            <LibIuhStack spacing={2.5}>
+              {selectedUserId && (
+                <LibIuhPaper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+                  <LibIuhStack spacing={2}>
+                    <LibIuhStack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: { md: "center" }, justifyContent: "space-between" }}>
+                      <LibIuhStack spacing={0.5}>
+                        <LibIuhTypography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                          Cài đặt Dashboard riêng &amp; Preset nhanh cho tài khoản
+                        </LibIuhTypography>
+                        <LibIuhTypography variant="caption" color="text.secondary">
+                          Áp dụng ngay trên tài khoản staff hiện tại — không cần tạo thêm nhiều role thừa.
+                        </LibIuhTypography>
+                      </LibIuhStack>
+                      <LibIuhStack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
+                        <LibIuhButton size="small" variant="outlined" onClick={() => handleApplyUserPreset("librarian")}>Chuẩn thủ thư</LibIuhButton>
+                        <LibIuhButton size="small" variant="outlined" onClick={() => handleApplyUserPreset("books_only")}>Chỉ kho sách</LibIuhButton>
+                        <LibIuhButton size="small" variant="outlined" onClick={() => handleApplyUserPreset("borrow_only")}>Chỉ mượn/trả</LibIuhButton>
+                        <LibIuhButton size="small" variant="contained" color="primary" onClick={() => handleApplyUserPreset("kiosk_borrow")}>Trạm tự mượn (Kiosk)</LibIuhButton>
+                      </LibIuhStack>
+                    </LibIuhStack>
+                    <LibIuhStack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                      <FormControl size="small" sx={{ minWidth: 220 }}>
+                        <InputLabel id="dashboard-mode-label">Chế độ Dashboard</InputLabel>
+                        <Select
+                          labelId="dashboard-mode-label"
+                          label="Chế độ Dashboard"
+                          value={userOverride.dashboardMode || "standard"}
+                          onChange={(e) => setUserOverride((prev) => ({ ...prev, enabled: true, dashboardMode: e.target.value as DashboardMode }))}
+                        >
+                          <MenuItem value="standard">Chuẩn (đầy đủ widget theo quyền)</MenuItem>
+                          <MenuItem value="compact">Gọn nhẹ (ẩn biểu đồ &amp; camera)</MenuItem>
+                          <MenuItem value="kiosk_borrow">Trạm tự mượn (3 tab, ẩn sidebar)</MenuItem>
+                        </Select>
+                      </FormControl>
+                      <FormControl size="small" sx={{ minWidth: 240 }}>
+                        <InputLabel id="landing-page-label">Trang mặc định sau khi đăng nhập</InputLabel>
+                        <Select
+                          labelId="landing-page-label"
+                          label="Trang mặc định sau khi đăng nhập"
+                          value={userOverride.landingPage || "/dashboard"}
+                          onChange={(e) => setUserOverride((prev) => ({ ...prev, enabled: true, landingPage: String(e.target.value) }))}
+                        >
+                          {ALL_ROUTES.map((r) => (
+                            <MenuItem key={r.path} value={r.path}>
+                              {r.label} ({r.path})
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormControl>
+                    </LibIuhStack>
+                  </LibIuhStack>
+                </LibIuhPaper>
+              )}
+              <UserOverridesTab
+                staffList={staffList}
+                selectedUserId={selectedUserId}
+                setSelectedUserId={setSelectedUserId}
+                selectedStaffMember={selectedStaffMember}
+                userOverride={userOverride}
+                roles={roles}
+                handleToggleUserOverrideEnabled={handleToggleUserOverrideEnabled}
+                handleSetUserRouteState={handleSetUserRouteState}
+                handleSetUserCrudState={handleSetUserCrudState}
+                handleSaveUserOverride={handleSaveUserOverride}
+                handleResetUserOverride={handleResetUserOverride}
+                saving={saving}
+              />
+            </LibIuhStack>
           )}
 
           {/* TAB 2: LIVE EFFECTIVE INSPECTOR */}

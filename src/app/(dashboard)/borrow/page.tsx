@@ -62,14 +62,10 @@ export default function BorrowPage() {
   const { permissions } = usePermission();
   const role = String(user?.role || "").toLowerCase();
   const isKioskStation =
-    role === "kiosk_borrow" ||
-    (role !== "admin" &&
-      role !== "staff" &&
-      role !== "patron" &&
-      permissions?.allowedPages?.length === 1 &&
-      permissions.allowedPages[0] === "/borrow");
+    permissions?.dashboardMode === "kiosk_borrow" ||
+    (permissions?.allowedPages?.length === 1 && permissions.allowedPages[0] === "/borrow");
 
-  if (role === "patron") {
+  if (role === "patron" && !isKioskStation) {
     return <PatronSelfBorrowPanel />;
   }
   return <StaffBorrowPage isKioskStation={isKioskStation} />;

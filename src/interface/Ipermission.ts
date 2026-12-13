@@ -78,12 +78,16 @@ export interface RolePermissionConfig {
   crud: Record<SystemResource, ResourceCrudPermission>;
 }
 
+export type DashboardMode = 'standard' | 'kiosk_borrow' | 'compact';
+
 export interface UserPermissionOverride {
   enabled: boolean;
   grantedPages: string[];
   revokedPages: string[];
   grantedCrud: Partial<Record<SystemResource, Partial<ResourceCrudPermission>>>;
   revokedCrud: Partial<Record<SystemResource, Partial<ResourceCrudPermission>>>;
+  landingPage?: string;
+  dashboardMode?: DashboardMode;
 }
 
 export interface EffectivePermissions {
@@ -91,6 +95,8 @@ export interface EffectivePermissions {
   isCustom: boolean;
   allowedPages: string[];
   crud: Record<SystemResource, ResourceCrudPermission>;
+  landingPage?: string;
+  dashboardMode?: DashboardMode;
 }
 
 export type RouteCategory =

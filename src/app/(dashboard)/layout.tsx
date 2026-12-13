@@ -101,8 +101,8 @@ function DashboardGuard({ children }: { children: React.ReactNode }) {
 function DashboardShell({ user, children }: { user: any; children: React.ReactNode }) {
   const { permissions } = usePermission();
   const isSinglePageKiosk =
-    (permissions?.allowedPages?.length === 1 && permissions.allowedPages[0] === "/borrow") ||
-    String(user?.role || "").toLowerCase() === "kiosk_borrow";
+    permissions?.dashboardMode === "kiosk_borrow" ||
+    (permissions?.allowedPages?.length === 1 && permissions.allowedPages[0] === "/borrow");
 
   return (
     <LibIuhBox sx={boxDisplayMinHeightSx}>
