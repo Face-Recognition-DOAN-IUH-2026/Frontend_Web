@@ -241,14 +241,16 @@ export function BorrowStepPatron({
                         >
                           Xem hướng dẫn xử lý
                         </LibIuhButtonOutlinedTextTransformFontWeight>
-                        <LibIuhButtonOutlinedTextTransformFontWeight
-                          variant="contained"
-                          size="small"
-                          component="a"
-                          href="/return"
-                        >
-                          Đi đến trang trả sách
-                        </LibIuhButtonOutlinedTextTransformFontWeight>
+                        {!faceOnly && (
+                          <LibIuhButtonOutlinedTextTransformFontWeight
+                            variant="contained"
+                            size="small"
+                            component="a"
+                            href="/return"
+                          >
+                            Đi đến trang trả sách
+                          </LibIuhButtonOutlinedTextTransformFontWeight>
+                        )}
                       </>
                     ) : null}
                     <LibIuhSemiboldText variant="body2" color={remaining > 0 ? "text.secondary" : "error"}>
