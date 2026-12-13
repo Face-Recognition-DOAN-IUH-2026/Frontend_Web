@@ -3,14 +3,14 @@
 
 import { LibIuhAppBar, LibIuhAvatar, LibIuhBadge, LibIuhBox, LibIuhChip, LibIuhCircularProgress, LibIuhIconButton, LibIuhStack, LibIuhToolbar, LibIuhTooltip, LibIuhTypography, LibIuhButton, LibIuhCenteredStack } from "@/shared/primitives";
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import { useTheme, alpha } from "@mui/material";
+import { usePathname } from "next/navigation";
+import { useTheme } from "@mui/material";
 import BellIcon from "@mui/icons-material/NotificationsOutlined";
 import Brightness6Icon from "@mui/icons-material/Brightness6Outlined";
 import DarkModeIcon from "@mui/icons-material/DarkModeOutlined";
 import LightModeIcon from "@mui/icons-material/LightModeOutlined";
-import UserIcon from "@mui/icons-material/PersonOutlined";
 import { useColorMode } from "@/lib/mui-theme";
+import { usePermission } from "@/lib/permission-context";
 import api from "@/lib/api-client";
 import LibIuhNotificationDropdown from "@/shared/LibIuhNotificationDropdown";
 import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
@@ -38,6 +38,10 @@ const typographyCaptionTextTransformDisplaySx = { textTransform: "capitalize", d
 
 export default function LibIuhTopbar({ user }: { user: any }) {
   const theme = useTheme();
+  const pathname = usePathname();
+  const { permissions } = usePermission();
+  const isKioskMode =
+    permissions?.dashboardMode === "kiosk_borrow" || pathname === "/kiosk-borrow";
   const { mode, effectiveMode, preference, reducedMotion, toggleMode } = useColorMode();
   const [bellAnchorEl, setBellAnchorEl] = useState<HTMLElement | null>(null);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -56,6 +60,10 @@ export default function LibIuhTopbar({ user }: { user: any }) {
   }, [preference, effectiveMode, reducedMotion]);
 
   useEffect(() => {
+    if (isKioskMode) {
+      setUnreadCount(0);
+      return;
+    }
     let mounted = true;
 
     const fetchCount = async () => {
@@ -76,7 +84,7 @@ export default function LibIuhTopbar({ user }: { user: any }) {
       mounted = false;
       clearInterval(interval);
     };
-  }, []);
+  }, [isKioskMode]);
 
   const handleBellClick = (event: React.MouseEvent<HTMLElement>) => {
     if (bellAnchorEl) {
@@ -120,32 +128,44 @@ export default function LibIuhTopbar({ user }: { user: any }) {
           </LibIuhStack>
 
           <LibIuhCenteredStack direction="row" spacing={1.5}>
-            <LibIuhBox sx={boxPositionSx}>
-            <LibIuhTooltip title="Thông báo">
-              <LibIuhIconButton color="inherit" onClick={handleBellClick}>
-                <LibIuhBadge badgeContent={unreadCount > 0 ? (unreadCount > 99 ? "99+" : unreadCount) : 0} color="error" invisible={unreadCount === 0}>
-                  <BellIcon fontSize="small" />
-                </LibIuhBadge>
-              </LibIuhIconButton>
-            </LibIuhTooltip>
-            <LibIuhNotificationDropdown anchorEl={bellAnchorEl} open={bellOpen} onClose={handleBellClose} />
-          </LibIuhBox>
+            {!isKioskMode && (
+              <LibIuhBox sx={boxPositionSx}>
+                <LibIuhTooltip title="Thông báo">
+                  <LibIuhIconButton color="inherit" onClick={handleBellClick}>
+                    <LibIuhBadge badgeContent={unreadCount > 0 ? (unreadCount > 99 ? "99+" : unreadCount) : 0} color="error" invisible={unreadCount === 0}>
+                      <BellIcon fontSize="small" />
+                    </LibIuhBadge>
+                  </LibIuhIconButton>
+                </LibIuhTooltip>
+                <LibIuhNotificationDropdown anchorEl={bellAnchorEl} open={bellOpen} onClose={handleBellClose} />
+              </LibIuhBox>
+            )}
           <LibIuhTooltip title={modeTooltip} arrow>
             <LibIuhIconButton color="inherit" onClick={toggleMode}>
               {modeIcon}
             </LibIuhIconButton>
           </LibIuhTooltip>
-          <LibIuhStack direction="row" spacing={1.25} sx={{ alignItems: "center", pl: 1.5, borderLeft: `1px solid ${theme.palette.divider}` }}>
-            <LibIuhAvatarUser user={user} size={36} />
-            <LibIuhBox sx={boxDisplayMinWidthSx}>
-              <LibIuhTypography variant="body2" sx={typographyBody2FontWeightOverflowSx}>
-                {user?.full_name || "Admin"}
-              </LibIuhTypography>
-              <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionTextTransformDisplaySx}>
-                {user?.role || "staff"}
-              </LibIuhTypography>
-            </LibIuhBox>
-          </LibIuhStack>
+          {isKioskMode ? (
+            <LibIuhChip
+              label="Trạm tự mượn"
+              size="small"
+              color="primary"
+              variant="outlined"
+              sx={{ fontWeight: 700 }}
+            />
+          ) : (
+            <LibIuhStack direction="row" spacing={1.25} sx={{ alignItems: "center", pl: 1.5, borderLeft: `1px solid ${theme.palette.divider}` }}>
+              <LibIuhAvatarUser user={user} size={36} />
+              <LibIuhBox sx={boxDisplayMinWidthSx}>
+                <LibIuhTypography variant="body2" sx={typographyBody2FontWeightOverflowSx}>
+                  {user?.full_name || "Admin"}
+                </LibIuhTypography>
+                <LibIuhTypography variant="caption" color="text.secondary" sx={typographyCaptionTextTransformDisplaySx}>
+                  {user?.role || "staff"}
+                </LibIuhTypography>
+              </LibIuhBox>
+            </LibIuhStack>
+          )}
         </LibIuhCenteredStack>
       </LibIuhToolbar>
     </LibIuhAppBar>
