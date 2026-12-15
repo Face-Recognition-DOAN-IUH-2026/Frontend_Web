@@ -45,8 +45,9 @@ export default function LoginFormPassword({
     <LibIuhBox component="form" onSubmit={onSubmit}>
       <LibIuhStack spacing={2.5}>
         <LibIuhTextField
-          label="Email"
-          type="email"
+          label="Email hoặc Mã sinh viên"
+          placeholder="Email hoặc MSSV (vd: 22680099)"
+          type="text"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           autoComplete="username"

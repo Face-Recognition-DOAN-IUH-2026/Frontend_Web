@@ -1,5 +1,6 @@
 export interface LoginRequest {
-  email: string;
+  email?: string;
+  student_code?: string;
   password: string;
 }
 

@@ -236,8 +236,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(interval);
   }, [accessToken]);
 
-  const login = async (email: string, password: string) => {
-    const data: LoginRequest = { email, password };
+  const login = async (identifier: string, password: string) => {
+    const trimmed = identifier.trim();
+    const data: LoginRequest = trimmed.includes("@")
+      ? { email: trimmed, password }
+      : { student_code: trimmed, password };
     const response = await api.login(data);
     if (!response.access_token) {
       throw new Error("Backend did not return access_token");
@@ -249,7 +252,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const payload = decodeJwtPayload(response.access_token);
     const userData: AuthUser = {
       id: (payload?.sub as string) || "",
-      email,
+      email: (payload?.email as string) || trimmed,
       role: ((payload?.roles as string[])?.[0]) || "user",
       full_name: (payload?.full_name as string) || null,
       require_password_change: response.require_password_change,
