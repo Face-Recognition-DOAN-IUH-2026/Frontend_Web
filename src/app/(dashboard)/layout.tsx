@@ -51,8 +51,13 @@ function DashboardGuard({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  const isAllowed = canAccessPage(pathname);
-  const fallbackPage = permissions?.allowedPages?.[0] || "/dashboard";
+  const isPatron = permissions?.role?.toLowerCase() === "patron";
+  const isAllowed =
+    canAccessPage(pathname) &&
+    !(isPatron && pathname === "/dashboard" && !permissions?.isCustom);
+  const fallbackPage = isPatron
+    ? "/patron-enroll"
+    : permissions?.allowedPages?.[0] || "/dashboard";
 
   useEffect(() => {
     if (!loading && permissions && !isAllowed && fallbackPage && fallbackPage !== pathname) {

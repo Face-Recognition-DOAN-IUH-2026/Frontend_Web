@@ -100,11 +100,11 @@ export default function LoginPage() {
       if (safeRedirect && pages.some((p: string) => safeRedirect === p || safeRedirect.startsWith(`${p}/`))) {
         return safeRedirect;
       }
-      if (pages.includes("/dashboard")) return "/dashboard";
-      if (pages.length > 0) return pages[0];
       if (String(perms?.role || "").toLowerCase() === "patron") {
         return "/patron-enroll";
       }
+      if (pages.includes("/dashboard")) return "/dashboard";
+      if (pages.length > 0) return pages[0];
       throw new Error("Tài khoản của bạn chưa được cấp quyền truy cập trang nào trên Web. Vui lòng liên hệ Quản trị viên.");
     } catch (err: any) {
       if (err?.message?.includes("chưa được cấp quyền")) {
