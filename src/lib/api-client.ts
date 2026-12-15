@@ -559,7 +559,7 @@ class ApiClient {
     formData.append("left", files.left);
     formData.append("down", files.down);
     formData.append("consent_given", String(consent));
-    const headers: Record<string, string> = { "Content-Type": "multipart/form-data" };
+    const headers: Record<string, string> = {};
     if (token) headers["X-Internal-Token"] = token;
     const response = await this.client.post<{ job_id: string }>("/api/face/enroll-batch", formData, { headers });
     return response.data;
