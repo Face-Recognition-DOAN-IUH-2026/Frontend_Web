@@ -234,6 +234,12 @@ export const ALL_ROUTES: RoutePermissionInfo[] = [
     area: 'Thu thập & Đăng ký dữ liệu sinh trắc học',
   },
   {
+    path: '/patron-enroll',
+    label: 'Độc giả tự đăng ký khuôn mặt',
+    category: 'ai_vision',
+    area: 'Độc giả tự đăng ký khuôn mặt trên Web',
+  },
+  {
     path: '/verify',
     label: 'Xác thực khuôn mặt (1:1)',
     category: 'ai_vision',
