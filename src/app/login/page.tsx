@@ -85,7 +85,8 @@ export default function LoginPage() {
 
       const perms = await api.getMyPermissions();
       const pages = Array.isArray(perms?.allowedPages) ? perms.allowedPages : [];
-      if (safeRedirect === "/patron-enroll") {
+      const role = String(perms?.role || "").toLowerCase();
+      if (role === "patron") {
         return "/patron-enroll";
       }
       if (perms?.dashboardMode === "kiosk_borrow" && pages.includes("/kiosk-borrow")) {
@@ -97,11 +98,9 @@ export default function LoginPage() {
       if (perms?.landingPage && pages.includes(perms.landingPage)) {
         return perms.landingPage;
       }
-      if (safeRedirect && pages.some((p: string) => safeRedirect === p || safeRedirect.startsWith(`${p}/`))) {
-        return safeRedirect;
-      }
-      if (String(perms?.role || "").toLowerCase() === "patron") {
-        return "/patron-enroll";
+      const effectiveRedirect = safeRedirect === "/patron-enroll" ? null : safeRedirect;
+      if (effectiveRedirect && pages.some((p: string) => effectiveRedirect === p || effectiveRedirect.startsWith(`${p}/`))) {
+        return effectiveRedirect;
       }
       if (pages.includes("/dashboard")) return "/dashboard";
       if (pages.length > 0) return pages[0];
