@@ -1,5 +1,6 @@
 "use client";
-import type { BorrowCartItem, SlipReceiptItem } from "@/interface/Iborrow";
+import type { BorrowCartItem, PatronTrustAssessment, SlipReceiptItem } from "@/interface/Iborrow";
+import PatronTrustMeter from "@/app/(dashboard)/_components/PatronTrustMeter";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import {
   LibIuhAlert,
@@ -82,6 +83,7 @@ export default function KioskBorrowPage() {
   const [patronName, setPatronName] = useState("");
   const [activeCount, setActiveCount] = useState(0);
   const [overdueCount, setOverdueCount] = useState(0);
+  const [trustAssessment, setTrustAssessment] = useState<PatronTrustAssessment | null>(null);
   const [error, setError] = useState("");
 
   // Cart / Scanned books state
@@ -124,7 +126,8 @@ export default function KioskBorrowPage() {
     api.getBorrowConfig().then(setBorrowConfig).catch(() => {});
   }, []);
 
-  const remaining = borrowConfig.max_borrow_books - activeCount;
+  const effectiveMaxBooks = trustAssessment ? trustAssessment.recommended_max_books : borrowConfig.max_borrow_books;
+  const remaining = effectiveMaxBooks - activeCount;
   const canBorrow = remaining > 0 && overdueCount === 0;
 
   const setPatron = useCallback((code: string, id: string, name: string) => {
@@ -189,6 +192,7 @@ export default function KioskBorrowPage() {
             setPatron(code, data.patron.id, data.patron.full_name || data.patron.student_code);
             setActiveCount(data.total);
             setOverdueCount(data.overdue_count);
+            setTrustAssessment(data.trust_assessment || null);
             showNotice("success", `Đã xác minh: ${data.patron.full_name || data.patron.student_code}`);
             setFaceScanning(false);
           })
@@ -299,6 +303,7 @@ export default function KioskBorrowPage() {
     setPatronName("");
     setActiveCount(0);
     setOverdueCount(0);
+    setTrustAssessment(null);
     setPatronCode("");
     setCartItems([]);
     setSlipSuccess(null);
@@ -343,6 +348,9 @@ export default function KioskBorrowPage() {
           patron_id: patronId,
           items: [{ barcode: raw, isbn: isCopy ? undefined : raw }],
         });
+        if (result.trust_assessment) {
+          setTrustAssessment(result.trust_assessment);
+        }
         const item = result.items[0];
         if (!item) {
           showNotice("error", `Không tìm thấy sách với mã "${raw}"`);
@@ -548,6 +556,10 @@ export default function KioskBorrowPage() {
                 </LibIuhAlert>
               </Slide>
             ) : null}
+
+            {patronId && trustAssessment && !slipSuccess && (
+              <PatronTrustMeter assessment={trustAssessment} compact />
+            )}
 
             {currentStep === 0 && !slipSuccess && (
               <BorrowStepPatron

@@ -4,7 +4,7 @@
 import type { BorrowStepConfirmProps, BorrowCartItem } from "@/interface/Iborrow";
 import type { FineBracket } from "@/interface/Ireturn";
 export type { BorrowStepConfirmProps } from "@/interface/Iborrow";
-import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCircularProgress, LibIuhGrid, LibIuhPaper, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhBoldText, LibIuhFlexibleBox, LibIuhCenteredStack, LibIuhSemiboldChip } from "@/shared/primitives";
+import { LibIuhAlert, LibIuhBox, LibIuhButton, LibIuhCheckbox, LibIuhCircularProgress, LibIuhFormControlLabel, LibIuhGrid, LibIuhPaper, LibIuhStack, LibIuhTooltip, LibIuhTypography, LibIuhBoldText, LibIuhFlexibleBox, LibIuhCenteredStack, LibIuhSemiboldChip } from "@/shared/primitives";
 import React from "react";
 
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -56,6 +56,9 @@ export function BorrowStepConfirm({
   finePerDay,
   fineBrackets,
   maxBorrowDays,
+  trustAssessment,
+  extraConfirmed = false,
+  setExtraConfirmed,
 }: BorrowStepConfirmProps) {
   const { can } = usePermission();
   const canCreateBorrow = can("borrows", "create") || can("borrows", "approve");
@@ -170,13 +173,41 @@ export function BorrowStepConfirm({
               </LibIuhTypography>
             </LibIuhAlert>
 
+            {trustAssessment?.requires_extra_confirmation && (
+              <LibIuhAlert severity="error" sx={alertBorderRadiusSx}>
+                <LibIuhBoldText variant="subtitle2">
+                  Cảnh báo Điểm Uy Tín thấp ({trustAssessment.trust_score}/100)
+                </LibIuhBoldText>
+                <LibIuhTypography variant="caption" sx={{ display: "block", mt: 0.5, mb: 1 }}>
+                  Độc giả nằm trong nhóm Cảnh báo cao. Hạn mức mượn tối đa: {trustAssessment.recommended_max_books} cuốn.
+                </LibIuhTypography>
+                {setExtraConfirmed && (
+                  <LibIuhFormControlLabel
+                    control={
+                      <LibIuhCheckbox
+                        size="small"
+                        checked={extraConfirmed}
+                        onChange={(e) => setExtraConfirmed(e.target.checked)}
+                      />
+                    }
+                    label="Xác nhận đã nhắc nhở độc giả trả sách đúng hạn"
+                  />
+                )}
+              </LibIuhAlert>
+            )}
+
             <LibIuhTooltip title={!canCreateBorrow ? getPermissionDeniedReason("borrows", "create") : ""}>
               <span style={spanWidthStyle}>
                 <LibIuhButton
                   variant="contained"
                   size="large"
                   fullWidth
-                  disabled={creatingSlip || cartItems.length === 0 || !canCreateBorrow}
+                  disabled={
+                    creatingSlip ||
+                    cartItems.length === 0 ||
+                    !canCreateBorrow ||
+                    (!!trustAssessment?.requires_extra_confirmation && !!setExtraConfirmed && !extraConfirmed)
+                  }
                   onClick={() => {
                     if (!canCreateBorrow) return;
                     handleConfirmBorrowSlip();

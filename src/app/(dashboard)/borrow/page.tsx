@@ -1,5 +1,6 @@
 "use client";
-import type { BorrowCartItem, SlipReceiptItem } from "@/interface/Iborrow";
+import type { BorrowCartItem, PatronTrustAssessment, SlipReceiptItem } from "@/interface/Iborrow";
+import PatronTrustMeter from "@/app/(dashboard)/_components/PatronTrustMeter";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 
 
@@ -83,6 +84,8 @@ function StaffBorrowPage() {
   const [patronName, setPatronName] = useState("");
   const [activeCount, setActiveCount] = useState(0);
   const [overdueCount, setOverdueCount] = useState(0);
+  const [trustAssessment, setTrustAssessment] = useState<PatronTrustAssessment | null>(null);
+  const [extraConfirmed, setExtraConfirmed] = useState(false);
   const [error, setError] = useState("");
   const [checkingIn, setCheckingIn] = useState(false);
 
@@ -122,7 +125,8 @@ function StaffBorrowPage() {
     api.getBorrowConfig().then(setBorrowConfig).catch(() => {});
   }, []);
 
-  const remaining = borrowConfig.max_borrow_books - activeCount;
+  const effectiveMaxBooks = trustAssessment ? trustAssessment.recommended_max_books : borrowConfig.max_borrow_books;
+  const remaining = effectiveMaxBooks - activeCount;
   const canBorrow = remaining > 0 && overdueCount === 0;
 
   const setPatron = useCallback((code: string, id: string, name: string) => {
@@ -186,6 +190,8 @@ function StaffBorrowPage() {
             setPatron(code, data.patron.id, data.patron.full_name || data.patron.student_code);
             setActiveCount(data.total);
             setOverdueCount(data.overdue_count);
+            setTrustAssessment(data.trust_assessment || null);
+            setExtraConfirmed(false);
             showNotice("success", `Đã xác minh: ${data.patron.full_name || data.patron.student_code}`);
             setFaceScanning(false);
           })
@@ -298,6 +304,8 @@ function StaffBorrowPage() {
     setPatronName("");
     setActiveCount(0);
     setOverdueCount(0);
+    setTrustAssessment(null);
+    setExtraConfirmed(false);
     setPatronCode("");
     setCartItems([]);
     setSlipSuccess(null);
@@ -391,6 +399,9 @@ function StaffBorrowPage() {
         patron_id: patronId,
         items: [{ barcode: raw, isbn: isCopy ? undefined : raw }],
       });
+      if (result.trust_assessment) {
+        setTrustAssessment(result.trust_assessment);
+      }
       const item = result.items[0];
       if (!item) {
         showNotice("error", `Không tìm thấy sách với mã "${raw}"`);
@@ -453,6 +464,7 @@ function StaffBorrowPage() {
           book_id: item.book_id!,
           copy_id: item.copy_id!,
         })),
+        extra_confirmed: extraConfirmed,
       });
       if (confirmResult.status === "success") {
         setSlipReceiptItems(
@@ -605,6 +617,10 @@ function StaffBorrowPage() {
         </Slide>
       ) : null}
 
+      {patronId && trustAssessment && !slipSuccess && (
+        <PatronTrustMeter assessment={trustAssessment} compact />
+      )}
+
       {/* STEP 1: XÁC MINH ĐỘC GIẢ (Verify Patron) */}
       {currentStep === 0 && !slipSuccess && (
         <BorrowStepPatron
@@ -665,6 +681,9 @@ function StaffBorrowPage() {
           finePerDay={borrowConfig?.fine?.fine_per_day}
           fineBrackets={borrowConfig?.fine?.fine_brackets}
           maxBorrowDays={borrowConfig?.max_borrow_days}
+          trustAssessment={trustAssessment}
+          extraConfirmed={extraConfirmed}
+          setExtraConfirmed={setExtraConfirmed}
         />
       )}
 

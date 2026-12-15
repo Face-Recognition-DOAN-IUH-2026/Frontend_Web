@@ -250,6 +250,7 @@ type TabCategory = (typeof CATEGORIES)[number];
 /** Tra cứu đơn vị đo lường phù hợp theo từng config_key */
 function getFieldAdornment(configKey: string): string | null {
   if (configKey.includes("days") || configKey.endsWith("_before")) return "ngày";
+  if (configKey.includes("threshold")) return "điểm";
   if (configKey.includes("books")) return "cuốn";
   if (configKey.includes("renewals")) return "lần";
   if (configKey.includes("hours")) return "giờ";
@@ -761,6 +762,31 @@ export default function SettingsPage() {
   const handleSave = async () => {
     if (!currentCategory || !hasChanges) return;
     const values = modified[currentCategory]!;
+
+    if (currentCategory === "borrow") {
+      const readVal = (k: string) => {
+        if (values[k] !== undefined) return Number(values[k]);
+        const found = rawEntries.find((e) => e.config_key === k);
+        return found ? Number(found.config_value) : undefined;
+      };
+      const warnTh = readVal("trust_warning_threshold");
+      const goodTh = readVal("trust_good_threshold");
+      if (warnTh !== undefined && goodTh !== undefined && (warnTh < 0 || goodTh > 100 || warnTh >= goodTh)) {
+        toast.error("Ngưỡng Cần lưu ý phải nhỏ hơn ngưỡng Uy tín Tốt (trong khoảng 0–100).");
+        return;
+      }
+      const resMax = readVal("trust_restricted_max_books");
+      const warnMax = readVal("trust_warning_max_books");
+      const totalMax = readVal("max_borrow_books");
+      if (resMax !== undefined && warnMax !== undefined && resMax > warnMax) {
+        toast.error("Hạn mức sách Cảnh báo cao không được lớn hơn mức Cần lưu ý.");
+        return;
+      }
+      if (warnMax !== undefined && totalMax !== undefined && warnMax > totalMax) {
+        toast.error("Hạn mức sách Cần lưu ý không được vượt quá Số sách mượn tối đa.");
+        return;
+      }
+    }
 
     // Validation riêng cho bảng biểu phí
     if (currentCategory === "fine" && values.fine_brackets !== undefined) {

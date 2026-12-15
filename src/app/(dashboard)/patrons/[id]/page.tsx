@@ -5,6 +5,8 @@ import type { BorrowRecord } from "@/interface/Iborrow";
 import type { PatronPublic, PatronUpdate } from "@/interface/Ipatrons";
 import LibIuhPageBody from "@/shared/LibIuhPageBody";
 import LibIuhPersonDetail from "@/shared/LibIuhPersonDetail";
+import PatronTrustMeter from "@/app/(dashboard)/_components/PatronTrustMeter";
+import type { PatronTrustAssessment } from "@/interface/Iborrow";
 
 
 
@@ -109,6 +111,7 @@ export default function PatronDetailPage() {
   const [logsSkip, setLogsSkip] = useState(0);
   const logsLimit = 20;
   const [borrows, setBorrows] = useState<BorrowRecord[]>([]);
+  const [trustAssessment, setTrustAssessment] = useState<PatronTrustAssessment | null>(null);
   const [tab, setTab] = useState(0);
 
   const [editForm, setEditForm] = useState<PatronUpdate>({});
@@ -164,6 +167,7 @@ export default function PatronDetailPage() {
     (async () => {
       setLoading(true);
       await loadPatron();
+      api.getPatronTrust(id).then(setTrustAssessment).catch(() => setTrustAssessment(null));
       setLoading(false);
     })();
   }, [loadPatron, permLoading, canReadPatron]);
@@ -351,6 +355,8 @@ export default function PatronDetailPage() {
           {patron.status === "inactive" && <LibIuhAlert severity="warning" sx={alertFontWeightSx}>Thẻ độc giả đang bị tạm khóa.</LibIuhAlert>}
           {expired && <LibIuhAlert severity="warning" sx={alertFontWeightSx}>Thẻ độc giả đã hết hạn. Vui lòng gia hạn để tiếp tục sử dụng.</LibIuhAlert>}
           {enrollSuccess && <LibIuhAlert severity="success">{enrollSuccess}</LibIuhAlert>}
+
+          <PatronTrustMeter assessment={trustAssessment} />
 
           <LibIuhPersonDetail key={patron.id} linkedPatronId={patron.id} user={{ ...patron, email: patron.email || "", role: "patron" } as UserPublic} />
 

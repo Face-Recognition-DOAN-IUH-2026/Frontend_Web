@@ -1376,6 +1376,20 @@ class ApiClient {
     return response.data;
   }
 
+  async getPatronTrust(patronId: string): Promise<import("@/interface/Iborrow").PatronTrustAssessment> {
+    const response = await this.client.get<import("@/interface/Iborrow").PatronTrustAssessment>(
+      `/api/borrow/patrons/id/${encodeURIComponent(patronId)}/trust`
+    );
+    return response.data;
+  }
+
+  async getMyTrust(): Promise<import("@/interface/Iborrow").PatronTrustAssessment> {
+    const response = await this.client.get<import("@/interface/Iborrow").PatronTrustAssessment>(
+      "/api/borrow/my-trust"
+    );
+    return response.data;
+  }
+
   async quickSearchCopies(q: string, limit = 10): Promise<QuickSearchCopy[]> {
     const response = await this.client.get<QuickSearchCopy[]>("/api/borrow/copies/quick-search", {
       params: { q, limit },
