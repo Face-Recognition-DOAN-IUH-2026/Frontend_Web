@@ -37,6 +37,8 @@ import LibIuhLoadingOverlay from "@/shared/LibIuhLoadingOverlay";
 import { useAuth } from "@/lib/auth-context";
 import LibIuhAvatarUser from "@/shared/LibIuhAvatarUser";
 import PatronDebtSection from "@/app/(dashboard)/_components/profile/PatronDebtSection";
+import PatronTrustMeter from "@/app/(dashboard)/_components/PatronTrustMeter";
+import type { PatronTrustAssessment } from "@/interface/Iborrow";
 import { styled } from "@mui/material/styles";
 
 const circularProgressColorSx = { color: LIB_IUH_LEGACY_COLORS["#FFF"] } as const;
@@ -150,6 +152,13 @@ export default function ProfilePage() {
 
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [showEmailModal, setShowEmailModal] = useState(false);
+  const [trustAssessment, setTrustAssessment] = useState<PatronTrustAssessment | null>(null);
+
+  useEffect(() => {
+    if (String(user?.role || "").toLowerCase() === "patron") {
+      api.getMyTrust().then(setTrustAssessment).catch(() => setTrustAssessment(null));
+    }
+  }, [user?.role]);
 
   const [passData, setPassData] = useState({ old_password: "", new_password: "", confirm_password: "", code: "" });
   const [passStep, setPassStep] = useState<"form" | "otp">("form");
@@ -497,6 +506,8 @@ export default function ProfilePage() {
 
         <LibIuhGrid size={{ xs: 12, md: 8 }}>
           <LibIuhStack spacing={3}>
+            {trustAssessment && <PatronTrustMeter assessment={trustAssessment} />}
+
             <PatronDebtSection
               patronName={user?.full_name || ""}
               studentCode={(user as any)?.studentCode || (user as any)?.student_code || ""}

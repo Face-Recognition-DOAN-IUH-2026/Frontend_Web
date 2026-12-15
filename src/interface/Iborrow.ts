@@ -77,12 +77,45 @@ export interface BorrowSlipDetailResponse {
   records: BorrowRecord[];
 }
 
+export type TrustLevel = "good" | "warning" | "restricted";
+
+export interface TrustFactor {
+  code: string;
+  label: string;
+  delta: number;
+  detail: string;
+}
+
+export interface PatronTrustAssessment {
+  trust_score: number;
+  trust_level: TrustLevel;
+  trust_label: string;
+  enabled: boolean;
+  good_threshold: number;
+  warning_threshold: number;
+  recommended_max_books: number;
+  configured_max_books: number;
+  reminder_days_before: number;
+  requires_extra_confirmation: boolean;
+  stats: {
+    total_returned: number;
+    late_returned: number;
+    late_rate_pct: number;
+    consecutive_on_time: number;
+    active_borrows: number;
+    overdue_borrows: number;
+    due_soon_borrows: number;
+  };
+  factors: TrustFactor[];
+}
+
 export interface StaffPatronActiveBorrowsResponse {
   patron: StaffPatronSummary;
   inside?: boolean;
   records: BorrowRecord[];
   total: number;
   overdue_count: number;
+  trust_assessment?: PatronTrustAssessment;
 }
 
 export interface StaffActiveBorrowerSummary {
@@ -313,6 +346,7 @@ export interface LookupBorrowSlipResponse {
   errors: string[];
   total_items: number;
   available_items: number;
+  trust_assessment?: PatronTrustAssessment;
 }
 
 export interface ConfirmBorrowSlipRequest {
@@ -324,6 +358,7 @@ export interface ConfirmBorrowSlipRequest {
     copy_id: string;
   }[];
   note?: string | null;
+  extra_confirmed?: boolean;
 }
 
 export interface FinanceStats {
@@ -479,6 +514,9 @@ export interface BorrowStepConfirmProps {
   finePerDay?: number;
   fineBrackets?: FineBracket[];
   maxBorrowDays?: number;
+  trustAssessment?: PatronTrustAssessment | null;
+  extraConfirmed?: boolean;
+  setExtraConfirmed?: (checked: boolean) => void;
 }
 
 export interface BorrowStepSuccessProps {
