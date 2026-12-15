@@ -153,7 +153,7 @@ export default function PatronTrustMeter({ assessment, compact = false }: Patron
           <LibIuhStack spacing={0.5} sx={{ pt: 0.5 }}>
             {assessment.factors.map((f) => (
               <LibIuhTypography key={f.code} variant="caption" color="text.secondary">
-                • <strong>{f.label}</strong> ({f.delta > 0 ? `+${f.delta}` : f.delta}đ): {f.detail}
+                • <strong>{f.label}</strong> ({f.delta === 0 ? 'Lưu ý' : `${f.delta > 0 ? `+${f.delta}` : f.delta}đ`}): {f.detail}
               </LibIuhTypography>
             ))}
           </LibIuhStack>
