@@ -76,8 +76,18 @@ export default function LoginPage() {
 
   const resolveLandingPage = useCallback(async (): Promise<string> => {
     try {
+      const search = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+      const redirectParam = search?.get("redirect");
+      const safeRedirect =
+        redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//")
+          ? redirectParam
+          : null;
+
       const perms = await api.getMyPermissions();
       const pages = Array.isArray(perms?.allowedPages) ? perms.allowedPages : [];
+      if (safeRedirect === "/patron-enroll") {
+        return "/patron-enroll";
+      }
       if (perms?.dashboardMode === "kiosk_borrow" && pages.includes("/kiosk-borrow")) {
         return "/kiosk-borrow";
       }
@@ -87,8 +97,14 @@ export default function LoginPage() {
       if (perms?.landingPage && pages.includes(perms.landingPage)) {
         return perms.landingPage;
       }
+      if (safeRedirect && pages.some((p: string) => safeRedirect === p || safeRedirect.startsWith(`${p}/`))) {
+        return safeRedirect;
+      }
       if (pages.includes("/dashboard")) return "/dashboard";
       if (pages.length > 0) return pages[0];
+      if (String(perms?.role || "").toLowerCase() === "patron") {
+        return "/patron-enroll";
+      }
       throw new Error("Tài khoản của bạn chưa được cấp quyền truy cập trang nào trên Web. Vui lòng liên hệ Quản trị viên.");
     } catch (err: any) {
       if (err?.message?.includes("chưa được cấp quyền")) {
