@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import FaceRetouchingNaturalOutlinedIcon from "@mui/icons-material/FaceRetouchingNaturalOutlined";
 import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
@@ -38,9 +38,10 @@ export default function PatronEnrollPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState<Record<string, any> | null>(null);
   const [error, setError] = useState("");
+  const isLoggingOutRef = useRef(false);
 
   useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
+    if (!authLoading && !isAuthenticated && !isLoggingOutRef.current) {
       router.replace("/login?redirect=/patron-enroll");
     }
   }, [authLoading, isAuthenticated, router]);
@@ -151,7 +152,11 @@ export default function PatronEnrollPage() {
               color="inherit"
               size="small"
               startIcon={<LogoutOutlinedIcon />}
-              onClick={() => logout()}
+              onClick={() => {
+                isLoggingOutRef.current = true;
+                logout();
+                router.replace("/login");
+              }}
               sx={{ alignSelf: { xs: "flex-end", sm: "center" }, flexShrink: 0 }}
             >
               Đăng xuất
